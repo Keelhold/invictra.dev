@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invictra — security evidence for companies that build with AI</title>
+<meta name="description" content="Invictra prepares AI companies for their customers’ security reviews and builds Tallyward, which proves what AI a company runs and whether its guardrails hold.">
+<meta property="og:title" content="Invictra"><meta property="og:description" content="Security evidence for companies that build with AI.">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:url" content="https://invictra.dev/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#070707;--ink:#E9E4DA;--mute:#9a958c;--line:#1f1e1c;--gold:#C9A04A}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Helvetica Neue",Inter,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:26px;padding:16px 5vw;background:linear-gradient(#070707ee,#07070700)}
+nav .links{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}nav .links a{text-decoration:none;color:var(--mute);font-size:14px}nav .links a:hover{color:var(--ink)}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden}
+#c{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#15151a 0%,#070707 62%)}
+#ui{position:absolute;left:0;right:0;bottom:6vh;display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 16px;text-align:center}
+#wm{width:min(64vw,440px)}#wm svg{width:100%;height:auto;display:block}
+.ltr{opacity:0;transition:opacity .9s ease calc(var(--i) * .09s)}#wm.on .ltr{opacity:1}
+.tag{margin:0;color:var(--mute);font-size:16px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.b{display:inline-block;padding:12px 20px;border:1px solid #3a3630;border-radius:2px;text-decoration:none;font-size:15px}.b.p{background:var(--gold);color:#0b0b0b;border-color:var(--gold)}
+.b:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+section{padding:110px 5vw;border-top:1px solid var(--line)}.w{max-width:1120px;margin:auto}
+h2{font:300 clamp(32px,4.6vw,50px)/1.08 Georgia,"Times New Roman",serif;margin:0 0 22px;max-width:22ch}
+h3{font-size:19px;font-weight:500;margin:0 0 8px}p{max-width:64ch}.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:2px;margin-top:44px}
+.card{background:#0d0d0e;padding:30px}.card p{margin:0;color:var(--mute)}
+.steps{margin-top:40px;display:grid;gap:0}.steps div{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps b{color:var(--gold);font-weight:500}
+.price{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;margin-top:50px}.price .n{font:300 72px/1 Georgia,serif;color:var(--gold)}
+.prod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:2px;margin-top:44px}
+.prod .card{padding:38px}.state{font-size:13px;color:var(--gold);margin-bottom:14px}
+code{background:#151514;padding:3px 8px;border-radius:2px;font-size:15px}
+footer{padding:50px 5vw;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+@media(max-width:640px){nav .links{display:none}.steps div{grid-template-columns:1fr;gap:4px}section{padding:80px 6vw}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ltr{transition:none}}
+</style></head><body>
+<nav><a href="#top" aria-label="Invictra, top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 60" height="14"><defs><clipPath id="cap"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#cap)"><g transform="translate(0 0)"><path d="M3,-5 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(26 0)"><path d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(90 0)"><path d="M-1,-10 L24,62 L49,-10" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(158 0)"><path d="M3,-5 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(184 0)"><path d="M47.5,13.8 A27,27 0 1 0 47.5,46.2" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(258 0)"><path d="M-5,3 H49 M22,0 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(322 0)"><path d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(384 0)"><path d="M-1,70 L24,-2 L49,70" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/><polygon points="18,46 30,46 24,40" fill="#C9A04A"/></g></g></svg></a><div class="links"><a href="#review">Readiness report</a><a href="#products">Products</a><a href="#founder">Founder</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="top"><div id="c"></div>
+<div id="ui"><div id="wm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 60" height="40"><defs><clipPath id="cap"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#cap)"><g transform="translate(0 0)"><path d="M3,-5 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(26 0)"><path d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(90 0)"><path d="M-1,-10 L24,62 L49,-10" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(158 0)"><path d="M3,-5 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(184 0)"><path d="M47.5,13.8 A27,27 0 1 0 47.5,46.2" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(258 0)"><path d="M-5,3 H49 M22,0 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(322 0)"><path d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(384 0)"><path d="M-1,70 L24,-2 L49,70" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/><polygon points="18,46 30,46 24,40" fill="#C9A04A"/></g></g></svg></div><p class="tag">Security evidence for companies that build with AI.</p>
+<div class="btns"><a class="b p" href="mailto:contact@invictra.dev?subject=20%20minutes">Book 20 minutes</a><a class="b" href="#review">Readiness report · $4,000</a></div></div></header>
+
+<section id="review"><div class="w">
+<h2>Get your AI through your customer’s security review.</h2>
+<p class="mute">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. A slide deck and a filled-in questionnaire often lead to another round of questions, and each round adds weeks. We prepare an answer the reviewer can check without taking your word for it.</p>
+<div class="grid"><div class="card"><h3>A clear picture of your AI</h3><p>Every AI system you run and what it can reach, written for a reviewer, not for engineers.</p></div><div class="card"><h3>The gaps, before they find them</h3><p>The questions a bank or insurer will ask, the ones you cannot answer yet, and what closes each one.</p></div><div class="card"><h3>Evidence they can check</h3><p>A pack your customer’s reviewer can verify on their own, so the review moves on facts instead of trust.</p></div></div>
+<div class="steps"><div><b>Day 1</b><span>A 45-minute call: your product, your buyers, the review in front of you.</span></div><div><b>Days 2–5</b><span>We map your AI systems and their access with read-only help from your team.</span></div><div><b>Day 6</b><span>You receive the report, the gaps and the evidence pack.</span></div><div><b>Day 7</b><span>A walkthrough, and a short note you can send to your customer’s reviewer.</span></div></div>
+<div class="price"><div><div class="n">$4,000</div><div class="mute">One fixed price. About a week. No subscription. You keep everything we produce.</div></div>
+<div class="btns"><a class="b p" href="mailto:contact@invictra.dev?subject=Readiness%20report">Start a report</a>
+<a class="b" href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">Read a sample report</a></div></div>
+<p class="mute" style="margin-top:30px">This is preparation, not an audit or a certification. We do not promise a result: we prepare the answer reviewers ask for.</p>
+</div></section>
+
+<section id="products"><div class="w"><h2>What we build.</h2>
+<div class="prod">
+<div class="card"><div class="state">Available · version 0.3.0</div><h3>Tallyward</h3>
+<p>Proves what AI a company runs and whether its guardrails hold, as evidence an auditor can verify.</p>
+<p style="margin-top:18px"><code>pip install tallyward</code></p>
+<p class="mute" style="margin-top:18px">Free for organisations under 100 people and under $1M revenue. <a href="https://github.com/Keelhold/tallyward">Source and licence</a> · <a href="https://pypi.org/project/tallyward/">PyPI</a></p></div>
+<div class="card"><div class="state">In development</div><h3>Antidote</h3>
+<p>Containment for attacks that move at machine speed: it acts on stolen sign-ins and compromised machines in the minutes before a person can.</p>
+<p class="mute" style="margin-top:18px">Not yet generally available. Tested in our own attack lab. <a href="mailto:contact@invictra.dev?subject=Antidote">Ask about early access</a></p></div>
+</div></div></section>
+
+<section id="founder"><div class="w"><h2>You work with the founder.</h2>
+<p><b>Sai Vignesh</b>, Founder &amp; CEO. A cloud and security engineer. Invictra exists because AI companies keep losing months in reviews they could have passed on day one. From the first call to the last page, you work with the founder directly.</p></div></section>
+
+<section id="contact"><div class="w"><h2>Contact.</h2>
+<div class="grid">
+<div class="card"><h3>Work with us</h3><p><a href="mailto:contact@invictra.dev">contact@invictra.dev</a></p></div>
+<div class="card"><h3>Report a security issue</h3><p><a href="mailto:security@invictra.dev">security@invictra.dev</a> · <a href="/.well-known/security.txt">security.txt</a></p></div>
+<div class="card"><h3>Press</h3><p><a href="mailto:press@invictra.dev">press@invictra.dev</a></p></div>
+</div></div></section>
+<footer><span>© 2026 Invictra™</span><span>invictra.dev</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,Math.max(innerHeight,560));
+R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0;
+document.getElementById('c').appendChild(R.domElement);
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,innerWidth/Math.max(innerHeight,560),1,2000);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new THREE.RoomEnvironment(),0.04).texture;
+
+const V2=(x,y,s)=>new THREE.Vector2((s>0?x:120-x)-60,60-y);
+function half(s){const p=new THREE.Shape(),v=(x,y)=>V2(x,y,s).toArray();p.moveTo(...v(12,10));
+ const q=(a,b,c,d)=>p.quadraticCurveTo(...v(a,b),...v(c,d));q(31,23,46,34);q(57,49,60,70);p.lineTo(...v(60,110));q(49,92,38,70);q(27,43,12,10);return p}
+const black=new THREE.MeshPhysicalMaterial({color:0x0a0a0b,metalness:.9,roughness:.24,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:.2});
+const gold=new THREE.MeshPhysicalMaterial({color:0xC9A04A,metalness:1,roughness:.26});
+const silver=new THREE.MeshPhysicalMaterial({color:0xD5DAE0,metalness:1,roughness:.2});
+const obj=new THREE.Group();S.add(obj);
+for(const [s,m] of [[1,gold],[-1,silver]]){const g=new THREE.ExtrudeGeometry(half(s),{depth:10,bevelEnabled:true,bevelThickness:2.6,bevelSize:1.7,bevelSegments:5,curveSegments:28});g.translate(0,0,-5);obj.add(new THREE.Mesh(g,[black,m]))}
+
+// ---- the eye: lids, slit pupil, iris fibres, lid shadow, catchlight; every part driven by uniforms
+const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+const FS=`varying vec2 vUv;uniform float side,up,lo,tilt,pw,glow;uniform vec2 gz;uniform vec3 col,deep;
+void main(){vec2 p=vUv*2.-1.;float uu=p.x*side;
+ float env=pow(max(0.,1.-uu*uu),.55)*(1.+.25*uu);           // a blade: pointed at both ends, fuller toward the nose
+ float th=max(.012,(1.-up-lo)*.42*env);                       // the light's thickness is the expression
+ float core=exp(-pow(p.y/th,2.)*2.2)*smoothstep(0.,.08,env);
+ float hot=exp(-pow((p.x-gz.x*1.3)/.42,2.));                   // a hot spot that slides toward what it watches
+ float i=core*(.45+1.1*hot)*glow;
+ vec3 c=mix(col,vec3(1.),clamp(core*hot*.75,0.,1.));
+ gl_FragColor=vec4(c*i,clamp(i,0.,1.));}`;
+const BASE={L:[new THREE.Color(0xFFB13B),new THREE.Color(0xFF5A14)],Rr:[new THREE.Color(0xBFE3FF),new THREE.Color(0x6FD0FF)]};
+const eyesFront=[],eyes=[],brows=[];
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+ g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.3)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const glows=[],streaks=[];
+for(const face of [1,-1])for(const s of [1,-1]){
+ const key=s>0?'L':'Rr';
+ const u={side:{value:s*face},up:{value:1},lo:{value:0},tilt:{value:0},pw:{value:.1},glow:{value:0},gz:{value:new THREE.Vector2()},
+  col:{value:BASE[key][0].clone()},deep:{value:BASE[key][0].clone().multiplyScalar(.25)}};
+ const g=new THREE.Group();g.position.set(-20*s,7.5,7.95*face);if(face<0)g.rotation.y=Math.PI;obj.add(g);
+ const e=new THREE.Mesh(new THREE.PlaneGeometry(30,16),new THREE.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,toneMapped:false,blending:THREE.AdditiveBlending}));
+ e.rotation.z=-.42*s*face;g.add(e);eyes.push({u,s,key,face});
+ const b=new THREE.Mesh(new THREE.BoxGeometry(32,2.6,1.2),s>0?gold:silver);b.position.set(-21*s,20.5,7.9*face);b.rotation.z=-.61*s;obj.add(b);brows.push({b,s});
+ if(face>0){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:BASE[key][0],blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false}));
+  sp.position.set(-20*s,7.5,9.5);obj.add(sp);glows.push(sp);
+  const st=new THREE.Sprite(sp.material.clone());st.position.copy(sp.position);obj.add(st);streaks.push(st)}}
+
+// ---- moods: anchor points only; the face is always somewhere between them
+// [upL,loL,tiltL, upR,loR,tiltR, pupil, glow, heat, browY_L,browY_R, browRot_L,browRot_R, headX,headZ]
+const M={
+ closed:    [1,0,0, 1,0,0, .12,0,0, 0,0, 0,0, 0,0],
+ watch:     [.2,.08,.15, .2,.08,.15, .10,1,0, 0,0, 0,0, 0,0],
+ scan:      [.24,.12,.2, .24,.12,.2, .07,1.05,.05, -.3,-.3, .05,.05, .02,0],
+ assess:    [.16,.06,.05, .18,.07,.08, .16,1.1,0, .6,.3, -.04,-.02, -.02,.03],
+ focused:   [.27,.16,.18, .27,.16,.18, .045,1.3,.2, -.6,-.6, .08,.08, .04,0],
+ suspicious:[.36,.22,.3, .18,.1,.05, .07,1.15,.25, -.7,.9, .12,-.05, 0,-.03],
+ alert:     [.06,.1,.2, .06,.1,.2, .06,1.45,.3, .8,.8, .08,.08, -.03,0],
+ angry:     [.34,.22,.62, .34,.22,.62, .05,1.65,1, -1.3,-1.3, .24,.24, .15,0],
+ proud:     [.32,.18,-.02, .32,.18,-.02, .1,1.2,.15, .2,.2, -.02,-.02, -.08,0]};
+const P=M.closed.slice();
+const sm=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
+const io=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+
+// ---- light, dust
+const sweep=new THREE.PointLight(0xffe2b0,0,0);S.add(sweep);
+const keyL=new THREE.DirectionalLight(0xffffff,0);keyL.position.set(-80,120,200);S.add(keyL);
+const N=500,pos=new Float32Array(N*3);for(let k=0;k<N*3;k++)pos[k]=(Math.random()-.5)*[420,300,300][k%3];
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({size:1.1,color:0xb8a77f,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(dust);
+
+// ---- the viewer
+const wm=document.getElementById('wm');
+const F=location.hash.match(/^#t(\d+)(?:-(\w+))?$/),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=performance.now(),ptx=0,pty=0,px=0,py=0,lastMove=-99,speed=0,lx=0,ly=0,centreSince=-1,forced=null,forcedAt=-99,
+ react=null,reactUntil=0,whim=null,whimUntil=0,nextWhim=14,nextBlink=11,blinkAt=-9,sacc=[0,0],nextSacc=0,wasSleepy=false,now=0,prev=0;
+const clock=()=>(performance.now()-t0)/1000;
+addEventListener('pointermove',e=>{ptx=e.clientX/innerWidth*2-1;pty=e.clientY/innerHeight*2-1;lastMove=clock()});
+addEventListener('pointerdown',e=>{if(e.target.closest('#ui'))return;lastMove=clock();react='focused';reactUntil=clock()+2.2});
+document.getElementById('replay')?.addEventListener('click',()=>{t0=performance.now();wm.classList.remove('on');Object.assign(P,M.closed)});
+
+function mood(t){
+ if(t<9.6)return t<3.4?'closed':t<3.75?'alert':t<5.6?'angry':t<6.9?'suspicious':t<8.6?'focused':'proud';
+ if(forced)return forced;   // only the #t..-mood test hook sets this
+ if(react&&t<reactUntil)return react;
+ if(t-Math.max(lastMove,9.6)>6)return'scan';   // left alone it never rests: it patrols
+ if(speed>2.2){react='alert';reactUntil=t+1.4;return'alert'}
+ if(Math.hypot(ptx,pty)<.2){if(centreSince<0)centreSince=t;if(t-centreSince>1.3)return'angry'}else centreSince=-1;
+ if(whim&&t<whimUntil)return whim;
+ if(t>nextWhim){whim=['suspicious','assess','focused','proud','suspicious'][Math.floor(Math.random()*5)];whimUntil=t+2.2+Math.random()*1.8;nextWhim=t+7+Math.random()*6}
+ return'watch';}
+
+function frame(t,draw=true){
+ const dt=Math.min(.05,Math.max(0,t-prev));prev=t;
+ const mv=Math.hypot(ptx-lx,pty-ly);lx=ptx;ly=pty;speed+=(mv/Math.max(dt,.001)-speed)*.2;
+ R.toneMappingExposure=.02+1.1*sm(.8,3.4,t);dust.material.opacity=.45*sm(.5,3,t);keyL.intensity=.35*sm(2,5,t);
+ const k=sm(1,3.8,t);sweep.position.set(-160+320*k,120-170*k,60);sweep.intensity=4*Math.sin(Math.PI*k);
+ if(t>11){const c=((t-11)%8)/2.5;if(c<1){sweep.position.set(-160+320*c,90-120*c,70);sweep.intensity=1.3*Math.sin(Math.PI*c)}}
+ const name=mood(t),T=M[name],rate=name==='alert'?14:name==='scan'?2:5;
+ for(let j=0;j<P.length;j++)P[j]+=(T[j]-P[j])*Math.min(1,rate*dt);
+ // blinks: scripted in the reveal, then natural; asleep they stay down
+ if(t>nextBlink&&name!=='closed'){blinkAt=t;nextBlink=t+4+Math.random()*6}
+ if(Math.abs(t-5.4)<.01)blinkAt=t;
+ const bl=Math.max(0,1-Math.abs(t-blinkAt-.08)/.08);
+ // gaze: the viewer, plus tiny saccades when they hold still
+ if(t>nextSacc){sacc=[(Math.random()-.5)*.1,(Math.random()-.5)*.06];nextSacc=t+.4+Math.random()*1.6}
+ px+=(ptx-px)*Math.min(1,8*dt);py+=(pty-py)*Math.min(1,8*dt);
+ const live=sm(9,10.5,t),scan=name==='scan'?Math.sin(t*.45):null,lookX=t<9.6?0:scan!==null?.5*scan:px*.42+sacc[0],lookY=t<9.6?0:scan!==null?-.04:-py*.32+sacc[1];
+ const e=t<3.4?0:t<3.62?(t-3.4)/.22*9:t<6?2.6+6.4*Math.exp(-(t-3.62)*3.5):0;
+ const breath=t>9.6?.07*Math.sin(t*1.9):0,light=Math.max(0,sweep.intensity)/4;
+ for(const E of eyes){const L=E.s>0,o=L?0:3,u=E.u;
+  u.up.value=Math.min(1,P[o]+bl*(1-P[o]));u.lo.value=P[o+1];u.tilt.value=P[o+2];
+  u.pw.value=Math.max(.035,P[6]*(1-.45*light));u.glow.value=Math.max(0,P[7]+breath+(e>2.6?(e-2.6)*.12:0));
+  const a=.42*E.s*E.face,gx=lookX*E.face,gy=lookY;u.gz.value.set(gx*Math.cos(a)-gy*Math.sin(a),gx*Math.sin(a)+gy*Math.cos(a));
+  u.col.value.copy(BASE[E.key][0]).lerp(BASE[E.key][1],P[8]);u.deep.value.copy(u.col.value).multiplyScalar(.22)}
+ glows.forEach((g,j)=>{const o=j?3:0,open=1-Math.min(1,P[o]+bl);g.material.opacity=Math.min(1,(P[7]*.4+e*.3)*.4*open);g.scale.setScalar(6+P[7]*3+e*2)});
+ streaks.forEach(s=>{s.material.opacity=Math.max(0,(e-3.2)/6)*.8;s.scale.set(240,2.2,1)});
+ cam.position.set(0,-6-10*sm(3.4,7,t),400-80*sm(3.4,7.2,t));cam.lookAt(0,-16-10*sm(3.4,7,t),0);
+ const sp=t<7?0:t<8.4?2*Math.PI*io((t-7)/1.4):2*Math.PI+.14*Math.sin((t-8.4)*10)*Math.exp(-(t-8.4)*4.5);
+ obj.rotation.y=sp+live*((scan!==null?.22*scan:px*.45)+Math.sin(t*.35)*.05);
+ obj.rotation.x=P[13]*.6+live*py*.15;obj.rotation.z=0;obj.position.y=live*Math.sin(t*.8)*1.4;
+ dust.rotation.y=t*.01;if(t>=8.7)wm.classList.add('on');
+ if(draw)R.render(S,cam);}
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(document.getElementById('c'));
+function loop(){if(vis)frame(F?F[1]/10:still?13:clock());if(!F&&!still)requestAnimationFrame(loop)}
+if(F){const tf=F[1]/10;if(F[2]){forced=F[2];forcedAt=9.7;lastMove=tf}for(let s=0;s<tf;s+=1/30)frame(s,false);frame(tf)}else loop();
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,Math.max(innerHeight,560));if(F||still)frame(F?F[1]/10:13)});
+if(F)document.body.classList.add('frozen');
+}</script></body></html>
