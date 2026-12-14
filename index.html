@@ -4,73 +4,213 @@
 <meta property="og:title" content="Invictra"><meta property="og:description" content="Security evidence for companies that build with AI.">
 <meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:url" content="https://invictra.dev/"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Invictra eagle with the words Evidence you can verify">
-<meta name="twitter:image" content="https://invictra.dev/og.png"><meta name="theme-color" content="#070707">
+<meta name="twitter:image" content="https://invictra.dev/og.png"><meta name="theme-color" content="#08080a">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="image" href="/img/eagle-hero-520.webp" imagesrcset="/img/eagle-hero-520.webp 1x, /img/eagle-hero-1040.webp 2x">
+<link rel="stylesheet" href="/site.css" integrity="sha384-poXhUGY68WiiupXJ+IbS4Xx51hoy7H1JEu0QMsuttGlaHs6JNpYtrSAC9khfQVen">
+<script>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('js')</script>
 <style>
-:root{--bg:#070707;--ink:#E9E4DA;--mute:#9a958c;--line:#1f1e1c;--gold:#C9A04A}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Helvetica Neue",Inter,Arial,sans-serif;overflow-x:clip}
-a{color:inherit}nav>a:first-child{display:flex;align-items:center;gap:12px}.seal{display:inline-flex;align-items:center;gap:10px}.seal img{height:22px;width:auto;opacity:.45}nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:26px;padding:16px 5vw;background:linear-gradient(#070707ee,#07070700)}
-nav .links{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}nav .links a{text-decoration:none;color:var(--mute);font-size:14px}nav .links a:hover{color:var(--ink)}
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden}
-#c{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#15151a 0%,#070707 62%)}
-#ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:64px 16px 0;text-align:center}
-.mark{width:min(500px,82vw,calc(50svh * 520 / 467));height:auto;margin-bottom:18px}
-#wm{width:min(64vw,440px)}#wm svg{width:100%;height:auto;display:block}
-.tag{margin:0;color:var(--mute);font-size:16px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.b{display:inline-block;padding:12px 20px;border:1px solid #3a3630;border-radius:2px;text-decoration:none;font-size:15px}.b.p{background:var(--gold);color:#0b0b0b;border-color:var(--gold)}
-.b:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-section{padding:110px 5vw;border-top:1px solid var(--line)}.w{max-width:1120px;margin:auto}
-h2{font:300 clamp(32px,4.6vw,50px)/1.08 Georgia,"Times New Roman",serif;margin:0 0 22px;max-width:22ch}
-h3{font-size:19px;font-weight:500;margin:0 0 8px}p{max-width:64ch}.mute{color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:2px;margin-top:44px}
-.card{background:#0d0d0e;padding:30px}.card p{margin:0;color:var(--mute)}
-.steps{margin-top:40px;display:grid;gap:0}.steps div{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.steps b{color:var(--gold);font-weight:500}
-.price{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;margin-top:50px}.price .n{font:300 72px/1 Georgia,serif;color:var(--gold)}
-.prod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:2px;margin-top:44px}
-.prod .card{padding:38px}.state{font-size:13px;color:var(--gold);margin-bottom:14px}
-code{background:#151514;padding:3px 8px;border-radius:2px;font-size:15px}
-footer{padding:50px 5vw;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
-@media(max-width:640px){nav .links{display:none}.steps div{grid-template-columns:1fr;gap:4px}section{padding:80px 6vw}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:112px 0 72px;position:relative;overflow:hidden}
+.hero .g{align-items:center;row-gap:40px}
+.hero-copy{grid-column:1/span 7}
+.hero-copy .label::after{display:none}.hero-copy .lead{margin:30px 0 40px;max-width:46ch}
+.hero-mark{grid-column:8/span 5;position:relative;display:flex;flex-direction:column;align-items:center;gap:30px}
+.hero-mark::before{content:"";position:absolute;inset:-18% -30% 0;background:radial-gradient(closest-side at 50% 42%,rgba(222,214,200,.11),rgba(201,154,59,.05) 45%,transparent 75%);pointer-events:none}
+.hero-mark img{position:relative;width:min(100%,480px);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7)) drop-shadow(0 0 1px rgba(255,255,255,.1))}
+.hero-mark .wm{position:relative;width:min(78%,340px);color:var(--ink)}
+.hero-mark .wm svg{display:block;width:100%;height:auto}
+.plinth{position:relative;width:min(70%,320px);height:1px;background:linear-gradient(90deg,transparent,rgba(201,154,59,.7),transparent)}
+.sweep{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(/img/eagle-hero-520.webp) center/contain no-repeat;mask:url(/img/eagle-hero-520.webp) center/contain no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,250,235,.22) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:sweep 9s ease-in-out 1.5s infinite}
+@keyframes sweep{0%,55%{background-position:-150% 0}100%{background-position:250% 0}}
+.eagle-box{position:relative;width:min(100%,480px)}.eagle-box img{display:block;width:100%}
+/* deliverables */
+.intro{grid-column:1/span 5}
+.intro p{margin-top:28px}
+.list{grid-column:7/span 6;margin:0;padding:0;list-style:none;counter-reset:d}
+.list li{display:grid;grid-template-columns:56px 1fr;padding:30px 0;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list li::before{counter-increment:d;content:counter(d,upper-roman);font:400 20px/1.3 var(--serif);color:var(--gold)}
+.list h3{margin-bottom:8px}.list p{margin:0;color:var(--mute)}
+/* timeline */
+.time{margin-top:clamp(72px,9vw,120px)}
+.time ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(16px,2.4vw,40px);position:relative}
+.time ol::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(201,154,59,.25))}
+.time li{position:relative;padding-top:40px}
+.time li::before{content:"";position:absolute;top:2px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);box-shadow:0 0 0 4px var(--bg)}
+.time .d{display:block;font:400 30px/1.1 var(--serif);color:var(--ink);margin-bottom:12px}
+.time p{margin:0;font-size:16px;color:var(--mute);max-width:30ch}
+/* price */
+.price{margin-top:clamp(72px,9vw,120px);padding:clamp(28px,4vw,56px);position:relative;overflow:hidden}
+.price::after{content:"";position:absolute;right:-60px;top:-60px;width:320px;height:320px;background:radial-gradient(closest-side,rgba(201,154,59,.10),transparent);pointer-events:none}
+.price .g{align-items:end;row-gap:36px}
+.price .amt{grid-column:1/span 5}
+.price .n{font:400 clamp(64px,8vw,112px)/.95 var(--serif);color:var(--gold2);letter-spacing:-.02em;margin:0 0 10px;background:linear-gradient(180deg,#ecca83,#b98a2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.terms{grid-column:6/span 7;display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid var(--line2)}
+.terms div{padding:16px 0;border-bottom:1px solid var(--line)}.terms div:nth-child(odd){padding-right:20px}
+.terms dt{font:600 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}.terms dd{margin:0;color:var(--ink)}
+.price .btns{grid-column:1/-1;padding-top:8px}
+.note{margin:34px 0 0;font-size:15px;color:var(--mute);max-width:none}
+.note b{color:var(--body);font-weight:500}
+/* products */
+#products{background:linear-gradient(180deg,transparent,rgba(255,255,255,.015) 30%,transparent)}
+.prod-head{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px}
+.prod-head p{margin:0;max-width:44ch}
+.tw{grid-column:1/span 7;padding:clamp(28px,3.6vw,52px)}
+.an{grid-column:8/span 5;padding:clamp(28px,3.6vw,52px);background:transparent;border:1px solid var(--line);border-radius:4px}
+.state{display:inline-flex;align-items:center;gap:10px;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+.state i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(201,154,59,.18)}
+.an .state{color:var(--mute)}.an .state i{background:transparent;border:1px solid var(--mute);box-shadow:none}
+.pname{font:400 clamp(34px,3.4vw,46px)/1.05 var(--serif);color:var(--ink);margin:0 0 18px;letter-spacing:-.01em}
+.tw .lead,.an .lead{color:var(--body);font-size:18px}
+.cmd{display:flex;align-items:center;gap:14px;margin:30px 0;padding:16px 20px;background:#08080a;border:1px solid var(--line);border-radius:3px;box-shadow:0 1px 8px rgba(0,0,0,.6) inset;overflow-x:auto}
+.cmd span{color:var(--gold);font:14px var(--mono)}
+.meta{margin:0;display:grid;gap:0}.meta div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+/* founder */
+.f-quote{grid-column:1/span 7}
+.f-body{grid-column:8/span 5;padding-top:12px}
+.sig{display:flex;align-items:center;gap:18px;padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.sig img{width:54px;height:auto;padding:10px;border:1px solid var(--line2);border-radius:50%;background:radial-gradient(circle at 50% 30%,#1b1b1e,#0b0b0c);box-shadow:var(--shadow)}
+.sig strong{display:block;font:italic 400 26px/1.15 var(--serif);color:var(--ink)}
+.sig span{font-size:14px;color:var(--mute);letter-spacing:.02em}
+/* contact */
+.c-head{grid-column:1/span 5}
+.c-list{grid-column:7/span 6;margin:0;padding:0;list-style:none}
+.c-list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;padding:26px 0;border-top:1px solid var(--line)}
+.c-list li:last-child{border-bottom:1px solid var(--line)}
+.c-list span{color:var(--mute);font-size:15px}
+.c-list a{font:400 clamp(20px,2vw,26px)/1.2 var(--serif);text-decoration:none;color:var(--ink)}
+.c-list a:hover{color:var(--gold2)}
+.c-list small{font-size:14px;color:var(--mute)}.c-list small a{display:inline-block;font:inherit;line-height:24px;text-decoration:underline;text-decoration-color:rgba(201,154,59,.55);color:var(--body)}
+@media (max-width:960px){
+  .hero{padding-top:96px}
+  .hero-copy,.hero-mark,.intro,.list,.price .amt,.terms,.tw,.an,.f-quote,.f-body,.c-head,.c-list{grid-column:1/-1}
+  .hero-mark{order:-1}.hero-mark img,.eagle-box{width:min(78vw,340px)}.hero-mark .wm{width:min(64vw,260px)}
+  .list{margin-top:48px}.an{margin-top:20px}.f-body{margin-top:40px}.c-list{margin-top:40px}
+}
+@media (max-width:640px){
+  .time ol{grid-template-columns:1fr;gap:0}.time ol::before{left:5px;right:auto;top:8px;bottom:8px;width:1px;height:auto;background:linear-gradient(var(--gold),rgba(201,154,59,.25))}
+  .time li{padding:0 0 30px 36px}.time li::before{top:8px}.time .d{font-size:24px;margin-bottom:6px}
+  .terms{grid-template-columns:1fr}.terms div:nth-child(odd){padding-right:0}
+  .meta div{grid-template-columns:1fr;gap:2px}
+  .list li{grid-template-columns:44px 1fr;padding:24px 0}
+}
+/* the page is evidence: fingerprint tiles, live eagle, proof line */
+.eagle-box canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.eagle-box .fp{mix-blend-mode:multiply;opacity:.92}
+.eagle-box .live{height:auto;opacity:0;transition:opacity 1.2s ease;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+.eagle-box.is-live .live{opacity:1}.eagle-box.is-live img,.eagle-box.is-live .fp,.eagle-box.is-live .sweep{opacity:0;transition:opacity 1.2s ease}
+.hero-mark.drop .eagle-box{outline:1px dashed var(--gold);outline-offset:12px;border-radius:50%}
+.proof{grid-column:8/span 5;text-align:center;font-size:14px;color:var(--mute)}
+@media (max-width:960px){.proof{grid-column:1/-1;margin-top:8px}}
+.proof-line{display:flex;justify-content:center;align-items:baseline;gap:9px;margin:0 auto 10px;max-width:none}
+.proof-line svg{flex:none;color:var(--gold);position:relative;top:2px}
+.proof-line code{font-size:13px;color:var(--ink)}.proof[data-state=match] .proof-line span{color:var(--body)}
+.proof[data-state=mismatch] .proof-line b{color:#e58a7a;font-weight:600}
+.proof-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:0 auto;max-width:none}
+.proof-small{font-size:13px;margin:8px auto 0;min-height:1.4em}
+.how{margin-top:2px;font-size:13px}.how summary{cursor:pointer;display:inline-block;color:var(--mute)}.how summary:hover{color:var(--ink)}
+.how p{text-align:left;margin:12px auto 0;max-width:52ch;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.sweep{display:none}}
 </style></head><body>
-<nav><a href="#top" aria-label="Invictra, top"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="36" height="32" alt=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 60" height="14"><defs><clipPath id="cap"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#cap)"><g transform="translate(0 0)"><path d="M3,-5 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(26 0)"><path d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(90 0)"><path d="M-1,-10 L24,62 L49,-10" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(158 0)"><path d="M3,-5 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(184 0)"><path d="M47.5,13.8 A27,27 0 1 0 47.5,46.2" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(258 0)"><path d="M-5,3 H49 M22,0 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(322 0)"><path d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(384 0)"><path d="M-1,70 L24,-2 L49,70" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/><polygon points="18,46 30,46 24,40" fill="#C9A04A"/></g></g></svg></a><div class="links"><a href="#review">Readiness report</a><a href="#products">Products</a><a href="#founder">Founder</a><a href="#contact">Contact</a></div></nav>
-<header class="hero" id="top"><div id="c"></div>
-<div id="ui"><img class="mark" src="/img/eagle-hero-520.webp" srcset="/img/eagle-hero-520.webp 1x, /img/eagle-hero-1040.webp 2x" width="520" height="467" alt="The Invictra eagle: a silver eagle with red-tipped wings, holding a silver key and a gold key"><div id="wm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 60" height="40"><defs><clipPath id="cap"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#cap)"><g transform="translate(0 0)"><path d="M3,-5 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(26 0)"><path d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(90 0)"><path d="M-1,-10 L24,62 L49,-10" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(158 0)"><path d="M3,-5 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(184 0)"><path d="M47.5,13.8 A27,27 0 1 0 47.5,46.2" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(258 0)"><path d="M-5,3 H49 M22,0 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(322 0)"><path d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(384 0)"><path d="M-1,70 L24,-2 L49,70" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/><polygon points="18,46 30,46 24,40" fill="#C9A04A"/></g></g></svg></div><p class="tag">Security evidence for companies that build with AI.</p>
-<div class="btns"><a class="b p" href="mailto:contact@invictra.dev?subject=20%20minutes">Book 20 minutes</a><a class="b" href="#review">Readiness report · $4,000</a></div></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wordmark" viewBox="0 0 432 60"><defs><clipPath id="wm-clip"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#wm-clip)" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"><path d="M3,-5 V65"/><path transform="translate(26 0)" d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5"/><path transform="translate(90 0)" d="M-1,-10 L24,62 L49,-10"/><path transform="translate(158 0)" d="M3,-5 V65"/><path transform="translate(184 0)" d="M47.5,13.8 A27,27 0 1 0 47.5,46.2"/><path transform="translate(258 0)" d="M-5,3 H49 M22,0 V65"/><path transform="translate(322 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(384 0)" d="M-1,70 L24,-2 L49,70"/><polygon transform="translate(384 0)" points="18,46 30,46 24,40" fill="#C9A04A" stroke="none"/></g></symbol><symbol id="seal" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M8 4.6 10.9 9.6H5.1Z" fill="currentColor"/><path d="M5.4 11.2h5.2" stroke="currentColor" stroke-width=".8"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra, top of page"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="36" height="32" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a>
+<nav aria-label="Main"><ul><li><a href="#review">Readiness report</a></li><li><a href="#products">Products</a></li><li><a href="#founder">Founder</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<a class="cta" href="#contact" data-mail="contact" data-subject="20 minutes">Book 20 minutes</a></div></header>
 
-<section id="review"><div class="w">
-<h2>Get your AI through your customer’s security review.</h2>
-<p class="mute">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. A slide deck and a filled-in questionnaire often lead to another round of questions, and each round adds weeks. We prepare an answer the reviewer can check without taking your word for it.</p>
-<div class="grid"><div class="card"><h3>A clear picture of your AI</h3><p>Every AI system you run and what it can reach, written for a reviewer, not for engineers.</p></div><div class="card"><h3>The gaps, before they find them</h3><p>The questions a bank or insurer will ask, the ones you cannot answer yet, and what closes each one.</p></div><div class="card"><h3>Evidence they can check</h3><p>A pack your customer’s reviewer can verify on their own, so the review moves on facts instead of trust.</p></div></div>
-<div class="steps"><div><b>Day 1</b><span>A 45-minute call: your product, your buyers, the review in front of you.</span></div><div><b>Days 2–5</b><span>We map your AI systems and their access with read-only help from your team.</span></div><div><b>Day 6</b><span>You receive the report, the gaps and the evidence pack.</span></div><div><b>Day 7</b><span>A walkthrough, and a short note you can send to your customer’s reviewer.</span></div></div>
-<div class="price"><div><div class="n">$4,000</div><div class="mute">One fixed price. About a week. No subscription. You keep everything we produce.</div></div>
-<div class="btns"><a class="b p" href="mailto:contact@invictra.dev?subject=Readiness%20report">Start a report</a>
-<a class="b" href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">Read a sample report</a></div></div>
-<p class="mute" style="margin-top:30px">This is preparation, not an audit or a certification. We do not promise a result: we prepare the answer reviewers ask for.</p>
+<main id="main">
+<div class="hero" id="top"><div class="wrap g">
+<div class="hero-copy">
+<p class="label rv">Security evidence for companies that build with AI</p>
+<h1 class="rv">Get your AI through your customer’s security review.</h1>
+<p class="lead rv">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. We prepare an answer the reviewer can check without taking your word for it.</p>
+<div class="btns rv"><a class="btn" href="#contact" data-mail="contact" data-subject="20 minutes">Book 20 minutes</a><a class="more" href="#review">Readiness report · <span class="num">$4,000</span></a></div>
+</div>
+<div class="hero-mark"><div class="eagle-box"><img src="/img/eagle-hero-520.webp" srcset="/img/eagle-hero-520.webp 1x, /img/eagle-hero-1040.webp 2x" width="520" height="467" fetchpriority="high" alt="The Invictra eagle: a silver eagle with red-tipped wings, holding a silver key and a gold key"><canvas class="fp" width="1040" height="933" aria-hidden="true"></canvas><div class="sweep" aria-hidden="true"></div></div>
+<div class="plinth" aria-hidden="true"></div>
+<div class="wm"><svg viewBox="0 0 432 60" width="340" height="47" role="img" aria-label="Invictra"><use href="#wordmark"/></svg></div></div>
+<div class="proof" id="proof" hidden>
+<p class="proof-line"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg><span id="proof-line" tabindex="-1" aria-live="polite">Computing this page’s fingerprint…</span></p>
+<p class="proof-acts"><button type="button" class="lnk" id="proof-restore" hidden>Show this page’s fingerprint</button><button type="button" class="lnk" id="verify-open">Verify a file or text</button><button type="button" class="lnk" id="receipt">Keep a receipt</button></p>
+<p id="receipt-out" class="proof-small" aria-live="polite"></p>
+<details class="how"><summary>What is hashed</summary><p>Your browser downloads this page’s address again, without cache, and computes the SHA-256 of the exact bytes of the HTML it receives. The stylesheet and the page’s two scripts (proof.js and mail.js) are covered through the HTML: it carries their own SHA-384 values (integrity attributes), and the browser refuses them if they differ. Images, the 3D eagle and the two records are not covered. The record, <a href="/page-fingerprint.json">page-fingerprint.json</a>, is written after the HTML is final, so it is not part of what is hashed. The lit tiles on the eagle’s breast are the first 194 bits of the fingerprint, one tile per bit. A match means the HTML you received is byte for byte the HTML we published. It is a consistency check, not a guarantee: whoever controls this server could change both.</p></details>
+</div>
+</div></div>
+
+<section id="review" class="rule"><div class="wrap">
+<div class="g">
+<div class="intro rv"><p class="label"><b>01</b>Readiness report</p>
+<h2>An answer the reviewer can check.</h2>
+<p class="mute">A slide deck and a filled-in questionnaire often lead to another round of questions, and each round adds weeks. The readiness report puts evidence in front of them instead.</p></div>
+<ol class="list rv">
+<li><div><h3>A clear picture of your AI</h3><p>Every AI system you run and what it can reach, written for a reviewer, not for engineers.</p></div></li>
+<li><div><h3>The gaps, before they find them</h3><p>The questions a bank or insurer will ask, the ones you cannot answer yet, and what closes each one.</p></div></li>
+<li><div><h3>Evidence they can check</h3><p>A pack your customer’s reviewer can verify on their own, so the review moves on facts instead of trust.</p></div></li>
+</ol></div>
+
+<div class="time rv"><p class="label">How the week runs</p><ol data-promise="How the week runs">
+<li><span class="d num">Day 1</span><p>A 45-minute call: your product, your buyers, the review in front of you.</p></li>
+<li><span class="d num">Days 2–5</span><p>We map your AI systems and their access with read-only help from your team.</p></li>
+<li><span class="d num">Day 6</span><p>You receive the report, the gaps and the evidence pack.</p></li>
+<li><span class="d num">Day 7</span><p>A walkthrough, and a short note you can send to your customer’s reviewer.</p></li>
+</ol></div>
+
+<div class="price panel rv"><div class="g">
+<div class="amt"><p class="label">The engagement</p><p class="n num" data-promise="Readiness report price">$4,000</p><p class="mute" style="margin:0" data-promise="Pricing">One fixed price.</p></div>
+<dl class="terms"><div><dt>Duration</dt><dd data-promise="Duration">About a week</dd></div><div><dt>Subscription</dt><dd data-promise="Subscription">None</dd></div><div><dt>Ownership</dt><dd data-promise="Ownership">You keep everything we produce</dd></div><div><dt>Sample</dt><dd><a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">Read a sample report</a><button type="button" class="seal" data-claim="sample" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the sample report"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></dd></div></dl>
+<div class="btns"><a class="btn" href="#contact" data-mail="contact" data-subject="Readiness report">Start a report</a></div>
+</div></div>
+<p class="note" data-promise="Scope"><b>This is preparation, not an audit or a certification.</b> We do not promise a result: we prepare the answer reviewers ask for.</p>
 </div></section>
 
-<section id="products"><div class="w"><h2>What we build.</h2>
-<div class="prod">
-<div class="card"><div class="state">Available · version 0.3.0</div><h3>Tallyward</h3>
-<p>Proves what AI a company runs and whether its guardrails hold, as evidence an auditor can verify.</p>
-<p style="margin-top:18px"><code>pip install tallyward</code></p>
-<p class="mute" style="margin-top:18px">Free for organisations under 100 people and under $1M revenue. <a href="https://github.com/Keelhold/tallyward">Source and licence</a> · <a href="https://pypi.org/project/tallyward/">PyPI</a></p></div>
-<div class="card"><div class="state">In development</div><h3>Antidote</h3>
-<p>Containment for attacks that move at machine speed: it acts on stolen sign-ins and compromised machines in the minutes before a person can.</p>
-<p class="mute" style="margin-top:18px">Not yet generally available. Tested in our own attack lab. <a href="mailto:contact@invictra.dev?subject=Antidote">Ask about early access</a></p></div>
-</div></div></section>
+<section id="products" class="rule"><div class="wrap g">
+<div class="prod-head rv"><div><p class="label"><b>02</b>Products</p><h2>What we build.</h2></div></div>
+<article class="tw panel rv"><p class="state" data-promise="Tallyward"><i></i>Available · version <span class="num">0.3.0</span><button type="button" class="seal" data-claim="tallyward-version" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the Tallyward version"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></p>
+<h3 class="pname">Tallyward</h3>
+<p class="lead">Proves what AI a company runs and whether its guardrails hold, as evidence an auditor can verify.</p>
+<div class="cmd"><span aria-hidden="true">$</span><code>pip install tallyward</code></div>
+<dl class="meta"><div><dt>Licence</dt><dd><span data-promise="Tallyward licence">Free for organisations under 100 people and under $1M revenue.</span><button type="button" class="seal" data-claim="licence" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the free-licence terms"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></dd></div><div><dt>Source</dt><dd><a href="https://github.com/Keelhold/tallyward">Source and licence</a> · <a href="https://pypi.org/project/tallyward/">PyPI</a></dd></div></dl>
+</article>
+<article class="an rv"><p class="state" data-promise="Antidote"><i></i>In development</p>
+<h3 class="pname">Antidote</h3>
+<p class="lead">Containment for attacks that move at machine speed: it acts on stolen sign-ins and compromised machines in the minutes before a person can.</p>
+<p class="mute">Not yet generally available. Tested in our own attack lab.</p>
+<a class="more" href="#contact" data-mail="contact" data-subject="Antidote">Ask about early access</a>
+</article>
+</div></section>
 
-<section id="founder"><div class="w"><h2>You work with the founder.</h2>
-<p><b>Sai Vignesh</b>, Founder &amp; CEO. A cloud and security engineer. Invictra exists because AI companies keep losing months in reviews they could have passed on day one. From the first call to the last page, you work with the founder directly.</p></div></section>
+<section id="founder" class="rule"><div class="wrap g">
+<div class="f-quote rv"><p class="label"><b>03</b>Founder</p><h2>You work with the founder.</h2>
+<p class="lead" style="margin-top:28px">From the first call to the last page, you work with the founder directly.</p></div>
+<div class="f-body rv"><div class="sig"><img src="/img/eagle-64.webp" width="54" height="48" alt=""><div><strong>Sai Vignesh</strong><span>Founder &amp; CEO</span></div></div>
+<p>A cloud and security engineer. Invictra exists because AI companies keep losing months in reviews they could have passed on day one.</p></div>
+</div></section>
 
-<section id="contact"><div class="w"><h2>Contact.</h2>
-<div class="grid">
-<div class="card"><h3>Work with us</h3><p><a href="mailto:contact@invictra.dev">contact@invictra.dev</a></p></div>
-<div class="card"><h3>Report a security issue</h3><p><a href="mailto:security@invictra.dev">security@invictra.dev</a> · <a href="/.well-known/security.txt">security.txt</a></p></div>
-<div class="card"><h3>Press</h3><p><a href="mailto:press@invictra.dev">press@invictra.dev</a></p></div>
-</div></div></section>
-<footer><span class="seal"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="36" height="32" alt="">© 2026 Invictra™</span><span>invictra.dev</span></footer>
+<section id="contact" class="rule"><div class="wrap g">
+<div class="c-head rv"><p class="label"><b>04</b>Contact</p><h2>Write to us.</h2></div>
+<ul class="c-list rv">
+<li><span>Work with us</span><a data-mail="contact" data-show>contact at invictra dot dev</a></li>
+<li><span>Report a security issue</span><span><a data-mail="security" data-show>security at invictra dot dev</a><br><small><a href="/.well-known/security.txt">security.txt</a><button type="button" class="seal" data-claim="security-txt" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the security contact"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></small></span></li>
+<li><span>Press</span><a data-mail="press" data-show>press at invictra dot dev</a></li>
+</ul></div></section>
+</main>
+
+<footer><div class="wrap"><span class="foot-brand"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">© 2026 Invictra™</span>
+<ul><li><a href="#review">Readiness report</a></li><li><a href="#products">Products</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul><span>invictra.dev</span></div></footer>
+<dialog id="verify" aria-labelledby="verify-h"><form id="verify-form">
+<h2 id="verify-h">Verify a file or text</h2>
+<p class="mute">Your browser computes its SHA-256 fingerprint and draws it on the eagle. Nothing leaves this device. You can also drop a file onto the eagle.</p>
+<label class="field">A file<input type="file" id="verify-file"></label>
+<label class="field" for="verify-text">Or paste text</label><textarea id="verify-text" rows="5" spellcheck="false"></textarea>
+<div class="btns"><button class="btn" type="submit">Fingerprint the text</button><button type="button" class="lnk" id="verify-close">Close</button></div>
+<div id="verify-out" aria-live="polite"></div>
+</form></dialog>
+<div id="claim-panel" class="cpanel" role="dialog" aria-label="Source for this claim" tabindex="-1" hidden></div>
+<script type="module" src="/js/proof.js" integrity="sha384-F142x5Z+BoP/NqEmFQ/3z3VenxSYyUCnT4gObfDqXN+z5vEus4Y5jlfMT9dQBgE5"></script>
+<script>
+if(document.documentElement.classList.contains('js')){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
+</script>
+<script src="/js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
 </body></html>

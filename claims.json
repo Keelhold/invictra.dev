@@ -1,0 +1,42 @@
+{
+ "about": "Sources behind the sealed claims on https://invictra.dev/, each downloaded and fingerprinted (SHA-256 of the exact bytes) when the page was built.",
+ "built": "2026-12-14T10:51:26Z",
+ "claims": {
+  "tallyward-version": {
+   "claim": "Tallyward is available, version 0.3.0 (pip install tallyward).",
+   "url": "https://pypi.org/pypi/tallyward/json",
+   "view": "https://pypi.org/project/tallyward/0.3.0/",
+   "sha256": "68e97963da43e6768844bc6fb7cc1379e8cd7d70bdf612122a4e3ee0f087ded4",
+   "fetched": "2026-12-14T10:51:26Z",
+   "quote": "PyPI release metadata: \"version\": \"0.3.0\"",
+   "note": "PyPI's JSON changes when anything about the project changes, so a later download may hash differently. The version was checked against it when this page was built."
+  },
+  "licence": {
+   "claim": "Free for organisations under 100 people and under $1M revenue.",
+   "url": "https://raw.githubusercontent.com/Keelhold/tallyward/d80c4705aaccfd777fcaf3d4266d98a2f40a418b/LICENSE",
+   "view": "https://github.com/Keelhold/tallyward/blob/d80c4705aaccfd777fcaf3d4266d98a2f40a418b/LICENSE",
+   "sha256": "e012669067b0a6316c435721e2d01da6e9c4ba552fc65e4080bc89d3a5a2025c",
+   "fetched": "2026-12-14T10:51:26Z",
+   "quote": "Use of the software for the benefit of your company is use for a permitted purpose if your company has fewer than 100 total individuals working as employees and independent contractors, and less than 1,000,000 USD (2019) total revenue in the prior tax year.",
+   "note": "The licence is the PolyForm Small Business License 1.0.0. Its revenue limit is USD 1,000,000 in 2019 dollars, adjusted for inflation; the page rounds this to $1M. Pinned to one commit: this exact file stays at this address unless the repository's history is rewritten."
+  },
+  "sample": {
+   "claim": "A sample readiness report you can read.",
+   "url": "https://raw.githubusercontent.com/Keelhold/tallyward/d80c4705aaccfd777fcaf3d4266d98a2f40a418b/examples/readiness-report/readiness-report.md",
+   "view": "https://github.com/Keelhold/tallyward/blob/d80c4705aaccfd777fcaf3d4266d98a2f40a418b/examples/readiness-report/readiness-report.md",
+   "sha256": "2ea1d37338cb690f5408f5356b769264d35b64339faa85c7e2f76b8fea57f90b",
+   "fetched": "2026-12-14T10:51:26Z",
+   "quote": "# AI agent governance readiness: acme-demo",
+   "note": "The link on the page follows the main branch; the fingerprint is of this pinned commit."
+  },
+  "security-txt": {
+   "claim": "Report security issues to security@invictra.dev (security.txt).",
+   "url": "https://invictra.dev/.well-known/security.txt",
+   "view": null,
+   "sha256": "164abdc0d93ad72c31d88edbbdd4737566ef25c21ccef025c91c28faea344359",
+   "fetched": "2026-12-14T10:51:26Z",
+   "quote": "Contact: mailto:security@invictra.dev",
+   "note": "This site's own file, as it was served when the page was built."
+  }
+ }
+}
