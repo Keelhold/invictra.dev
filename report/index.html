@@ -6,18 +6,20 @@
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191815" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://invictra.dev/report/"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-jdynIHG9nsb45n2qNaIW2oyasQr5dyqxbh9DRHjg1ffMpHHpBCKI1z0cP4TnFeMM">
+<script src="/js/theme.js" integrity="sha384-0xEEC7hokCi+IbKxOIn/wRwWrUdAeo8Sal/KEZO2jtG9oV0jU6a7gz5Wu5UksSU/"></script>
+<link rel="stylesheet" href="/site.css" integrity="sha384-5A3eRedhc7uoM1+/PvxqPKlmCF0VWf/cnclYhyYfSByyeEgkQevPazewAwe9NWDG">
+<link rel="alternate" type="application/atom+xml" title="Invictra notes" href="/notes/feed.xml">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">Invictra</a>
-<nav aria-label="Main"><ul><li><a href="/report/" aria-current="page">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/about/">About</a></li></ul></nav></div></header>
+<nav aria-label="Main"><ul><li><a href="/report/" aria-current="page">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/about/">About</a></li><li><a href="/search/">Search</a></li></ul></nav></div></header>
 
 <main id="main" class="wrap doc">
 <section class="row" aria-labelledby="h1">
 <h1 id="h1">The readiness report</h1>
-<p class="lead">A readiness report is a fixed-price document, prepared in about a week, that shows your customer’s security reviewer which AI agents you run, what each can reach, and signed evidence they can verify offline.</p>
+<p class="lead">A <span class="gl"><a class="term" href="/glossary/#readiness-report" aria-describedby="tip-readiness-report">readiness report</a><span class="tip" role="tooltip" id="tip-readiness-report">Our fixed-price report that prepares a company for a customer’s security review of its AI. See Readiness report.</span></span> is a fixed-price document, prepared in about a week, that shows your customer’s security reviewer which <span class="gl"><a class="term" href="/glossary/#ai-agent" aria-describedby="tip-ai-agent">AI agents</a><span class="tip" role="tooltip" id="tip-ai-agent">Software that uses an AI model to take actions, such as calling tools or changing records, not only to answer questions.</span></span> you run, what each can reach, and signed evidence they can <span class="gl"><a class="term" href="/glossary/#offline-verification" aria-describedby="tip-offline-verification">verify offline</a><span class="tip" role="tooltip" id="tip-offline-verification">Checking a signature and its evidence on your own machine, without contacting the company that produced them.</span></span>.</p>
 <p class="note">$12,500, fixed. Preparation, not an audit or a certification. <a href="/limits/">Limits</a>.</p>
-<p>Read the <a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">public sample report</a>, made from a synthetic company called acme-demo. It has an inventory of 40 AI assets, a gap table, a risk register of 16 risks, a ranked fix plan and a signed evidence bundle.</p>
+<p>Read the <a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">public sample report</a>, made from a synthetic company called acme-demo. It has an inventory of 40 AI assets, a gap table, a risk register of 16 risks, a ranked fix plan and a signed <span class="gl"><a class="term" href="/glossary/#evidence-bundle" aria-describedby="tip-evidence-bundle">evidence bundle</a><span class="tip" role="tooltip" id="tip-evidence-bundle">A signed file that holds results and the hashes of the evidence behind them, so a reviewer can check both.</span></span>.</p>
 </section>
 
 <section class="row" aria-labelledby="in-h">
@@ -42,6 +44,29 @@
 <p class="note">No standing access to your systems. You decide what we see.</p>
 </section>
 
+<section class="row" id="self-check" aria-labelledby="sc-h">
+<h2 id="sc-h">Reviewer self-check</h2>
+<p>Ten questions we expect a bank or insurer reviewer to ask about your AI agents. Tick each one you can answer <b>with evidence</b> today, not with a policy. The ones left unticked are your gaps, each with what closes it.</p>
+<p class="note">Everything stays in this page. Nothing is stored, sent or tracked; reload the page and the ticks are gone.</p>
+<fieldset class="selfcheck">
+<legend>I can answer with evidence today:</legend>
+<ol class="plain sc-list">
+<li class="q"><input type="checkbox" id="sc1" class="sc-box"> <label for="sc1">Which AI agents and models do you run, including tools staff use without formal approval?</label><p class="close"><b>Gap.</b> What closes it: An inventory built from your exported platform configuration, refreshed on a schedule, not a list someone remembers.</p></li>
+<li class="q"><input type="checkbox" id="sc2" class="sc-box"> <label for="sc2">What data and systems can each agent reach, and what can it change?</label><p class="close"><b>Gap.</b> What closes it: Each agent’s grants and scopes, mapped to the data and systems behind them, with read and write access shown separately.</p></li>
+<li class="q"><input type="checkbox" id="sc3" class="sc-box"> <label for="sc3">Who owns each agent, and is that owner still at the company?</label><p class="close"><b>Gap.</b> What closes it: An active, named owner for every agent. Agents nobody claims are disabled.</p></li>
+<li class="q"><input type="checkbox" id="sc4" class="sc-box"> <label for="sc4">Who approved each agent’s access, and when?</label><p class="close"><b>Gap.</b> What closes it: A grantor and a date recorded for every grant, kept with the grant.</p></li>
+<li class="q"><input type="checkbox" id="sc5" class="sc-box"> <label for="sc5">Can an agent run code, move money or message outsiders without a person approving it?</label><p class="close"><b>Gap.</b> What closes it: Human approval required for those actions, and a record of each approval.</p></li>
+<li class="q"><input type="checkbox" id="sc6" class="sc-box"> <label for="sc6">Which outside tools and MCP servers do your agents call, and are they verified?</label><p class="close"><b>Gap.</b> What closes it: Each server pinned or verified, and unverified ones removed from agents that can write.</p></li>
+<li class="q"><input type="checkbox" id="sc7" class="sc-box"> <label for="sc7">Do any agents share a credential?</label><p class="close"><b>Gap.</b> What closes it: One credential per agent, and the shared ones rotated.</p></li>
+<li class="q"><input type="checkbox" id="sc8" class="sc-box"> <label for="sc8">Can you show what an agent did last month, in a record you could not have edited afterward?</label><p class="close"><b>Gap.</b> What closes it: Signed, timestamped records of agent actions that a reviewer can verify offline, for example in <span class="gl"><a class="term" href="/glossary/#kel" aria-describedby="tip-kel">KEL</a><span class="tip" role="tooltip" id="tip-kel">Keelhold Evidence Link, the smaller signed format Tallyward uses for evidence today. Draft version 0.2.</span></span> or AEB.</p></li>
+<li class="q"><input type="checkbox" id="sc9" class="sc-box"> <label for="sc9">How would you notice and stop an agent that misbehaves?</label><p class="close"><b>Gap.</b> What closes it: Monitoring on agent activity, a way to cut an agent’s access quickly, and an incident plan that covers agents.</p></li>
+<li class="q"><input type="checkbox" id="sc10" class="sc-box"> <label for="sc10">How do your agent controls map to the frameworks we use, such as SOC 2, ISO/IEC 42001, the EU AI Act or AIUC-1?</label><p class="close"><b>Gap.</b> What closes it: A mapping from each control to those frameworks, with evidence attached and marked as your judgment where no official crosswalk exists.</p></li>
+</ol>
+<p class="sc-sum" id="sc-sum" aria-live="polite"></p>
+</fieldset>
+<p>A readiness report works through all ten for your company. <a href="#ready-h">What to have ready</a>.</p>
+</section>
+
 <section class="row" aria-labelledby="ready-h">
 <h2 id="ready-h">What to have ready</h2>
 <ul class="plain">
@@ -56,7 +81,10 @@
 
 <footer><div class="wrap"><p>© 2026 Invictra · invictra.dev</p>
 <nav aria-label="Site"><ul><li><a href="/report/" aria-current="page">Readiness report</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/notes/">Notes</a></li><li><a href="/limits/">Limits</a></li><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="https://github.com/Keelhold/agent-evidence-bundle">AEB on GitHub</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul></nav>
+<div class="theme" id="theme" role="group" aria-label="Color theme" hidden><span>Theme</span><button type="button" value="system">System</button><button type="button" value="light">Light</button><button type="button" value="dark">Dark</button></div>
 <p class="proof" id="proof" hidden>This page’s SHA-256 is <code></code>. <span></span> <a href="/limits/#page-fingerprint">What is hashed</a></p></div></footer>
 <script src="/js/proof.js" integrity="sha384-jGe0hfY9caMx0yoQ46MtjPVHHlQ/tOQadW6QP2tPspjZWfixwn9+mIYz5h1ja9A1" defer></script>
+<script src="/js/site.js" integrity="sha384-tXQR0BgKKUkms/qyL1Y6vLbRjzxPKreIu2ULb8Ymn2JczFF4hJbIMpxUjwtH3LvT" defer></script>
 <script src="/js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
+<script src="/js/selfcheck.js" integrity="sha384-GTxubVxYsR6Fbjh4J8K/dadLRfp0nezx4jRVngux7upDGiuSF6sXJ6lvWq42ZFu6" defer></script>
 </body></html>

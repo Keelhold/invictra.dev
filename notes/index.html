@@ -6,11 +6,13 @@
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191815" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://invictra.dev/notes/"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-jdynIHG9nsb45n2qNaIW2oyasQr5dyqxbh9DRHjg1ffMpHHpBCKI1z0cP4TnFeMM">
+<script src="/js/theme.js" integrity="sha384-0xEEC7hokCi+IbKxOIn/wRwWrUdAeo8Sal/KEZO2jtG9oV0jU6a7gz5Wu5UksSU/"></script>
+<link rel="stylesheet" href="/site.css" integrity="sha384-5A3eRedhc7uoM1+/PvxqPKlmCF0VWf/cnclYhyYfSByyeEgkQevPazewAwe9NWDG">
+<link rel="alternate" type="application/atom+xml" title="Invictra notes" href="/notes/feed.xml">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">Invictra</a>
-<nav aria-label="Main"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/about/">About</a></li></ul></nav></div></header>
+<nav aria-label="Main"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/about/">About</a></li><li><a href="/search/">Search</a></li></ul></nav></div></header>
 
 <main id="main" class="wrap doc">
 <section class="row" aria-labelledby="h1">
@@ -18,9 +20,14 @@
 <p class="lead">Dated notes on what changed at Invictra, newest first.</p>
 </section>
 
+<section class="row" aria-labelledby="n0">
+<h2 id="n0">December 14, 2026: check a bundle in your browser</h2>
+<p>The <a href="/standard/#verify">standard page</a> can now check an <span class="gl"><a class="term" href="/glossary/#aeb" aria-describedby="tip-aeb">Agent Evidence Bundle</a><span class="tip" role="tooltip" id="tip-aeb">A draft open standard (draft 2 of version 1.0) for one file that records what AI agents did, who allowed it, who approved it, and who has held the record since. See Standard.</span></span> on your own device, with the same rules and error codes as the reference verifier. It gives the expected result for every case in the conformance suite. The <a href="/report/#self-check">readiness report page</a> has a ten-question reviewer self-check. Both run in the page and send nothing anywhere.</p>
+</section>
+
 <section class="row" aria-labelledby="n1">
 <h2 id="n1">December 14, 2026: new site, new prices, initials only</h2>
-<p>This site now leads with an excerpt from the public sample report, and has pages for <a href="/limits/">Limits</a>, the draft <a href="/standard/">standard</a>, <a href="/questions/">Questions</a> and this one. The readiness report is now $12,500. The site now shows the founder’s initials only.</p>
+<p>This site now leads with an excerpt from the public sample report, and has pages for <a href="/limits/">Limits</a>, the draft <a href="/standard/">standard</a>, <a href="/questions/">Questions</a> and this one. The <span class="gl"><a class="term" href="/glossary/#readiness-report" aria-describedby="tip-readiness-report">readiness report</a><span class="tip" role="tooltip" id="tip-readiness-report">Our fixed-price report that prepares a company for a customer’s security review of its AI. See Readiness report.</span></span> is now $12,500. The site now shows the founder’s initials only.</p>
 <p class="note">Commits are public in the invictra.dev repository on GitHub.</p>
 </section>
 
@@ -36,12 +43,14 @@
 
 <section class="row" aria-labelledby="n4">
 <h2 id="n4">December 10, 2026: KEL 0.2 and the sample report</h2>
-<p>KEL 0.2 added a record type for agent actions and their policy decisions. The public sample readiness report was generated the same day.</p>
+<p><span class="gl"><a class="term" href="/glossary/#kel" aria-describedby="tip-kel">KEL</a><span class="tip" role="tooltip" id="tip-kel">Keelhold Evidence Link, the smaller signed format Tallyward uses for evidence today. Draft version 0.2.</span></span> 0.2 added a record type for agent actions and their policy decisions. The public sample readiness report was generated the same day.</p>
 </section>
 </main>
 
 <footer><div class="wrap"><p>© 2026 Invictra · invictra.dev</p>
 <nav aria-label="Site"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/notes/" aria-current="page">Notes</a></li><li><a href="/limits/">Limits</a></li><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="https://github.com/Keelhold/agent-evidence-bundle">AEB on GitHub</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul></nav>
+<div class="theme" id="theme" role="group" aria-label="Color theme" hidden><span>Theme</span><button type="button" value="system">System</button><button type="button" value="light">Light</button><button type="button" value="dark">Dark</button></div>
 <p class="proof" id="proof" hidden>This page’s SHA-256 is <code></code>. <span></span> <a href="/limits/#page-fingerprint">What is hashed</a></p></div></footer>
 <script src="/js/proof.js" integrity="sha384-jGe0hfY9caMx0yoQ46MtjPVHHlQ/tOQadW6QP2tPspjZWfixwn9+mIYz5h1ja9A1" defer></script>
+<script src="/js/site.js" integrity="sha384-tXQR0BgKKUkms/qyL1Y6vLbRjzxPKreIu2ULb8Ymn2JczFF4hJbIMpxUjwtH3LvT" defer></script>
 </body></html>

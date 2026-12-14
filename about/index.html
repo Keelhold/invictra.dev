@@ -6,16 +6,19 @@
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191815" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://invictra.dev/about/"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-jdynIHG9nsb45n2qNaIW2oyasQr5dyqxbh9DRHjg1ffMpHHpBCKI1z0cP4TnFeMM">
+<script src="/js/theme.js" integrity="sha384-0xEEC7hokCi+IbKxOIn/wRwWrUdAeo8Sal/KEZO2jtG9oV0jU6a7gz5Wu5UksSU/"></script>
+<link rel="stylesheet" href="/site.css" integrity="sha384-5A3eRedhc7uoM1+/PvxqPKlmCF0VWf/cnclYhyYfSByyeEgkQevPazewAwe9NWDG">
+<link rel="alternate" type="application/atom+xml" title="Invictra notes" href="/notes/feed.xml">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">Invictra</a>
-<nav aria-label="Main"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/about/" aria-current="page">About</a></li></ul></nav></div></header>
+<nav aria-label="Main"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/about/" aria-current="page">About</a></li><li><a href="/search/">Search</a></li></ul></nav></div></header>
 
 <main id="main" class="wrap doc">
 <section class="row" aria-labelledby="h1">
 <h1 id="h1">About Invictra</h1>
-<p class="lead">Invictra is a small company that prepares AI companies for their customers’ security reviews and builds the tools that produce the evidence.</p>
+<p>Invictra (in-VIC-tra), from the Latin <i lang="la">invictus</i>, unconquered.</p>
+<p class="lead">Invictra is a small company that prepares AI companies for their customers’ <span class="gl"><a class="term" href="/glossary/#security-review" aria-describedby="tip-security-review">security reviews</a><span class="tip" role="tooltip" id="tip-security-review">The process in which a customer’s security team checks a vendor before buying, often through a questionnaire.</span></span> and builds the tools that produce the evidence.</p>
 </section>
 
 <section class="row" aria-labelledby="who-h">
@@ -29,7 +32,7 @@
 <ul class="plain">
 <li><a href="https://github.com/Keelhold/tallyward">Tallyward</a>, version 0.3.0: proves what AI a company runs and whether its guardrails hold, as evidence an auditor can verify. Free for organizations under 100 people and under $1M revenue.</li>
 <li>Antidote, in development: containment for attacks that move at machine speed. Not generally available.</li>
-<li><a href="/standard/">The Agent Evidence Bundle</a> (<a href="https://github.com/Keelhold/agent-evidence-bundle">repository</a>), a public draft open standard for evidence of what AI agents did.</li>
+<li><a href="/standard/">The Agent Evidence Bundle</a> (<a href="https://github.com/Keelhold/agent-evidence-bundle">repository</a>), a public draft open standard for evidence of what <span class="gl"><a class="term" href="/glossary/#ai-agent" aria-describedby="tip-ai-agent">AI agents</a><span class="tip" role="tooltip" id="tip-ai-agent">Software that uses an AI model to take actions, such as calling tools or changing records, not only to answer questions.</span></span> did.</li>
 </ul>
 <p class="note">Code is published under the Keelhold organization on GitHub.</p>
 </section>
@@ -55,7 +58,9 @@
 
 <footer><div class="wrap"><p>© 2026 Invictra · invictra.dev</p>
 <nav aria-label="Site"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/notes/">Notes</a></li><li><a href="/limits/">Limits</a></li><li><a href="/about/" aria-current="page">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="https://github.com/Keelhold/agent-evidence-bundle">AEB on GitHub</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul></nav>
+<div class="theme" id="theme" role="group" aria-label="Color theme" hidden><span>Theme</span><button type="button" value="system">System</button><button type="button" value="light">Light</button><button type="button" value="dark">Dark</button></div>
 <p class="proof" id="proof" hidden>This page’s SHA-256 is <code></code>. <span></span> <a href="/limits/#page-fingerprint">What is hashed</a></p></div></footer>
 <script src="/js/proof.js" integrity="sha384-jGe0hfY9caMx0yoQ46MtjPVHHlQ/tOQadW6QP2tPspjZWfixwn9+mIYz5h1ja9A1" defer></script>
+<script src="/js/site.js" integrity="sha384-tXQR0BgKKUkms/qyL1Y6vLbRjzxPKreIu2ULb8Ymn2JczFF4hJbIMpxUjwtH3LvT" defer></script>
 <script src="/js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
 </body></html>

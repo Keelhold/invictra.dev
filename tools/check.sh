@@ -3,12 +3,16 @@
 # Needs: html-validate, pa11y (npm), lychee, vale, codespell (brew). Exits non-zero if any check fails.
 set -u
 cd "$(dirname "$0")/.."
-pages=$(find . -name '*.html' -not -path './node_modules/*' -not -path './.git/*' | sort)
+pages=$(find . -name '*.html' -not -path './node_modules/*' -not -path './.git/*' -not -path './tools/*' | sort)
 fail=0
 step() { printf '\n== %s\n' "$1"; }
+step "build: search index, notes feed, integrity values and page fingerprints"
+python3 tools/build_search.py && python3 tools/build_feed.py && python3 tools/fingerprint.py >/dev/null || fail=1
+step "AEB verifier against the conformance suite"; r=$(node tools/verify-conformance.mjs) || { echo "$r" | grep -v "^ok"; fail=1; }; echo "$r" | tail -1
 step "html-validate"; html-validate --config tools/htmlvalidate.json $pages || fail=1
 step "lychee (local links and #fragments only, offline)"; lychee --offline --include-fragments --index-files index.html --root-dir "$(pwd)" --no-progress $pages || fail=1
-step "codespell"; codespell --skip='*.woff2,*.png,*.webp,*.ico,*.svg,*.json' $pages robots.txt sitemap.xml || fail=1
+step "codespell"; codespell --skip='*.woff2,*.png,*.webp,*.ico,*.svg,*.json' $pages robots.txt sitemap.xml notes/feed.xml js/*.js js/aeb/page.js js/aeb/verify.js || fail=1
+step "Atom feed is well-formed XML"; python3 -c "import xml.dom.minidom,sys; xml.dom.minidom.parse('notes/feed.xml')" && echo ok || fail=1
 step "vale (generated-sounding phrases, em dashes, British spelling)"; vale --config tools/vale.ini $pages || fail=1
 step "no inline scripts or styles (JSON-LD data blocks allowed)"
 if grep -n -E '<style|style="|<script>|<script [^>]*>[^<]|on(click|load)=' $pages | grep -v 'application/ld+json'; then fail=1; else echo ok; fi

@@ -6,17 +6,19 @@
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191815" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://invictra.dev/standard/"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-jdynIHG9nsb45n2qNaIW2oyasQr5dyqxbh9DRHjg1ffMpHHpBCKI1z0cP4TnFeMM">
+<script src="/js/theme.js" integrity="sha384-0xEEC7hokCi+IbKxOIn/wRwWrUdAeo8Sal/KEZO2jtG9oV0jU6a7gz5Wu5UksSU/"></script>
+<link rel="stylesheet" href="/site.css" integrity="sha384-5A3eRedhc7uoM1+/PvxqPKlmCF0VWf/cnclYhyYfSByyeEgkQevPazewAwe9NWDG">
+<link rel="alternate" type="application/atom+xml" title="Invictra notes" href="/notes/feed.xml">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">Invictra</a>
-<nav aria-label="Main"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/" aria-current="page">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/about/">About</a></li></ul></nav></div></header>
+<nav aria-label="Main"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/" aria-current="page">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/about/">About</a></li><li><a href="/search/">Search</a></li></ul></nav></div></header>
 
 <main id="main" class="wrap doc">
 <section class="row" aria-labelledby="h1">
 <p class="kicker">Draft standard</p>
 <h1 id="h1">Evidence for AI agents</h1>
-<p class="lead">An Agent Evidence Bundle (AEB) is a single file that holds the record of what AI agents did, who allowed it, who approved it, and who has held the record since, in a form anyone can check without asking the company that wrote it.</p>
+<p class="lead">An <span class="gl"><a class="term" href="/glossary/#aeb" aria-describedby="tip-aeb">Agent Evidence Bundle</a><span class="tip" role="tooltip" id="tip-aeb">A draft open standard (draft 2 of version 1.0) for one file that records what AI agents did, who allowed it, who approved it, and who has held the record since. See Standard.</span></span> (AEB) is a single file that holds the record of what <span class="gl"><a class="term" href="/glossary/#ai-agent" aria-describedby="tip-ai-agent">AI agents</a><span class="tip" role="tooltip" id="tip-ai-agent">Software that uses an AI model to take actions, such as calling tools or changing records, not only to answer questions.</span></span> did, who allowed it, who approved it, and who has held the record since, in a form anyone can check without asking the company that wrote it.</p>
 <p class="note"><b>Draft 2 of version 1.0</b>, a public draft for comment, dated December 14, 2026. Not stable. <a href="https://github.com/Keelhold/agent-evidence-bundle">Read it on GitHub</a>.</p>
 <p>When a customer’s reviewer asks what your AI agents did and who allowed it, a log file you control is weak evidence: you could have edited it. AI agent audit evidence has to survive that question. AEB is our proposal for how.</p>
 </section>
@@ -33,7 +35,7 @@
 <dt>Checkpoint</dt><dd>A commitment, inside the record, to everything written before it.</dd>
 <dt>Custody</dt><dd>Who created, sealed, moved, redacted or exported the bundle.</dd>
 </dl>
-<p>Read end to end, these records form an AI agent audit trail that links each action to the authority behind it.</p>
+<p>Read end to end, these records form an <span class="gl"><a class="term" href="/glossary/#audit-trail" aria-describedby="tip-audit-trail">AI agent audit trail</a><span class="tip" role="tooltip" id="tip-audit-trail">The sequence of records that shows each action an agent took and the authority behind it.</span></span> that links each action to the authority behind it.</p>
 </section>
 
 <section class="row" aria-labelledby="check-h">
@@ -44,7 +46,7 @@
 <li><b>Privacy without breaking signatures.</b> Fields can be withheld and whole records erased; every removal stays visible in the custody log.</li>
 </ul>
 <p>A <a href="https://github.com/Keelhold/agent-evidence-bundle">reference verifier</a> in Python checks a bundle offline and reports one integrity level (I1 to I3) and one coverage level (C1 to C3).</p>
-<p class="note">AEB reuses existing building blocks (ZIP, JSON, SHA-256, in-toto, DSSE, Sigstore bundles, RFC 3161, RFC 9162) instead of new cryptography.</p>
+<p class="note">AEB reuses existing building blocks (ZIP, JSON, <span class="gl"><a class="term" href="/glossary/#sha-256" aria-describedby="tip-sha-256">SHA-256</a><span class="tip" role="tooltip" id="tip-sha-256">A hash function. Any change to a file changes its SHA-256, so matching hashes show two files are the same.</span></span>, in-toto, DSSE, Sigstore bundles, RFC 3161, RFC 9162) instead of new cryptography.</p>
 </section>
 
 <section class="row" aria-labelledby="not-h">
@@ -52,9 +54,26 @@
 <p>Completeness is not provable: an action nobody recorded leaves no trace. Coverage checks that recorded actions are linked to recorded authority, not that the behavior was right. The draft lists 13 known limits of this version, including partial checking of timestamps and keyless signatures by the reference verifier. See also our <a href="/limits/">Limits page</a>.</p>
 </section>
 
+<section class="row" id="verify" aria-labelledby="verify-h">
+<h2 id="verify-h">Check a bundle in your browser</h2>
+<p>Pick or drop an <code>.aeb</code> file and this page checks it on your device with the same rules and error codes as the reference verifier: the container, every part’s SHA-256, the Merkle root, checkpoints, disclosures, custody, seal signatures and RFC 3161 timestamps. <b>Nothing is uploaded.</b></p>
+<p class="note">A port of the reference verifier at commit f9d5659. It gives the expected result for all 35 cases in the conformance suite. Signatures need a browser with Ed25519 in WebCrypto (current Chrome, Edge, Firefox and Safari).</p>
+<p id="aeb-nojs">Checking in the page needs JavaScript. Without it, use the reference verifier: <code>python3 verifier/aeb_verify.py bundle.aeb --trust trust.json</code>.</p>
+<div id="aebv" class="aebv" hidden>
+<p id="aeb-support" class="banner" hidden>This browser cannot check Ed25519 signatures. Bundles are still checked, but seals and timestamps are not, so no bundle can reach I2 here.</p>
+<p><label for="aeb-file">A bundle file (.aeb)</label><br><input type="file" id="aeb-file" accept=".aeb,application/vnd.aeb+zip"></p>
+<p><label for="aeb-dir">Or an unzipped bundle folder</label><br><input type="file" id="aeb-dir"></p>
+<p><label for="aeb-trust">Your trust file (optional, JSON with keys, certificates and TSA certificates)</label><br><input type="file" id="aeb-trust" accept=".json,application/json"></p>
+<p><input type="checkbox" id="aeb-test"> <label for="aeb-test">Test-vector mode: accept the published test keys. For conformance testing only; a bundle signed with them is not evidence.</label></p>
+<p>Or try an example from the conformance suite (turns on test-vector mode): <button type="button" class="lnk" data-example="valid/02-signed-i2-c2.aeb">valid 02, signed</button> · <button type="button" class="lnk" data-example="valid/08-erasure-tombstone-i2-c3.aeb">valid 08, erasure</button> · <button type="button" class="lnk" data-example="invalid/20-tampered-record.aeb">invalid 20, tampered record</button> · <button type="button" class="lnk" data-example="invalid/29-bad-signature.aeb">invalid 29, bad signature</button></p>
+<div id="aeb-drop" class="drop">Drop a bundle file here</div>
+<div id="aeb-out" class="aeb-out" aria-live="polite"></div>
+</div>
+</section>
+
 <section class="row" aria-labelledby="kel-h">
 <h2 id="kel-h">What our reports use today</h2>
-<p>Tallyward signs the evidence in a readiness report with <a href="https://github.com/Keelhold/tallyward/blob/main/tallyward/kel/SPEC.md">KEL 0.2</a>, a smaller public format, also a draft. Each KEL bundle is signed with Ed25519 and with ML-DSA-65 (FIPS 204), and <a href="https://github.com/Keelhold/tallyward/blob/main/tallyward/kel/core.py">its verifier</a> is one Apache-2.0 Python file that runs offline.</p>
+<p>Tallyward signs the evidence in a <span class="gl"><a class="term" href="/glossary/#readiness-report" aria-describedby="tip-readiness-report">readiness report</a><span class="tip" role="tooltip" id="tip-readiness-report">Our fixed-price report that prepares a company for a customer’s security review of its AI. See Readiness report.</span></span> with <a href="https://github.com/Keelhold/tallyward/blob/main/tallyward/kel/SPEC.md">KEL 0.2</a>, a smaller public format, also a draft. Each <span class="gl"><a class="term" href="/glossary/#kel" aria-describedby="tip-kel">KEL</a><span class="tip" role="tooltip" id="tip-kel">Keelhold Evidence Link, the smaller signed format Tallyward uses for evidence today. Draft version 0.2.</span></span> bundle is signed with Ed25519 and with ML-DSA-65 (FIPS 204), and <a href="https://github.com/Keelhold/tallyward/blob/main/tallyward/kel/core.py">its verifier</a> is one Apache-2.0 Python file that runs offline.</p>
 <pre><code>python -m tallyward.kel.core bundles/&lt;bundle&gt;.kel.json \
   --trust kel-public-keys.json --evidence evidence/</code></pre>
 <p class="note">Specification text: Community Specification License 1.0 (AEB), CC BY 4.0 (KEL). Verifiers: Apache-2.0.</p>
@@ -68,7 +87,12 @@
 
 <footer><div class="wrap"><p>© 2026 Invictra · invictra.dev</p>
 <nav aria-label="Site"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/standard/" aria-current="page">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/notes/">Notes</a></li><li><a href="/limits/">Limits</a></li><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="https://github.com/Keelhold/agent-evidence-bundle">AEB on GitHub</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul></nav>
+<div class="theme" id="theme" role="group" aria-label="Color theme" hidden><span>Theme</span><button type="button" value="system">System</button><button type="button" value="light">Light</button><button type="button" value="dark">Dark</button></div>
 <p class="proof" id="proof" hidden>This page’s SHA-256 is <code></code>. <span></span> <a href="/limits/#page-fingerprint">What is hashed</a></p></div></footer>
 <script src="/js/proof.js" integrity="sha384-jGe0hfY9caMx0yoQ46MtjPVHHlQ/tOQadW6QP2tPspjZWfixwn9+mIYz5h1ja9A1" defer></script>
+<script src="/js/site.js" integrity="sha384-tXQR0BgKKUkms/qyL1Y6vLbRjzxPKreIu2ULb8Ymn2JczFF4hJbIMpxUjwtH3LvT" defer></script>
 <script src="/js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
+<script type="module" src="/js/aeb/verify.js" integrity="sha384-NQPqpWVN48xngYM24JfnuLhn2I4mnZUu9FitrFZyGg45LbW3DsgFj8THF2GSvd99"></script>
+<script type="module" src="/js/aeb/data.js" integrity="sha384-hd1WXa6y6S/iM3T33x13b4/6UDHZ9FaLjDeqFwAuMJyUUdFbgQRsKczoslxOUb3z"></script>
+<script type="module" src="/js/aeb/page.js" integrity="sha384-24EA9LF+agYZhl93mb/e8FcET8tSF2nG3USNxkWWK0AeKHOcJ+WRFf0VKuQji4jj"></script>
 </body></html>

@@ -1,17 +1,18 @@
 {
  "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See https://invictra.dev/limits/#page-fingerprint.",
- "built": "2026-12-14T22:05:00Z",
+ "built": "2026-12-14T22:59:10Z",
  "pages": {
-  "/about/": "8a1bdd5945837d96533b97f84d789a8bed2b97cb95e112405b8387db032fd109",
-  "/badge/": "f19e0ba5cde11c6b7c312102bee4d52a6168ffc83210afad11b1994af9cbf0d4",
-  "/glossary/": "f6970356456606e8fec62eb069b4a054421993d7bf6c6982456826d3e14953e0",
-  "/": "32ac2d1f16b768ac2f7fff3346139570dbf986ae3f4b71374270bb7588fc95e9",
-  "/limits/": "580d707f96f75300fc235c3284f7a697f381e0bf033e0c7b53b434647870e53e",
-  "/notes/": "ca9cc6884c00755e153dff8d747e8565cba77c73fe3b26f3aad4cc9f87595b0d",
-  "/privacy/": "9b6fe1f8dc047c777afdf798731e5dc808300a9649625b2999b8ed17097cfadd",
-  "/questions/": "097011b19e95eb88ba397c8db6026637a86510b157145790718e3a634c2d4829",
-  "/report/": "07338a9c407e9a35c9e1c64c2ec000fd80c8ad34316bd39c318dc7eefcbd8e34",
-  "/standard/": "4a17f30dc81bb9c0ff0b854fe143abb73ab40f9bd0ad2ceaabc9e5ca14eeb19d"
+  "/about/": "8e2c82c87ff18d8049d9f2024cd99e708b0cda2d658a15368bcd93ec5bf2c56e",
+  "/badge/": "85b35b18ed2f62c5d2158d120626066d7c3304defd787509e8613e001c4cb124",
+  "/glossary/": "0e44f1df2b280e557e26122dbdbdd0f868c3d1ad8c102b3b0a58c473383890c9",
+  "/": "f01f484baa4cc2764de7841ff6b3a247da7b6c480022c02a17551c7c4e98c28d",
+  "/limits/": "43a0b43ba689c93eb8bacab28c61aad9f8c15f1d3e83cb89edbaf25554d750ff",
+  "/notes/": "70bc35131c8146eafad53a4ace260dd5b8844f2bbf1e410c9f1f1230266419ff",
+  "/privacy/": "0e4bbae48682293d172e863a7c9983780e2da4e324c152165e8806ecafc9bd32",
+  "/questions/": "d4630a48c8ac9db0fdb79223098bb12b0f760836c130cc7376ef175acecba11a",
+  "/report/": "bac5afcea3b9c653ba09bd1476309f9e15030b4c91ef5ce406dd7146178942cf",
+  "/search/": "ae751772d979b9ca4511dc6ee6db37d401bebbee99da345cad6fa7c7fa160512",
+  "/standard/": "5415f41dd4ef051e56b0fc4e781059756ed0d9e3970aa5d6c953c07cce5df7ca"
  },
  "registry": null
 }

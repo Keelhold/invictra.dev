@@ -6,11 +6,13 @@
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191815" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://invictra.dev/limits/"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-jdynIHG9nsb45n2qNaIW2oyasQr5dyqxbh9DRHjg1ffMpHHpBCKI1z0cP4TnFeMM">
+<script src="/js/theme.js" integrity="sha384-0xEEC7hokCi+IbKxOIn/wRwWrUdAeo8Sal/KEZO2jtG9oV0jU6a7gz5Wu5UksSU/"></script>
+<link rel="stylesheet" href="/site.css" integrity="sha384-5A3eRedhc7uoM1+/PvxqPKlmCF0VWf/cnclYhyYfSByyeEgkQevPazewAwe9NWDG">
+<link rel="alternate" type="application/atom+xml" title="Invictra notes" href="/notes/feed.xml">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">Invictra</a>
-<nav aria-label="Main"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/about/">About</a></li></ul></nav></div></header>
+<nav aria-label="Main"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/about/">About</a></li><li><a href="/search/">Search</a></li></ul></nav></div></header>
 
 <main id="main" class="wrap doc">
 <section class="row" aria-labelledby="h1">
@@ -26,7 +28,7 @@
 <li>It does not promise a result. Your customer may still ask more questions or say no.</li>
 <li>Links from findings to frameworks (AIUC-1, SOC 2, ISO/IEC 42001, the EU AI Act, NIST AI RMF) are our judgment, not an official crosswalk. The report marks the requirement ids it could not confirm against the published text as unverified.</li>
 <li>It covers what your exports contain. An agent or a grant that is not in the exported configuration is not in the report.</li>
-<li>A ghost-agent candidate is a candidate. A person on your team has to confirm whether the agent should exist.</li>
+<li>A <span class="gl"><a class="term" href="/glossary/#ghost-agent" aria-describedby="tip-ghost-agent">ghost-agent candidate</a><span class="tip" role="tooltip" id="tip-ghost-agent">An agent that still has access but whose owner has left or is unknown. A person has to confirm whether it should still exist.</span></span> is a candidate. A person on your team has to confirm whether the agent should exist.</li>
 </ul>
 <p class="note">The sample report states the same caveats on its first page.</p>
 </section>
@@ -36,7 +38,7 @@
 <ul class="plain">
 <li>A valid signature shows that a record has not changed since it was signed and which key signed it. It does not show that the record is complete or true. Whoever holds the signing key could sign a different record.</li>
 <li>Evidence bundles expire. The sample bundle was issued on December 10, 2026 and the verifier reports it as expired after March 10, 2027, as designed. Pass <code>--at 2026-12-10T20:00:00Z</code> to check it as of its issue day.</li>
-<li>The evidence format, KEL, is a draft (version 0.2). It may change before version 1.0.</li>
+<li>The evidence format, <span class="gl"><a class="term" href="/glossary/#kel" aria-describedby="tip-kel">KEL</a><span class="tip" role="tooltip" id="tip-kel">Keelhold Evidence Link, the smaller signed format Tallyward uses for evidence today. Draft version 0.2.</span></span>, is a draft (version 0.2). It may change before version 1.0.</li>
 </ul>
 <p class="note"><a href="https://github.com/Keelhold/tallyward/blob/main/tallyward/kel/SPEC.md">KEL draft 0.2</a> · <a href="https://github.com/Keelhold/tallyward#framework-mapping-caveats">Tallyward’s own list of caveats</a></p>
 </section>
@@ -51,7 +53,7 @@
 
 <section class="row" id="page-fingerprint" aria-labelledby="fp-h">
 <h2 id="fp-h">The page fingerprint</h2>
-<p>The footer of each page on this site can show the page’s SHA-256. Your browser downloads the page’s address again, without cache, hashes the exact bytes of the HTML it receives and compares the result with <a href="/page-fingerprint.json">page-fingerprint.json</a>, which is written after the HTML is final.</p>
+<p>The footer of each page on this site can show the page’s <span class="gl"><a class="term" href="/glossary/#sha-256" aria-describedby="tip-sha-256">SHA-256</a><span class="tip" role="tooltip" id="tip-sha-256">A hash function. Any change to a file changes its SHA-256, so matching hashes show two files are the same.</span></span>. Your browser downloads the page’s address again, without cache, hashes the exact bytes of the HTML it receives and compares the result with <a href="/page-fingerprint.json">page-fingerprint.json</a>, which is written after the HTML is final.</p>
 <p>The stylesheet and the page’s scripts are covered through the HTML, which carries their SHA-384 values as integrity attributes; the browser refuses them if they differ. Fonts and images are not covered.</p>
 <p>A match means the HTML you received is the HTML we published. It is a consistency check, not a guarantee: whoever controls this server could change both the page and the record.</p>
 <p class="note">Without JavaScript the line does not appear. The rest of the site works without it.</p>
@@ -60,6 +62,8 @@
 
 <footer><div class="wrap"><p>© 2026 Invictra · invictra.dev</p>
 <nav aria-label="Site"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/notes/">Notes</a></li><li><a href="/limits/" aria-current="page">Limits</a></li><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="https://github.com/Keelhold/agent-evidence-bundle">AEB on GitHub</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul></nav>
+<div class="theme" id="theme" role="group" aria-label="Color theme" hidden><span>Theme</span><button type="button" value="system">System</button><button type="button" value="light">Light</button><button type="button" value="dark">Dark</button></div>
 <p class="proof" id="proof" hidden>This page’s SHA-256 is <code></code>. <span></span> <a href="/limits/#page-fingerprint">What is hashed</a></p></div></footer>
 <script src="/js/proof.js" integrity="sha384-jGe0hfY9caMx0yoQ46MtjPVHHlQ/tOQadW6QP2tPspjZWfixwn9+mIYz5h1ja9A1" defer></script>
+<script src="/js/site.js" integrity="sha384-tXQR0BgKKUkms/qyL1Y6vLbRjzxPKreIu2ULb8Ymn2JczFF4hJbIMpxUjwtH3LvT" defer></script>
 </body></html>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Invictra notes</title>
+<id>https://invictra.dev/notes/</id>
+<link rel="alternate" type="text/html" href="https://invictra.dev/notes/"/>
+<link rel="self" type="application/atom+xml" href="https://invictra.dev/notes/feed.xml"/>
+<updated>2026-12-14T00:00:00Z</updated>
+<author><name>Invictra</name></author>
+<entry>
+<title>check a bundle in your browser</title>
+<id>tag:invictra.dev,2026-12-14:notes/n0</id>
+<link rel="alternate" type="text/html" href="https://invictra.dev/notes/#n0"/>
+<published>2026-12-14T00:00:00Z</published>
+<updated>2026-12-14T00:00:00Z</updated>
+<content type="html">&lt;p&gt;The &lt;a href=&quot;https://invictra.dev/standard/#verify&quot;&gt;standard page&lt;/a&gt; can now check an &lt;span class=&quot;gl&quot;&gt;&lt;a class=&quot;term&quot; href=&quot;https://invictra.dev/glossary/#aeb&quot; aria-describedby=&quot;tip-aeb&quot;&gt;Agent Evidence Bundle&lt;/a&gt;&lt;span class=&quot;tip&quot; role=&quot;tooltip&quot; id=&quot;tip-aeb&quot;&gt;A draft open standard (draft 2 of version 1.0) for one file that records what AI agents did, who allowed it, who approved it, and who has held the record since. See Standard.&lt;/span&gt;&lt;/span&gt; on your own device, with the same rules and error codes as the reference verifier. It gives the expected result for every case in the conformance suite. The &lt;a href=&quot;https://invictra.dev/report/#self-check&quot;&gt;readiness report page&lt;/a&gt; has a ten-question reviewer self-check. Both run in the page and send nothing anywhere.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>new site, new prices, initials only</title>
+<id>tag:invictra.dev,2026-12-14:notes/n1</id>
+<link rel="alternate" type="text/html" href="https://invictra.dev/notes/#n1"/>
+<published>2026-12-14T00:00:00Z</published>
+<updated>2026-12-14T00:00:00Z</updated>
+<content type="html">&lt;p&gt;This site now leads with an excerpt from the public sample report, and has pages for &lt;a href=&quot;https://invictra.dev/limits/&quot;&gt;Limits&lt;/a&gt;, the draft &lt;a href=&quot;https://invictra.dev/standard/&quot;&gt;standard&lt;/a&gt;, &lt;a href=&quot;https://invictra.dev/questions/&quot;&gt;Questions&lt;/a&gt; and this one. The &lt;span class=&quot;gl&quot;&gt;&lt;a class=&quot;term&quot; href=&quot;https://invictra.dev/glossary/#readiness-report&quot; aria-describedby=&quot;tip-readiness-report&quot;&gt;readiness report&lt;/a&gt;&lt;span class=&quot;tip&quot; role=&quot;tooltip&quot; id=&quot;tip-readiness-report&quot;&gt;Our fixed-price report that prepares a company for a customer’s security review of its AI. See Readiness report.&lt;/span&gt;&lt;/span&gt; is now $12,500. The site now shows the founder’s initials only.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>AEB draft 2 published</title>
+<id>tag:invictra.dev,2026-12-14:notes/n2</id>
+<link rel="alternate" type="text/html" href="https://invictra.dev/notes/#n2"/>
+<published>2026-12-14T00:00:00Z</published>
+<updated>2026-12-14T00:00:00Z</updated>
+<content type="html">&lt;p&gt;Draft 2 of version 1.0 of the Agent Evidence Bundle is now a &lt;a href=&quot;https://github.com/Keelhold/agent-evidence-bundle&quot;&gt;public draft for comment&lt;/a&gt;. It adds erasure of whole records by tombstone and an interface for transparency receipts.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Tallyward 0.3.0</title>
+<id>tag:invictra.dev,2026-12-13:notes/n3</id>
+<link rel="alternate" type="text/html" href="https://invictra.dev/notes/#n3"/>
+<published>2026-12-13T00:00:00Z</published>
+<updated>2026-12-13T00:00:00Z</updated>
+<content type="html">&lt;p&gt;Tallyward 0.3.0 was released on &lt;a href=&quot;https://pypi.org/project/tallyward/0.3.0/&quot;&gt;PyPI&lt;/a&gt;. The &lt;a href=&quot;https://github.com/Keelhold/tallyward/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt; lists what changed.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>KEL 0.2 and the sample report</title>
+<id>tag:invictra.dev,2026-12-10:notes/n4</id>
+<link rel="alternate" type="text/html" href="https://invictra.dev/notes/#n4"/>
+<published>2026-12-10T00:00:00Z</published>
+<updated>2026-12-10T00:00:00Z</updated>
+<content type="html">&lt;p&gt;&lt;span class=&quot;gl&quot;&gt;&lt;a class=&quot;term&quot; href=&quot;https://invictra.dev/glossary/#kel&quot; aria-describedby=&quot;tip-kel&quot;&gt;KEL&lt;/a&gt;&lt;span class=&quot;tip&quot; role=&quot;tooltip&quot; id=&quot;tip-kel&quot;&gt;Keelhold Evidence Link, the smaller signed format Tallyward uses for evidence today. Draft version 0.2.&lt;/span&gt;&lt;/span&gt; 0.2 added a record type for agent actions and their policy decisions. The public sample readiness report was generated the same day.&lt;/p&gt;</content>
+</entry>
+</feed>

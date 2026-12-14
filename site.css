@@ -6,7 +6,10 @@
   --paper:#f6f3ec;--sheet:#fdfbf6;--ink:#1c1b18;--body:#2e2c27;--mute:#5d584e;--rule:#d8d2c4;--accent:#8c2a1c;
   --text:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace
 }
-@media (prefers-color-scheme:dark){:root{--paper:#191815;--sheet:#201f1b;--ink:#ece7dc;--body:#d9d4c8;--mute:#a39d90;--rule:#3a372f;--accent:#e58b74}}
+/* dark: follows the system unless the visitor picked a theme (js/theme.js sets data-theme on <html>) */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#191815;--sheet:#201f1b;--ink:#ece7dc;--body:#d9d4c8;--mute:#a39d90;--rule:#3a372f;--accent:#e58b74}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#191815;--sheet:#201f1b;--ink:#ece7dc;--body:#d9d4c8;--mute:#a39d90;--rule:#3a372f;--accent:#e58b74}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--body);font:17px/1.6 var(--text);font-weight:400}
@@ -83,3 +86,66 @@ footer a{color:var(--mute)}
 .proof{flex-basis:100%;font-size:13px}.proof code{font-size:12.5px}.proof b{color:var(--accent);font-weight:600}
 input{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--mute);padding:6px 8px;width:min(100%,16rem)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* theme switch (footer); hidden without JS */
+.theme{display:flex;gap:6px;align-items:center;font-size:13px;margin:0}
+.theme button{font:inherit;color:var(--mute);background:none;border:1px solid var(--rule);padding:2px 8px;cursor:pointer}
+.theme button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.theme button:hover{color:var(--ink)}
+/* reviewer self-check: unticked questions show what closes them; works without JS */
+.selfcheck{border:1px solid var(--rule);background:var(--sheet);padding:16px 18px 6px;margin:0 0 1em}
+.selfcheck legend{font-weight:600;color:var(--ink);padding:0 6px}
+.sc-list{list-style:none;padding:0;margin:0;counter-reset:gap}
+.sc-list .q{padding:10px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr;column-gap:10px}
+.sc-list .q:last-child{border-bottom:0}
+.sc-box{width:18px;height:18px;margin:4px 0 0;accent-color:var(--accent)}
+.sc-list label{color:var(--ink)}
+.sc-list .close{grid-column:2;margin:4px 0 0;font-size:15px;color:var(--mute)}.sc-list .close b{color:var(--accent)}
+.sc-box:checked~.close{display:none}
+.sc-box:not(:checked){counter-increment:gap}
+.sc-sum{font-weight:600;color:var(--ink);margin:10px 0}
+.sc-sum:empty::before{content:counter(gap) " of 10 are gaps."}
+.sc-js .sc-sum:empty::before{content:none}
+
+/* verifier on /standard/ */
+.aebv input[type=file]{width:auto;max-width:100%}
+.aebv input[type=checkbox]{width:auto}
+.lnk{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.2em;cursor:pointer}
+.lnk:hover{color:var(--accent)}
+.drop{border:1px dashed var(--mute);padding:22px;text-align:center;color:var(--mute);margin:0 0 1em}
+.drop.over{border-color:var(--accent);color:var(--ink)}
+.aeb-out .verdict{padding:10px 12px;border-left:3px solid var(--ink);background:var(--sheet)}
+.aeb-out .verdict.ok{border-left-color:#2f6b3a}.aeb-out .verdict.bad{border-left-color:var(--accent)}
+.banner{border:1px solid var(--accent);color:var(--ink);padding:8px 12px;font-weight:600}
+.aeb-out h3{margin-top:14px}.aeb-out li{word-break:break-word}
+
+/* glossary popovers: the link goes to the glossary; hover or focus shows the definition, Escape hides it (js/site.js) */
+.gl{position:relative}
+.term{text-decoration-style:dotted}
+.tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:min(22rem,80vw);padding:8px 10px;background:var(--sheet);color:var(--body);border:1px solid var(--rule);box-shadow:0 4px 12px rgba(0,0,0,.12);font-size:14px;line-height:1.45;font-weight:400}
+.term:hover+.tip,.term:focus-visible+.tip,.tip:hover{display:block}
+.tips-off .tip{display:none!important}
+
+/* search */
+.search-form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.search-form input{width:min(100%,24rem)}
+.search-form button{font:inherit;padding:6px 12px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.results li{margin-bottom:14px}.results .where{font-size:14px;color:var(--mute)}
+mark{background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent)}
+
+/* print: a clean document */
+@media print{
+  :root{--paper:#fff;--sheet:#fff;--ink:#000;--body:#000;--mute:#333;--rule:#999;--accent:#000}
+  body{font-size:11pt}
+  .site nav,footer nav,.proof,.theme,.skip,.aebv,#aeb-nojs,.tip,.drop{display:none!important}
+  .doc{display:block;padding:0}
+  .doc>section>.note,.doc>section>aside{border-left:2px solid #999;padding-left:8px;margin:0 0 10px}
+  .doc>section>h2{break-before:page;margin-top:0}
+  .doc>section:first-of-type>h2,.excerpt h2{break-before:auto}
+  h2,h3{break-after:avoid}table,pre,figure,li{break-inside:avoid}
+  a{color:#000;text-decoration:underline}
+  main a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
+  main a[href^="/"]::after{content:" (invictra.dev" attr(href) ")";font-size:9pt}
+  .sc-box:checked~.close{display:none}
+  .excerpt{border:1px solid #999;border-top:3px solid #000}
+}
+[hidden]{display:none!important}

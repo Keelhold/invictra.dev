@@ -1,0 +1,22 @@
+{
+  "production": {
+    "$comment": "Add the relying party's own keys, pinned certificates and TSA certificates here.",
+    "keys": {},
+    "certificates": [],
+    "tsa_certificates": []
+  },
+  "test": {
+    "$comment": "PUBLISHED TEST KEYS ONLY, derived from fixed seeds in make_conformance.py. The verifier refuses them unless run with --test-vectors.",
+    "keys": {
+      "producer-test-key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+      "redactor-test-key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAgTl3Dqh9F19Wo1Rmw0x+zMuNipG07jeiXfYPW4/Js5Q=\n-----END PUBLIC KEY-----\n",
+      "eraser-test-key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiodf/x6zhFFXes1a/uQFRWVo3XyJ4JCGOgVXvHr0nxc=\n-----END PUBLIC KEY-----\n"
+    },
+    "certificates": [
+      "8c78b7c3649f6cc19e6e2dbeeb3c7b70b904641a6ad09c1e9ad8cec100163b95"
+    ],
+    "tsa_certificates": [
+      "a3f485fd7ba816fa3d336807ed27bee9ae6b421a187d7837eec0ce757b80e4d9"
+    ]
+  }
+}
