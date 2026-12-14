@@ -27,7 +27,7 @@ FULL, PAPER = _crop(os.path.join(R12, 'full_raw.png')), _crop(os.path.join(R12, 
 APP = Image.open(os.path.join(R12, 'kit', 'app_icon.png')).convert('RGBA')
 TAB = Image.open(os.path.join(R12, 'kit', 'favicon_64.png')).convert('RGBA')  # head-only, the kit's browser-tab mark
 os.makedirs('img', exist_ok=True)
-for s in (1, 2): _h(FULL, 32 * s).save(f'img/eagle-{32 * s}.webp', quality=80, method=6); _h(FULL, 220 * s).save(f'img/eagle-hero-{220 * s}.webp', quality=85, method=6)  # 440 = og.png's eagle height, the largest the committed copies have
+for s in (1, 2): _h(FULL, 32 * s).save(f'img/eagle-{32 * s}.webp', quality=80, method=6); _h(FULL, 467 * s).save(f'img/eagle-hero-{520 * s}.webp', quality=85, method=6)  # 520x467 hero, 1040 for 2x
 EW = round(FULL.width * 32 / FULL.height)
 EAGLE = f'<img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="{EW}" height="32" alt="">'
 TAB.save('favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
@@ -105,7 +105,7 @@ nav .links{{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}}nav .links a{
 .hero{{position:relative;height:100svh;min-height:560px;overflow:hidden}}
 #c{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#15151a 0%,#070707 62%)}}
 #ui{{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:64px 16px 0;text-align:center}}
-.mark{{height:min(220px,30svh);width:auto;margin-bottom:18px}}
+.mark{{width:min(500px,82vw,calc(50svh * 520 / 467));height:auto;margin-bottom:18px}}
 #wm{{width:min(64vw,440px)}}#wm svg{{width:100%;height:auto;display:block}}
 .tag{{margin:0;color:var(--mute);font-size:16px}}
 .btns{{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}}
@@ -128,7 +128,7 @@ footer{{padding:50px 5vw;border-top:1px solid var(--line);color:var(--mute);font
 </style></head><body>
 <nav><a href="#top" aria-label="Invictra, top">{EAGLE}{NAV}</a><div class="links"><a href="#review">Readiness report</a><a href="#products">Products</a><a href="#founder">Founder</a><a href="#contact">Contact</a></div></nav>
 <header class="hero" id="top"><div id="c"></div>
-<div id="ui"><img class="mark" src="/img/eagle-hero-220.webp" srcset="/img/eagle-hero-220.webp 1x, /img/eagle-hero-440.webp 2x" width="245" height="220" alt=""><div id="wm">{WORD}</div><p class="tag">Security evidence for companies that build with AI.</p>
+<div id="ui"><img class="mark" src="/img/eagle-hero-520.webp" srcset="/img/eagle-hero-520.webp 1x, /img/eagle-hero-1040.webp 2x" width="520" height="467" alt="The Invictra eagle: a silver eagle with red-tipped wings, holding a silver key and a gold key"><div id="wm">{WORD}</div><p class="tag">Security evidence for companies that build with AI.</p>
 <div class="btns"><a class="b p" href="mailto:{MAIL}?subject=20%20minutes">Book 20 minutes</a><a class="b" href="#review">Readiness report · $4,000</a></div></div></header>
 
 <section id="review"><div class="w">
