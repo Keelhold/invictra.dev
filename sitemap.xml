@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://invictra.dev/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://invictra.dev/limits/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://invictra.dev/about/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://invictra.dev/badge/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://invictra.dev/glossary/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://invictra.dev/limits/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://invictra.dev/notes/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://invictra.dev/privacy/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://invictra.dev/questions/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://invictra.dev/report/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://invictra.dev/standard/</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>

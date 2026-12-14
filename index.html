@@ -1,18 +1,17 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Invictra | Security evidence for companies that build with AI</title>
+<title>Security evidence for companies that build with AI | Invictra</title>
 <meta name="description" content="Invictra prepares AI companies for their customers’ security reviews: a fixed-price readiness report on what their AI agents can reach, with evidence a reviewer can verify offline.">
-<meta property="og:title" content="Invictra"><meta property="og:description" content="Security evidence for companies that build with AI.">
-<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:url" content="https://invictra.dev/"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:type" content="website"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Invictra eagle with the words Evidence you can verify">
+<meta property="og:title" content="Security evidence for companies that build with AI | Invictra"><meta property="og:description" content="Invictra prepares AI companies for their customers’ security reviews: a fixed-price readiness report on what their AI agents can reach, with evidence a reviewer can verify offline.">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:image:alt" content="Invictra eagle with the words Evidence you can verify"><meta property="og:url" content="https://invictra.dev/"><meta property="og:type" content="website"><meta property="og:site_name" content="Invictra"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191815" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://invictra.dev/"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-fFQDNUWy593CbQnF9Aq2AVMJqm0H/Z6okYkw+/+v2sKi5BIYoQAAeEaIGDqkZC8a">
+<link rel="stylesheet" href="/site.css" integrity="sha384-jdynIHG9nsb45n2qNaIW2oyasQr5dyqxbh9DRHjg1ffMpHHpBCKI1z0cP4TnFeMM">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://invictra.dev/#org","name":"Invictra","url":"https://invictra.dev/","logo":"https://invictra.dev/icon-512.png","sameAs":["https://github.com/Keelhold"]},{"@type":"WebSite","@id":"https://invictra.dev/#site","name":"Invictra","url":"https://invictra.dev/","publisher":{"@id":"https://invictra.dev/#org"}}]}</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">Invictra</a>
-<nav aria-label="Main"><ul><li><a href="#report">Readiness report</a></li><li><a href="#prices">Prices</a></li><li><a href="/standard/">Standard</a></li><li><a href="/limits/">Limits</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
+<nav aria-label="Main"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/about/">About</a></li></ul></nav></div></header>
 
 <main id="main" class="wrap doc">
 <section class="row" aria-labelledby="h1">
@@ -54,7 +53,7 @@
 <p>The reviewers who approve vendors for banks, insurers and health providers have started asking about this. Which agents do you run? What can each one reach? Who owns it? How would you know if it did something it should not? Most teams answer with a spreadsheet or a slide, and the reviewer has no way to check either, so the questions come back.</p>
 <p>I built Tallyward to make the answer checkable. It reads the configuration you export from platforms such as Entra, Okta, GitHub, Bedrock, Azure AI and Vertex, lists each agent and what it can reach, flags the ones with no active owner, and signs the result so a reviewer can verify it offline with a free tool. The sample above was made that way, from a made-up company.</p>
 <p>Invictra is small, and I do the work myself, from the first call to the walkthrough. The report is preparation. It is not an audit or a certification, and it does not promise that your customer will accept it. The <a href="/limits/">Limits page</a> says where it stops.</p>
-<p class="sig">Sai Vignesh, Founder</p>
+<p class="sig">S.V., Founder</p>
 </div>
 </section>
 
@@ -74,6 +73,7 @@
 <li><b>Day 6.</b> You receive the report, the gaps and the evidence pack.</li>
 <li><b>Day 7.</b> A walkthrough, and a short note you can send to your customer’s reviewer.</li>
 </ol>
+<p><a href="/report/">More about the readiness report</a>: what to have ready, and what it does not cover.</p>
 <p class="note">No standing access to your systems. We work from read-only exports your team provides, and you decide what we see.</p>
 </section>
 
@@ -103,7 +103,7 @@
 <section class="row" id="proof-links" aria-labelledby="proof-h">
 <h2 id="proof-h">Check our work</h2>
 <ul class="plain">
-<li><a href="https://github.com/Keelhold/tallyward/blob/main/tallyward/kel/SPEC.md">Keelhold Evidence Link (KEL)</a>, the open evidence format our reports are signed in. In draft: version 0.2, December 10, 2026.</li>
+<li><a href="/standard/">The evidence standard</a>: the <a href="https://github.com/Keelhold/agent-evidence-bundle">Agent Evidence Bundle</a>, an open format for evidence of what AI agents did. Draft 2 of version 1.0, a public draft for comment. Reports today are signed in <a href="https://github.com/Keelhold/tallyward/blob/main/tallyward/kel/SPEC.md">KEL 0.2</a>, which is also a draft.</li>
 <li><a href="https://github.com/Keelhold/tallyward">Tallyward</a>, the scanner that produced the sample report. Source available.</li>
 <li><a href="https://github.com/Keelhold/tallyward/blob/main/tallyward/kel/core.py">The verifier</a>, one Python file under Apache-2.0, so a reviewer can check a bundle without us.</li>
 <li><a href="/limits/">Limits</a>: what the report, the evidence and this site do not prove.</li>
@@ -122,7 +122,7 @@
 </main>
 
 <footer><div class="wrap"><p>© 2026 Invictra · invictra.dev</p>
-<ul><li><a href="/standard/">Standard</a></li><li><a href="/limits/">Limits</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<nav aria-label="Site"><ul><li><a href="/report/">Readiness report</a></li><li><a href="/standard/">Standard</a></li><li><a href="/questions/">Questions</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/notes/">Notes</a></li><li><a href="/limits/">Limits</a></li><li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="https://github.com/Keelhold/agent-evidence-bundle">AEB on GitHub</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul></nav>
 <p class="proof" id="proof" hidden>This page’s SHA-256 is <code></code>. <span></span> <a href="/limits/#page-fingerprint">What is hashed</a></p></div></footer>
 <script src="/js/proof.js" integrity="sha384-jGe0hfY9caMx0yoQ46MtjPVHHlQ/tOQadW6QP2tPspjZWfixwn9+mIYz5h1ja9A1" defer></script>
 <script src="/js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>

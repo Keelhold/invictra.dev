@@ -1,11 +1,17 @@
 {
  "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See https://invictra.dev/limits/#page-fingerprint.",
- "built": "2026-12-14T21:31:57Z",
+ "built": "2026-12-14T22:05:00Z",
  "pages": {
-  "/": "840d783af2349c4290a33c20088e536faeba9b7265f2b59704b48df130aca59c",
-  "/limits/": "df3b1932c2ebae895c9c58cc3f47693d499dbce2ca2d052c6fa8ca0427915e98",
-  "/badge/": "0cb877b15b49a7b1174c1e3916074cedcc1757f81dfb57a93981bfebd9f0fb58",
-  "/standard/": "9d68942efe1b5f63129b834b8fe41e07277994d17a3d6873d353dcf4e6a79292"
+  "/about/": "8a1bdd5945837d96533b97f84d789a8bed2b97cb95e112405b8387db032fd109",
+  "/badge/": "f19e0ba5cde11c6b7c312102bee4d52a6168ffc83210afad11b1994af9cbf0d4",
+  "/glossary/": "f6970356456606e8fec62eb069b4a054421993d7bf6c6982456826d3e14953e0",
+  "/": "32ac2d1f16b768ac2f7fff3346139570dbf986ae3f4b71374270bb7588fc95e9",
+  "/limits/": "580d707f96f75300fc235c3284f7a697f381e0bf033e0c7b53b434647870e53e",
+  "/notes/": "ca9cc6884c00755e153dff8d747e8565cba77c73fe3b26f3aad4cc9f87595b0d",
+  "/privacy/": "9b6fe1f8dc047c777afdf798731e5dc808300a9649625b2999b8ed17097cfadd",
+  "/questions/": "097011b19e95eb88ba397c8db6026637a86510b157145790718e3a634c2d4829",
+  "/report/": "07338a9c407e9a35c9e1c64c2ec000fd80c8ad34316bd39c318dc7eefcbd8e34",
+  "/standard/": "4a17f30dc81bb9c0ff0b854fe143abb73ab40f9bd0ad2ceaabc9e5ca14eeb19d"
  },
  "registry": null
 }

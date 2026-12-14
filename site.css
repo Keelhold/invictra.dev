@@ -82,3 +82,4 @@ footer ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style
 footer a{color:var(--mute)}
 .proof{flex-basis:100%;font-size:13px}.proof code{font-size:12.5px}.proof b{color:var(--accent);font-weight:600}
 input{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--mute);padding:6px 8px;width:min(100%,16rem)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

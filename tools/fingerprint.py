@@ -1,9 +1,9 @@
-"""Run after any edit, from the repo root: python3 fingerprint.py
+"""Run after any edit, from the repo root: python3 tools/fingerprint.py
 1. sets each integrity="..." in the pages to the SHA-384 of the file it points at;
 2. writes page-fingerprint.json with the SHA-256 of each page's final HTML (what js/proof.js compares against)."""
 import base64, hashlib, json, pathlib, re, datetime
 
-PAGES = {"/": "index.html", "/limits/": "limits/index.html", "/badge/": "badge/index.html", "/standard/": "standard/index.html"}
+PAGES = {"/" + str(p.parent).strip(".") + ("/" if p.parent.name else ""): str(p) for p in sorted(pathlib.Path(".").glob("**/index.html"))}
 ref = re.compile(r'((?:href|src)="/([^"]+)" integrity=")[^"]*(")')
 out = {}
 for url, path in PAGES.items():
