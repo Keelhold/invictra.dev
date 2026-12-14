@@ -4,40 +4,47 @@
 <meta property="og:title" content="Invictra evidence badge"><meta property="og:description" content="Show reviewers where to verify your evidence.">
 <meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:url" content="https://invictra.dev/badge/"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://invictra.dev/og.png">
-<meta name="theme-color" content="#08080a"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/site.css">
+<meta name="theme-color" content="#070707"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <style>
-.top{padding-top:clamp(140px,14vw,190px)}
-.intro{grid-column:1/span 7}.intro h1{margin-bottom:30px}
-.caveat{grid-column:9/span 4;align-self:end;padding:26px 0 0;border-top:1px solid var(--gold);font-size:15px;color:var(--mute)}
-.caveat strong{display:block;color:var(--ink);font-weight:500;margin-bottom:8px}
-.badges{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,40px);margin-top:clamp(56px,7vw,96px)}
-.bcard{padding:clamp(24px,3vw,40px)}
-.bcard h2{font:500 19px/1.35 var(--sans);letter-spacing:0;max-width:none;margin-bottom:22px}
-.bx{padding:44px 28px;border-radius:3px;display:flex;justify-content:center;margin-bottom:20px;box-shadow:0 1px 8px rgba(0,0,0,.5) inset}
-.bx img{display:block;max-width:100%;height:auto}
-.dl{font-size:15px;margin:0 0 18px}
-pre{white-space:pre-wrap;word-break:break-all;margin:0}
-pre code{display:block;padding:16px 18px;font-size:13px;line-height:1.6;background:#08080a;border:1px solid var(--line);border-radius:3px;color:var(--body);user-select:all}
-.after{grid-column:1/span 8;margin-top:48px;color:var(--mute)}
-.after code{font-size:14px;color:var(--ink)}
-@media (max-width:960px){.intro,.caveat,.after{grid-column:1/-1}.caveat{margin-top:40px}.badges{grid-template-columns:1fr}}
+:root{--bg:#070707;--ink:#E9E4DA;--mute:#9a958c;--line:#1f1e1c;--gold:#C9A04A}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Helvetica Neue",Inter,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}nav>a:first-child{display:flex;align-items:center;gap:12px}.seal{display:inline-flex;align-items:center;gap:10px}.seal img{height:22px;width:auto;opacity:.45}nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:26px;padding:16px 5vw;background:linear-gradient(#070707ee,#07070700)}
+nav .links{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}nav .links a{text-decoration:none;color:var(--mute);font-size:14px}nav .links a:hover{color:var(--ink)}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden}
+#c{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#15151a 0%,#070707 62%)}
+#ui{position:absolute;left:0;right:0;bottom:6vh;display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 16px;text-align:center}
+#wm{width:min(64vw,440px)}#wm svg{width:100%;height:auto;display:block}
+.ltr{opacity:0;transition:opacity .9s ease calc(var(--i) * .09s)}#wm.on .ltr{opacity:1}
+.tag{margin:0;color:var(--mute);font-size:16px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.b{display:inline-block;padding:12px 20px;border:1px solid #3a3630;border-radius:2px;text-decoration:none;font-size:15px}.b.p{background:var(--gold);color:#0b0b0b;border-color:var(--gold)}
+.b:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+section{padding:110px 5vw;border-top:1px solid var(--line)}.w{max-width:1120px;margin:auto}
+h2{font:300 clamp(32px,4.6vw,50px)/1.08 Georgia,"Times New Roman",serif;margin:0 0 22px;max-width:22ch}
+h3{font-size:19px;font-weight:500;margin:0 0 8px}p{max-width:64ch}.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:2px;margin-top:44px}
+.card{background:#0d0d0e;padding:30px}.card p{margin:0;color:var(--mute)}
+.steps{margin-top:40px;display:grid;gap:0}.steps div{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps b{color:var(--gold);font-weight:500}
+.price{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;margin-top:50px}.price .n{font:300 72px/1 Georgia,serif;color:var(--gold)}
+.prod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:2px;margin-top:44px}
+.prod .card{padding:38px}.state{font-size:13px;color:var(--gold);margin-bottom:14px}
+code{background:#151514;padding:3px 8px;border-radius:2px;font-size:15px}
+footer{padding:50px 5vw;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+@media(max-width:640px){nav .links{display:none}.steps div{grid-template-columns:1fr;gap:4px}section{padding:80px 6vw}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ltr{transition:none}}
+
+main section:first-child{padding-top:150px;border-top:0}.bx{padding:28px;border-radius:2px;margin:6px 0 16px}.bx img{display:block;max-width:100%;height:auto}
+pre{white-space:pre-wrap;word-break:break-all;margin:16px 0 0}pre code{display:block;padding:14px;font-size:13px;user-select:all}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wordmark" viewBox="0 0 432 60"><defs><clipPath id="wm-clip"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#wm-clip)" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"><path d="M3,-5 V65"/><path transform="translate(26 0)" d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5"/><path transform="translate(90 0)" d="M-1,-10 L24,62 L49,-10"/><path transform="translate(158 0)" d="M3,-5 V65"/><path transform="translate(184 0)" d="M47.5,13.8 A27,27 0 1 0 47.5,46.2"/><path transform="translate(258 0)" d="M-5,3 H49 M22,0 V65"/><path transform="translate(322 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(384 0)" d="M-1,70 L24,-2 L49,70"/><polygon transform="translate(384 0)" points="18,46 30,46 24,40" fill="#C9A04A" stroke="none"/></g></symbol></svg>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="36" height="32" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a>
-<nav aria-label="Main"><ul><li><a href="/#review">Readiness report</a></li><li><a href="/#products">Products</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
-<a class="cta" href="mailto:contact@invictra.dev?subject=20%20minutes">Book 20 minutes</a></div></header>
-<main id="main"><section class="top"><div class="wrap g">
-<div class="intro"><p class="label">For your trust page</p><h1>Evidence badge.</h1>
-<p class="lead">If Invictra prepared your evidence pack, you can place this badge on your trust or security page. It links to your verify page on invictra.dev, where a reviewer can check the evidence for themselves instead of taking your word for it.</p></div>
-<aside class="caveat"><strong>What the badge does not say</strong>The badge says your evidence can be verified with Invictra. It is not a certification or an audit result, and it does not say you are secure. Please do not present it as one.</aside>
-<div class="badges">
-<div class="bcard panel"><h2>For dark pages</h2><div class="bx" style="background:#0b0b0c"><img src="invictra-badge-dark.svg" width="224" height="60" alt="Evidence verifiable with Invictra, dark version"></div><p class="dl"><a href="invictra-badge-dark.svg" download>SVG</a> · <a href="invictra-badge-dark.png" download>PNG (448×120, use at 224×60)</a></p><pre><code>&lt;a href="https://invictra.dev/v/?id=YOUR-EVIDENCE-ID" title="Check this evidence with Invictra">&lt;img src="https://invictra.dev/badge/invictra-badge-dark.svg" width="224" height="60" alt="Evidence verifiable with Invictra">&lt;/a></code></pre></div>
-<div class="bcard panel"><h2>For light pages</h2><div class="bx" style="background:#f2efe9"><img src="invictra-badge-light.svg" width="224" height="60" alt="Evidence verifiable with Invictra, light version"></div><p class="dl"><a href="invictra-badge-light.svg" download>SVG</a> · <a href="invictra-badge-light.png" download>PNG (448×120, use at 224×60)</a></p><pre><code>&lt;a href="https://invictra.dev/v/?id=YOUR-EVIDENCE-ID" title="Check this evidence with Invictra">&lt;img src="https://invictra.dev/badge/invictra-badge-light.svg" width="224" height="60" alt="Evidence verifiable with Invictra">&lt;/a></code></pre></div>
-</div>
-<p class="after">Replace <code>YOUR-EVIDENCE-ID</code> with the ID in your evidence pack. You can also download the file and host it yourself, so the badge makes no request to invictra.dev. Questions: <a href="mailto:contact@invictra.dev">contact@invictra.dev</a></p>
+<nav><a href="/" aria-label="Invictra, home"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="36" height="32" alt=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 60" height="14"><defs><clipPath id="cap"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#cap)"><g transform="translate(0 0)"><path d="M3,-5 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(26 0)"><path d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(90 0)"><path d="M-1,-10 L24,62 L49,-10" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(158 0)"><path d="M3,-5 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(184 0)"><path d="M47.5,13.8 A27,27 0 1 0 47.5,46.2" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(258 0)"><path d="M-5,3 H49 M22,0 V65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(322 0)"><path d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/></g><g transform="translate(384 0)"><path d="M-1,70 L24,-2 L49,70" fill="none" stroke="#E9E4DA" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"/><polygon points="18,46 30,46 24,40" fill="#C9A04A"/></g></g></svg></a><div class="links"><a href="/#review">Readiness report</a><a href="/#contact">Contact</a></div></nav>
+<main><section><div class="w">
+<h2>Evidence badge.</h2>
+<p class="mute">If Invictra prepared your evidence pack, you can place this badge on your trust or security page. It links to your verify page on invictra.dev, where a reviewer can check the evidence for themselves instead of taking your word for it.</p>
+<p class="mute">The badge says your evidence can be verified with Invictra. It is not a certification or an audit result, and it does not say you are secure. Please do not present it as one.</p>
+<div class="prod"><div class="card"><h3>For dark pages</h3><div class="bx" style="background:#0d0d0e"><img src="invictra-badge-dark.svg" width="224" height="60" alt="Evidence verifiable with Invictra, dark version"></div><p><a href="invictra-badge-dark.svg" download>SVG</a> · <a href="invictra-badge-dark.png" download>PNG (448×120, use at 224×60)</a></p><pre><code>&lt;a href="https://invictra.dev/v/?id=YOUR-EVIDENCE-ID" title="Check this evidence with Invictra">&lt;img src="https://invictra.dev/badge/invictra-badge-dark.svg" width="224" height="60" alt="Evidence verifiable with Invictra">&lt;/a></code></pre></div><div class="card"><h3>For light pages</h3><div class="bx" style="background:#f2efe9"><img src="invictra-badge-light.svg" width="224" height="60" alt="Evidence verifiable with Invictra, light version"></div><p><a href="invictra-badge-light.svg" download>SVG</a> · <a href="invictra-badge-light.png" download>PNG (448×120, use at 224×60)</a></p><pre><code>&lt;a href="https://invictra.dev/v/?id=YOUR-EVIDENCE-ID" title="Check this evidence with Invictra">&lt;img src="https://invictra.dev/badge/invictra-badge-light.svg" width="224" height="60" alt="Evidence verifiable with Invictra">&lt;/a></code></pre></div></div>
+<p class="mute" style="margin-top:30px">Replace <code>YOUR-EVIDENCE-ID</code> with the ID in your evidence pack. You can also download the file and host it yourself, so the badge makes no request to invictra.dev. Questions: <a href="mailto:contact@invictra.dev">contact@invictra.dev</a></p>
 </div></section></main>
-<footer><div class="wrap"><span class="foot-brand"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">© 2026 Invictra™</span>
-<ul><li><a href="/#review">Readiness report</a></li><li><a href="/#products">Products</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul><span>invictra.dev</span></div></footer>
+<footer><span class="seal"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="36" height="32" alt="">© 2026 Invictra™</span><span>invictra.dev</span></footer>
 </body></html>
