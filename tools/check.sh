@@ -3,7 +3,7 @@
 # Needs: html-validate, pa11y (npm), lychee, vale, codespell (brew). Exits non-zero if any check fails.
 set -u
 cd "$(dirname "$0")/.."
-pages=$(find . -name index.html -not -path './node_modules/*' | sort)
+pages=$(find . -name '*.html' -not -path './node_modules/*' -not -path './.git/*' | sort)
 fail=0
 step() { printf '\n== %s\n' "$1"; }
 step "html-validate"; html-validate --config tools/htmlvalidate.json $pages || fail=1
@@ -15,7 +15,7 @@ if grep -n -E '<style|style="|<script>|<script [^>]*>[^<]|on(click|load)=' $page
 if command -v pa11y >/dev/null; then
   step "pa11y (WCAG 2 AA)"
   python3 -m http.server 8971 --bind 127.0.0.1 >/dev/null 2>&1 & srv=$!; sleep 1
-  for p in $pages; do u=$(dirname "${p#.}"); pa11y --standard WCAG2AA "http://127.0.0.1:8971${u%/}/" || fail=1; done
+  for p in $pages; do u=${p#.}; u=${u%index.html}; pa11y --standard WCAG2AA "http://127.0.0.1:8971$u" || fail=1; done
   kill $srv
 fi
 step "result"; [ $fail -eq 0 ] && echo PASS || echo FAIL
