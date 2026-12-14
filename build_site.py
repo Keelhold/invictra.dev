@@ -1,6 +1,6 @@
 """Builds the invictra.dev site from the brand generators. Run from this folder: python build_site.py"""
 import io, contextlib, os, sys
-BRAND = r'C:\Users\rolla\keelhold-drafts\brand'
+BRAND = os.environ.get('INVICTRA_BRAND', r'C:\Users\rolla\keelhold-drafts\brand')  # brand generators + round12 eagle sources live outside this repo
 sys.path.insert(0, BRAND)
 here = os.getcwd()
 os.chdir(BRAND)
@@ -24,13 +24,13 @@ import base64
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
-R12 = BRAND + r'\round12'
-FONT = 'C:/Windows/Fonts/bahnschrift.ttf'
+R12 = os.path.join(BRAND, 'round12')
+FONT = os.environ.get('INVICTRA_FONT', 'C:/Windows/Fonts/bahnschrift.ttf')
 def _crop(p): im = Image.open(p).convert('RGBA'); return im.crop(im.getbbox())
 def _h(im, h): return im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
-FULL, PAPER = _crop(R12 + r'\full_raw.png'), _crop(R12 + r'\paper_raw.png')
-APP = Image.open(R12 + r'\kit\app_icon.png').convert('RGBA')
-TAB = Image.open(R12 + r'\kit\favicon_64.png').convert('RGBA')  # head-only, the kit's browser-tab mark
+FULL, PAPER = _crop(os.path.join(R12, 'full_raw.png')), _crop(os.path.join(R12, 'paper_raw.png'))
+APP = Image.open(os.path.join(R12, 'kit', 'app_icon.png')).convert('RGBA')
+TAB = Image.open(os.path.join(R12, 'kit', 'favicon_64.png')).convert('RGBA')  # head-only, the kit's browser-tab mark
 os.makedirs('img', exist_ok=True)
 for s in (1, 2): _h(FULL, 32 * s).save(f'img/eagle-{32 * s}.webp', quality=80, method=6)
 EW = round(FULL.width * 32 / FULL.height)
