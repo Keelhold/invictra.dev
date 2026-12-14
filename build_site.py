@@ -5,16 +5,11 @@ sys.path.insert(0, BRAND)
 here = os.getcwd()
 os.chdir(BRAND)
 with contextlib.redirect_stdout(io.StringIO()):
-    import build_alive as A, build_wordmark as W
+    import build_wordmark as W
 os.chdir(here)
 
 _, WORD = W.word_svg('#E9E4DA', h=40)
 _, NAV = W.word_svg('#E9E4DA', h=14)
-# the hero runs the same scene as the brand page; it pauses while scrolled away
-JS = (A.JS.replace("document.getElementById('replay').addEventListener", "document.getElementById('replay')?.addEventListener")
-      .replace("function loop(){frame(", "let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(document.getElementById('c'));\nfunction loop(){if(vis)frame(")
-      .replace("R.setSize(innerWidth,innerHeight)", "R.setSize(innerWidth,Math.max(innerHeight,560))")
-      .replace("new THREE.PerspectiveCamera(32,innerWidth/innerHeight,", "new THREE.PerspectiveCamera(32,innerWidth/Math.max(innerHeight,560),"))
 MAIL = 'contact@invictra.dev'
 ICONS = ('<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">'
          '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">')
@@ -32,7 +27,7 @@ FULL, PAPER = _crop(os.path.join(R12, 'full_raw.png')), _crop(os.path.join(R12, 
 APP = Image.open(os.path.join(R12, 'kit', 'app_icon.png')).convert('RGBA')
 TAB = Image.open(os.path.join(R12, 'kit', 'favicon_64.png')).convert('RGBA')  # head-only, the kit's browser-tab mark
 os.makedirs('img', exist_ok=True)
-for s in (1, 2): _h(FULL, 32 * s).save(f'img/eagle-{32 * s}.webp', quality=80, method=6)
+for s in (1, 2): _h(FULL, 32 * s).save(f'img/eagle-{32 * s}.webp', quality=80, method=6); _h(FULL, 220 * s).save(f'img/eagle-hero-{220 * s}.webp', quality=85, method=6)  # 440 = og.png's eagle height, the largest the committed copies have
 EW = round(FULL.width * 32 / FULL.height)
 EAGLE = f'<img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="{EW}" height="32" alt="">'
 TAB.save('favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
@@ -109,9 +104,9 @@ a{{color:inherit}}nav>a:first-child{{display:flex;align-items:center;gap:12px}}.
 nav .links{{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}}nav .links a{{text-decoration:none;color:var(--mute);font-size:14px}}nav .links a:hover{{color:var(--ink)}}
 .hero{{position:relative;height:100svh;min-height:560px;overflow:hidden}}
 #c{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#15151a 0%,#070707 62%)}}
-#ui{{position:absolute;left:0;right:0;bottom:6vh;display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 16px;text-align:center}}
+#ui{{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:64px 16px 0;text-align:center}}
+.mark{{height:min(220px,30svh);width:auto;margin-bottom:18px}}
 #wm{{width:min(64vw,440px)}}#wm svg{{width:100%;height:auto;display:block}}
-.ltr{{opacity:0;transition:opacity .9s ease calc(var(--i) * .09s)}}#wm.on .ltr{{opacity:1}}
 .tag{{margin:0;color:var(--mute);font-size:16px}}
 .btns{{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}}
 .b{{display:inline-block;padding:12px 20px;border:1px solid #3a3630;border-radius:2px;text-decoration:none;font-size:15px}}.b.p{{background:var(--gold);color:#0b0b0b;border-color:var(--gold)}}
@@ -129,11 +124,11 @@ h3{{font-size:19px;font-weight:500;margin:0 0 8px}}p{{max-width:64ch}}.mute{{col
 code{{background:#151514;padding:3px 8px;border-radius:2px;font-size:15px}}
 footer{{padding:50px 5vw;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}}
 @media(max-width:640px){{nav .links{{display:none}}.steps div{{grid-template-columns:1fr;gap:4px}}section{{padding:80px 6vw}}}}
-@media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}.ltr{{transition:none}}}}
+@media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}}}
 </style></head><body>
 <nav><a href="#top" aria-label="Invictra, top">{EAGLE}{NAV}</a><div class="links"><a href="#review">Readiness report</a><a href="#products">Products</a><a href="#founder">Founder</a><a href="#contact">Contact</a></div></nav>
 <header class="hero" id="top"><div id="c"></div>
-<div id="ui"><div id="wm">{WORD}</div><p class="tag">Security evidence for companies that build with AI.</p>
+<div id="ui"><img class="mark" src="/img/eagle-hero-220.webp" srcset="/img/eagle-hero-220.webp 1x, /img/eagle-hero-440.webp 2x" width="245" height="220" alt=""><div id="wm">{WORD}</div><p class="tag">Security evidence for companies that build with AI.</p>
 <div class="btns"><a class="b p" href="mailto:{MAIL}?subject=20%20minutes">Book 20 minutes</a><a class="b" href="#review">Readiness report · $4,000</a></div></div></header>
 
 <section id="review"><div class="w">
@@ -168,9 +163,7 @@ footer{{padding:50px 5vw;border-top:1px solid var(--line);color:var(--mute);font
 <div class="card"><h3>Press</h3><p><a href="mailto:press@invictra.dev">press@invictra.dev</a></p></div>
 </div></div></section>
 <footer><span class="seal">{EAGLE}© 2026 Invictra™</span><span>invictra.dev</span></footer>
-<script src="{A.CDN}/build/three.min.js"></script>
-<script src="{A.CDN}/examples/js/environments/RoomEnvironment.js"></script>
-<script>{JS}</script></body></html>'''
+</body></html>'''
 open('index.html', 'w', encoding='utf-8').write(html)
 
 CSS = html.split('<style>')[1].split('</style>')[0]
