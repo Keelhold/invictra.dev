@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limits | Invictra</title>
+<meta name="description" content="What Invictra’s readiness report, its signed evidence and this website do not prove.">
+<meta property="og:title" content="Limits | Invictra"><meta property="og:description" content="What the report, the evidence and this site do not prove.">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:url" content="https://invictra.dev/limits/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191815" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://invictra.dev/limits/"><link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-fFQDNUWy593CbQnF9Aq2AVMJqm0H/Z6okYkw+/+v2sKi5BIYoQAAeEaIGDqkZC8a">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="/"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">Invictra</a>
+<nav aria-label="Main"><ul><li><a href="/#report">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/">Standard</a></li><li><a href="/limits/" aria-current="page">Limits</a></li><li><a href="/#contact">Contact</a></li></ul></nav></div></header>
+
+<main id="main" class="wrap doc">
+<section class="row" aria-labelledby="h1">
+<h1 id="h1">Limits</h1>
+<p class="lead">What our work does not prove. If something here matters to your review, ask us before you rely on it.</p>
+<p class="note">Last reviewed December 14, 2026.</p>
+</section>
+
+<section class="row" aria-labelledby="report-h">
+<h2 id="report-h">The readiness report</h2>
+<ul class="plain">
+<li>It is preparation. It is not an audit, a certification or an attestation, and no auditor has reviewed it.</li>
+<li>It does not promise a result. Your customer may still ask more questions or say no.</li>
+<li>Links from findings to frameworks (AIUC-1, SOC 2, ISO/IEC 42001, the EU AI Act, NIST AI RMF) are our judgment, not an official crosswalk. The report marks the requirement ids it could not confirm against the published text as unverified.</li>
+<li>It covers what your exports contain. An agent or a grant that is not in the exported configuration is not in the report.</li>
+<li>A ghost-agent candidate is a candidate. A person on your team has to confirm whether the agent should exist.</li>
+</ul>
+<p class="note">The sample report states the same caveats on its first page.</p>
+</section>
+
+<section class="row" aria-labelledby="evidence-h">
+<h2 id="evidence-h">Signed evidence</h2>
+<ul class="plain">
+<li>A valid signature shows that a record has not changed since it was signed and which key signed it. It does not show that the record is complete or true. Whoever holds the signing key could sign a different record.</li>
+<li>Evidence bundles expire. The sample bundle was issued on December 10, 2026 and the verifier reports it as expired after March 10, 2027, as designed. Pass <code>--at 2026-12-10T20:00:00Z</code> to check it as of its issue day.</li>
+<li>The evidence format, KEL, is a draft (version 0.2). It may change before version 1.0.</li>
+</ul>
+<p class="note"><a href="https://github.com/Keelhold/tallyward/blob/main/tallyward/kel/SPEC.md">KEL draft 0.2</a> · <a href="https://github.com/Keelhold/tallyward#framework-mapping-caveats">Tallyward’s own list of caveats</a></p>
+</section>
+
+<section class="row" aria-labelledby="products-h">
+<h2 id="products-h">Products</h2>
+<ul class="plain">
+<li>Tallyward is version 0.3.0, before 1.0. Its README lists which features are working, which are prototypes and which are planned.</li>
+<li>Antidote is in development. It has been tested only in our own attack lab and is not generally available.</li>
+</ul>
+</section>
+
+<section class="row" id="page-fingerprint" aria-labelledby="fp-h">
+<h2 id="fp-h">The page fingerprint</h2>
+<p>The footer of each page on this site can show the page’s SHA-256. Your browser downloads the page’s address again, without cache, hashes the exact bytes of the HTML it receives and compares the result with <a href="/page-fingerprint.json">page-fingerprint.json</a>, which is written after the HTML is final.</p>
+<p>The stylesheet and the page’s scripts are covered through the HTML, which carries their SHA-384 values as integrity attributes; the browser refuses them if they differ. Fonts and images are not covered.</p>
+<p>A match means the HTML you received is the HTML we published. It is a consistency check, not a guarantee: whoever controls this server could change both the page and the record.</p>
+<p class="note">Without JavaScript the line does not appear. The rest of the site works without it.</p>
+</section>
+</main>
+
+<footer><div class="wrap"><p>© 2026 Invictra · invictra.dev</p>
+<ul><li><a href="/standard/">Standard</a></li><li><a href="/limits/">Limits</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<p class="proof" id="proof" hidden>This page’s SHA-256 is <code></code>. <span></span> <a href="/limits/#page-fingerprint">What is hashed</a></p></div></footer>
+<script src="/js/proof.js" integrity="sha384-jGe0hfY9caMx0yoQ46MtjPVHHlQ/tOQadW6QP2tPspjZWfixwn9+mIYz5h1ja9A1" defer></script>
+</body></html>

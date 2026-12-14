@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence for AI agents: the KEL draft format | Invictra</title>
+<meta name="description" content="KEL is an open, draft format for AI agent audit evidence: signed records of what an agent did, for whom, and what the policy decided, which a reviewer can verify offline.">
+<meta property="og:title" content="Evidence for AI agents: the KEL draft format"><meta property="og:description" content="Signed records of what an AI agent did, for whom, and what the policy decided. Verifiable offline. In draft.">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:url" content="https://invictra.dev/standard/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191815" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://invictra.dev/standard/"><link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-fFQDNUWy593CbQnF9Aq2AVMJqm0H/Z6okYkw+/+v2sKi5BIYoQAAeEaIGDqkZC8a">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="/"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">Invictra</a>
+<nav aria-label="Main"><ul><li><a href="/#report">Readiness report</a></li><li><a href="/#prices">Prices</a></li><li><a href="/standard/" aria-current="page">Standard</a></li><li><a href="/limits/">Limits</a></li><li><a href="/#contact">Contact</a></li></ul></nav></div></header>
+
+<main id="main" class="wrap doc">
+<section class="row" aria-labelledby="h1">
+<h1 id="h1">Evidence for AI agents</h1>
+<p class="lead">When a customer’s reviewer asks what your AI agents did and who allowed it, a log file you control is weak evidence. KEL is an open format for AI agent audit evidence that the reviewer can check without trusting you.</p>
+<p class="note"><b>Draft.</b> KEL version 0.2, dated December 10, 2026. The format may change before 1.0. Specification under CC BY 4.0; reference verifier under Apache-2.0.</p>
+</section>
+
+<section class="row" aria-labelledby="what-h">
+<h2 id="what-h">What one record says</h2>
+<p>KEL records two kinds of fact.</p>
+<h3>An agent action and its decision</h3>
+<p>Which agent acted, on whose behalf, on which tool or resource, what it tried to do, what the policy decided (allow, deny, escalate) and what happened. Raw arguments and prompts are never stored, only their SHA-256. Put end to end, these records are an AI agent audit trail.</p>
+<p class="note">The fields follow the minimum audit content in the IETF WIMSE AI agent identity draft (section 11). That draft is also unfinished; the mapping is KEL’s own reading of it.</p>
+<h3>A control check</h3>
+<p>A control ran against a named system at a stated time and passed or failed, with hashes of the evidence files. This is what a readiness report carries.</p>
+</section>
+
+<section class="row" aria-labelledby="why-h">
+<h2 id="why-h">Why a reviewer can rely on it</h2>
+<ul class="plain">
+<li>Each bundle is signed twice, with Ed25519 and with ML-DSA-65 (FIPS 204). If one algorithm is broken later, the other still protects the record.</li>
+<li>Bundles chain to the previous one from the same producer, so a removed or reordered bundle shows up.</li>
+<li>Each signing key is trusted for one producer only, can expire and can be revoked.</li>
+<li>Bundles expire, at most 400 days after issue.</li>
+<li>The verifier is one Python file that runs offline. The reviewer gets the public keys from you out of band and needs nothing else from us.</li>
+</ul>
+</section>
+
+<section class="row" aria-labelledby="not-h">
+<h2 id="not-h">What it does not prove</h2>
+<p>A valid signature shows that a record has not changed since it was signed. It does not show that the record is complete or true: an action nobody recorded leaves no trace, and whoever holds the signing key could sign a different record. Run the signer apart from the agent. Links from records to frameworks such as SOC 2, AIUC-1 or the EU AI Act are the producer’s judgment, not an official crosswalk. More on the <a href="/limits/">Limits page</a>.</p>
+</section>
+
+<section class="row" aria-labelledby="read-h">
+<h2 id="read-h">Read it and try it</h2>
+<ul class="plain">
+<li><a href="https://github.com/Keelhold/tallyward/blob/main/tallyward/kel/SPEC.md">The KEL 0.2 specification</a></li>
+<li><a href="https://github.com/Keelhold/tallyward/blob/main/tallyward/kel/core.py">The reference verifier</a> (Python 3.10+, needs <code>cryptography</code> 44 or later)</li>
+<li><a href="https://github.com/Keelhold/tallyward/tree/main/examples/readiness-report">A sample report with a signed bundle</a> you can verify yourself</li>
+</ul>
+<pre><code>python -m tallyward.kel.core bundles/&lt;bundle&gt;.kel.json \
+  --trust kel-public-keys.json --evidence evidence/</code></pre>
+<p>Comments on the draft are welcome: <a data-mail="contact" data-subject="KEL draft" data-show>contact at invictra dot dev</a>.</p>
+</section>
+</main>
+
+<footer><div class="wrap"><p>© 2026 Invictra · invictra.dev</p>
+<ul><li><a href="/standard/">Standard</a></li><li><a href="/limits/">Limits</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<p class="proof" id="proof" hidden>This page’s SHA-256 is <code></code>. <span></span> <a href="/limits/#page-fingerprint">What is hashed</a></p></div></footer>
+<script src="/js/proof.js" integrity="sha384-jGe0hfY9caMx0yoQ46MtjPVHHlQ/tOQadW6QP2tPspjZWfixwn9+mIYz5h1ja9A1" defer></script>
+<script src="/js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
+</body></html>
