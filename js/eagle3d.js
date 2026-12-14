@@ -59,10 +59,9 @@ export async function start({box, img: shown, fpCanvas, onFail}) {
 
   // The light: follows the pointer (or device tilt), drifts slowly when left alone. Always eased, never sudden.
   const goal = {x: .3, y: .35}; let lastInput = -1e9;
-  const flip = getComputedStyle(box).transform.startsWith('matrix(-1') ? -1 : 1;   // the mark is mirrored by CSS: keep the light on the cursor's side
   const aim = (x, y) => { goal.x = Math.max(-1, Math.min(1, x)); goal.y = Math.max(-1, Math.min(1, y)); lastInput = performance.now(); };
-  const onMove = e => { const r = box.getBoundingClientRect(); aim(flip * (e.clientX - r.left - r.width / 2) / (innerWidth / 2), -(e.clientY - r.top - r.height / 2) / (innerHeight / 2)); };
-  const onTilt = e => { if (e.gamma != null) aim(flip * e.gamma / 30, (45 - e.beta) / 30); };
+  const onMove = e => { const r = box.getBoundingClientRect(); aim((e.clientX - r.left - r.width / 2) / (innerWidth / 2), -(e.clientY - r.top - r.height / 2) / (innerHeight / 2)); };
+  const onTilt = e => { if (e.gamma != null) aim(e.gamma / 30, (45 - e.beta) / 30); };
   addEventListener('pointermove', onMove, {passive: true}); addEventListener('deviceorientation', onTilt, {passive: true});
 
   let raf = 0, visible = true, frames = [], last = 0, live = false;

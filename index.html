@@ -23,8 +23,7 @@
 .plinth{position:relative;width:min(70%,320px);height:1px;background:linear-gradient(90deg,transparent,rgba(201,154,59,.7),transparent)}
 .sweep{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(/img/eagle-hero-520.webp) center/contain no-repeat;mask:url(/img/eagle-hero-520.webp) center/contain no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,250,235,.22) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:sweep 9s ease-in-out 1.5s infinite}
 @keyframes sweep{0%,55%{background-position:-150% 0}100%{background-position:250% 0}}
-/* the eagle faces its own right (heraldic): the whole mark is mirrored, so the light, tiles and drop target move with it */
-.eagle-box{position:relative;width:min(100%,480px);transform:scaleX(-1)}.eagle-box img{display:block;width:100%}
+.eagle-box{position:relative;width:min(100%,480px)}.eagle-box img{display:block;width:100%}
 /* deliverables */
 .intro{grid-column:1/span 5}
 .intro p{margin-top:28px}
@@ -117,7 +116,7 @@
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wordmark" viewBox="0 0 432 60"><defs><clipPath id="wm-clip"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#wm-clip)" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"><path d="M3,-5 V65"/><path transform="translate(26 0)" d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5"/><path transform="translate(90 0)" d="M-1,-10 L24,62 L49,-10"/><path transform="translate(158 0)" d="M3,-5 V65"/><path transform="translate(184 0)" d="M47.5,13.8 A27,27 0 1 0 47.5,46.2"/><path transform="translate(258 0)" d="M-5,3 H49 M22,0 V65"/><path transform="translate(322 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(384 0)" d="M-1,70 L24,-2 L49,70"/><polygon transform="translate(384 0)" points="18,46 30,46 24,40" fill="#C9A04A" stroke="none"/></g></symbol><symbol id="seal" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M8 4.6 10.9 9.6H5.1Z" fill="currentColor"/><path d="M5.4 11.2h5.2" stroke="currentColor" stroke-width=".8"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra, top of page"><img src="/img/eagle-head-silver.svg" width="30" height="30" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a>
+<header class="nav"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra, top of page"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="36" height="32" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a>
 <nav aria-label="Main"><ul><li><a href="#review">Readiness report</a></li><li><a href="#products">Products</a></li><li><a href="#founder">Founder</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 <a class="cta" href="mailto:contact@invictra.dev?subject=20%20minutes">Book 20 minutes</a></div></header>
 
@@ -185,7 +184,7 @@
 <section id="founder" class="rule"><div class="wrap g">
 <div class="f-quote rv"><p class="label"><b>03</b>Founder</p><h2>You work with the founder.</h2>
 <p class="lead" style="margin-top:28px">From the first call to the last page, you work with the founder directly.</p></div>
-<div class="f-body rv"><div class="sig"><img src="/img/eagle-head-silver.svg" width="54" height="54" alt=""><div><strong>Sai Vignesh</strong><span>Founder &amp; CEO</span></div></div>
+<div class="f-body rv"><div class="sig"><img src="/img/eagle-64.webp" width="54" height="48" alt=""><div><strong>Sai Vignesh</strong><span>Founder &amp; CEO</span></div></div>
 <p>A cloud and security engineer. Invictra exists because AI companies keep losing months in reviews they could have passed on day one.</p></div>
 </div></section>
 
@@ -198,7 +197,7 @@
 </ul></div></section>
 </main>
 
-<footer><div class="wrap"><span class="foot-brand"><img src="/img/eagle-head-silver.svg" width="26" height="26" alt="">© 2026 Invictra™</span>
+<footer><div class="wrap"><span class="foot-brand"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">© 2026 Invictra™</span>
 <ul><li><a href="#review">Readiness report</a></li><li><a href="#products">Products</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul><span>invictra.dev</span></div></footer>
 <dialog id="verify" aria-labelledby="verify-h"><form id="verify-form">
 <h2 id="verify-h">Verify a file or text</h2>
@@ -209,7 +208,7 @@
 <div id="verify-out" aria-live="polite"></div>
 </form></dialog>
 <div id="claim-panel" class="cpanel" role="dialog" aria-label="Source for this claim" tabindex="-1" hidden></div>
-<script type="module" src="/js/proof.js" integrity="sha384-l35JQ2iNTPTNbqxQHrsXKpcm/qkXxIiE50uwgmEeOAJZyKA/7hD6wplowml03t1+"></script>
+<script type="module" src="/js/proof.js" integrity="sha384-F142x5Z+BoP/NqEmFQ/3z3VenxSYyUCnT4gObfDqXN+z5vEus4Y5jlfMT9dQBgE5"></script>
 <script>
 if(document.documentElement.classList.contains('js')){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
 </script>
