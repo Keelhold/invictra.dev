@@ -66,9 +66,9 @@ async function selfProof() {
 function showSelf() {
   const fp = `This page’s fingerprint <code title="SHA-256 ${self.hash}">${short(self.hash)}</code>`;
   proof.dataset.state = self.status;
-  say(self.status === 'match' ? `${fp} — matches the published record`
-    : self.status === 'mismatch' ? `${fp} — <b>does not match</b> the published record (<code>${short(self.record.pages[location.pathname.replace(/index\.html$/, '')])}</code>)`
-    : `${fp} — no published record to compare it with`);
+  say(self.status === 'match' ? `${fp} matches the published record.`
+    : self.status === 'mismatch' ? `${fp} <b>does not match</b> the published record (<code>${short(self.record.pages[location.pathname.replace(/index\.html$/, '')])}</code>).`
+    : `${fp}. There is no published record to compare it with.`);
   reform(self.hash); restore.hidden = true;
 }
 
@@ -168,7 +168,7 @@ $('#receipt').addEventListener('click', async () => {
 <style>body{font:15px/1.6 system-ui,sans-serif;max-width:780px;margin:40px auto;padding:0 20px;color:#16140f}h1{font:400 28px Georgia,serif}td{border-top:1px solid #ddd;padding:6px 8px;vertical-align:top}.m{font:12px ui-monospace,monospace;word-break:break-all}table{border-collapse:collapse;width:100%}p.n{color:#555;font-size:13px}</style>
 <h1>Receipt: what invictra.dev promised</h1>
 <p>Page <b>${esc(location.href.split('#')[0])}</b><br>Saved ${esc(when)} (by this browser’s clock)<br>
-Page fingerprint (SHA-256 of the page’s HTML): <span class="m">${esc(self.hash || '—')}</span><br>Record check: ${status}${self.record ? ` (record built ${esc(self.record.built)})` : ''}</p>
+Page fingerprint (SHA-256 of the page’s HTML): <span class="m">${esc(self.hash || 'not computed')}</span><br>Record check: ${status}${self.record ? ` (record built ${esc(self.record.built)})` : ''}</p>
 <h2>What the page said</h2><table>${rows(promises)}</table>
 <h2>Claims with a source</h2><table><tr><td>Claim</td><td>Source</td><td>SHA-256 of the source when the page was built</td><td>Fetched</td></tr>${rows(sourced)}</table>
 <p class="n">This receipt was made by your browser from the page in front of you. It is a record you keep, not a cryptographic signature: it does not prove who made it, and anyone can edit a file. What makes it checkable is the page fingerprint: if the page at that address, or a copy of it, hashes to the same SHA-256, it said exactly what is recorded here.</p></html>`;
