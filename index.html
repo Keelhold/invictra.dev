@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Invictra — security evidence for companies that build with AI</title>
+<title>Invictra: security evidence for companies that build with AI</title>
 <meta name="description" content="Invictra prepares AI companies for their customers’ security reviews and builds Tallyward, which proves what AI a company runs and whether its guardrails hold.">
 <meta property="og:title" content="Invictra"><meta property="og:description" content="Security evidence for companies that build with AI.">
 <meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:url" content="https://invictra.dev/"><meta name="twitter:card" content="summary_large_image">
@@ -50,6 +50,11 @@
 .terms div{padding:16px 0;border-bottom:1px solid var(--line)}.terms div:nth-child(odd){padding-right:20px}
 .terms dt{font:600 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}.terms dd{margin:0;color:var(--ink)}
 .price .btns{grid-column:1/-1;padding-top:8px}
+.ladder{margin-top:clamp(40px,5vw,64px)}.ladder .label{margin-bottom:14px}
+.ladder dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(16px,2.4vw,40px);border-top:1px solid var(--line2)}
+.ladder dl div{padding:18px 0 20px;border-bottom:1px solid var(--line)}
+.ladder dt{color:var(--body);font-size:16px;margin-bottom:6px}.ladder dd{margin:0;font:400 24px/1.2 var(--serif);color:var(--ink)}
+@media (max-width:760px){.ladder dl{grid-template-columns:1fr}.ladder dl div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}.ladder dt{margin:0}.ladder dd{font-size:20px}}
 .note{margin:34px 0 0;font-size:15px;color:var(--mute);max-width:none}
 .note b{color:var(--body);font-weight:500}
 /* products */
@@ -126,7 +131,7 @@
 <p class="label rv">Security evidence for companies that build with AI</p>
 <h1 class="rv">Get your AI through your customer’s security review.</h1>
 <p class="lead rv">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. We prepare an answer the reviewer can check without taking your word for it.</p>
-<div class="btns rv"><a class="btn" href="#contact" data-mail="contact" data-subject="20 minutes">Book 20 minutes</a><a class="more" href="#review">Readiness report · <span class="num">$4,000</span></a></div>
+<div class="btns rv"><a class="btn" href="#contact" data-mail="contact" data-subject="20 minutes">Book 20 minutes</a><a class="more" href="#review">Readiness report · <span class="num">$12,500</span></a></div>
 </div>
 <div class="hero-mark"><div class="eagle-box"><img src="/img/eagle-hero-520.webp" srcset="/img/eagle-hero-520.webp 1x, /img/eagle-hero-1040.webp 2x" width="520" height="467" fetchpriority="high" alt="The Invictra eagle: a silver eagle with red-tipped wings, holding a silver key and a gold key"><canvas class="fp" width="1040" height="933" aria-hidden="true"></canvas><div class="sweep" aria-hidden="true"></div></div>
 <div class="plinth" aria-hidden="true"></div>
@@ -158,10 +163,15 @@
 </ol></div>
 
 <div class="price panel rv"><div class="g">
-<div class="amt"><p class="label">The engagement</p><p class="n num" data-promise="Readiness report price">$4,000</p><p class="mute" style="margin:0" data-promise="Pricing">One fixed price.</p></div>
+<div class="amt"><p class="label">The engagement</p><p class="n num" data-promise="Readiness report price">$12,500</p><p class="mute" style="margin:0" data-promise="Pricing">One fixed price.</p></div>
 <dl class="terms"><div><dt>Duration</dt><dd data-promise="Duration">About a week</dd></div><div><dt>Subscription</dt><dd data-promise="Subscription">None</dd></div><div><dt>Ownership</dt><dd data-promise="Ownership">You keep everything we produce</dd></div><div><dt>Sample</dt><dd><a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">Read a sample report</a><button type="button" class="seal" data-claim="sample" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the sample report"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></dd></div></dl>
 <div class="btns"><a class="btn" href="#contact" data-mail="contact" data-subject="Readiness report">Start a report</a></div>
 </div></div>
+<div class="ladder rv"><p class="label">Other engagements</p><dl>
+<div><dt>Starter scan and fix list</dt><dd class="num" data-promise="Starter scan and fix list">$4,000</dd></div>
+<div><dt>Enterprise evidence pack</dt><dd class="num" data-promise="Enterprise evidence pack">From $35,000</dd></div>
+<div><dt>Ongoing evidence and attack reports</dt><dd class="num" data-promise="Ongoing evidence and attack reports">From $2,500 a month</dd></div>
+</dl></div>
 <p class="note" data-promise="Scope"><b>This is preparation, not an audit or a certification.</b> We do not promise a result: we prepare the answer reviewers ask for.</p>
 </div></section>
 
@@ -171,7 +181,7 @@
 <h3 class="pname">Tallyward</h3>
 <p class="lead">Proves what AI a company runs and whether its guardrails hold, as evidence an auditor can verify.</p>
 <div class="cmd"><span aria-hidden="true">$</span><code>pip install tallyward</code></div>
-<dl class="meta"><div><dt>Licence</dt><dd><span data-promise="Tallyward licence">Free for organisations under 100 people and under $1M revenue.</span><button type="button" class="seal" data-claim="licence" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the free-licence terms"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></dd></div><div><dt>Source</dt><dd><a href="https://github.com/Keelhold/tallyward">Source and licence</a> · <a href="https://pypi.org/project/tallyward/">PyPI</a></dd></div></dl>
+<dl class="meta"><div><dt>License</dt><dd><span data-promise="Tallyward license">Free for organizations under 100 people and under $1M revenue.</span><button type="button" class="seal" data-claim="licence" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the free-license terms"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></dd></div><div><dt>Source</dt><dd><a href="https://github.com/Keelhold/tallyward">Source and license</a> · <a href="https://pypi.org/project/tallyward/">PyPI</a></dd></div></dl>
 </article>
 <article class="an rv"><p class="state" data-promise="Antidote"><i></i>In development</p>
 <h3 class="pname">Antidote</h3>
@@ -208,7 +218,7 @@
 <div id="verify-out" aria-live="polite"></div>
 </form></dialog>
 <div id="claim-panel" class="cpanel" role="dialog" aria-label="Source for this claim" tabindex="-1" hidden></div>
-<script type="module" src="/js/proof.js" integrity="sha384-F142x5Z+BoP/NqEmFQ/3z3VenxSYyUCnT4gObfDqXN+z5vEus4Y5jlfMT9dQBgE5"></script>
+<script type="module" src="/js/proof.js" integrity="sha384-QrPL5DbdsJxjKH6dEQy1NQcpz8fZu34vnpM4Vm0qIrMLSF03ZHELPjEt5PN036fY"></script>
 <script>
 if(document.documentElement.classList.contains('js')){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
 </script>
