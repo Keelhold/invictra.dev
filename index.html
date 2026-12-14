@@ -7,7 +7,7 @@
 <meta name="twitter:image" content="https://invictra.dev/og.png"><meta name="theme-color" content="#08080a">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="image" href="/img/eagle-hero-520.webp" imagesrcset="/img/eagle-hero-520.webp 1x, /img/eagle-hero-1040.webp 2x">
-<link rel="stylesheet" href="/site.css" integrity="sha384-poXhUGY68WiiupXJ+IbS4Xx51hoy7H1JEu0QMsuttGlaHs6JNpYtrSAC9khfQVen">
+<link rel="stylesheet" href="/site.css" integrity="sha384-6EaVBFbrngHc8XSwFtysclnMrsr+ZSddurmpwUMX6xcGD1ABHWjpLpfWAX0x8zBM">
 <script>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('js')</script>
 <style>
 /* hero */
@@ -23,7 +23,8 @@
 .plinth{position:relative;width:min(70%,320px);height:1px;background:linear-gradient(90deg,transparent,rgba(201,154,59,.7),transparent)}
 .sweep{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(/img/eagle-hero-520.webp) center/contain no-repeat;mask:url(/img/eagle-hero-520.webp) center/contain no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,250,235,.22) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:sweep 9s ease-in-out 1.5s infinite}
 @keyframes sweep{0%,55%{background-position:-150% 0}100%{background-position:250% 0}}
-.eagle-box{position:relative;width:min(100%,480px)}.eagle-box img{width:100%}
+/* the eagle faces its own right (heraldic): the whole mark is mirrored, so the light, tiles and drop target move with it */
+.eagle-box{position:relative;width:min(100%,480px);transform:scaleX(-1)}.eagle-box img{display:block;width:100%}
 /* deliverables */
 .intro{grid-column:1/span 5}
 .intro p{margin-top:28px}
@@ -100,7 +101,7 @@
 .eagle-box canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .eagle-box .fp{mix-blend-mode:multiply;opacity:.92}
 .eagle-box .live{height:auto;opacity:0;transition:opacity 1.2s ease;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
-.eagle-box.is-live .live{opacity:1}.eagle-box.is-live img,.eagle-box.is-live .fp,.eagle-box.is-live~.sweep,.eagle-box.is-live .sweep{opacity:0;transition:opacity 1.2s ease}
+.eagle-box.is-live .live{opacity:1}.eagle-box.is-live img,.eagle-box.is-live .fp,.eagle-box.is-live .sweep{opacity:0;transition:opacity 1.2s ease}
 .hero-mark.drop .eagle-box{outline:1px dashed var(--gold);outline-offset:12px;border-radius:50%}
 .proof{grid-column:8/span 5;text-align:center;font-size:14px;color:var(--mute)}
 @media (max-width:960px){.proof{grid-column:1/-1;margin-top:8px}}
