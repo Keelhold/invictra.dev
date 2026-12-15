@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Invictra: new checks and releases</title><id>tag:invictra.dev,2026:changes</id>
+<updated>2026-12-13T00:00:00Z</updated><link href="https://invictra.dev/"/><author><name>Invictra</name></author>
+<entry><title>Tallyward 0.3.0</title><id>tag:invictra.dev,2026-12-13:Tallyward-0.3.0</id><updated>2026-12-13T00:00:00Z</updated><link href="https://github.com/Keelhold/tallyward/blob/main/CHANGELOG.md"/><summary>Flight recorder, browser gateway, live read-only connectors, a KEL profile for ISO/IEC 24970 AI logging, and a shell checkpoint that allows, asks or denies each agent shell command.</summary></entry>
+<entry><title>Tallyward 0.2.0</title><id>tag:invictra.dev,2026-12-11:Tallyward-0.2.0</id><updated>2026-12-11T00:00:00Z</updated><link href="https://github.com/Keelhold/tallyward/blob/main/CHANGELOG.md"/><summary>KEL 0.2, with a receipt for every agent action carrying the audit fields an AI-agent reviewer asks for.</summary></entry>
+<entry><title>Tallyward 0.1.0</title><id>tag:invictra.dev,2026-12-09:Tallyward-0.1.0</id><updated>2026-12-09T00:00:00Z</updated><link href="https://github.com/Keelhold/tallyward/blob/main/CHANGELOG.md"/><summary>First working release: discovery, diff, consented probes, tool pinning and reports in Markdown, OSCAL, SARIF and CycloneDX.</summary></entry>
+</feed>

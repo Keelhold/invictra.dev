@@ -87,6 +87,33 @@ RECORD = ("https://raw.githubusercontent.com/Keelhold/invictra.dev/"
 NOW = datetime.datetime.now(datetime.timezone.utc)
 
 
+# Real releases only, newest first, each summarised from Tallyward's CHANGELOG.md.
+CHANGES = [
+    ("2026-12-13", "Tallyward 0.3.0", "Flight recorder, browser gateway, live read-only connectors, a KEL profile for "
+     "ISO/IEC 24970 AI logging, and a shell checkpoint that allows, asks or denies each agent shell command.",
+     "https://github.com/Keelhold/tallyward/blob/main/CHANGELOG.md"),
+    ("2026-12-11", "Tallyward 0.2.0", "KEL 0.2, with a receipt for every agent action carrying the audit fields an "
+     "AI-agent reviewer asks for.", "https://github.com/Keelhold/tallyward/blob/main/CHANGELOG.md"),
+    ("2026-12-09", "Tallyward 0.1.0", "First working release: discovery, diff, consented probes, tool pinning and "
+     "reports in Markdown, OSCAL, SARIF and CycloneDX.", "https://github.com/Keelhold/tallyward/blob/main/CHANGELOG.md"),
+]
+
+
+def _feed() -> str:
+    from xml.sax.saxutils import escape
+    items = "".join(
+        f"<entry><title>{escape(t)}</title><id>tag:invictra.dev,{d}:{escape(t.replace(' ', '-'))}</id>"
+        f"<updated>{d}T00:00:00Z</updated><link href=\"{u}\"/><summary>{escape(s)}</summary></entry>\n"
+        for d, t, s, u in CHANGES)
+    return ('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
+            "<title>Invictra: new checks and releases</title><id>tag:invictra.dev,2026:changes</id>\n"
+            f"<updated>{CHANGES[0][0]}T00:00:00Z</updated><link href=\"https://invictra.dev/\"/>"
+            "<author><name>Invictra</name></author>\n" + items + "</feed>\n")
+
+
+FEED = _feed()
+
+
 def build() -> None:
     OUT.mkdir(exist_ok=True)
     (OUT / "rosette.js").write_text(JS, encoding="utf-8", newline="\n")
@@ -106,6 +133,7 @@ def build() -> None:
 <meta name="description" content="Draft of the invictra.dev redesign. Not live.">
 <meta name="theme-color" content="#f2f3ef">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate" type="application/atom+xml" title="Invictra: new checks and releases" href="changes.xml">
 <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style>
@@ -113,6 +141,7 @@ def build() -> None:
 {body}</body></html>
 """
     (OUT / "index.html").write_text(html, encoding="utf-8", newline="\n")
+    (OUT / "changes.xml").write_text(FEED, encoding="utf-8", newline="\n")
     rec = {"about": "SHA-256 of the preview page's HTML exactly as built (this file is not included).",
            "built": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
            "pages": {"/preview/": hashlib.sha256(html.encode()).hexdigest()}}

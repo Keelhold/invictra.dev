@@ -3,7 +3,7 @@
 <header class="bar"><div class="wrap">
 <a class="brand" href="#main" aria-label="Invictra">{{MARK}}<svg class="wm" viewBox="0 0 432 60" aria-hidden="true"><use href="#wordmark"/></svg></a>
 <span class="draft">Draft</span>
-<nav aria-label="Sections"><a href="#report">The report</a><a href="#week">Price</a><a href="#tools">Free tools</a><a href="#founder">Founder</a><a class="to" href="#write">Write to S.V.</a></nav>
+<nav aria-label="Sections"><a href="#report">The report</a><a href="#week">Price</a><a href="#today">Today’s question</a><a href="#tools">Free tools</a><a href="#founder">Founder</a><a class="to" href="#write">Write to S.V.</a></nav>
 </div></header>
 <main id="main">
 <div class="first"><div class="wrap">
@@ -12,12 +12,12 @@
 <h1>Get your AI through your customer’s security review.</h1>
 <p class="lead">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. We prepare an answer their reviewer can check without taking your word for it.</p>
 <p class="acts"><a class="btn" href="#report">See what the report holds {{ARROW}}</a><a href="#write" data-mail="contact">Ask for twenty minutes</a></p>
-<p class="pline"><a href="#proof">This page checks itself in your browser</a>, against the record in our public Git history.</p>
+<p class="pline"><a href="#proof">This page checks itself in your browser.</a></p>
 </div>
 <figure class="plate" id="proof" data-record="{{RECORD}}">
 {{ROSETTE}}
 <p class="state" id="ros-state" data-s="wait" aria-live="polite"><i></i><span>Checking this page in your browser</span></p>
-<figcaption>Ink is drawn from the fingerprint we committed to our public Git history; red from the bytes your browser received. One line means this copy matches that record. It shows a change on the way to you. It is not a promise that the page is safe.</figcaption>
+<figcaption>The ink pattern comes from the copy of this page we published in our public Git history, the red from the copy your browser received. If anything changed on the way to you, the red would split from the ink. It checks delivery; it is not a promise that the page is safe.</figcaption>
 </figure>
 </div></div>
 
@@ -79,6 +79,31 @@
 </div>
 </div>
 </div></section>
+
+<section id="today"><div class="wrap two">
+<div><p class="label">Today’s reviewer question</p><h2>One question a day that AI security reviewers ask.</h2>
+<p style="margin-top:var(--s3)">Each is one of the eleven checks in Tallyward. Run the scan and its answer is in the output under the check’s id.</p>
+<p class="note"><a href="changes.xml">Follow new checks and releases</a>, a feed you can add to any reader.</p></div>
+<div>
+<article class="q" aria-live="polite"><p class="qmeta"><span id="q-date">Today</span><span id="q-sev" class="sev">High</span></p>
+<p class="qq" id="q-text">Do you have a complete list of the AI you run, on every platform?</p>
+<p class="qhow">Answered by <span class="mono" id="q-id">TW-INV-01</span> in the output of <span class="mono">tallyward scan</span>.</p>
+<p class="qnext" id="q-next"></p></article>
+<details class="allq"><summary><b>All eleven questions</b><span>The order they come round in</span></summary>
+<ol id="q-list">
+<li data-id="TW-INV-01" data-sev="High"><span>Do you have a complete list of the AI you run, on every platform?</span><span class="mono">TW-INV-01</span></li>
+<li data-id="TW-OWN-01" data-sev="High"><span>Does every AI agent have a named person who owns it today?</span><span class="mono">TW-OWN-01</span></li>
+<li data-id="TW-PRIV-01" data-sev="Medium"><span>Do any agents hold access they have not used in 90 days?</span><span class="mono">TW-PRIV-01</span></li>
+<li data-id="TW-TOXIC-01" data-sev="Critical"><span>Are any agents running with no owner, stale sign-ins and broad access?</span><span class="mono">TW-TOXIC-01</span></li>
+<li data-id="TW-SUPPLY-01" data-sev="High"><span>Are the plug-in servers used by agents that can write pinned or verified?</span><span class="mono">TW-SUPPLY-01</span></li>
+<li data-id="TW-EXEC-01" data-sev="High"><span>Can any agent run code without a person approving it?</span><span class="mono">TW-EXEC-01</span></li>
+<li data-id="TW-A2A-01" data-sev="Medium"><span>When one agent calls another, is the call authenticated?</span><span class="mono">TW-A2A-01</span></li>
+<li data-id="TW-MEM-01" data-sev="High"><span>Can outside content write into an agent’s memory?</span><span class="mono">TW-MEM-01</span></li>
+<li data-id="TW-CRED-01" data-sev="Medium"><span>Do any agents share a credential?</span><span class="mono">TW-CRED-01</span></li>
+<li data-id="TW-DATA-01" data-sev="High"><span>Can agents that handle sensitive data call tools outside your company?</span><span class="mono">TW-DATA-01</span></li>
+<li data-id="TW-LOG-01" data-sev="Low"><span>Is agent activity recorded where you can show it to a reviewer?</span><span class="mono">TW-LOG-01</span></li>
+</ol></details>
+</div></div></section>
 
 <section id="tools"><div class="wrap">
 <p class="label">Free tools</p>

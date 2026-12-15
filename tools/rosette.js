@@ -54,6 +54,16 @@
       else say('bad', 'This copy differs from our public record.', got);
     } catch (e) { say('bad', 'Our public record could not be reached, so this page is unchecked.'); }
   })();
+  // Today's reviewer question: the same for everyone on a given day (UTC), the next one tomorrow.
+  const list = [...document.querySelectorAll('#q-list li')];
+  if (list.length) {
+    const day = Math.floor(Date.now() / 86400000), i = day % list.length, li = list[i], nx = list[(i + 1) % list.length];
+    const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    set('q-text', li.firstElementChild.textContent); set('q-id', li.dataset.id); set('q-sev', li.dataset.sev);
+    set('q-date', new Date(day * 86400000).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'}));
+    set('q-next', 'Tomorrow: ' + nx.firstElementChild.textContent);
+    li.setAttribute('aria-current', 'date');
+  }
   // Addresses are written out in words so address-harvesting bots skip them; this turns them into links.
   document.querySelectorAll('[data-mail]').forEach(el => {
     const addr = el.dataset.mail + '@invictra.dev';

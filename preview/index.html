@@ -8,6 +8,7 @@
 <meta name="description" content="Draft of the invictra.dev redesign. Not live.">
 <meta name="theme-color" content="#f2f3ef">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate" type="application/atom+xml" title="Invictra: new checks and releases" href="changes.xml">
 <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -15,7 +16,7 @@
 @font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{
-  --paper:#f2f3ef;--sheet:#f8f8f5;--ink:#131921;--body:#2a313a;--mute:#59616b;--rule:#c9cdc6;--hair:#dcdfd8;
+  --paper:#f2f3ef;--sheet:#f8f8f5;--ink:#141a1f;--body:#2a313a;--mute:#59616b;--rule:#c9cdc6;--hair:#dcdfd8;
   --red:#9b2a1b;--red-deep:#7d2014;
   --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
@@ -73,15 +74,17 @@ h3{font-size:17px;line-height:1.35}
 .ros .eagle{fill:url(#hatch)}
 .ros .eagle-edge{fill:none;stroke:var(--red-deep);stroke-width:.4}
 .plate figcaption{max-width:40ch;margin:12px auto 0;font-size:14px;line-height:1.5;color:var(--mute);text-align:center}
-.state{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:var(--s3) auto 0;font:500 14px/1.4 var(--sans);color:var(--ink);max-width:none}
-.state i{width:8px;height:8px;border-radius:50%;background:var(--rule);flex:none}
+.state{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:var(--s3) auto 0;font:500 14px/1.4 var(--sans);color:var(--ink);max-width:36ch;text-align:center}
+.state>span:not(.mono){flex:0 1 auto}
+.state .mono{flex-basis:100%}
+.state i{width:8px;height:8px;border-radius:50%;background:var(--rule);flex:none;align-self:center}
 .state[data-s="ok"] i{background:var(--ink)}
 .state[data-s="bad"]{color:var(--red-deep)}.state[data-s="bad"] i{background:var(--red)}
 .state .mono{color:var(--mute);font-weight:400}
 
 section{border-top:1px solid var(--hair);padding:var(--s6) 0}
 .two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s5)}
-.sheet{background:var(--sheet);border:1px solid var(--rule);box-shadow:0 1px 0 var(--hair),0 18px 40px -28px rgba(19,25,33,.35);padding:clamp(22px,3.2vw,44px)}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-top:2px solid var(--ink);padding:clamp(22px,3.2vw,44px)}
 .sheet .src{font-size:13px;color:var(--mute);margin:0 0 var(--s3);display:flex;justify-content:space-between;gap:4px var(--s2);flex-wrap:wrap;max-width:none}
 .sheet h3{font-size:19px;margin-bottom:6px}
 .sheet .gen{font-size:14px;color:var(--mute);margin:0}
@@ -157,6 +160,18 @@ footer dl{display:grid;grid-template-columns:repeat(3,max-content);gap:var(--s2)
 footer dt{font:500 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
 footer dd{margin:0;color:var(--ink)}
 footer .end{display:flex;gap:var(--s3)}
+.q{border-top:2px solid var(--ink);background:var(--sheet);border-left:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:clamp(22px,3vw,36px)}
+.qmeta{display:flex;justify-content:space-between;gap:var(--s2);font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);max-width:none}
+.qq{font:500 clamp(22px,2.2vw,30px)/1.22 var(--sans);letter-spacing:-.012em;color:var(--ink);margin:var(--s3) 0 var(--s2);max-width:26ch;text-wrap:balance}
+.qhow{font-size:15px;margin:0}.qnext{font-size:14px;color:var(--mute);margin:var(--s2) 0 0}
+.allq{margin-top:var(--s3);border-bottom:1px solid var(--rule)}
+.allq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s2);padding:16px 0;flex-wrap:wrap}
+.allq summary::-webkit-details-marker{display:none}
+.allq summary b{font-weight:500;color:var(--ink)}.allq summary span{font-size:14px;color:var(--mute)}
+.allq ol{margin:0 0 var(--s3);padding-left:1.4em;font-size:15px}
+.allq li{padding:6px 0;border-top:1px solid var(--hair)}
+.allq li .mono{display:block;color:var(--mute);font-size:12px}
+.allq li[aria-current]{color:var(--ink);font-weight:500}
 footer .log{grid-column:1/-1;border-top:1px solid var(--hair);padding-top:var(--s3)}
 footer .log .dt{font:500 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
 footer .log ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px var(--s4)}
@@ -194,7 +209,7 @@ footer dd a{color:var(--ink)}
 <header class="bar"><div class="wrap">
 <a class="brand" href="#main" aria-label="Invictra"><svg class="mark" viewBox="67 32 56 56" aria-hidden="true"><clipPath id="mk-a"><rect x="67" y="32" width="56" height="40"/></clipPath><path d="M 104.41406 36.509766 L 96.728516 36.884766 L 90.316406 40 L 91 40 L 91.78125 43.583984 L 105 41 L 99.599609 46.400391 L 98.990234 46.46875 L 99.890625 47.369141 L 99.890625 49.429688 L 98.429688 50.890625 L 96.369141 50.890625 L 94.910156 49.429688 L 94.910156 47.369141 L 95.404297 46.875 L 92.570312 47.195312 L 93.400391 51 L 90.400391 55.199219 L 84.400391 56.199219 L 83.414062 55.826172 L 83.693359 62.783203 L 87.205078 74.490234 L 89.574219 78.669922 L 91.976562 75.599609 A 1.30013 1.30013 0 0 1 94.058594 75.644531 L 97 79.761719 L 99.941406 75.644531 A 1.30013 1.30013 0 0 1 102.05859 75.644531 L 104.91211 79.638672 L 107.88867 74.726562 A 1.30013 1.30013 0 0 1 109.96094 74.523438 L 112.90039 77.742188 L 115.44336 72.804688 A 1.30013 1.30013 0 0 1 117.42383 72.394531 L 119.10547 73.771484 L 118.11914 68.228516 A 1.30013 1.30013 0 0 1 118.10352 68.085938 L 117.50195 59.085938 A 1.30013 1.30013 0 0 1 117.5 59.029297 L 117.30469 50.208984 L 115.24414 43.462891 L 110.86719 38.722656 L 104.41406 36.509766 z " fill="var(--sheet)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/><path d="M 81 40 L 75 44 L 72 50 L 72.599609 57.400391 L 75.400391 61.599609 L 76.400391 57 L 78.599609 54 L 84.400391 56.199219 L 90.400391 55.199219 L 93.400391 51 L 92.570312 47.195312 L 89 47.599609 L 87.599609 44.400391 L 91.78125 43.583984 L 91 40 L 81 40 z M 98.990234 46.46875 L 95.404297 46.875 L 94.910156 47.369141 L 94.910156 49.429688 L 96.369141 50.890625 L 98.429688 50.890625 L 99.890625 49.429688 L 99.890625 47.369141 L 98.990234 46.46875 z M 96.640625 47.390625 L 97.560547 47.390625 L 98.210938 48.039062 L 98.210938 48.960938 L 97.560547 49.609375 L 96.640625 49.609375 L 95.990234 48.960938 L 95.990234 48.039062 L 96.640625 47.390625 z M 100 113.59961 L 98.888672 116.21484 L 97.300781 114.32031 L 95.320312 116.30078 L 94.599609 119 L 95.320312 121.69922 L 96.435547 122.81445 L 94.800781 135 L 105.19922 135 L 103.56445 122.81445 L 104.67969 121.69922 L 105.40039 119 L 104.67969 116.30078 L 102.69922 114.32031 L 100 113.59961 z M 81.400391 155 L 81.160156 162.18945 L 79.019531 162.18945 L 74.259766 171.71094 L 74.140625 171.94922 L 74.28125 171.94922 L 74.75 177.08008 L 76.699219 180.25 L 79.880859 183.17969 L 79.269531 176.83008 L 79.613281 171.94922 L 79.75 171.94922 L 82.005859 168.19336 L 82.189453 171.94922 L 82.337891 171.94922 L 82.679688 176.83008 L 85 183.17969 L 87.320312 176.83008 L 87.662109 171.94922 L 87.810547 171.94922 L 87.982422 168.43945 L 90 171.94922 L 90.136719 171.94922 L 90.490234 176.83008 L 89.880859 183.17969 L 93.050781 180.25 L 95 177.08008 L 95.46875 171.94922 L 95.609375 171.94922 L 90.980469 162.18945 L 88.839844 162.18945 L 88.599609 155 L 81.400391 155 z M 111.40039 155 L 111.16016 162.18945 L 109.01953 162.18945 L 104.39062 171.94922 L 104.53125 171.94922 L 105 177.08008 L 106.94922 180.25 L 110.11914 183.17969 L 109.50977 176.83008 L 109.86328 171.94922 L 110 171.94922 L 112.01758 168.43945 L 112.18945 171.94922 L 112.33789 171.94922 L 112.67969 176.83008 L 115 183.17969 L 117.32031 176.83008 L 117.66211 171.94922 L 117.81055 171.94922 L 117.99414 168.19336 L 120.25 171.94922 L 120.38672 171.94922 L 120.73047 176.83008 L 120.11914 183.17969 L 123.30078 180.25 L 125.25 177.08008 L 125.71875 171.94922 L 125.85938 171.94922 L 125.74023 171.71094 L 120.98047 162.18945 L 118.83984 162.18945 L 118.59961 155 L 111.40039 155 z " fill="var(--red)" clip-path="url(#mk-a)"/><circle cx="97.4" cy="48.7" r="1.15" fill="var(--ink)"/></svg><svg class="wm" viewBox="0 0 432 60" aria-hidden="true"><use href="#wordmark"/></svg></a>
 <span class="draft">Draft</span>
-<nav aria-label="Sections"><a href="#report">The report</a><a href="#week">Price</a><a href="#tools">Free tools</a><a href="#founder">Founder</a><a class="to" href="#write">Write to S.V.</a></nav>
+<nav aria-label="Sections"><a href="#report">The report</a><a href="#week">Price</a><a href="#today">Today’s question</a><a href="#tools">Free tools</a><a href="#founder">Founder</a><a class="to" href="#write">Write to S.V.</a></nav>
 </div></header>
 <main id="main">
 <div class="first"><div class="wrap">
@@ -203,7 +218,7 @@ footer dd a{color:var(--ink)}
 <h1>Get your AI through your customer’s security review.</h1>
 <p class="lead">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. We prepare an answer their reviewer can check without taking your word for it.</p>
 <p class="acts"><a class="btn" href="#report">See what the report holds <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="#write" data-mail="contact">Ask for twenty minutes</a></p>
-<p class="pline"><a href="#proof">This page checks itself in your browser</a>, against the record in our public Git history.</p>
+<p class="pline"><a href="#proof">This page checks itself in your browser.</a></p>
 </div>
 <figure class="plate" id="proof" data-record="https://raw.githubusercontent.com/Keelhold/invictra.dev/claude/project-thread-25t3dz/preview/page-fingerprint.json">
 <svg class="ros" viewBox="0 0 400 400" role="img" aria-labelledby="ros-t">
@@ -219,7 +234,7 @@ footer dd a{color:var(--ink)}
 <path class="eagle-edge" d="M 81 40 L 75 44 L 72 50 L 72.599609 57.400391 L 75.400391 61.599609 L 76.400391 57 L 78.599609 54 L 84.400391 56.199219 L 90.400391 55.199219 L 93.400391 51 L 92.570312 47.195312 L 89 47.599609 L 87.599609 44.400391 L 91.78125 43.583984 L 91 40 L 81 40 z M 98.990234 46.46875 L 95.404297 46.875 L 94.910156 47.369141 L 94.910156 49.429688 L 96.369141 50.890625 L 98.429688 50.890625 L 99.890625 49.429688 L 99.890625 47.369141 L 98.990234 46.46875 z M 96.640625 47.390625 L 97.560547 47.390625 L 98.210938 48.039062 L 98.210938 48.960938 L 97.560547 49.609375 L 96.640625 49.609375 L 95.990234 48.960938 L 95.990234 48.039062 L 96.640625 47.390625 z M 100 113.59961 L 98.888672 116.21484 L 97.300781 114.32031 L 95.320312 116.30078 L 94.599609 119 L 95.320312 121.69922 L 96.435547 122.81445 L 94.800781 135 L 105.19922 135 L 103.56445 122.81445 L 104.67969 121.69922 L 105.40039 119 L 104.67969 116.30078 L 102.69922 114.32031 L 100 113.59961 z M 81.400391 155 L 81.160156 162.18945 L 79.019531 162.18945 L 74.259766 171.71094 L 74.140625 171.94922 L 74.28125 171.94922 L 74.75 177.08008 L 76.699219 180.25 L 79.880859 183.17969 L 79.269531 176.83008 L 79.613281 171.94922 L 79.75 171.94922 L 82.005859 168.19336 L 82.189453 171.94922 L 82.337891 171.94922 L 82.679688 176.83008 L 85 183.17969 L 87.320312 176.83008 L 87.662109 171.94922 L 87.810547 171.94922 L 87.982422 168.43945 L 90 171.94922 L 90.136719 171.94922 L 90.490234 176.83008 L 89.880859 183.17969 L 93.050781 180.25 L 95 177.08008 L 95.46875 171.94922 L 95.609375 171.94922 L 90.980469 162.18945 L 88.839844 162.18945 L 88.599609 155 L 81.400391 155 z M 111.40039 155 L 111.16016 162.18945 L 109.01953 162.18945 L 104.39062 171.94922 L 104.53125 171.94922 L 105 177.08008 L 106.94922 180.25 L 110.11914 183.17969 L 109.50977 176.83008 L 109.86328 171.94922 L 110 171.94922 L 112.01758 168.43945 L 112.18945 171.94922 L 112.33789 171.94922 L 112.67969 176.83008 L 115 183.17969 L 117.32031 176.83008 L 117.66211 171.94922 L 117.81055 171.94922 L 117.99414 168.19336 L 120.25 171.94922 L 120.38672 171.94922 L 120.73047 176.83008 L 120.11914 183.17969 L 123.30078 180.25 L 125.25 177.08008 L 125.71875 171.94922 L 125.85938 171.94922 L 125.74023 171.71094 L 120.98047 162.18945 L 118.83984 162.18945 L 118.59961 155 L 111.40039 155 z " clip-path="url(#ros-c)"/><circle cx="97.4" cy="48.7" r="1.15" fill="#131921"/></g>
 </svg>
 <p class="state" id="ros-state" data-s="wait" aria-live="polite"><i></i><span>Checking this page in your browser</span></p>
-<figcaption>Ink is drawn from the fingerprint we committed to our public Git history; red from the bytes your browser received. One line means this copy matches that record. It shows a change on the way to you. It is not a promise that the page is safe.</figcaption>
+<figcaption>The ink pattern comes from the copy of this page we published in our public Git history, the red from the copy your browser received. If anything changed on the way to you, the red would split from the ink. It checks delivery; it is not a promise that the page is safe.</figcaption>
 </figure>
 </div></div>
 
@@ -282,6 +297,31 @@ footer dd a{color:var(--ink)}
 </div>
 </div></section>
 
+<section id="today"><div class="wrap two">
+<div><p class="label">Today’s reviewer question</p><h2>One question a day that AI security reviewers ask.</h2>
+<p style="margin-top:var(--s3)">Each is one of the eleven checks in Tallyward. Run the scan and its answer is in the output under the check’s id.</p>
+<p class="note"><a href="changes.xml">Follow new checks and releases</a>, a feed you can add to any reader.</p></div>
+<div>
+<article class="q" aria-live="polite"><p class="qmeta"><span id="q-date">Today</span><span id="q-sev" class="sev">High</span></p>
+<p class="qq" id="q-text">Do you have a complete list of the AI you run, on every platform?</p>
+<p class="qhow">Answered by <span class="mono" id="q-id">TW-INV-01</span> in the output of <span class="mono">tallyward scan</span>.</p>
+<p class="qnext" id="q-next"></p></article>
+<details class="allq"><summary><b>All eleven questions</b><span>The order they come round in</span></summary>
+<ol id="q-list">
+<li data-id="TW-INV-01" data-sev="High"><span>Do you have a complete list of the AI you run, on every platform?</span><span class="mono">TW-INV-01</span></li>
+<li data-id="TW-OWN-01" data-sev="High"><span>Does every AI agent have a named person who owns it today?</span><span class="mono">TW-OWN-01</span></li>
+<li data-id="TW-PRIV-01" data-sev="Medium"><span>Do any agents hold access they have not used in 90 days?</span><span class="mono">TW-PRIV-01</span></li>
+<li data-id="TW-TOXIC-01" data-sev="Critical"><span>Are any agents running with no owner, stale sign-ins and broad access?</span><span class="mono">TW-TOXIC-01</span></li>
+<li data-id="TW-SUPPLY-01" data-sev="High"><span>Are the plug-in servers used by agents that can write pinned or verified?</span><span class="mono">TW-SUPPLY-01</span></li>
+<li data-id="TW-EXEC-01" data-sev="High"><span>Can any agent run code without a person approving it?</span><span class="mono">TW-EXEC-01</span></li>
+<li data-id="TW-A2A-01" data-sev="Medium"><span>When one agent calls another, is the call authenticated?</span><span class="mono">TW-A2A-01</span></li>
+<li data-id="TW-MEM-01" data-sev="High"><span>Can outside content write into an agent’s memory?</span><span class="mono">TW-MEM-01</span></li>
+<li data-id="TW-CRED-01" data-sev="Medium"><span>Do any agents share a credential?</span><span class="mono">TW-CRED-01</span></li>
+<li data-id="TW-DATA-01" data-sev="High"><span>Can agents that handle sensitive data call tools outside your company?</span><span class="mono">TW-DATA-01</span></li>
+<li data-id="TW-LOG-01" data-sev="Low"><span>Is agent activity recorded where you can show it to a reviewer?</span><span class="mono">TW-LOG-01</span></li>
+</ol></details>
+</div></div></section>
+
 <section id="tools"><div class="wrap">
 <p class="label">Free tools</p>
 <h2>Check it yourself before you talk to us.</h2>
@@ -324,5 +364,5 @@ footer dd a{color:var(--ink)}
 <li><time datetime="2026-12-11">Dec 11, 2026</time> Tallyward 0.2.0 released.</li></ol></div>
 <div class="end"><span>© 2026 Invictra</span><a href="/.well-known/security.txt">security.txt</a></div>
 </div></footer>
-<script src="/preview/rosette.js" integrity="sha384-xlaGULl+QSCOegNNf6DvQyRRLcwniDMRT/OCUAE2yIguTU/r4x2DyMWt+JkC+WEM" defer></script>
+<script src="/preview/rosette.js" integrity="sha384-o7TACXluYJc1U5Z+VAPV4oiTxRsGRfq/PNRvO+tSV/89Yu0CL8rxkRhJBTiQLWOV" defer></script>
 </body></html>
