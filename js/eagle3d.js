@@ -22,9 +22,8 @@ void main(){
   float gold = smoothstep(.10, .22, c.r - c.b) * smoothstep(.03, .09, c.g - c.b);     // beak, keys
   float red = smoothstep(.22, .38, c.r - c.g) * (1. - gold);                          // wing tips
   float white = smoothstep(.80, .90, min(c.r, min(c.g, c.b)));                       // head
-  float f = texture2D(fp, vUv).a;                                                     // fingerprint tiles
-  float lum = dot(c, vec3(.3, .59, .11));
-  c = mix(c, vec3(1., .78, .42) * (lum * 1.1 + .1), f);
+  vec4 F = texture2D(fp, vUv); float f = F.a;                                         // engraved fingerprint marks
+  c = mix(c, F.rgb * 1.15, f);                                                        // keep their own colour: gold, or red where they differ
   gold = max(gold, f);
   float metal = clamp(1. - red * .75 - white * .85, 0., 1.);
   vec3 l = normalize(L - vP), h = normalize(l + vec3(0., 0., 1.));
