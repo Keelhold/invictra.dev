@@ -23,7 +23,7 @@ jobs:
         with: {ref: gh-pages, path: live}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps webkit
+      - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps webkit
         working-directory: draft/.github/screens
       - run: node shoot.mjs "$GITHUB_WORKSPACE/live" "$GITHUB_WORKSPACE/draft" "$GITHUB_WORKSPACE/out"
         working-directory: draft/.github/screens
