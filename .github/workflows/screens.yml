@@ -27,6 +27,8 @@ jobs:
         working-directory: draft/.github/screens
       - run: node shoot.mjs "$GITHUB_WORKSPACE/live" "$GITHUB_WORKSPACE/draft" "$GITHUB_WORKSPACE/out"
         working-directory: draft/.github/screens
+      - name: Print the pictures into the log as base64, for reviewers who cannot download run artifacts
+        run: for f in out/*.png; do echo "=== $f"; base64 -w 0 "$f"; echo; echo "=== end"; done
       - uses: actions/upload-artifact@v4
         with:
           name: screens-${{ matrix.os }}
