@@ -121,9 +121,9 @@ td:first-child{white-space:nowrap;color:var(--mute)}
 .tool .st{font-size:13px;color:var(--mute)}
 .cmd{display:flex;align-items:center;gap:10px;padding:4px 0;font:14px/1.3 var(--mono);color:var(--ink)}
 .cmd::before{content:"$";color:var(--mute)}
-.drop{position:relative;height:96px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;border:1px dashed var(--mute);padding:10px 12px;background:var(--sheet);cursor:pointer}
+.drop{position:relative;height:96px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;border:1px dashed var(--mute);padding:10px 12px;background:var(--sheet);cursor:pointer}
 .drop:hover,.drop.over,.drop:focus-within{border-color:var(--ink)}
-.drop svg{width:64px;height:64px}
+.drop svg{width:72px;height:72px}
 .drop .pick{display:block;font-size:14px;color:var(--ink)}
 .drop .out{display:block;font:12px/1.4 var(--mono);color:var(--mute);overflow-wrap:anywhere;margin-top:3px}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}

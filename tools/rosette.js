@@ -63,11 +63,11 @@
   });
   const drop = document.getElementById('drop'), input = document.getElementById('drop-in'), out = document.getElementById('drop-out');
   const SAMPLE = 'ee374d76d2dc34f90baf93c4c529100a4dbed60ed93c8a76ffc3d7e5edce5c7a';
-  draw(document.getElementById('drop-ros'), SAMPLE, 60, 190);
+  draw(document.getElementById('drop-ros'), SAMPLE, 70, 186);
   async function take(f) {
     if (!f) return;
     const h = await sha(await f.arrayBuffer());
-    draw(document.getElementById('drop-ros'), h, 60, 190);
+    draw(document.getElementById('drop-ros'), h, 70, 186);
     out.textContent = (h === SAMPLE ? 'This is the sample report\u2019s evidence bundle, unchanged. ' : f.name + ': ') + h;
   }
   if (drop && input) {
