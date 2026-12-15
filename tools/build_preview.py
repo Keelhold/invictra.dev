@@ -122,8 +122,8 @@ _MB = "".join(f'<path d="{d}"/>' for d in guilloche(100, 100, 80, 94, 36, 5, ste
 MONOGRAM = (f'<svg class="mono-seal" viewBox="0 0 200 200" role="img" aria-label="S.V. monogram">'
             f'<circle cx="100" cy="100" r="98" class="r1"/><g class="mb">{_MB}</g>'
             f'<circle cx="100" cy="100" r="76" class="r1"/><circle cx="100" cy="100" r="71" class="r2"/>'
-            f'<text x="100" y="100" text-anchor="middle" dominant-baseline="central" class="ini">S<tspan class="dot">.</tspan>V<tspan class="dot">.</tspan></text>'
-            f'<path d="M64 132H136" class="rule"/></svg>')
+            f'<text x="104" y="117" text-anchor="middle" class="ini">S<tspan class="dot">.</tspan>V<tspan class="dot">.</tspan></text>'
+            f'<path d="M70 134H130" class="rule"/></svg>')
 
 
 def build() -> None:
