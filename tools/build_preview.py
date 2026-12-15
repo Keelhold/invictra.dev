@@ -84,6 +84,9 @@ ROSETTE = f"""<svg class="ros" viewBox="0 0 400 400" role="img" aria-labelledby=
 # the one this draft lives on; the live page would point at gh-pages.
 RECORD = ("https://raw.githubusercontent.com/Keelhold/invictra.dev/"
           + os.environ.get("RECORD_REF", "claude/project-thread-25t3dz") + "/preview/page-fingerprint.json")
+RECORD_PAGE = ("https://github.com/Keelhold/invictra.dev/blob/"
+               + os.environ.get("RECORD_REF", "claude/project-thread-25t3dz") + "/preview/page-fingerprint.json")
+PAGE_URL = os.environ.get("PAGE_URL", "https://invictra.dev/preview/")
 NOW = datetime.datetime.now(datetime.timezone.utc)
 
 
@@ -114,13 +117,22 @@ def _feed() -> str:
 FEED = _feed()
 
 
+# The founder's monogram: an engraved roundel with the initials set in the page's own type, no script font.
+_MB = "".join(f'<path d="{d}"/>' for d in guilloche(100, 100, 80, 94, 36, 5, steps=216, twist=1.0))
+MONOGRAM = (f'<svg class="mono-seal" viewBox="0 0 200 200" role="img" aria-label="S.V. monogram">'
+            f'<circle cx="100" cy="100" r="98" class="r1"/><g class="mb">{_MB}</g>'
+            f'<circle cx="100" cy="100" r="76" class="r1"/><circle cx="100" cy="100" r="71" class="r2"/>'
+            f'<text x="100" y="100" text-anchor="middle" dominant-baseline="central" class="ini">S<tspan class="dot">.</tspan>V<tspan class="dot">.</tspan></text>'
+            f'<path d="M64 132H136" class="rule"/></svg>')
+
+
 def build() -> None:
     OUT.mkdir(exist_ok=True)
     (OUT / "rosette.js").write_text(JS, encoding="utf-8", newline="\n")
     js_hash = base64.b64encode(hashlib.sha384(JS.encode()).digest()).decode()
     body = (BODY_TPL.replace("{{WORDMARK}}", WORDMARK).replace("{{MARK}}", MARK).replace("{{ARROW}}", ARROW)
-            .replace("{{ROSETTE}}", ROSETTE).replace("{{SIGN}}", mark("", "mk-b"))
-            .replace("{{JS_SRI}}", f"sha384-{js_hash}").replace("{{RECORD}}", RECORD)
+            .replace("{{ROSETTE}}", ROSETTE).replace("{{SIGN}}", MONOGRAM)
+            .replace("{{JS_SRI}}", f"sha384-{js_hash}").replace("{{RECORD}}", RECORD).replace("{{RECORD_PAGE}}", RECORD_PAGE).replace("{{PAGE_URL}}", PAGE_URL)
             .replace("{{BUILT}}", NOW.strftime("%Y-%m-%d")).replace("{{BUILT_H}}", NOW.strftime("%b %-d, %Y")))
     assert "{{" not in body
     html = f"""<!doctype html>

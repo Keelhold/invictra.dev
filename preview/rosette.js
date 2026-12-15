@@ -50,6 +50,7 @@
       const got = await sha(page), pub = (rec.pages || {})[location.pathname] || '';
       draw(document.getElementById('ros-pub'), pub || got, 62, 140);
       draw(document.getElementById('ros-got'), got, 62, 140);
+      const full = document.getElementById('ros-full'); if (full) full.textContent = 'SHA-256 ' + got;
       if (pub === got) say('ok', 'Matches our public record. Checked in your browser just now.', got);
       else say('bad', 'This copy differs from our public record.', got);
     } catch (e) { say('bad', 'Our public record could not be reached, so this page is unchecked.'); }
@@ -61,6 +62,7 @@
     const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
     set('q-text', li.firstElementChild.textContent); set('q-id', li.dataset.id); set('q-sev', li.dataset.sev);
     set('q-date', new Date(day * 86400000).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'}));
+    set('q-ev', li.dataset.ev); set('q-map', li.dataset.map);
     set('q-next', 'Tomorrow: ' + nx.firstElementChild.textContent);
     li.setAttribute('aria-current', 'date');
   }

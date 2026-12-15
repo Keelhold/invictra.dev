@@ -82,7 +82,8 @@ section{border-top:1px solid var(--hair);padding:var(--s6) 0}
 .facts b{display:block;font:500 30px/1.1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.02em}
 .facts span{display:block;font-size:13px;line-height:1.4;color:var(--mute);margin-top:4px}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 12px 10px 0}
+thead tr{border-bottom:1px solid var(--rule)}
 td{padding:12px 12px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}
 td:first-child{white-space:nowrap;color:var(--mute)}
 .sev{white-space:nowrap;font-weight:500;color:var(--red-deep)}
@@ -138,9 +139,17 @@ td:first-child{white-space:nowrap;color:var(--mute)}
 .letter{max-width:640px}
 .letter p{font-size:18px;line-height:1.66}
 .sign{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--rule)}
-.sign svg{width:40px;height:40px;color:var(--red)}
-.sign b{display:block;font-weight:500;color:var(--ink)}
-.sign span{font-size:14px;color:var(--mute)}
+.sign{gap:var(--s3)}
+.mono-seal{width:84px;height:84px;flex:none}
+.mono-seal .r1{fill:none;stroke:var(--ink);stroke-width:1.2}
+.mono-seal .r2{fill:var(--sheet);stroke:var(--ink);stroke-width:.5}
+.mono-seal .mb{fill:none;stroke:var(--ink);stroke-width:.45;opacity:.75}
+.mono-seal .ini{font:500 46px var(--sans);letter-spacing:.06em;fill:var(--ink)}
+.mono-seal .dot{fill:var(--red)}
+.mono-seal .rule{stroke:var(--red);stroke-width:1.2}
+.sign b{display:block;font:500 24px/1.1 var(--sans);letter-spacing:.14em;color:var(--ink)}
+.sign .role{display:block;margin-top:8px;font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.sign .when{display:block;font-size:14px;color:var(--mute)}
 
 footer{border-top:1px solid var(--ink);padding:var(--s4) 0 var(--s5);font-size:14px;color:var(--mute)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:end}
@@ -190,3 +199,23 @@ footer dd a{color:var(--ink)}
   .defs{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.self{max-width:40ch;margin:14px auto 0;text-align:center;font-size:14px;color:var(--mute)}
+.self p{margin:0 auto 8px;max-width:none}
+#ros-full{font-size:12px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere;user-select:all}
+.cmd1{margin:0 0 8px;padding:9px 12px;background:var(--sheet);border:1px solid var(--rule);font:12.5px/1.4 var(--mono);color:var(--ink);text-align:left;overflow-x:auto;white-space:pre}
+.qdl{margin:var(--s3) 0 0;padding-top:var(--s2);border-top:1px solid var(--hair);display:grid;gap:12px;font-size:14px}
+.qdl dt{font:500 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.qdl dd{margin:3px 0 0;color:var(--body)}
+.allq summary{align-items:center}
+.allq summary::after{content:"";flex:none;width:12px;height:12px;margin-left:auto;
+  background:linear-gradient(var(--ink),var(--ink)) center/12px 1px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1px 12px no-repeat;transition:transform .2s ease}
+.allq[open] summary::after{transform:rotate(45deg)}
+.allq summary span{order:2;flex-basis:100%}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;font-size:14px;color:var(--ink);padding:8px 0;border-bottom:1px solid var(--red)}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:calc(100% + 10px);z-index:5;display:flex;flex-direction:column;min-width:200px;background:var(--sheet);border:1px solid var(--rule);border-top:2px solid var(--ink);padding:6px 0}
+.menu nav a{display:block;padding:11px 16px;font-size:15px;color:var(--ink);text-decoration:none}
+.menu nav a:hover{background:var(--paper)}
+@media (max-width:900px){.menu{display:block;margin-left:auto}.bar nav[aria-label="Sections"]{margin-left:12px}}
