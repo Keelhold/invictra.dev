@@ -47,7 +47,17 @@
       const [page, rec] = await Promise.all([
         fetch(location.pathname, {cache: 'no-store'}).then(r => r.arrayBuffer()),
         fetch(src, {cache: 'no-store', mode: 'cors', credentials: 'omit'}).then(r => { if (!r.ok) throw 0; return r.json(); })]);
-      const got = await sha(page), pub = (rec.pages || {})[location.pathname] || '';
+      const got = await sha(page);
+      let pub = (rec.pages || {})[location.pathname] || '';
+      // GitHub's raw host can serve a record up to five minutes old; on a mismatch, ask GitHub's API, which is
+      // fresher, before saying anything is wrong.
+      if (pub !== got && plate.dataset.api) {
+        try {
+          const r = await fetch(plate.dataset.api, {cache: 'no-store', mode: 'cors', credentials: 'omit',
+            headers: {Accept: 'application/vnd.github.raw'}});
+          if (r.ok) pub = ((await r.json()).pages || {})[location.pathname] || pub;
+        } catch (e) { /* keep the raw record's answer */ }
+      }
       draw(document.getElementById('ros-pub'), pub || got, 62, 140);
       draw(document.getElementById('ros-got'), got, 62, 140);
       const full = document.getElementById('ros-full'); if (full) full.textContent = 'SHA-256 ' + got;

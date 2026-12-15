@@ -86,6 +86,8 @@ RECORD = ("https://raw.githubusercontent.com/Keelhold/invictra.dev/"
           + os.environ.get("RECORD_REF", "claude/project-thread-25t3dz") + "/preview/page-fingerprint.json")
 RECORD_PAGE = ("https://github.com/Keelhold/invictra.dev/blob/"
                + os.environ.get("RECORD_REF", "claude/project-thread-25t3dz") + "/preview/page-fingerprint.json")
+RECORD_API = ("https://api.github.com/repos/Keelhold/invictra.dev/contents/preview/page-fingerprint.json?ref="
+              + os.environ.get("RECORD_REF", "claude/project-thread-25t3dz"))
 PAGE_URL = os.environ.get("PAGE_URL", "https://invictra.dev/preview/")
 NOW = datetime.datetime.now(datetime.timezone.utc)
 
@@ -132,14 +134,14 @@ def build() -> None:
     js_hash = base64.b64encode(hashlib.sha384(JS.encode()).digest()).decode()
     body = (BODY_TPL.replace("{{WORDMARK}}", WORDMARK).replace("{{MARK}}", MARK).replace("{{ARROW}}", ARROW)
             .replace("{{ROSETTE}}", ROSETTE).replace("{{SIGN}}", MONOGRAM)
-            .replace("{{JS_SRI}}", f"sha384-{js_hash}").replace("{{RECORD}}", RECORD).replace("{{RECORD_PAGE}}", RECORD_PAGE).replace("{{PAGE_URL}}", PAGE_URL)
+            .replace("{{JS_SRI}}", f"sha384-{js_hash}").replace("{{RECORD}}", RECORD).replace("{{RECORD_PAGE}}", RECORD_PAGE).replace("{{RECORD_API}}", RECORD_API).replace("{{PAGE_URL}}", PAGE_URL)
             .replace("{{BUILT}}", NOW.strftime("%Y-%m-%d")).replace("{{BUILT_H}}", NOW.strftime("%b %-d, %Y")))
     assert "{{" not in body
     html = f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>Invictra | Draft redesign, not live</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Draft of the invictra.dev redesign. Not live.">

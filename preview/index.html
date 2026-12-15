@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>Invictra | Draft redesign, not live</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Draft of the invictra.dev redesign. Not live.">
@@ -251,7 +251,7 @@ footer dd a{color:var(--ink)}
 <p class="acts"><a class="btn" href="#report">See what the report holds <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a href="#write" data-mail="contact">Ask for twenty minutes</a></p>
 <p class="pline"><a href="#proof">This page checks itself in your browser.</a></p>
 </div>
-<figure class="plate" id="proof" data-record="https://raw.githubusercontent.com/Keelhold/invictra.dev/claude/project-thread-25t3dz/preview/page-fingerprint.json">
+<figure class="plate" id="proof" data-record="https://raw.githubusercontent.com/Keelhold/invictra.dev/claude/project-thread-25t3dz/preview/page-fingerprint.json" data-api="https://api.github.com/repos/Keelhold/invictra.dev/contents/preview/page-fingerprint.json?ref=claude/project-thread-25t3dz">
 <svg class="ros" viewBox="0 0 400 400" role="img" aria-labelledby="ros-t">
 <title id="ros-t">An engraved rosette drawn from this page's fingerprint, around the Invictra eagle</title>
 <defs><pattern id="hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
@@ -399,5 +399,5 @@ footer dd a{color:var(--ink)}
 <li><time datetime="2026-12-11">Dec 11, 2026</time> Tallyward 0.2.0 released.</li></ol></div>
 <div class="end"><span>© 2026 Invictra</span><a href="/.well-known/security.txt">security.txt</a></div>
 </div></footer>
-<script src="/preview/rosette.js" integrity="sha384-AWGSqtuFU7nr8eYO3OwIpfc7QkxZSc5kLMatGGtbvVU4CtulidnIOCh+ZaonRed1" defer></script>
+<script src="/preview/rosette.js" integrity="sha384-SLBCOveJyh7WFfvX4TgypuyDJRAJ/UQjyvRYEIsIBGdRX4Z+j+EYKwwYTGpYE8iC" defer></script>
 </body></html>
