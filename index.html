@@ -24,82 +24,47 @@
 .sweep{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(/img/eagle-hero-520.webp) center/contain no-repeat;mask:url(/img/eagle-hero-520.webp) center/contain no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,250,235,.22) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:sweep 9s ease-in-out 1.5s infinite}
 @keyframes sweep{0%,55%{background-position:-150% 0}100%{background-position:250% 0}}
 .eagle-box{position:relative;width:min(100%,480px)}.eagle-box img{display:block;width:100%}
-/* deliverables */
-.intro{grid-column:1/span 5}
-.intro p{margin-top:28px}
-.list{grid-column:7/span 6;margin:0;padding:0;list-style:none;counter-reset:d}
-.list li{display:grid;grid-template-columns:56px 1fr;padding:30px 0;border-top:1px solid var(--line)}
-.list li:last-child{border-bottom:1px solid var(--line)}
-.list li::before{counter-increment:d;content:counter(d,upper-roman);font:400 20px/1.3 var(--serif);color:var(--gold)}
-.list h3{margin-bottom:8px}.list p{margin:0;color:var(--mute)}
-/* timeline */
-.time{margin-top:clamp(72px,9vw,120px)}
-.time ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(16px,2.4vw,40px);position:relative}
-.time ol::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(201,154,59,.25))}
-.time li{position:relative;padding-top:40px}
-.time li::before{content:"";position:absolute;top:2px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);box-shadow:0 0 0 4px var(--bg)}
-.time .d{display:block;font:400 30px/1.1 var(--serif);color:var(--ink);margin-bottom:12px}
-.time p{margin:0;font-size:16px;color:var(--mute);max-width:30ch}
-/* price */
-.price{margin-top:clamp(72px,9vw,120px);padding:clamp(28px,4vw,56px);position:relative;overflow:hidden}
-.price::after{content:"";position:absolute;right:-60px;top:-60px;width:320px;height:320px;background:radial-gradient(closest-side,rgba(201,154,59,.10),transparent);pointer-events:none}
-.price .g{align-items:end;row-gap:36px}
-.price .amt{grid-column:1/span 5}
-.price .n{font:400 clamp(64px,8vw,112px)/.95 var(--serif);color:var(--gold2);letter-spacing:-.02em;margin:0 0 10px;background:linear-gradient(180deg,#ecca83,#b98a2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.terms{grid-column:6/span 7;display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid var(--line2)}
-.terms div{padding:16px 0;border-bottom:1px solid var(--line)}.terms div:nth-child(odd){padding-right:20px}
-.terms dt{font:600 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}.terms dd{margin:0;color:var(--ink)}
-.price .btns{grid-column:1/-1;padding-top:8px}
-.ladder{margin-top:clamp(40px,5vw,64px)}.ladder .label{margin-bottom:14px}
-.ladder dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(16px,2.4vw,40px);border-top:1px solid var(--line2)}
-.ladder dl div{padding:18px 0 20px;border-bottom:1px solid var(--line)}
-.ladder dt{color:var(--body);font-size:16px;margin-bottom:6px}.ladder dd{margin:0;font:400 24px/1.2 var(--serif);color:var(--ink)}
-@media (max-width:760px){.ladder dl{grid-template-columns:1fr}.ladder dl div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}.ladder dt{margin:0}.ladder dd{font-size:20px}}
-.note{margin:34px 0 0;font-size:15px;color:var(--mute);max-width:none}
-.note b{color:var(--body);font-weight:500}
-/* products */
-#products{background:linear-gradient(180deg,transparent,rgba(255,255,255,.015) 30%,transparent)}
-.prod-head{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px}
-.prod-head p{margin:0;max-width:44ch}
-.tw{grid-column:1/span 7;padding:clamp(28px,3.6vw,52px)}
-.an{grid-column:8/span 5;padding:clamp(28px,3.6vw,52px);background:transparent;border:1px solid var(--line);border-radius:4px}
-.state{display:inline-flex;align-items:center;gap:10px;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
-.state i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(201,154,59,.18)}
-.an .state{color:var(--mute)}.an .state i{background:transparent;border:1px solid var(--mute);box-shadow:none}
-.pname{font:400 clamp(34px,3.4vw,46px)/1.05 var(--serif);color:var(--ink);margin:0 0 18px;letter-spacing:-.01em}
-.tw .lead,.an .lead{color:var(--body);font-size:18px}
-.cmd{display:flex;align-items:center;gap:14px;margin:30px 0;padding:16px 20px;background:#08080a;border:1px solid var(--line);border-radius:3px;box-shadow:0 1px 8px rgba(0,0,0,.6) inset;overflow-x:auto}
-.cmd span{color:var(--gold);font:14px var(--mono)}
-.meta{margin:0;display:grid;gap:0}.meta div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
-.meta dt{color:var(--mute)}.meta dd{margin:0}
-/* founder */
-.f-quote{grid-column:1/span 7}
-.f-body{grid-column:8/span 5;padding-top:12px}
-.sig{display:flex;align-items:center;gap:18px;padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
-.sig img{width:54px;height:auto;padding:10px;border:1px solid var(--line2);border-radius:50%;background:radial-gradient(circle at 50% 30%,#1b1b1e,#0b0b0c);box-shadow:var(--shadow)}
-.sig strong{display:block;font:italic 400 26px/1.15 var(--serif);color:var(--ink)}
-.sig span{font-size:14px;color:var(--mute);letter-spacing:.02em}
-/* contact */
-.c-head{grid-column:1/span 5}
-.c-list{grid-column:7/span 6;margin:0;padding:0;list-style:none}
-.c-list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;padding:26px 0;border-top:1px solid var(--line)}
-.c-list li:last-child{border-bottom:1px solid var(--line)}
-.c-list span{color:var(--mute);font-size:15px}
-.c-list a{font:400 clamp(20px,2vw,26px)/1.2 var(--serif);text-decoration:none;color:var(--ink)}
-.c-list a:hover{color:var(--gold2)}
-.c-list small{font-size:14px;color:var(--mute)}.c-list small a{display:inline-block;font:inherit;line-height:24px;text-decoration:underline;text-decoration-color:rgba(201,154,59,.55);color:var(--body)}
+/* the letter: one measure, notes in the margin, signed and sealed */
+.hero-next{margin:0;color:var(--mute)}.hero-next a{color:var(--ink)}
+.letter-sec{padding:clamp(40px,6vw,88px) 0}.letter-sec+.letter-sec{padding-top:0}
+#review{padding-top:clamp(72px,9vw,128px);border-top:1px solid var(--line)}
+.letter{max-width:960px;margin:0 auto;font:400 clamp(18px,1.35vw,20px)/1.7 var(--serif);color:var(--body)}
+.letter p{max-width:60ch}
+.salute{font-style:italic;color:var(--ink);margin:0 0 clamp(36px,4vw,56px) 200px}
+.row{display:grid;grid-template-columns:168px 1fr;column-gap:32px;margin-bottom:clamp(28px,3vw,40px)}
+.mn{margin:0;padding-top:.35em;text-align:right;font:500 11px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.mn-price span{display:block;font:400 30px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--gold2)}
+.mn-price small{display:block;margin-top:8px;font-size:11px}
+.tx>p:last-child{margin-bottom:0}
+.three{margin:0;padding:0 0 0 1.4em;list-style:lower-roman}.three li{padding-left:.4em;margin-bottom:.6em}.three li::marker{color:var(--gold);font-style:italic}
+.three b,.pn{font-weight:600;color:var(--ink)}
+.day{font-variant:small-caps;letter-spacing:.06em;color:var(--gold2)}
+.ledger{margin:1.4em 0 1.2em;max-width:60ch;font-size:.92em}
+.ledger div{display:flex;align-items:baseline;gap:10px}.ledger dt{flex:0 1 auto}.ledger dd,.day{white-space:nowrap}
+.ledger div::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line2);transform:translateY(-.3em)}
+.ledger dd{order:2;margin:0;color:var(--ink)}
+.aside{font-size:.88em;font-style:italic;color:var(--mute)}
+.inst{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font:15px var(--sans);margin-top:-.2em}
+.inst code{color:var(--gold2)}
+.close{position:relative;margin-top:2.2em;padding-right:96px;max-width:60ch}
+.close p{margin:0}.yours{font-style:italic}
+.signed{font:italic 400 clamp(34px,3.2vw,44px)/1.15 var(--serif);color:var(--ink);letter-spacing:.01em}
+.role{font:13px/1.5 var(--sans);color:var(--mute);letter-spacing:.04em}
+.wax{position:absolute;left:min(52%,260px);top:.6em;width:72px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+.addr{margin:0}.addr div{display:grid;grid-template-columns:minmax(0,15em) 1fr;gap:4px 24px;padding:.35em 0}
+.addr dt{color:var(--mute);font-style:italic}.addr dd{margin:0}.addr a{color:var(--ink)}
+.addr small{font:13px var(--sans);margin-left:10px}
+.nav .cta{border:0;border-radius:0;padding:4px 0;border-bottom:1px solid rgba(201,154,59,.55)}
+.stamp{display:none}
+@media (max-width:760px){
+  .salute{margin-left:0}.row{grid-template-columns:1fr}.mn{text-align:left;padding:0 0 6px}
+  .mn-price span{display:inline;font-size:24px;margin-right:10px}.mn-price small{display:inline}
+  .addr div{grid-template-columns:1fr;gap:0}.wax{left:auto;right:0}
+}
 @media (max-width:960px){
   .hero{padding-top:96px}
-  .hero-copy,.hero-mark,.intro,.list,.price .amt,.terms,.tw,.an,.f-quote,.f-body,.c-head,.c-list{grid-column:1/-1}
+  .hero-copy,.hero-mark{grid-column:1/-1}
   .hero-mark{order:-1}.hero-mark img,.eagle-box{width:min(78vw,340px)}.hero-mark .wm{width:min(64vw,260px)}
-  .list{margin-top:48px}.an{margin-top:20px}.f-body{margin-top:40px}.c-list{margin-top:40px}
-}
-@media (max-width:640px){
-  .time ol{grid-template-columns:1fr;gap:0}.time ol::before{left:5px;right:auto;top:8px;bottom:8px;width:1px;height:auto;background:linear-gradient(var(--gold),rgba(201,154,59,.25))}
-  .time li{padding:0 0 30px 36px}.time li::before{top:8px}.time .d{font-size:24px;margin-bottom:6px}
-  .terms{grid-template-columns:1fr}.terms div:nth-child(odd){padding-right:0}
-  .meta div{grid-template-columns:1fr;gap:2px}
-  .list li{grid-template-columns:44px 1fr;padding:24px 0}
 }
 /* the page is evidence: fingerprint tiles, live eagle, proof line */
 .eagle-box canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -122,16 +87,15 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wordmark" viewBox="0 0 432 60"><defs><clipPath id="wm-clip"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#wm-clip)" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"><path d="M3,-5 V65"/><path transform="translate(26 0)" d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5"/><path transform="translate(90 0)" d="M-1,-10 L24,62 L49,-10"/><path transform="translate(158 0)" d="M3,-5 V65"/><path transform="translate(184 0)" d="M47.5,13.8 A27,27 0 1 0 47.5,46.2"/><path transform="translate(258 0)" d="M-5,3 H49 M22,0 V65"/><path transform="translate(322 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(384 0)" d="M-1,70 L24,-2 L49,70"/><polygon transform="translate(384 0)" points="18,46 30,46 24,40" fill="#C9A04A" stroke="none"/></g></symbol><symbol id="seal" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M8 4.6 10.9 9.6H5.1Z" fill="currentColor"/><path d="M5.4 11.2h5.2" stroke="currentColor" stroke-width=".8"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra, top of page"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="36" height="32" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a>
-<nav aria-label="Main"><ul><li><a href="#review">Readiness report</a></li><li><a href="#products">Products</a></li><li><a href="#founder">Founder</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-<a class="cta" href="#contact" data-mail="contact" data-subject="20 minutes">Book 20 minutes</a></div></header>
+<nav aria-label="Main"><ul><li><a href="#review">The report</a></li><li><a href="#products">What we build</a></li><li><a href="#contact">Where to write</a></li></ul></nav>
+<a class="cta" href="#contact" data-mail="contact" data-subject="20 minutes">Write to S.V.</a></div></header>
 
 <main id="main">
 <div class="hero" id="top"><div class="wrap g">
 <div class="hero-copy">
-<p class="label rv">Security evidence for companies that build with AI</p>
 <h1 class="rv">Get your AI through your customer’s security review.</h1>
 <p class="lead rv">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. We prepare an answer the reviewer can check without taking your word for it.</p>
-<div class="btns rv"><a class="btn" href="#contact" data-mail="contact" data-subject="20 minutes">Book 20 minutes</a><a class="more" href="#review">Readiness report · <span class="num">$12,500</span></a></div>
+<p class="rv hero-next"><a href="#review">Read the letter below</a> or <a href="#contact" data-mail="contact" data-subject="20 minutes">ask for twenty minutes</a>.</p>
 </div>
 <div class="hero-mark"><div class="eagle-box"><img src="/img/eagle-hero-520.webp" srcset="/img/eagle-hero-520.webp 1x, /img/eagle-hero-1040.webp 2x" width="520" height="467" fetchpriority="high" alt="The Invictra eagle: a silver eagle with red-tipped wings, holding a silver key and a gold key"><canvas class="fp" width="1040" height="933" aria-hidden="true"></canvas><div class="sweep" aria-hidden="true"></div></div>
 <div class="plinth" aria-hidden="true"></div>
@@ -145,67 +109,48 @@
 </div>
 </div></div>
 
-<section id="review" class="rule"><div class="wrap">
-<div class="g">
-<div class="intro rv"><p class="label"><b>01</b>Readiness report</p>
-<h2>An answer the reviewer can check.</h2>
-<p class="mute">A slide deck and a filled-in questionnaire often lead to another round of questions, and each round adds weeks. The readiness report puts evidence in front of them instead.</p></div>
-<ol class="list rv">
-<li><div><h3>A clear picture of your AI</h3><p>Every AI system you run and what it can reach, written for a reviewer, not for engineers.</p></div></li>
-<li><div><h3>The gaps, before they find them</h3><p>The questions a bank or insurer will ask, the ones you cannot answer yet, and what closes each one.</p></div></li>
-<li><div><h3>Evidence they can check</h3><p>A pack your customer’s reviewer can verify on their own, so the review moves on facts instead of trust.</p></div></li>
-</ol></div>
+<section id="review" class="letter-sec"><div class="wrap"><article class="letter">
+<p class="salute rv">To the team with a security review in front of it,</p>
 
-<div class="time rv"><p class="label">How the week runs</p><ol data-promise="How the week runs">
-<li><span class="d num">Day 1</span><p>A 45-minute call: your product, your buyers, the review in front of you.</p></li>
-<li><span class="d num">Days 2–5</span><p>We map your AI systems and their access with read-only help from your team.</p></li>
-<li><span class="d num">Day 6</span><p>You receive the report, the gaps and the evidence pack.</p></li>
-<li><span class="d num">Day 7</span><p>A walkthrough, and a short note you can send to your customer’s reviewer.</p></li>
-</ol></div>
+<div class="row rv"><p class="mn">The trouble</p><div class="tx">
+<p>A slide deck and a filled-in questionnaire rarely settle a reviewer’s questions. Each round of follow-up adds weeks, and the deal waits.</p></div></div>
 
-<div class="price panel rv"><div class="g">
-<div class="amt"><p class="label">The engagement</p><p class="n num" data-promise="Readiness report price">$12,500</p><p class="mute" style="margin:0" data-promise="Pricing">One fixed price.</p></div>
-<dl class="terms"><div><dt>Duration</dt><dd data-promise="Duration">About a week</dd></div><div><dt>Subscription</dt><dd data-promise="Subscription">None</dd></div><div><dt>Ownership</dt><dd data-promise="Ownership">You keep everything we produce</dd></div><div><dt>Sample</dt><dd><a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">Read a sample report</a><button type="button" class="seal" data-claim="sample" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the sample report"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></dd></div></dl>
-<div class="btns"><a class="btn" href="#contact" data-mail="contact" data-subject="Readiness report">Start a report</a></div>
-</div></div>
-<div class="ladder rv"><p class="label">Other engagements</p><dl>
-<div><dt>Starter scan and fix list</dt><dd class="num" data-promise="Starter scan and fix list">$4,000</dd></div>
+<div class="row rv"><p class="mn">What we do</p><div class="tx">
+<p>We prepare an answer the reviewer can check on their own. The readiness report covers three things:</p>
+<ol class="three"><li><b>A clear picture of your AI.</b> Every AI system you run and what it can reach, written for a reviewer, not for engineers.</li>
+<li><b>The gaps, before they find them.</b> The questions a bank or insurer will ask, the ones you cannot answer yet, and what closes each one.</li>
+<li><b>Evidence they can check.</b> A pack your customer’s reviewer can verify on their own, so the review moves on facts instead of trust.</li></ol></div></div>
+
+<div class="row rv"><p class="mn">The week</p><div class="tx" data-promise="How the week runs">
+<p><span class="day">Day 1.</span> A 45-minute call: your product, your buyers, the review in front of you. <span class="day">Days 2–5.</span> We map your AI systems and their access with read-only help from your team. <span class="day">Day 6.</span> You receive the report, the gaps and the evidence pack. <span class="day">Day 7.</span> A walkthrough, and a short note you can send to your customer’s reviewer.</p></div></div>
+
+<div class="row rv"><p class="mn mn-price"><span class="num" data-promise="Readiness report price">$12,500</span><small data-promise="Pricing">One fixed price.</small></p><div class="tx">
+<p>The report takes <span data-promise="Duration">about a week</span>. Subscription: <span data-promise="Subscription">none</span>. Ownership: <span data-promise="Ownership">you keep everything we produce</span>. You can <a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">read a sample report</a><button type="button" class="seal" data-claim="sample" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the sample report"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button> before you decide, then <a href="#contact" data-mail="contact" data-subject="Readiness report">start a report</a>.</p>
+<dl class="ledger"><div><dt>Starter scan and fix list</dt><dd class="num" data-promise="Starter scan and fix list">$4,000</dd></div>
 <div><dt>Enterprise evidence pack</dt><dd class="num" data-promise="Enterprise evidence pack">From $35,000</dd></div>
-<div><dt>Ongoing evidence and attack reports</dt><dd class="num" data-promise="Ongoing evidence and attack reports">From $2,500 a month</dd></div>
-</dl></div>
-<p class="note" data-promise="Scope"><b>This is preparation, not an audit or a certification.</b> We do not promise a result: we prepare the answer reviewers ask for.</p>
-</div></section>
+<div><dt>Ongoing evidence and attack reports</dt><dd class="num" data-promise="Ongoing evidence and attack reports">From $2,500 a month</dd></div></dl>
+<p class="aside" data-promise="Scope">This is preparation, not an audit or a certification. We do not promise a result: we prepare the answer reviewers ask for.</p></div></div>
+</article></div></section>
 
-<section id="products" class="rule"><div class="wrap g">
-<div class="prod-head rv"><div><p class="label"><b>02</b>Products</p><h2>What we build.</h2></div></div>
-<article class="tw panel rv"><p class="state" data-promise="Tallyward"><i></i>Available · version <span class="num">0.3.0</span><button type="button" class="seal" data-claim="tallyward-version" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the Tallyward version"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></p>
-<h3 class="pname">Tallyward</h3>
-<p class="lead">Proves what AI a company runs and whether its guardrails hold, as evidence an auditor can verify.</p>
-<div class="cmd"><span aria-hidden="true">$</span><code>pip install tallyward</code></div>
-<dl class="meta"><div><dt>License</dt><dd><span data-promise="Tallyward license">Free for organizations under 100 people and under $1M revenue.</span><button type="button" class="seal" data-claim="licence" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the free-license terms"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></dd></div><div><dt>Source</dt><dd><a href="https://github.com/Keelhold/tallyward">Source and license</a> · <a href="https://pypi.org/project/tallyward/">PyPI</a></dd></div></dl>
-</article>
-<article class="an rv"><p class="state" data-promise="Antidote"><i></i>In development</p>
-<h3 class="pname">Antidote</h3>
-<p class="lead">Containment for attacks that move at machine speed: it acts on stolen sign-ins and compromised machines in the minutes before a person can.</p>
-<p class="mute">Not yet generally available. Tested in our own attack lab.</p>
-<a class="more" href="#contact" data-mail="contact" data-subject="Antidote">Ask about early access</a>
-</article>
-</div></section>
+<section id="products" class="letter-sec"><div class="wrap"><article class="letter">
+<div class="row rv"><p class="mn">What we build</p><div class="tx">
+<p><b class="pn">Tallyward</b> proves what AI a company runs and whether its guardrails hold, as evidence an auditor can verify. <span data-promise="Tallyward">Available, version <span class="num">0.3.0</span></span><button type="button" class="seal" data-claim="tallyward-version" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the Tallyward version"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button>. <span data-promise="Tallyward license">Free for organizations under 100 people and under $1M revenue.</span><button type="button" class="seal" data-claim="licence" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the free-license terms"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></p>
+<p class="inst"><code>pip install tallyward</code> <a href="https://github.com/Keelhold/tallyward">Source and license</a> <a href="https://pypi.org/project/tallyward/">PyPI</a></p>
+<p><b class="pn">Antidote</b> contains attacks that move at machine speed: it acts on stolen sign-ins and compromised machines in the minutes before a person can. <span data-promise="Antidote">In development</span>, tested in our own attack lab, not yet generally available. <a href="#contact" data-mail="contact" data-subject="Antidote">Ask about early access</a>.</p></div></div>
+</article></div></section>
 
-<section id="founder" class="rule"><div class="wrap g">
-<div class="f-quote rv"><p class="label"><b>03</b>Founder</p><h2>You work with the founder.</h2>
-<p class="lead" style="margin-top:28px">From the first call to the last page, you work with the founder directly.</p></div>
-<div class="f-body rv"><div class="sig"><img src="/img/eagle-64.webp" width="54" height="48" alt=""><div><strong>S.V.</strong><span>Founder</span></div></div>
-<p>A cloud and security engineer. Invictra exists because AI companies keep losing months in reviews they could have passed on day one.</p></div>
-</div></section>
+<section id="founder" class="letter-sec"><div class="wrap"><article class="letter">
+<div class="row rv"><p class="mn">From me</p><div class="tx">
+<p>From the first call to the last page, you work with me directly. I am a cloud and security engineer. I started Invictra because AI companies keep losing months in reviews they could have passed on day one.</p>
+<div class="close"><p class="yours">Yours,</p><p class="signed">S.V.</p><p class="role">Founder, Invictra</p><img class="wax" src="/img/eagle-64.webp" width="64" height="57" alt="The Invictra seal"></div></div></div>
+</article></div></section>
 
-<section id="contact" class="rule"><div class="wrap g">
-<div class="c-head rv"><p class="label"><b>04</b>Contact</p><h2>Write to us.</h2></div>
-<ul class="c-list rv">
-<li><span>Work with us</span><a data-mail="contact" data-show>contact at invictra dot dev</a></li>
-<li><span>Report a security issue</span><span><a data-mail="security" data-show>security at invictra dot dev</a><br><small><a href="/.well-known/security.txt">security.txt</a><button type="button" class="seal" data-claim="security-txt" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the security contact"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></small></span></li>
-<li><span>Press</span><a data-mail="press" data-show>press at invictra dot dev</a></li>
-</ul></div></section>
+<section id="contact" class="letter-sec"><div class="wrap"><article class="letter">
+<div class="row rv"><p class="mn">Where to write</p><div class="tx">
+<dl class="addr"><div><dt>To work with us</dt><dd><a data-mail="contact" data-show>contact at invictra dot dev</a></dd></div>
+<div><dt>To report a security issue</dt><dd><a data-mail="security" data-show>security at invictra dot dev</a> <small><a href="/.well-known/security.txt">security.txt</a><button type="button" class="seal" data-claim="security-txt" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the security contact"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></small></dd></div>
+<div><dt>For the press</dt><dd><a data-mail="press" data-show>press at invictra dot dev</a></dd></div></dl></div></div>
+</article></div></section>
 </main>
 
 <footer><div class="wrap"><span class="foot-brand"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">© 2026 Invictra™</span>
