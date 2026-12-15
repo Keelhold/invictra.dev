@@ -73,6 +73,24 @@ const pair = h => `${h.slice(0, 4)} ${h.slice(4, 8)} … ${h.slice(-4)}`;
 
 // ---- 1. page self-proof: SHA-256 of the exact HTML this address serves, against the record published at build time
 const proof = $('#proof'), line = $('#proof-line');
+// Cloudflare, which serves this site, adds its bot-check script before </body> with a fresh ID each time.
+// Only that exact script is removed before hashing: every character must match except the three IDs, and
+// those must look like IDs. Anything else added still changes the fingerprint. The CSP stops it running.
+const CF = ["<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'", "',t:'", "'};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=", "',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>"];
+const CF_ID = [/^[0-9a-f]{16}$/, /^[A-Za-z0-9+/]{1,64}={0,2}$/, /^[0-9a-f]{16}$/];
+function unwrapCDN(buf) {
+  const t = new TextDecoder().decode(buf), end = '</body></html>\n', i = t.lastIndexOf('<script>', t.length - end.length);
+  if (i < 0 || !t.endsWith(end)) return buf;
+  const s = t.slice(i, t.length - end.length), ids = []; let k = 0;
+  for (let p = 0; p < CF.length; p++) {
+    if (!s.startsWith(CF[p], k)) return buf;
+    k += CF[p].length; if (p === CF.length - 1) break;
+    const stop = s.indexOf(CF[p + 1].slice(0, 2), k); if (stop < 0) return buf;
+    ids.push(s.slice(k, stop)); k = stop;
+  }
+  if (k !== s.length || ids.some((v, n) => !CF_ID[n].test(v)) || ids[0] !== ids[2]) return buf;
+  return enc.encode(t.slice(0, i) + end);
+}
 let self = {hash: '', status: 'pending', record: null};
 const say = html => { line.innerHTML = html; };
 async function selfProof() {
@@ -81,7 +99,7 @@ async function selfProof() {
     const [buf, rec] = await Promise.all([
       fetch(location.href.split('#')[0], {cache: 'no-store'}).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)),
       getJSON('/page-fingerprint.json')]);
-    self.hash = hex(await sha(buf)); self.record = rec;
+    self.hash = hex(await sha(unwrapCDN(buf))); self.record = rec;
     const want = rec && rec.pages && rec.pages[location.pathname.replace(/index\.html$/, '')];
     self.status = !want ? 'none' : want === self.hash ? 'match' : 'mismatch';
     showSelf();
@@ -127,7 +145,7 @@ const watch = new MutationObserver(list => {
   self.status = 'changed'; showSelf(again);    // the ring breaks once; later changes only update the count
 });
 // ---- check it yourself: the full value, and a command that computes it without this page's code
-const full = $('#proof-full'), cmd = `curl -s ${location.origin}${location.pathname} | sha256sum`;
+const full = $('#proof-full'), cmd = `curl -s ${location.origin}${location.pathname} | perl -0pe 's#<script>\\(function\\(\\)\\{function c\\(\\).*?</script>(?=</body></html>\\n\\z)##s' | sha256sum`;
 $('#proof-cmd').textContent = cmd;
 $('#proof-copy').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(cmd); e.target.textContent = 'Copied'; } catch (_) { e.target.textContent = 'Select and copy'; }
