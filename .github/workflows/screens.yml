@@ -1,0 +1,26 @@
+# Page screenshots for review: Safari's engine (WebKit) on macOS, at phone and desktop width.
+# Runs on draft branches only. It publishes nothing; the pictures are kept as a run artifact for 14 days.
+name: Page screenshots
+on:
+  push:
+    branches: ["claude/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shoot:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: draft}
+      - uses: actions/checkout@v4
+        with: {ref: gh-pages, path: live}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install webkit
+        working-directory: draft/.github/screens
+      - run: node shoot.mjs "$GITHUB_WORKSPACE/live" "$GITHUB_WORKSPACE/draft" "$GITHUB_WORKSPACE/out"
+        working-directory: draft/.github/screens
+      - uses: actions/upload-artifact@v4
+        with: {name: screens, path: out, retention-days: 14}

@@ -1,0 +1,39 @@
+// Serves the live and draft copies of the site on localhost and photographs the sections named below
+// at phone and desktop width, in WebKit (the engine of Safari on iPhone and Mac).
+import { webkit, devices } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile, mkdir } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+
+const [live, draft, out] = process.argv.slice(2);
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon','.json':'application/json','.wav':'audio/wav','.webmanifest':'application/manifest+json'};
+const serve = (root, port) => new Promise(ok => createServer(async (q, r) => {
+  let p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+  if (p.endsWith('/')) p += 'index.html';
+  try { const b = await readFile(join(root, p)); r.writeHead(200, {'content-type': types[extname(p)] || 'application/octet-stream'}); r.end(b); }
+  catch { r.writeHead(404); r.end(); }
+}).listen(port, ok));
+await serve(live, 8101); await serve(draft, 8102);
+await mkdir(out, {recursive: true});
+
+const sections = ['#founder'];
+const sizes = {phone: devices['iPhone 15'], desktop: {viewport: {width: 1440, height: 900}, deviceScaleFactor: 2}};
+const browser = await webkit.launch();
+for (const [size, opts] of Object.entries(sizes)) {
+  const ctx = await browser.newContext({...opts, reducedMotion: 'reduce'});
+  for (const [name, port] of [['before', 8101], ['after', 8102]]) {
+    const page = await ctx.newPage();
+    await page.goto(`http://localhost:${port}/`, {waitUntil: 'networkidle'});
+    await page.evaluate(() => document.querySelectorAll('.rv').forEach(e => e.classList.add('in')));
+    for (const s of sections) {
+      const el = page.locator(s);
+      await el.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(400);
+      await el.screenshot({path: join(out, `${s.slice(1)}-${size}-${name}.png`)});
+    }
+    await page.close();
+  }
+  await ctx.close();
+}
+await browser.close();
+console.log('done');

@@ -45,10 +45,6 @@
 .aside{font-size:.88em;font-style:italic;color:var(--mute)}
 .inst{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font:15px var(--sans);margin-top:-.2em}
 .inst code{color:var(--gold2)}
-.close{position:relative;margin-top:2.2em;padding-right:96px;max-width:60ch}
-.close p{margin:0}.yours{font-style:italic}
-.signed{font:italic 400 clamp(34px,3.2vw,44px)/1.15 var(--serif);color:var(--ink);letter-spacing:.01em}
-.role{font:13px/1.5 var(--sans);color:var(--mute);letter-spacing:.04em}
 .addr{margin:0}.addr div{display:grid;grid-template-columns:minmax(0,15em) 1fr;gap:4px 24px;padding:.35em 0}
 .addr dt{color:var(--mute);font-style:italic}.addr dd{margin:0}.addr a{color:var(--ink)}
 .addr small{font:13px var(--sans);margin-left:10px}
@@ -153,6 +149,16 @@
 .slip-n{color:var(--mute);font-size:11.5px;margin-top:8px!important;border-top:1px solid var(--line);padding-top:7px}
 .seal-hint{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:12px;font-style:italic;color:var(--mute);margin:0;transition:opacity .4s}
 .hero-mark.open .seal-hint{opacity:0}
+/* the founder's note: one voice, signed in type, sealed */
+.note p{max-width:56ch}
+.note-open{font-size:1.18em;line-height:1.5;color:var(--ink)}
+.sign{position:relative;display:inline-grid;grid-template-columns:auto auto;align-items:baseline;column-gap:18px;margin-top:2.4em;padding:16px 96px 0 0;border-top:1px solid var(--ink)}
+.sign p{margin:0}
+.sig-name{grid-column:1/-1;font:400 26px/1.1 var(--serif);letter-spacing:.16em;color:var(--ink);margin-bottom:10px!important}
+.sig-role,.sig-date{font:500 11px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sig-date{font-variant-numeric:tabular-nums}
+.sign .wax{left:auto;right:0;top:-37px}
+@media (max-width:760px){.sign{display:grid;grid-template-columns:1fr;padding-right:96px}.sign .wax{right:0}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wordmark" viewBox="0 0 432 60"><defs><clipPath id="wm-clip"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#wm-clip)" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"><path d="M3,-5 V65"/><path transform="translate(26 0)" d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5"/><path transform="translate(90 0)" d="M-1,-10 L24,62 L49,-10"/><path transform="translate(158 0)" d="M3,-5 V65"/><path transform="translate(184 0)" d="M47.5,13.8 A27,27 0 1 0 47.5,46.2"/><path transform="translate(258 0)" d="M-5,3 H49 M22,0 V65"/><path transform="translate(322 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(384 0)" d="M-1,70 L24,-2 L49,70"/><polygon transform="translate(384 0)" points="18,46 30,46 24,40" fill="#C9A04A" stroke="none"/></g></symbol><symbol id="seal" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M8 4.6 10.9 9.6H5.1Z" fill="currentColor"/><path d="M5.4 11.2h5.2" stroke="currentColor" stroke-width=".8"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -226,9 +232,12 @@
 </article></div></section>
 
 <section id="founder" class="letter-sec"><div class="wrap"><article class="letter">
-<div class="row rv"><p class="mn">From me</p><div class="tx">
-<p>From the first call to the last page, you work with me directly. I am a cloud and security engineer. I started Invictra because AI companies keep losing months in reviews they could have passed on day one.</p>
-<div class="close"><p class="yours">Yours,</p><p class="signed">S.V.</p><p class="role">Founder, Invictra</p><span class="wax" role="img" aria-label="The Invictra seal">I</span></div></div></div>
+<div class="row rv"><p class="mn">From the founder</p><div class="tx note">
+<p class="note-open">You will work with me from the first call to the last page.</p>
+<p>I am a cloud and security engineer. I started Invictra because AI companies lose months in security reviews that turn on questions they could have answered in the first week. A report from us should answer those questions before they are asked, and hold up without us in the room.</p>
+<p>This page works the same way. The small seal beside a fact opens the source we checked, and the seal at the top shows whether the page reached you unchanged.</p>
+<p><a href="#contact" data-mail="contact" data-subject="A note for S.V.">Write to me</a>, and I will answer myself.</p>
+<div class="sign"><p class="sig-name">S.V.</p><p class="sig-role">Founder, Invictra</p><p class="sig-date">December 2026</p><span class="wax" role="img" aria-label="The Invictra seal">I</span></div></div></div>
 </article></div></section>
 
 <section id="contact" class="letter-sec"><div class="wrap"><article class="letter">
