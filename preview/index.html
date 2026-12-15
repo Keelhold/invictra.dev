@@ -77,9 +77,10 @@ h3{font-size:17px;line-height:1.35}
 .state{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:var(--s3) auto 0;font:500 14px/1.4 var(--sans);color:var(--ink);max-width:36ch;text-align:center}
 .state>span:not(.mono){flex:0 1 auto}
 .state .mono{flex-basis:100%}
-.state i{width:8px;height:8px;border-radius:50%;background:var(--rule);flex:none;align-self:center}
-.state[data-s="ok"] i{background:var(--ink)}
-.state[data-s="bad"]{color:var(--red-deep)}.state[data-s="bad"] i{background:var(--red)}
+.state i{display:none}
+.state>span:not(.mono)::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rule);margin-right:9px;vertical-align:1px}
+.state[data-s="ok"]>span::before{background:var(--ink)}
+.state[data-s="bad"]{color:var(--red-deep)}.state[data-s="bad"]>span::before{background:var(--red)}
 .state .mono{color:var(--mute);font-weight:400}
 
 section{border-top:1px solid var(--hair);padding:var(--s6) 0}
