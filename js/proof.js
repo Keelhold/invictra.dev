@@ -270,29 +270,29 @@ function noise(c, dur) { const b = c.createBuffer(1, Math.ceil(c.sampleRate * du
 function env(c, t, peak, dur, node) { const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + dur); node.connect(g); g.connect(c.destination); return g; }
 const sound = {
   tick(t, k) {          // a pawl dropping into a tooth: a bright click with a little body
-    const c = ac, n = noise(c, .04), f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 3200 + k * 140; f.Q.value = 6;
-    n.connect(f); env(c, t, .22, .035, f); n.start(t);
-    const o = c.createOscillator(); o.frequency.value = 1500 + k * 60; env(c, t, .05, .02, o); o.start(t); o.stop(t + .03);
+    const c = ac, n = noise(c, .04), f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2400 + k * 40; f.Q.value = 3.5;
+    n.connect(f); env(c, t, .11, .018, f); n.start(t);
+    const o = c.createOscillator(); o.frequency.value = 820; env(c, t, .025, .012, o); o.start(t); o.stop(t + .02);
   },
   thud(t) {             // the bolt gives
     const c = ac, o = c.createOscillator(); o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(48, t + .22);
-    env(c, t, .5, .28, o); o.start(t); o.stop(t + .3);
+    env(c, t, .3, .2, o); o.start(t); o.stop(t + .25);
     const n = noise(c, .1), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500; n.connect(f); env(c, t, .25, .09, f); n.start(t);
   },
   slide(t, dur, up) {   // the lids running on their rails
     const c = ac, n = noise(c, dur), f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
     f.frequency.setValueAtTime(up ? 700 : 2200, t); f.frequency.exponentialRampToValueAtTime(up ? 2200 : 700, t + dur);
-    n.connect(f); const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + dur * .3); g.gain.linearRampToValueAtTime(0, t + dur);
+    n.connect(f); const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.03, t + dur * .3); g.gain.linearRampToValueAtTime(0, t + dur);
     f.connect(g); g.connect(c.destination); n.start(t);
   },
-  ring(t, ok) {         // the reveal: one struck steel note, a fifth above it; a low minor second if the seal is broken
+  ring(t, ok) {         // the reveal: a small struck steel part (inharmonic partials); a dull knock if the seal is broken
     const c = ac;
-    (ok ? [880, 1320, 2640] : [330, 349]).forEach((hz, i) => { const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = hz; env(c, t, [.06, .035, .012][i] || .05, ok ? 1.6 : .9, o); o.start(t); o.stop(t + 1.7); });
+    (ok ? [[1180, .03, .9], [3257, .012, .5], [6372, .005, .25]] : [[196, .05, .35], [541, .015, .2]]).forEach(([hz, g, d]) => { const o = c.createOscillator(); o.frequency.value = hz; env(c, t, g, d, o); o.start(t); o.stop(t + d + .05); });
   }
 };
 const hm = $('.hero-mark'), slip = $('#slip'), gearEl = box.querySelector('.gear'), lids = box.querySelectorAll('.lid');
 let opened = false, turning = false, turn = 0;
-const ease = 'cubic-bezier(.2,.8,.2,1)', spring = 'cubic-bezier(.34,1.56,.64,1)';
+const ease = 'cubic-bezier(.22,.61,.36,1)', heavy = 'cubic-bezier(.45,0,.2,1)';   // heavy parts: no bounce, they start slow and land
 const go = (el, to, ms, delay = 0, e = ease) => el.animate(to, {duration: ms, delay, easing: e, fill: 'forwards'});
 function fillSlip() {
   const st = self.status, v = {match: 'Intact. This page is exactly as published.', mismatch: `Broken. ${bad.size} of 64 marks differ from the published record.`, changed: 'Broken in your browser after it arrived.', none: 'No published record to compare with.', error: 'Could not be checked here.', pending: 'Still checking…'}[st] || 'Checked.';
@@ -306,15 +306,15 @@ function toggleSeal() {
   const c = audio(), t = c ? c.currentTime + .02 : 0, ok = self.status === 'match';
   const buzz = ms => navigator.vibrate && navigator.vibrate(ms);
   if (still.matches) { slip.hidden = !opened; c && sound.tick(t, 4); turning = false; return; }
-  const lift = opened ? [{transform: 'translateY(0) scale(1)'}, {transform: 'translateY(-26%) scale(1.06)'}] : [{transform: 'translateY(-26%) scale(1.06)'}, {transform: 'translateY(0) scale(1)'}];
-  const part = (sgn, open) => [{transform: `translateX(${open ? 0 : sgn * 30}%) rotate(${open ? 0 : sgn * 10}deg)`}, {transform: `translateX(${open ? sgn * 30 : 0}%) rotate(${open ? sgn * 10 : 0}deg)`}];
+  const lift = opened ? [{transform: 'translateY(0)'}, {transform: 'translateY(-16%)'}] : [{transform: 'translateY(-16%)'}, {transform: 'translateY(0)'}];
+  const part = (sgn, open) => [{transform: `translateX(${open ? 0 : sgn * 34}%)`}, {transform: `translateX(${open ? sgn * 34 : 0}%)`}];   // straight out along a rail
   if (opened) {
-    go(box, [{transform: 'scale(1)'}, {transform: 'scale(.955)'}, {transform: 'scale(1)'}], 220);      // the press
+    go(box, [{transform: 'scale(1)'}, {transform: 'scale(.975)'}, {transform: 'scale(1)'}], 200);      // the press
     c && sound.tick(t, 0); buzz(8);
     for (let k = 1; k <= 8; k++) {                                                                       // eight detents
       const at = 160 + k * 92;
       setTimeout(() => {
-        turn += 11.25; go(fpc, [{transform: `rotate(${turn - 11.25}deg)`}, {transform: `rotate(${turn}deg)`}], 70, 0, 'cubic-bezier(.3,1.6,.6,1)');
+        turn += 11.25; go(fpc, [{transform: `rotate(${turn - 11.25}deg)`}, {transform: `rotate(${turn}deg)`}], 70, 0, 'cubic-bezier(.5,0,.1,1)');
         go(gearEl, [{transform: `rotate(${-(turn - 11.25) * 1.5}deg)`}, {transform: `rotate(${-turn * 1.5}deg)`}], 70);
         buzz(4);
       }, at);
@@ -324,15 +324,15 @@ function toggleSeal() {
     setTimeout(() => { go(box, [{transform: 'translateY(0)'}, {transform: 'translateY(1.5px)'}, {transform: 'translateY(0)'}], 160); buzz(18); }, bolt);
     c && sound.thud(t + bolt / 1000);
     setTimeout(() => {
-      go(lids[0], part(-1, true), 620, 0, spring); go(lids[1], part(1, true), 620, 0, spring);
-      go(img, lift, 700, 40, spring);
-      slip.hidden = false; go(slip, [{opacity: 0, transform: 'translate(40%,30%) scale(.6) rotate(6deg)'}, {opacity: 1, transform: 'translate(0,0) scale(1) rotate(-1.5deg)'}], 640, 240, spring);
+      go(lids[0], part(-1, true), 560, 0, heavy); go(lids[1], part(1, true), 560, 0, heavy);
+      go(img, lift, 640, 60, heavy);
+      slip.hidden = false; go(slip, [{opacity: 0, transform: 'translateX(18px)', clipPath: 'inset(0 0 0 100%)'}, {opacity: 1, transform: 'translateX(0)', clipPath: 'inset(0 0 0 0)'}], 520, 300, ease);
     }, bolt + 120);
     if (c) { sound.slide(t + (bolt + 120) / 1000, .5, true); sound.ring(t + (bolt + 420) / 1000, ok); }
     setTimeout(() => { turning = false; }, bolt + 900);
   } else {
-    go(slip, [{opacity: 1, transform: 'rotate(-1.5deg)'}, {opacity: 0, transform: 'translate(40%,30%) scale(.6) rotate(6deg)'}], 320, 0, ease).onfinish = () => { slip.hidden = true; };
-    go(img, lift, 420, 80); go(lids[0], part(-1, false), 420, 120); go(lids[1], part(1, false), 420, 120);
+    go(slip, [{opacity: 1, transform: 'translateX(0)', clipPath: 'inset(0 0 0 0)'}, {opacity: 0, transform: 'translateX(18px)', clipPath: 'inset(0 0 0 100%)'}], 300, 0, ease).onfinish = () => { slip.hidden = true; };
+    go(img, lift, 420, 80, heavy); go(lids[0], part(-1, false), 440, 140, heavy); go(lids[1], part(1, false), 440, 140, heavy);
     if (c) { sound.slide(t + .12, .38, false); sound.thud(t + .54); [0, 1, 2, 3].forEach(k => sound.tick(t + .66 + k * .07, 8 - k * 2)); }
     setTimeout(() => {
       buzz(14); const from = turn; turn -= 90;     // the ring winds back the way it came
