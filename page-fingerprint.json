@@ -2,7 +2,7 @@
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
   "built": "2026-12-15T07:21:12Z",
   "pages": {
-    "/": "41e31e3e98ee101cc2d5516c2ee221636428ee851e0ae739e22a24afe0e70807"
+    "/": "318b89b8b91943321892071a111848d48fbead948b4746067165069a0b4a3e58"
   },
   "registry": null
 }

@@ -16,7 +16,7 @@ document.documentElement.classList.add('pf');
 const box = $('.eagle-box'), img = box.querySelector('img'), fpc = box.querySelector('.fp');
 fpc.width = 1040; fpc.height = 934;
 const fx = fpc.getContext('2d');
-const CX = 482, CY = 739, RX = 217, RY = 55;          // the ring in /img/eagle-hero-1040.webp
+const CX = 482, CY = 749, RX = 217, RY = 55;          // the ring in /img/eagle-hero-1040.webp
 let mask = null, shown = new Float32Array(64), bad = new Set(), tone = 'silver', nib = new Float32Array(64), live3d = null, glint = -9, pulse = 1;
 img.decode().then(() => {                              // the ring's own pixels, so keys and talons stay in front of it
   const c = document.createElement('canvas'); c.width = 1040; c.height = 934;
