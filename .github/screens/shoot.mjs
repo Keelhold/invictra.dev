@@ -18,7 +18,7 @@ await serve(live, 8101); await serve(draft, 8102);
 await mkdir(out, {recursive: true});
 
 // [page, sections, take the live copy too]
-const shots = [['/preview/', ['.first', '#report', '#week', '#today', '#tools', '#founder'], false]];
+const shots = [['/preview/', ['.first', '#report', '#week', '#today', '#tools', '#founder'], false], ['/preview/security-accountability-architect/', [], false]];
 const sizes = {phone: devices['iPhone 15'], desktop: {viewport: {width: 1440, height: 900}, deviceScaleFactor: 2}};
 const browser = await webkit.launch();
 console.log('browser up');
