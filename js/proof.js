@@ -20,6 +20,7 @@ fpc.width = W; fpc.height = H;
 const fx = fpc.getContext('2d');
 let shown = new Float32Array(64), bad = new Set(), tone = 'silver', nib = new Float32Array(64), live3d = null, glint = -9, pulse = 1;
 img.decode().then(() => paint(shown)).catch(() => {});   // the ring sits round the seal, nothing to mask
+let bright = 0;                // 0 = ink on paper (closed), 1 = bright steel over the dark lids (open)
 function paint(lit) {
   fx.clearRect(0, 0, W, H);
   fx.lineWidth = LW; fx.lineCap = 'butt';
@@ -27,8 +28,9 @@ function paint(lit) {
     if (lit[i] <= 0) continue;
     const t0 = Math.PI + 2 * Math.PI * i / 64, t1 = t0 + 2 * Math.PI / 64 * .86;   // a hairline gap between segments
     const g = .78 + .22 * nib[i], w = Math.max(0, 1 - Math.abs(i - glint) / 3);   // lustre follows the digit; w = the passing light
+    const base = (ink, steel) => ink + (steel - ink) * bright;
     const mix = (a, b) => Math.round(a * g * (1 - w) + b * w);
-    fx.strokeStyle = bad.has(i) ? `rgba(192,57,43,${lit[i] * pulse})` : tone === 'gold' ? `rgba(${mix(23, 143)},${mix(26, 42)},${mix(34, 29)},${lit[i]})` : `rgba(150,146,138,${lit[i] * .9})`;   // ink where they agree, red where they differ
+    fx.strokeStyle = bad.has(i) ? `rgba(192,57,43,${lit[i] * pulse})` : tone === 'gold' ? `rgba(${mix(base(23, 222), 143)},${mix(base(26, 216), 42)},${mix(base(34, 204), 29)},${lit[i]})` : `rgba(150,146,138,${lit[i] * .9})`;   // ink where they agree, red where they differ
     fx.beginPath(); fx.ellipse(CX, CY, RX, RY, 0, t0, t1); fx.stroke();
   }
   live3d && live3d.redrawFingerprint();
@@ -263,12 +265,13 @@ $$('main section[id]').forEach(async (s, i) => {
 });
 
 // ---- 7. open the seal: press, the ring turns in eight detents against the gear, a bolt gives, the lids part,
-// the eagle rises and the slip with the verdict comes out. Sound is made here (no files) and only after a click.
+// the eagle rises and the slip with the verdict comes out. Sound: real recordings (Kenney, CC0; /sound/CREDITS),
+// fetched when a hand comes near the seal; the synth below stands in until they load or if they fail.
 let ac;
 const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.state === 'suspended' && ac.resume(); return ac; } catch (_) { return null; } };
 function noise(c, dur) { const b = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = c.createBufferSource(); n.buffer = b; return n; }
 function env(c, t, peak, dur, node) { const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + dur); node.connect(g); g.connect(c.destination); return g; }
-const sound = {
+const synth = {
   tick(t, k) {          // a pawl dropping into a tooth: a bright click with a little body
     const c = ac, n = noise(c, .04), f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2400 + k * 40; f.Q.value = 3.5;
     n.connect(f); env(c, t, .11, .018, f); n.start(t);
@@ -290,6 +293,29 @@ const sound = {
     (ok ? [[1180, .03, .9], [3257, .012, .5], [6372, .005, .25]] : [[196, .05, .35], [541, .015, .2]]).forEach(([hz, g, d]) => { const o = c.createOscillator(); o.frequency.value = hz; env(c, t, g, d, o); o.start(t); o.stop(t + d + .05); });
   }
 };
+function brighten(to, ms) {     // the ring catches the light as the lids part, and gives it back as they close
+  const from = bright, t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / ms); bright = from + (to - from) * k * k * (3 - 2 * k); paint(shown); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const rec = {}; let fetching;
+function loadRec() {
+  if (fetching || !window.OfflineAudioContext) return; fetching = true;
+  const dc = new OfflineAudioContext(1, 1, 44100);   // decode without starting real audio before a click
+  ['tick', 'latch', 'slide', 'ring', 'knock'].forEach(n => fetch(`/sound/${n}.wav`).then(r => r.ok ? r.arrayBuffer() : Promise.reject())
+    .then(b => dc.decodeAudioData(b)).then(buf => { rec[n] = buf; }).catch(() => {}));
+}
+function play(n, t, gain, rate = 1) {   // false when the recording is not ready, so the caller falls back to the synth
+  if (!rec[n]) return false;
+  const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = rec[n]; src.playbackRate.value = rate; g.gain.value = gain;
+  src.connect(g); g.connect(ac.destination); src.start(t); return true;
+}
+const sound = {
+  tick: (t, k) => play('tick', t, .35, .94 + k * .015) || synth.tick(t, k),   // each detent a shade higher, as the spring loads
+  thud: t => play('latch', t, .55) || synth.thud(t),
+  slide: (t, dur, up) => play('slide', t, .5, up ? 1 : .9) || synth.slide(t, dur, up),
+  ring: (t, ok) => play(ok ? 'ring' : 'knock', t, ok ? .22 : .5) || synth.ring(t, ok)
+};
 const hm = $('.hero-mark'), slip = $('#slip'), gearEl = box.querySelector('.gear'), lids = box.querySelectorAll('.lid');
 let opened = false, turning = false, turn = 0;
 const ease = 'cubic-bezier(.22,.61,.36,1)', heavy = 'cubic-bezier(.45,0,.2,1)';   // heavy parts: no bounce, they start slow and land
@@ -305,7 +331,7 @@ function toggleSeal() {
   hm.classList.toggle('open', opened); fillSlip();
   const c = audio(), t = c ? c.currentTime + .02 : 0, ok = self.status === 'match';
   const buzz = ms => navigator.vibrate && navigator.vibrate(ms);
-  if (still.matches) { slip.hidden = !opened; c && sound.tick(t, 4); turning = false; return; }
+  if (still.matches) { bright = opened ? 1 : 0; paint(shown); slip.hidden = !opened; c && sound.tick(t, 4); turning = false; return; }
   const lift = opened ? [{transform: 'translateY(0)'}, {transform: 'translateY(-16%)'}] : [{transform: 'translateY(-16%)'}, {transform: 'translateY(0)'}];
   const part = (sgn, open) => [{transform: `translateX(${open ? 0 : sgn * 34}%)`}, {transform: `translateX(${open ? sgn * 34 : 0}%)`}];   // straight out along a rail
   if (opened) {
@@ -324,6 +350,7 @@ function toggleSeal() {
     setTimeout(() => { go(box, [{transform: 'translateY(0)'}, {transform: 'translateY(1.5px)'}, {transform: 'translateY(0)'}], 160); buzz(18); }, bolt);
     c && sound.thud(t + bolt / 1000);
     setTimeout(() => {
+      brighten(1, 520);
       go(lids[0], part(-1, true), 560, 0, heavy); go(lids[1], part(1, true), 560, 0, heavy);
       go(img, lift, 640, 60, heavy);
       slip.hidden = false; go(slip, [{opacity: 0, transform: 'translateX(18px)', clipPath: 'inset(0 0 0 100%)'}, {opacity: 1, transform: 'translateX(0)', clipPath: 'inset(0 0 0 0)'}], 520, 300, ease);
@@ -332,6 +359,7 @@ function toggleSeal() {
     setTimeout(() => { turning = false; }, bolt + 900);
   } else {
     go(slip, [{opacity: 1, transform: 'translateX(0)', clipPath: 'inset(0 0 0 0)'}, {opacity: 0, transform: 'translateX(18px)', clipPath: 'inset(0 0 0 100%)'}], 300, 0, ease).onfinish = () => { slip.hidden = true; };
+    brighten(0, 520);
     go(img, lift, 420, 80, heavy); go(lids[0], part(-1, false), 440, 140, heavy); go(lids[1], part(1, false), 440, 140, heavy);
     if (c) { sound.slide(t + .12, .38, false); sound.thud(t + .54); [0, 1, 2, 3].forEach(k => sound.tick(t + .66 + k * .07, 8 - k * 2)); }
     setTimeout(() => {
@@ -342,6 +370,7 @@ function toggleSeal() {
   }
 }
 box.addEventListener('click', toggleSeal);
+['pointerenter', 'touchstart', 'focus'].forEach(ev => box.addEventListener(ev, loadRec, {once: true, passive: true}));
 box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSeal(); } });
 document.addEventListener('keydown', e => e.key === 'Escape' && opened && toggleSeal());
 
