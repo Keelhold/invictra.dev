@@ -1,7 +1,8 @@
 {
-  "about": "SHA-256 of the preview page's HTML exactly as built (this file is not included).",
-  "built": "2026-12-15T23:42:57Z",
+  "about": "SHA-256 of each preview page's HTML exactly as built (this file is not included).",
+  "built": "2026-12-15T23:47:59Z",
   "pages": {
-    "/preview/": "75171c4d02ddcb884738f4e1bee913c6315b070a2dfe21afb3cae91e17972ecc"
+    "/preview/": "bea0ec106259180345ff8f57f156454f9cfec2718c96e4cf70520e9187326f38",
+    "/preview/security-accountability-architect/": "66960aca9c869a8317e391904ad9956f761cb85d956a7e272b60e7b7fd8c598a"
   }
 }

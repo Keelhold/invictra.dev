@@ -148,6 +148,13 @@ td:first-child{white-space:nowrap;color:var(--mute)}
 .mono-seal .lz{fill:var(--red)}
 .sign .role{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .sign .title{display:block;margin-top:2px;font-size:14px;color:var(--body)}
+.sign a.title{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.sign a.title:hover{text-decoration-color:var(--ink)}
+.std{padding:var(--s5) 0}.std .letter{max-width:680px}.std h1{margin:var(--s2) 0 var(--s3)}.std h2{margin:var(--s4) 0 var(--s2);font-size:22px}
+.std ol,.std ul{padding-left:1.2em;font-size:18px;line-height:1.66}.std li{margin:.3em 0}
+.std .tw{overflow-x:auto;margin:var(--s2) 0}.std table{border-collapse:collapse;font-size:15px;line-height:1.5;min-width:620px}
+.std th,.std td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--rule)}.std th{font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.std .ver{color:var(--mute);font-size:15px}
 .sign .when{display:block;font-size:14px;color:var(--mute)}
 
 footer{border-top:1px solid var(--ink);padding:var(--s4) 0 var(--s5);font-size:14px;color:var(--mute)}

@@ -92,6 +92,34 @@ PAGE_URL = os.environ.get("PAGE_URL", "https://invictra.dev/preview/")
 NOW = datetime.datetime.now(datetime.timezone.utc)
 
 
+SITE = "https://invictra.dev"
+ROLE_SLUG = "security-accountability-architect"
+ROLE = "Security Accountability Architect"
+ROLE_DESC = ("A design role that shows, at any time, four things about every identity that can act in an "
+             "organization's systems, whether a person or an AI agent: what it is, who answers for it, what it can "
+             "reach, and how each answer is proven to someone outside the team.")
+LIVE_SEO = os.environ.get("SEO") == "live"   # set only for the go-live build; the preview stays noindex
+
+
+def jsonld(obj) -> str:
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
+
+
+ROLE_URL = f"{SITE}/{ROLE_SLUG}/"
+GRAPH = {"@context": "https://schema.org", "@graph": [
+    {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Invictra", "alternateName": "Keelhold", "url": f"{SITE}/",
+     "logo": f"{SITE}/icon-512.png", "description": "Security evidence for companies that build with AI."},
+    {"@type": "Person", "@id": f"{SITE}/#founder", "name": "S.V.", "jobTitle": ROLE,
+     "worksFor": {"@id": f"{SITE}/#org"}, "hasOccupation": {"@id": f"{ROLE_URL}#occupation"}},
+    {"@type": "Occupation", "@id": f"{ROLE_URL}#occupation", "name": ROLE, "description": ROLE_DESC,
+     "mainEntityOfPage": ROLE_URL,
+     "skills": ["AI agent inventory", "identity ownership", "access review", "security evidence",
+                "EU AI Act", "NIST AI Risk Management Framework", "MITRE ATLAS", "OWASP risks for AI agents"]},
+    {"@type": "DefinedTerm", "@id": f"{ROLE_URL}#term", "name": ROLE, "description": ROLE_DESC, "url": ROLE_URL,
+     "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "Invictra role standards", "url": ROLE_URL}},
+]}
+
+
 # Real releases only, newest first, each summarised from Tallyward's CHANGELOG.md.
 CHANGES = [
     ("2026-12-13", "Tallyward 0.3.0", "Flight recorder, browser gateway, live read-only connectors, a KEL profile for "
@@ -142,14 +170,20 @@ def build() -> None:
             .replace("{{JS_SRI}}", f"sha384-{js_hash}").replace("{{RECORD}}", RECORD).replace("{{RECORD_PAGE}}", RECORD_PAGE).replace("{{RECORD_API}}", RECORD_API).replace("{{PAGE_URL}}", PAGE_URL)
             .replace("{{BUILT}}", NOW.strftime("%Y-%m-%d")).replace("{{BUILT_H}}", NOW.strftime("%b %-d, %Y")))
     assert "{{" not in body
+    if LIVE_SEO:
+        HEAD_SEO = ('<title>Invictra: security evidence for companies that build with AI</title>\n'
+                    '<meta name="description" content="Invictra prepares AI companies for their customers’ security reviews and builds Tallyward, which proves what AI a company runs and whether its guardrails hold.">\n'
+                    f'<link rel="canonical" href="{SITE}/">')
+    else:
+        HEAD_SEO = ('<title>Invictra | Draft redesign, not live</title>\n<meta name="robots" content="noindex,nofollow">\n'
+                    '<meta name="description" content="Draft of the invictra.dev redesign. Not live.">')
     html = f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
-<title>Invictra | Draft redesign, not live</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Draft of the invictra.dev redesign. Not live.">
+{HEAD_SEO}
+{jsonld(GRAPH)}
 <meta name="theme-color" content="#f2f3ef">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="alternate" type="application/atom+xml" title="Invictra: new checks and releases" href="changes.xml">
@@ -161,11 +195,46 @@ def build() -> None:
 """
     (OUT / "index.html").write_text(html, encoding="utf-8", newline="\n")
     (OUT / "changes.xml").write_text(FEED, encoding="utf-8", newline="\n")
-    rec = {"about": "SHA-256 of the preview page's HTML exactly as built (this file is not included).",
+    role_html = build_role()
+    rec = {"about": "SHA-256 of each preview page's HTML exactly as built (this file is not included).",
            "built": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
-           "pages": {"/preview/": hashlib.sha256(html.encode()).hexdigest()}}
+           "pages": {"/preview/": hashlib.sha256(html.encode()).hexdigest(),
+                     f"/preview/{ROLE_SLUG}/": hashlib.sha256(role_html.encode()).hexdigest()}}
     (OUT / "page-fingerprint.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8", newline="\n")
     print("preview/index.html", len(html), "bytes;", rec["pages"]["/preview/"])
+
+
+def build_role() -> str:
+    """The role standard page: one quiet page that search engines can find the title on."""
+    tpl = (pathlib.Path(__file__).parent / "role.body.html").read_text(encoding="utf-8")
+    body = tpl.replace("{{WORDMARK}}", WORDMARK).replace("{{MARK}}", MARK)
+    assert "{{" not in body
+    desc = ("Security Accountability Architect: a role standard. " + ROLE_DESC)
+    head = (f'<title>{ROLE}: a role standard | Invictra</title>\n<meta name="description" content="{desc}">\n'
+            + (f'<link rel="canonical" href="{ROLE_URL}">' if LIVE_SEO else '<meta name="robots" content="noindex,nofollow">'))
+    page = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": ROLE_URL, "url": ROLE_URL, "name": f"{ROLE}: a role standard",
+         "inLanguage": "en", "datePublished": "2026-12-15", "version": "0.1",
+         "publisher": {"@id": f"{SITE}/#org"}, "about": {"@id": f"{ROLE_URL}#occupation"}},
+        *GRAPH["@graph"]]}
+    html = f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+{head}
+{jsonld(page)}
+<meta name="theme-color" content="#f2f3ef">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>{CSS}</style>
+</head><body>
+{body}</body></html>
+"""
+    d = OUT / ROLE_SLUG
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(html, encoding="utf-8", newline="\n")
+    return html
 
 
 if __name__ == "__main__":
