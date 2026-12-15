@@ -44,7 +44,7 @@ S_CURVE = [((35, 10), (32, 3.5), (25.5, 1), (19.5, 1)),
            ((19.5, 59), (11.5, 59), (5.5, 55.5), (3, 49.5))]
 
 
-def letters(cx=100.0, base=131.0, height=62.0):
+def letters(cx=100.0, base=126.0, height=52.0):
     """Path data for S, the red lozenge and V, centred on cx with the baseline at `base`."""
     s = height / 60.0
     pts = []
