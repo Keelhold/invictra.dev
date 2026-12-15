@@ -30,6 +30,7 @@ for (const [size, opts] of Object.entries(sizes)) {
     console.log('open', size, name);
     await page.goto(`http://localhost:${port}/`, {waitUntil: 'load', timeout: 45000});
     await page.evaluate(() => document.querySelectorAll('.rv').forEach(e => e.classList.add('in')));
+    await page.addStyleTag({content: '.nav{position:absolute!important}'});   // keep the fixed bar out of section shots
     for (const s of sections) {
       const el = page.locator(s);
       await el.scrollIntoViewIfNeeded();
