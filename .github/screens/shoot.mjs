@@ -18,7 +18,7 @@ await serve(live, 8101); await serve(draft, 8102);
 await mkdir(out, {recursive: true});
 
 // [page, sections, take the live copy too]
-const shots = [['/', ['#founder'], true], ['/preview/', ['.first', '#report', '#build', '#write'], false]];
+const shots = [['/preview/', ['.first', '#report', '#week', '#tools', '#founder'], false]];
 const sizes = {phone: devices['iPhone 15'], desktop: {viewport: {width: 1440, height: 900}, deviceScaleFactor: 2}};
 const browser = await webkit.launch();
 console.log('browser up');
@@ -33,6 +33,10 @@ for (const [size, opts] of Object.entries(sizes)) {
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => document.querySelectorAll('.rv').forEach(e => e.classList.add('in')));
     await page.addStyleTag({content: '.nav{position:absolute!important}'});   // keep the fixed bar out of section shots
+    await page.waitForSelector('#ros-state:not([data-s="wait"])', {timeout: 10000}).catch(() => console.log('rosette state not set'));
+    const tagp = path === '/' ? 'home' : path.replace(/\W+/g, '');
+    await page.screenshot({path: join(out, `${tagp}-full-${size}-${name}.png`), fullPage: true});
+    console.log('state:', await page.locator('#ros-state').innerText().catch(() => 'none'));
     for (const s of sections) {
       const el = page.locator(s).first();
       await el.scrollIntoViewIfNeeded();
