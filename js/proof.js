@@ -17,7 +17,7 @@ const box = $('.eagle-box'), img = box.querySelector('img'), fpc = box.querySele
 fpc.width = 1040; fpc.height = 934;
 const fx = fpc.getContext('2d');
 const CX = 482, CY = 710, RX = 213, RY = 54;          // the ring in /img/eagle-hero-1040.webp
-let mask = null, shown = new Float32Array(64), bad = new Set(), tone = 'silver', nib = new Float32Array(64), live3d = null;
+let mask = null, shown = new Float32Array(64), bad = new Set(), tone = 'silver', nib = new Float32Array(64), live3d = null, glint = -9, pulse = 1;
 img.decode().then(() => {                              // the ring's own pixels, so keys and talons stay in front of it
   const c = document.createElement('canvas'); c.width = 1040; c.height = 934;
   const x = c.getContext('2d'); x.drawImage(img, 0, 0, 1040, 934);
@@ -32,8 +32,9 @@ function paint(lit) {
   for (let i = 0; i < 64; i++) {
     if (lit[i] <= 0) continue;
     const t0 = Math.PI + 2 * Math.PI * i / 64, t1 = t0 + 2 * Math.PI / 64 * .86;   // a hairline gap between segments
-    const g = .78 + .22 * nib[i];                        // each segment's lustre follows its digit
-    fx.strokeStyle = bad.has(i) ? `rgba(255,96,80,${lit[i]})` : tone === 'gold' ? `rgba(${Math.round(255 * g)},${Math.round(198 * g)},${Math.round(92 * g)},${lit[i]})` : `rgba(214,220,230,${lit[i] * .9})`;
+    const g = .78 + .22 * nib[i], w = Math.max(0, 1 - Math.abs(i - glint) / 3);   // lustre follows the digit; w = the passing light
+    const mix = (a, b) => Math.round(a * g * (1 - w) + b * w);
+    fx.strokeStyle = bad.has(i) ? `rgba(255,96,80,${lit[i] * pulse})` : tone === 'gold' ? `rgba(${mix(255, 255)},${mix(198, 246)},${mix(92, 214)},${lit[i]})` : `rgba(214,220,230,${lit[i] * .9})`;
     fx.beginPath(); fx.ellipse(CX, CY, RX, RY, 0, t0, t1); fx.stroke();
   }
   fx.globalCompositeOperation = 'destination-in'; fx.drawImage(mask, 0, 0); fx.globalCompositeOperation = 'source-over';
@@ -47,7 +48,18 @@ function reform(h, kind) {     // the ring closes from the gold key, round the b
   const step = now => {
     let busy = false;
     for (let i = 0; i < 64; i++) { const k = Math.min(1, Math.max(0, (now - t0 - i * 22) / 260)); shown[i] = 1 - (1 - k) ** 3; if (k < 1) busy = true; }
-    paint(shown); if (busy) anim = requestAnimationFrame(step);
+    paint(shown); if (busy) anim = requestAnimationFrame(step); else settle();
+  };
+  anim = requestAnimationFrame(step);
+}
+function settle() {            // agreed: one light runs the ring from the gold key to the silver; differing: the red marks pulse
+  const t0 = performance.now(), agreed = tone === 'gold' && !bad.size;
+  if (!agreed && !bad.size) return;
+  const step = now => {
+    const t = (now - t0) / (agreed ? 1100 : 2400);
+    if (t >= 1) { glint = -9; pulse = 1; return paint(shown); }
+    if (agreed) glint = -3 + 70 * t * t * (3 - 2 * t); else pulse = .55 + .45 * Math.cos(t * 6 * Math.PI);
+    paint(shown); anim = requestAnimationFrame(step);
   };
   anim = requestAnimationFrame(step);
 }
@@ -75,17 +87,45 @@ async function selfProof() {
     showSelf();
   } catch (e) { self.status = 'error'; say('This page’s fingerprint could not be computed here.'); }
 }
-function showSelf() {
+function showSelf(quiet) {
   const want = self.record && self.record.pages && self.record.pages[location.pathname.replace(/index\.html$/, '')];
   bad = new Set(want && want !== self.hash ? [...self.hash].map((c, i) => c !== want[i] ? i : -1).filter(i => i >= 0) : []);
   const fp = `This page’s fingerprint ${dial(self.hash, bad)}<code title="SHA-256 ${self.hash}">${pair(self.hash)}</code>`;
   proof.dataset.state = self.status;
-  say(self.status === 'match' ? `${fp} matches the published record, mark for mark.`
+  say(self.status === 'changed' ? `${fp} ${changed.prev === 'match' ? 'arrived intact, but' : 'was taken, and since then'} <b>this page has changed in your browser</b>: ${esc(changed.what)}. Something on your side, often an extension, altered it. The ring broke when it happened.`
+    : self.status === 'match' ? `${fp} matches the published record, mark for mark. Watching live for changes.`
     : self.status === 'mismatch' ? `${fp} <b>does not match</b> the published record: ${bad.size} of 64 marks differ, shown in red.`
     : `${fp}. There is no published record to compare it with.`);
   full.innerHTML = `<span class="mono">${groups(self.hash)}</span>`;
-  reform(self.hash, self.status === 'none' ? 'silver' : 'gold'); restore.hidden = true;
+  if (self.status === 'changed') bad = new Set(Array.from({length: 64}, (_, i) => i));
+  if (!quiet) reform(self.hash, self.status === 'none' ? 'silver' : 'gold'); restore.hidden = true;
+  if (!watching && self.status !== 'error') { watching = true; watch.observe(document.documentElement, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['src', 'href', 'action', 'formaction', 'srcdoc']}); }
 }
+// ---- the watch: once the fingerprint is taken, anything that alters the page in the browser (an injected script or
+// frame, a rewritten link, changed text) breaks the seal live. Only this site's own moving parts are ignored.
+const OWN = '#proof, #verify, #claim-panel, #receipt-out, .eagle-box, .stamp, .proof-check';
+let watching = false; const changed = {n: 0, what: ''};
+const ours = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest(OWN); };
+const kindOf = n => n.nodeType === 3 ? 'new text' : n.nodeType === 1 ? `a new ${n.tagName.toLowerCase()} element` : '';
+const watch = new MutationObserver(list => {
+  let first = '';
+  for (const m of list) {
+    if (m.type === 'childList') {
+      for (const n of [...m.addedNodes, ...m.removedNodes]) {
+        if (ours(n) || (n.nodeType === 3 && !n.textContent.trim()) || n.nodeType === 8) continue;
+        if (n.tagName === 'A' && /^blob:/.test(n.getAttribute('href') || '')) continue;      // our own receipt download
+        if (!ours(m.target)) { changed.n++; first = first || (m.addedNodes.length ? kindOf(n) : 'removed content'); }
+      }
+    } else if (!ours(m.target)) {
+      if (m.type === 'attributes' && /^(mailto|blob):/.test(m.target.getAttribute(m.attributeName) || '')) continue;
+      changed.n++; first = first || (m.type === 'attributes' ? `a rewritten ${m.attributeName} on a ${m.target.tagName.toLowerCase()}` : 'changed text');
+    }
+  }
+  if (!first) return;
+  changed.what = changed.n > 1 ? `${first} and ${changed.n - 1} more change${changed.n > 2 ? 's' : ''}` : first;
+  const again = self.status === 'changed'; if (!again) changed.prev = self.status;
+  self.status = 'changed'; showSelf(again);    // the ring breaks once; later changes only update the count
+});
 // ---- check it yourself: the full value, and a command that computes it without this page's code
 const full = $('#proof-full'), cmd = `curl -s ${location.origin}${location.pathname} | sha256sum`;
 $('#proof-cmd').textContent = cmd;
