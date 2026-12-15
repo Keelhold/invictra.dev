@@ -39,23 +39,36 @@
     if (h) state.append(span(h.slice(0, 8) + '…' + h.slice(-8), 'mono'));
   }
   (async () => {
+    // The record comes from our public Git history, a different host from this page, so whoever serves
+    // the page cannot quietly change both. If that host cannot be reached we say so and check nothing.
+    const plate = document.getElementById('proof');
+    const src = plate && plate.dataset.record;
     try {
       const [page, rec] = await Promise.all([
         fetch(location.pathname, {cache: 'no-store'}).then(r => r.arrayBuffer()),
-        fetch('page-fingerprint.json', {cache: 'no-store'}).then(r => r.json())]);
+        fetch(src, {cache: 'no-store', mode: 'cors', credentials: 'omit'}).then(r => { if (!r.ok) throw 0; return r.json(); })]);
       const got = await sha(page), pub = (rec.pages || {})[location.pathname] || '';
       draw(document.getElementById('ros-pub'), pub || got, 62, 140);
       draw(document.getElementById('ros-got'), got, 62, 140);
-      if (pub === got) say('ok', 'Unchanged. Checked in your browser just now.', got);
-      else say('bad', 'This copy differs from the published record.', got);
-    } catch (e) { say('bad', 'This browser could not check the page.'); }
+      if (pub === got) say('ok', 'Matches our public record. Checked in your browser just now.', got);
+      else say('bad', 'This copy differs from our public record.', got);
+    } catch (e) { say('bad', 'Our public record could not be reached, so this page is unchecked.'); }
   })();
+  // Addresses are written out in words so address-harvesting bots skip them; this turns them into links.
+  document.querySelectorAll('[data-mail]').forEach(el => {
+    const addr = el.dataset.mail + '@invictra.dev';
+    if (el.tagName === 'A') { el.href = 'mailto:' + addr; return; }
+    const a = Object.assign(document.createElement('a'), {href: 'mailto:' + addr, textContent: addr});
+    el.replaceChildren(a);
+  });
   const drop = document.getElementById('drop'), input = document.getElementById('drop-in'), out = document.getElementById('drop-out');
+  const SAMPLE = 'ee374d76d2dc34f90baf93c4c529100a4dbed60ed93c8a76ffc3d7e5edce5c7a';
+  draw(document.getElementById('drop-ros'), SAMPLE, 60, 190);
   async function take(f) {
     if (!f) return;
     const h = await sha(await f.arrayBuffer());
     draw(document.getElementById('drop-ros'), h, 60, 190);
-    out.textContent = f.name + ': ' + h;
+    out.textContent = (h === SAMPLE ? 'This is the sample report\u2019s evidence bundle, unchanged. ' : f.name + ': ') + h;
   }
   if (drop && input) {
     input.addEventListener('change', () => take(input.files[0]));

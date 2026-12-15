@@ -9,6 +9,7 @@ Writes preview/rosette.js, preview/index.html and, last, preview/page-fingerprin
 Run: python3 tools/build_preview.py
 """
 import base64
+import os
 import datetime
 import hashlib
 import json
@@ -79,19 +80,27 @@ ROSETTE = f"""<svg class="ros" viewBox="0 0 400 400" role="img" aria-labelledby=
 </svg>"""
 
 
+# The record the page checks itself against, read from GitHub's raw host rather than this site. The branch is
+# the one this draft lives on; the live page would point at gh-pages.
+RECORD = ("https://raw.githubusercontent.com/Keelhold/invictra.dev/"
+          + os.environ.get("RECORD_REF", "claude/project-thread-25t3dz") + "/preview/page-fingerprint.json")
+NOW = datetime.datetime.now(datetime.timezone.utc)
+
+
 def build() -> None:
     OUT.mkdir(exist_ok=True)
     (OUT / "rosette.js").write_text(JS, encoding="utf-8", newline="\n")
     js_hash = base64.b64encode(hashlib.sha384(JS.encode()).digest()).decode()
     body = (BODY_TPL.replace("{{WORDMARK}}", WORDMARK).replace("{{MARK}}", MARK).replace("{{ARROW}}", ARROW)
             .replace("{{ROSETTE}}", ROSETTE).replace("{{SIGN}}", mark("", "mk-b"))
-            .replace("{{JS_SRI}}", f"sha384-{js_hash}"))
+            .replace("{{JS_SRI}}", f"sha384-{js_hash}").replace("{{RECORD}}", RECORD)
+            .replace("{{BUILT}}", NOW.strftime("%Y-%m-%d")).replace("{{BUILT_H}}", NOW.strftime("%b %-d, %Y")))
     assert "{{" not in body
     html = f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>Invictra | Draft redesign, not live</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Draft of the invictra.dev redesign. Not live.">
@@ -105,7 +114,7 @@ def build() -> None:
 """
     (OUT / "index.html").write_text(html, encoding="utf-8", newline="\n")
     rec = {"about": "SHA-256 of the preview page's HTML exactly as built (this file is not included).",
-           "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "built": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
            "pages": {"/preview/": hashlib.sha256(html.encode()).hexdigest()}}
     (OUT / "page-fingerprint.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8", newline="\n")
     print("preview/index.html", len(html), "bytes;", rec["pages"]["/preview/"])
