@@ -19,11 +19,12 @@ await mkdir(out, {recursive: true});
 const sections = ['#founder'];
 const sizes = {phone: devices['iPhone 15'], desktop: {viewport: {width: 1440, height: 900}, deviceScaleFactor: 2}};
 const browser = await webkit.launch();
+console.log('browser up');
 for (const [size, opts] of Object.entries(sizes)) {
   const ctx = await browser.newContext({...opts, reducedMotion: 'reduce'});
   for (const [name, port] of [['before', 8101], ['after', 8102]]) {
     const page = await ctx.newPage();
-    await page.goto(`http://localhost:${port}/`, {waitUntil: 'networkidle'});
+    await page.goto(`http://localhost:${port}/`, {waitUntil: 'load', timeout: 45000});
     await page.evaluate(() => document.querySelectorAll('.rv').forEach(e => e.classList.add('in')));
     for (const s of sections) {
       const el = page.locator(s);
@@ -31,7 +32,7 @@ for (const [size, opts] of Object.entries(sizes)) {
       await page.waitForTimeout(400);
       await el.screenshot({path: join(out, `${s.slice(1)}-${size}-${name}.png`)});
     }
-    await page.close();
+    await page.close(); console.log('shot', size, name);
   }
   await ctx.close();
 }
