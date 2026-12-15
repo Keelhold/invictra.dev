@@ -7,7 +7,7 @@ import { extname, join, normalize } from 'node:path';
 
 const [live, draft, out] = process.argv.slice(2);
 setTimeout(() => { console.log('gave up after 4 minutes'); process.exit(1); }, 240000).unref();
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon','.json':'application/json','.wav':'audio/wav','.webmanifest':'application/manifest+json'};
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon','.json':'application/json','.wav':'audio/wav','.webmanifest':'application/manifest+json','.woff2':'font/woff2'};
 const serve = (root, port) => new Promise(ok => createServer(async (q, r) => {
   let p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
   if (p.endsWith('/')) p += 'index.html';
@@ -17,27 +17,30 @@ const serve = (root, port) => new Promise(ok => createServer(async (q, r) => {
 await serve(live, 8101); await serve(draft, 8102);
 await mkdir(out, {recursive: true});
 
-const sections = ['#founder'];
+// [page, sections, take the live copy too]
+const shots = [['/', ['#founder'], true], ['/preview/', ['.first', '#report', '#build', '#write'], false]];
 const sizes = {phone: devices['iPhone 15'], desktop: {viewport: {width: 1440, height: 900}, deviceScaleFactor: 2}};
 const browser = await webkit.launch();
 console.log('browser up');
 for (const [size, opts] of Object.entries(sizes)) {
   const ctx = await browser.newContext({...opts, reducedMotion: 'reduce'});
-  for (const [name, port] of [['before', 8101], ['after', 8102]]) {
+  for (const [path, sections, both] of shots) for (const [name, port] of both ? [['before', 8101], ['after', 8102]] : [['draft', 8102]]) {
     const page = await ctx.newPage();
     page.setDefaultTimeout(30000);
     await page.route(/eagle3d|\/vendor\//, r => r.abort());   // the live 3D eagle is not part of these shots
-    console.log('open', size, name);
-    await page.goto(`http://localhost:${port}/`, {waitUntil: 'load', timeout: 45000});
+    console.log('open', path, size, name);
+    await page.goto(`http://localhost:${port}${path}`, {waitUntil: 'load', timeout: 45000});
+    await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => document.querySelectorAll('.rv').forEach(e => e.classList.add('in')));
     await page.addStyleTag({content: '.nav{position:absolute!important}'});   // keep the fixed bar out of section shots
     for (const s of sections) {
-      const el = page.locator(s);
+      const el = page.locator(s).first();
       await el.scrollIntoViewIfNeeded();
       await page.waitForTimeout(400);
-      await el.screenshot({path: join(out, `${s.slice(1)}-${size}-${name}.png`)});
+      const tag = (path === '/' ? '' : path.replace(/\W+/g, '') + '-') + s.replace(/\W+/g, '');
+      await el.screenshot({path: join(out, `${tag}-${size}-${name}.png`)});
     }
-    await page.close(); console.log('shot', size, name);
+    await page.close(); console.log('shot', path, size, name);
   }
   await ctx.close();
 }
