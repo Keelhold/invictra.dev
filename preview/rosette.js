@@ -73,6 +73,7 @@
     set('q-text', li.firstElementChild.textContent); set('q-id', li.dataset.id); set('q-sev', li.dataset.sev);
     set('q-date', new Date(day * 86400000).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'}));
     set('q-ev', li.dataset.ev); set('q-map', li.dataset.map);
+    set('q-sample', li.dataset.sample); set('q-try', li.dataset.try);
     set('q-next', 'Tomorrow: ' + nx.firstElementChild.textContent);
     li.setAttribute('aria-current', 'date');
   }

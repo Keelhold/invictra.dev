@@ -119,13 +119,14 @@ def _feed() -> str:
 FEED = _feed()
 
 
-# The founder's monogram: an engraved roundel with the initials set in the page's own type, no script font.
-_MB = "".join(f'<path d="{d}"/>' for d in guilloche(100, 100, 80, 94, 36, 5, steps=216, twist=1.0))
-MONOGRAM = (f'<svg class="mono-seal" viewBox="0 0 200 200" role="img" aria-label="S.V. monogram">'
+# The founder's monogram: letterforms drawn for us (tools/monogram.py), no font, inside a fine engraved band.
+from monogram import band as _band, letters as _letters
+_MS, _ML, _MV = _letters()
+_MB = "".join(f'<path d="{d}"/>' for d in _band())
+MONOGRAM = (f'<svg class="mono-seal" viewBox="0 0 200 200" role="img" aria-label="Signed S.V.">'
             f'<circle cx="100" cy="100" r="98" class="r1"/><g class="mb">{_MB}</g>'
-            f'<circle cx="100" cy="100" r="76" class="r1"/><circle cx="100" cy="100" r="71" class="r2"/>'
-            f'<text x="104" y="117" text-anchor="middle" class="ini">S<tspan class="dot">.</tspan>V<tspan class="dot">.</tspan></text>'
-            f'<path d="M70 134H130" class="rule"/></svg>')
+            f'<circle cx="100" cy="100" r="77" class="r1"/><circle cx="100" cy="100" r="72.5" class="r2"/>'
+            f'<path class="lt" d="{_MS}{_MV}"/><path class="lz" d="{_ML}"/></svg>')
 
 
 def build() -> None:

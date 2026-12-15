@@ -3,25 +3,27 @@
 <header class="bar"><div class="wrap">
 <a class="brand" href="#main" aria-label="Invictra">{{MARK}}<svg class="wm" viewBox="0 0 432 60" aria-hidden="true"><use href="#wordmark"/></svg></a>
 <span class="draft">Draft</span>
-<details class="menu"><summary>Sections</summary><nav aria-label="Sections on phone"><a href="#report">The report</a><a href="#week">Price</a><a href="#today">Today’s question</a><a href="#tools">Free tools</a><a href="#founder">Founder</a></nav></details>
-<nav aria-label="Sections"><a href="#report">The report</a><a href="#week">Price</a><a href="#today">Today’s question</a><a href="#tools">Free tools</a><a href="#founder">Founder</a><a class="to" href="#write">Write to S.V.</a></nav>
+<details class="menu"><summary>Sections</summary><nav aria-label="Sections on phone"><a href="#report">The report</a><a href="#week">Price</a><a href="#today">Today’s question</a><a href="#tools">Tools</a><a href="#founder">Founder</a></nav></details>
+<nav aria-label="Sections"><a href="#report">The report</a><a href="#week">Price</a><a href="#today">Today’s question</a><a href="#tools">Tools</a><a href="#founder">Founder</a><a class="to" href="#write">Write to S.V.</a></nav>
 </div></header>
 <main id="main">
 <div class="first"><div class="wrap">
 <div>
 <p class="label">AI security review readiness</p>
 <h1>Get your AI through your customer’s security review.</h1>
-<p class="lead">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. We prepare an answer their reviewer can check without taking your word for it.</p>
+<p class="lead">Security reviewers at banks, insurers and health providers ask AI vendors what their AI can reach and how they know. We prepare an answer their reviewer can check without taking your word for it.</p>
 <p class="acts"><a class="btn" href="#report">See what the report holds {{ARROW}}</a><a href="#write" data-mail="contact">Ask for twenty minutes</a></p>
 <p class="pline"><a href="#proof">This page checks itself in your browser.</a></p>
 </div>
 <figure class="plate" id="proof" data-record="{{RECORD}}" data-api="{{RECORD_API}}">
 {{ROSETTE}}
 <p class="state" id="ros-state" data-s="wait" aria-live="polite"><i></i><span>Checking this page in your browser</span></p>
-<figcaption>Ink is the copy we published in public Git history; red is the copy you received. If they differ, the red splits from the ink. Someone who could change both this page and its checking script could fool it, so check it yourself as well:</figcaption>
-<div class="self"><p class="mono" id="ros-full">The full fingerprint appears here once checked.</p>
-<pre class="cmd1"><code>curl -s {{PAGE_URL}} | shasum -a 256</code></pre>
-<p><a href="{{RECORD_PAGE}}">Our published record on GitHub</a></p></div>
+<figcaption>Ink is the copy in our public Git history. Red is the copy you received. If they differ, the red splits from the ink.</figcaption>
+<details class="self"><summary>Check it yourself</summary>
+<p>Someone who could change both this page and its checking script could fool the rosette, so here is a check that needs neither.</p>
+<p class="mono" id="ros-full">The full fingerprint appears here once checked.</p>
+<pre class="cmd1" tabindex="0"><code>curl -s {{PAGE_URL}} | shasum -a 256</code></pre>
+<p><a href="{{RECORD_PAGE}}">Our published record on GitHub</a></p></details>
 </figure>
 </div></div>
 
@@ -29,7 +31,7 @@
 <div>
 <p class="label">The readiness report</p>
 <h2>One week, one answer a reviewer can check.</h2>
-<p style="margin-top:var(--s3)">A slide deck and a filled-in questionnaire rarely settle a reviewer’s questions, and each round of follow-up adds weeks. The report gives the reviewer evidence to verify on their own.</p>
+<p style="margin-top:var(--s3)">A slide deck and a filled-in questionnaire rarely settle a reviewer’s questions, and each round of follow-up costs time. The report gives the reviewer evidence to verify on their own.</p>
 </div>
 <div>
 <article class="sheet" aria-label="Quoted from the sample report">
@@ -74,7 +76,7 @@
 <li><b>Day 7</b><span>A walkthrough, and a short note for your customer’s reviewer.</span></li>
 </ol>
 <div class="price">
-<div><div class="amt num">$12,500</div><p class="note" style="margin-top:10px">One fixed price, no subscription. You keep everything we produce.</p></div>
+<div><p class="pname">Readiness report, one week</p><div class="amt num">$12,500</div><p class="note" style="margin-top:10px">One fixed price, no subscription. You keep everything we produce.</p></div>
 <ul>
 <li><span>Starter scan and fix list</span><span>$4,000</span></li>
 <li><span>Enterprise evidence pack</span><span>from $35,000</span></li>
@@ -86,32 +88,32 @@
 
 <section id="today"><div class="wrap two">
 <div><p class="label">Today’s reviewer question</p><h2>One question a day that AI security reviewers ask.</h2>
-<p style="margin-top:var(--s3)">Eleven questions, in rotation, one per day. Each is one of Tallyward’s eleven checks: run the scan and the answer is in its output under the check’s id.</p>
+<p style="margin-top:var(--s3)">Each day brings one question, a ten-minute check your team can run today, and how the sample company did on it. There are eleven, one for each Tallyward check, in rotation.</p>
 <p class="note"><a href="changes.xml">Follow new checks and releases</a>, a feed you can add to any reader.</p></div>
 <div>
 <article class="q" aria-live="polite"><p class="qmeta"><span id="q-date">Today</span><span id="q-sev" class="sev">High</span></p>
 <p class="qq" id="q-text">Do you have a complete list of the AI you run, on every platform?</p>
-<p class="qhow">Answered by <span class="mono" id="q-id">TW-INV-01</span> in the output of <span class="mono">tallyward scan</span>.</p>
-<dl class="qdl"><div><dt>Evidence that answers it</dt><dd id="q-ev">A list of every AI asset on each connected platform, taken from the platforms’ own exports.</dd></div><div><dt>Related requirements, indicative</dt><dd id="q-map">EU AI Act Art. 11, Art. 26; NIST AI RMF GOVERN 1.6, MAP 4.1</dd></div></dl>
+<p class="qhow">Tallyward checks this as <span class="mono" id="q-id">TW-INV-01</span> when you run <span class="mono">tallyward scan</span>.</p>
+<dl class="qdl"><div class="try"><dt>Ten minutes for your team today</dt><dd id="q-try">List every place your company can create an AI agent, then ask who keeps that list.</dd></div><div><dt>In the sample report</dt><dd id="q-sample">Passed: every AI asset on the connected platforms was listed.</dd></div><div><dt>Evidence that answers it</dt><dd id="q-ev">A list of every AI asset on each connected platform, taken from the platforms’ own exports.</dd></div><div><dt>Related requirements, indicative</dt><dd id="q-map">EU AI Act Art. 11, Art. 26; NIST AI RMF GOVERN 1.6, MAP 4.1</dd></div></dl>
 <p class="qnext" id="q-next"></p></article>
 <details class="allq"><summary><b>All eleven questions</b><span>The order they come round in</span></summary>
 <ol id="q-list">
-<li data-id="TW-INV-01" data-ev="A list of every AI asset on each connected platform, taken from the platforms’ own exports." data-map="EU AI Act Art. 11, Art. 26; NIST AI RMF GOVERN 1.6, MAP 4.1" data-sev="High"><span>Do you have a complete list of the AI you run, on every platform?</span><span class="mono">TW-INV-01</span></li>
-<li data-id="TW-OWN-01" data-ev="For each agent, the named owner and proof that person is still active." data-map="EU AI Act Art. 14, Art. 26; NIST AI RMF GOVERN 2.1; OWASP ASI03, ASI10" data-sev="High"><span>Does every AI agent have a named person who owns it today?</span><span class="mono">TW-OWN-01</span></li>
-<li data-id="TW-PRIV-01" data-ev="Each agent’s OAuth grants, with the date each was last used." data-map="EU AI Act Art. 15; NIST AI RMF MEASURE 2.7; OWASP ASI03" data-sev="Medium"><span>Do any agents hold access they have not used in 90 days?</span><span class="mono">TW-PRIV-01</span></li>
-<li data-id="TW-TOXIC-01" data-ev="For each agent, its owner, last sign-in and access scope, side by side." data-map="EU AI Act Art. 9, Art. 15; NIST AI RMF MEASURE 2.7, MANAGE 4.1; OWASP ASI03, ASI10" data-sev="Critical"><span>Are any agents running with no owner, stale sign-ins and broad access?</span><span class="mono">TW-TOXIC-01</span></li>
-<li data-id="TW-SUPPLY-01" data-ev="The pinned version or verification record of every plug-in server that a writing agent uses." data-map="EU AI Act Art. 15; NIST AI RMF GOVERN 6.1, MANAGE 3.1; OWASP ASI04" data-sev="High"><span>Are the plug-in servers used by agents that can write pinned or verified?</span><span class="mono">TW-SUPPLY-01</span></li>
-<li data-id="TW-EXEC-01" data-ev="Each agent that can run code, and the approval setting that stops it running on its own." data-map="EU AI Act Art. 14; NIST AI RMF MEASURE 2.7; OWASP ASI05" data-sev="High"><span>Can any agent run code without a person approving it?</span><span class="mono">TW-EXEC-01</span></li>
-<li data-id="TW-A2A-01" data-ev="For each agent-to-agent connection, how the calling agent proves who it is." data-map="EU AI Act Art. 15; NIST AI RMF MEASURE 2.7; OWASP ASI07, ASI08" data-sev="Medium"><span>When one agent calls another, is the call authenticated?</span><span class="mono">TW-A2A-01</span></li>
-<li data-id="TW-MEM-01" data-ev="Every place an agent’s memory can be written from, with no outside source among them." data-map="EU AI Act Art. 15; NIST AI RMF MEASURE 2.7; OWASP ASI06" data-sev="High"><span>Can outside content write into an agent’s memory?</span><span class="mono">TW-MEM-01</span></li>
-<li data-id="TW-CRED-01" data-ev="Each credential and the one agent that uses it." data-map="EU AI Act Art. 15; NIST AI RMF MEASURE 2.7; OWASP ASI03" data-sev="Medium"><span>Do any agents share a credential?</span><span class="mono">TW-CRED-01</span></li>
-<li data-id="TW-DATA-01" data-ev="The agents that handle sensitive data, and the tool destinations each one may call." data-map="EU AI Act Art. 15; NIST AI RMF MEASURE 2.10; OWASP ASI02" data-sev="High"><span>Can agents that handle sensitive data call tools outside your company?</span><span class="mono">TW-DATA-01</span></li>
-<li data-id="TW-LOG-01" data-ev="Agent activity records in the export. This shows records exist, not that logging is complete." data-map="NIST AI RMF MEASURE 2.4; OWASP ASI10" data-sev="Low"><span>Is agent activity recorded where you can show it to a reviewer?</span><span class="mono">TW-LOG-01</span></li>
+<li data-id="TW-INV-01" data-sample="Passed: every AI asset on the connected platforms was listed." data-try="List every place your company can create an AI agent, then ask who keeps that list." data-ev="A list of every AI asset on each connected platform, taken from the platforms’ own exports." data-map="EU AI Act Art. 11, Art. 26; NIST AI RMF GOVERN 1.6, MAP 4.1" data-sev="High"><span>Do you have a complete list of the AI you run, on every platform?</span><span class="mono">TW-INV-01</span></li>
+<li data-id="TW-OWN-01" data-sample="Failed: 6 agents had no active owner. The fix: assign an owner in each platform, and turn off agents nobody claims." data-try="Pick your three busiest agents and write down who owns each one today." data-ev="For each agent, the named owner and proof that person is still active." data-map="EU AI Act Art. 14, Art. 26; NIST AI RMF GOVERN 2.1; OWASP ASI03, ASI10" data-sev="High"><span>Does every AI agent have a named person who owns it today?</span><span class="mono">TW-OWN-01</span></li>
+<li data-id="TW-PRIV-01" data-sample="Failed: 3 agents held access unused for 90 days or more. The fix: revoke it, and grant again only what is still needed." data-try="Open one agent’s connected-app grants and find the oldest one it has not used." data-ev="Each agent’s OAuth grants, with the date each was last used." data-map="EU AI Act Art. 15; NIST AI RMF MEASURE 2.7; OWASP ASI03" data-sev="Medium"><span>Do any agents hold access they have not used in 90 days?</span><span class="mono">TW-PRIV-01</span></li>
+<li data-id="TW-TOXIC-01" data-sample="Failed: 3 agents had no owner, stale sign-ins and broad access at once. The fix: confirm each should exist, then remove its access or give it an owner." data-try="Find one agent whose owner has left or whose last sign-in is more than a month old." data-ev="For each agent, its owner, last sign-in and access scope, side by side." data-map="EU AI Act Art. 9, Art. 15; NIST AI RMF MEASURE 2.7, MANAGE 4.1; OWASP ASI03, ASI10" data-sev="Critical"><span>Are any agents running with no owner, stale sign-ins and broad access?</span><span class="mono">TW-TOXIC-01</span></li>
+<li data-id="TW-SUPPLY-01" data-sample="Failed: 2 agents that can write used plug-in servers that were not pinned. The fix: pin or verify them, or remove them." data-try="For one agent that can write, list its plug-in servers and check whether each version is pinned." data-ev="The pinned version or verification record of every plug-in server that a writing agent uses." data-map="EU AI Act Art. 15; NIST AI RMF GOVERN 6.1, MANAGE 3.1; OWASP ASI04" data-sev="High"><span>Are the plug-in servers used by agents that can write pinned or verified?</span><span class="mono">TW-SUPPLY-01</span></li>
+<li data-id="TW-EXEC-01" data-sample="Failed: 1 agent could run code without approval. The fix: require a person’s approval first." data-try="Find one agent that can run code and check which setting stops it running on its own." data-ev="Each agent that can run code, and the approval setting that stops it running on its own." data-map="EU AI Act Art. 14; NIST AI RMF MEASURE 2.7; OWASP ASI05" data-sev="High"><span>Can any agent run code without a person approving it?</span><span class="mono">TW-EXEC-01</span></li>
+<li data-id="TW-A2A-01" data-sample="Failed: 1 agent-to-agent call was not authenticated. The fix: signed tokens or mutual TLS." data-try="Pick one agent that calls another and find what proves the caller is who it says." data-ev="For each agent-to-agent connection, how the calling agent proves who it is." data-map="EU AI Act Art. 15; NIST AI RMF MEASURE 2.7; OWASP ASI07, ASI08" data-sev="Medium"><span>When one agent calls another, is the call authenticated?</span><span class="mono">TW-A2A-01</span></li>
+<li data-id="TW-MEM-01" data-sample="Failed: 1 agent’s memory could be written from outside sources. The fix: stop that, or check and isolate what is written." data-try="Pick one agent with memory and list every source that can write to it." data-ev="Every place an agent’s memory can be written from, with no outside source among them." data-map="EU AI Act Art. 15; NIST AI RMF MEASURE 2.7; OWASP ASI06" data-sev="High"><span>Can outside content write into an agent’s memory?</span><span class="mono">TW-MEM-01</span></li>
+<li data-id="TW-CRED-01" data-sample="Failed: 2 agents shared one credential. The fix: give each agent its own and rotate the shared one." data-try="Search your secret store for a key that more than one agent uses." data-ev="Each credential and the one agent that uses it." data-map="EU AI Act Art. 15; NIST AI RMF MEASURE 2.7; OWASP ASI03" data-sev="Medium"><span>Do any agents share a credential?</span><span class="mono">TW-CRED-01</span></li>
+<li data-id="TW-DATA-01" data-sample="Failed: 3 agents that handle sensitive data could call tools outside the company. The fix: block those tools or route them through an approved gateway." data-try="Pick one agent that sees customer data and list the outside tools it can call." data-ev="The agents that handle sensitive data, and the tool destinations each one may call." data-map="EU AI Act Art. 15; NIST AI RMF MEASURE 2.10; OWASP ASI02" data-sev="High"><span>Can agents that handle sensitive data call tools outside your company?</span><span class="mono">TW-DATA-01</span></li>
+<li data-id="TW-LOG-01" data-sample="Passed: agent activity records were present in the export." data-try="Ask where you would find what one agent did yesterday, and how long it takes to show." data-ev="Agent activity records in the export. This shows records exist, not that logging is complete." data-map="NIST AI RMF MEASURE 2.4; OWASP ASI10" data-sev="Low"><span>Is agent activity recorded where you can show it to a reviewer?</span><span class="mono">TW-LOG-01</span></li>
 </ol></details>
 </div></div></section>
 
 <section id="tools"><div class="wrap">
-<p class="label">Free tools</p>
+<p class="label">Tools</p>
 <h2>Check it yourself before you talk to us.</h2>
 <div class="tools">
 <div class="tool"><h3>Tallyward</h3><p class="st">Available, version 0.3.0</p>
@@ -133,9 +135,10 @@
 <div><p class="label">From the founder</p><h2>Why the report exists.</h2></div>
 <div class="letter">
 <p>You will work with me from the first call to the last page.</p>
-<p>I am a cloud and security engineer. I started Invictra because AI companies lose months in security reviews that turn on questions they could have answered in the first week. A report from us should answer those questions before they are asked, and hold up without us in the room.</p>
+<p>I started Invictra because AI companies can lose months in security reviews that turn on four questions they could have answered in the first week: what AI you run, who owns it, what it can reach, and how you prove it.</p>
+<p>Our checks tie each answer to the rules a reviewer works from: the EU AI Act, the NIST AI Risk Management Framework, MITRE ATLAS and the OWASP list of risks for AI agents. A report from us should answer those questions before they are asked, and hold up without us in the room.</p>
 <p>This page works the same way. The rosette at the top checks it against our public record, and the figures from the sample come from a report you can open.</p>
-<div class="sign">{{SIGN}}<div><b>S.V.</b><span class="role">Founder, Invictra</span><span class="when">December 2026</span></div></div>
+<div class="sign">{{SIGN}}<div><span class="role">Founder, Invictra</span><span class="when">December 2026</span></div></div>
 </div>
 </div></section>
 </main>
