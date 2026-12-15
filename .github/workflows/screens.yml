@@ -28,4 +28,7 @@ jobs:
       - run: node shoot.mjs "$GITHUB_WORKSPACE/live" "$GITHUB_WORKSPACE/draft" "$GITHUB_WORKSPACE/out"
         working-directory: draft/.github/screens
       - uses: actions/upload-artifact@v4
-        with: {name: screens-${{ matrix.os }}, path: out, retention-days: 14}
+        with:
+          name: screens-${{ matrix.os }}
+          path: out
+          retention-days: 14
