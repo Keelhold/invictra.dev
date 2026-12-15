@@ -32,13 +32,14 @@ a:hover{color:var(--red)}
 .caps{display:block;line-height:0}
 .cw{height:1em;margin:0 .42em .36em 0;fill:none;stroke:currentColor;stroke-width:6;stroke-linejoin:miter;stroke-miterlimit:12;overflow:visible;vertical-align:top}
 h1,h2{margin:0;color:var(--ink);font-weight:400}
-h1{font-size:clamp(28px,3.4vw,46px)}
+h1{font-size:clamp(24px,2.5vw,36px)}
 h2{font-size:clamp(20px,1.9vw,26px)}
 .num{font-variant-numeric:tabular-nums lining-nums}
 .kicker{font:500 13px/1.4 var(--sans);color:var(--mute);margin:0 0 18px}
 
 /* bar */
 .bar{position:absolute;inset:0 0 auto;z-index:5}
+.bar .draft-tag{font-size:12px;color:var(--mute);border:1px solid var(--line);padding:3px 8px;border-radius:2px}
 .bar .wrap{display:flex;align-items:center;gap:28px;height:76px}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
 .brand svg{height:12px;width:auto}
@@ -80,7 +81,7 @@ h2{font-size:clamp(20px,1.9vw,26px)}
 .two article{padding-top:18px}
 .two h3{margin:0 0 4px;font:600 19px/1.3 var(--sans);color:var(--ink)}
 .state{font-size:13px;color:var(--mute);margin:0 0 14px}
-.cmd{font:14px var(--mono);color:var(--ink);background:var(--steel-hi);display:inline-block;padding:6px 10px;margin:0 14px 0 0}
+.inst{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.cmd{font:14px var(--mono);color:var(--ink);background:var(--steel-hi);padding:6px 10px}
 .note-open{font-size:clamp(20px,1.6vw,23px);line-height:1.45;color:var(--ink);max-width:30ch}
 .sign{display:inline-block;margin-top:2em;padding:14px 90px 0 0;border-top:1px solid var(--ink);position:relative}
 .sign p{margin:0}.sig-name{font-size:24px;letter-spacing:.06em;color:var(--ink)}
@@ -93,12 +94,11 @@ h2{font-size:clamp(20px,1.9vw,26px)}
 .addr dt{color:var(--mute)}.addr dd{margin:0}
 footer{background:var(--deep);color:#b9c0c7;font-size:14px;padding:40px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer a{color:var(--pearl)}
-.draft{background:var(--ink);color:var(--pearl);font-size:13px;text-align:center;padding:8px var(--pad)}
 
 @media (max-width:900px){
   .bar nav a:not(.to){display:none}
-  .first .wrap{grid-template-columns:1fr;min-height:0;padding-top:96px}
-  .eagle{order:-1}.eagle img{width:min(86vw,420px);margin-bottom:0}.eagle figcaption{display:none}
+  .first .wrap{grid-template-columns:1fr;min-height:0;padding-top:84px}
+  .eagle{order:-1}.eagle img{width:min(72vw,340px);margin-bottom:0}.eagle figcaption{display:none}
   .first .copy{padding:8px 0 56px}
   .sec .wrap{grid-template-columns:1fr}.sec h2,.sec .body{grid-column:1}
   .terms{grid-template-columns:repeat(2,minmax(0,1fr))}.terms div{padding-bottom:14px}
@@ -120,11 +120,9 @@ def page() -> str:
 <style>{CSS}</style></head><body>
 {DEFS}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wordmark"{WORDMARK}</symbol></svg>
-<p class="draft">Draft for review. Not the live site.</p>
-<header class="bar"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra"><img src="/img/seal.svg" width="30" height="30" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a>
-<nav aria-label="Main"><a href="#report">The report</a><a href="#build">What we build</a><a class="to" href="#write">Write to S.V.</a></nav></div></header>
+
 <main id="top">
-<section class="first"><div class="wrap">
+<section class="first"><header class="bar"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra"><img src="/img/seal.svg" width="30" height="30" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a><span class="draft-tag">Draft, not live</span><nav aria-label="Main"><a href="#report">The report</a><a href="#build">What we build</a><a class="to" href="#write">Write to S.V.</a></nav></div></header><div class="wrap">
 <div class="copy">
 {heading("h1", "Get your AI through your customer’s security review.")}
 <p class="lead">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. We prepare an answer the reviewer can check without taking your word for it.</p>
@@ -158,7 +156,7 @@ def page() -> str:
 <div class="body"><div class="two">
 <article><h3>Tallyward</h3><p class="state">Available, version 0.3.0. Free for organizations under 100 people and under $1M revenue.</p>
 <p>Proves what AI a company runs and whether its guardrails hold, as evidence an auditor can verify.</p>
-<p><code class="cmd">pip install tallyward</code><a href="https://github.com/Keelhold/tallyward">Source and license</a></p></article>
+<p class="inst"><code class="cmd">pip install tallyward</code><a href="https://github.com/Keelhold/tallyward">Source and license</a></p></article>
 <article><h3>Antidote</h3><p class="state">In development. Tested in our own attack lab, not yet generally available.</p>
 <p>Contains attacks that move at machine speed: it acts on stolen sign-ins and compromised machines in the minutes before a person can.</p>
 <p><a href="#write">Ask about early access</a></p></article>

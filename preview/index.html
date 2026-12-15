@@ -24,13 +24,14 @@ a:hover{color:var(--red)}
 .caps{display:block;line-height:0}
 .cw{height:1em;margin:0 .42em .36em 0;fill:none;stroke:currentColor;stroke-width:6;stroke-linejoin:miter;stroke-miterlimit:12;overflow:visible;vertical-align:top}
 h1,h2{margin:0;color:var(--ink);font-weight:400}
-h1{font-size:clamp(28px,3.4vw,46px)}
+h1{font-size:clamp(24px,2.5vw,36px)}
 h2{font-size:clamp(20px,1.9vw,26px)}
 .num{font-variant-numeric:tabular-nums lining-nums}
 .kicker{font:500 13px/1.4 var(--sans);color:var(--mute);margin:0 0 18px}
 
 /* bar */
 .bar{position:absolute;inset:0 0 auto;z-index:5}
+.bar .draft-tag{font-size:12px;color:var(--mute);border:1px solid var(--line);padding:3px 8px;border-radius:2px}
 .bar .wrap{display:flex;align-items:center;gap:28px;height:76px}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
 .brand svg{height:12px;width:auto}
@@ -72,7 +73,7 @@ h2{font-size:clamp(20px,1.9vw,26px)}
 .two article{padding-top:18px}
 .two h3{margin:0 0 4px;font:600 19px/1.3 var(--sans);color:var(--ink)}
 .state{font-size:13px;color:var(--mute);margin:0 0 14px}
-.cmd{font:14px var(--mono);color:var(--ink);background:var(--steel-hi);display:inline-block;padding:6px 10px;margin:0 14px 0 0}
+.inst{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.cmd{font:14px var(--mono);color:var(--ink);background:var(--steel-hi);padding:6px 10px}
 .note-open{font-size:clamp(20px,1.6vw,23px);line-height:1.45;color:var(--ink);max-width:30ch}
 .sign{display:inline-block;margin-top:2em;padding:14px 90px 0 0;border-top:1px solid var(--ink);position:relative}
 .sign p{margin:0}.sig-name{font-size:24px;letter-spacing:.06em;color:var(--ink)}
@@ -85,12 +86,11 @@ h2{font-size:clamp(20px,1.9vw,26px)}
 .addr dt{color:var(--mute)}.addr dd{margin:0}
 footer{background:var(--deep);color:#b9c0c7;font-size:14px;padding:40px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer a{color:var(--pearl)}
-.draft{background:var(--ink);color:var(--pearl);font-size:13px;text-align:center;padding:8px var(--pad)}
 
 @media (max-width:900px){
   .bar nav a:not(.to){display:none}
-  .first .wrap{grid-template-columns:1fr;min-height:0;padding-top:96px}
-  .eagle{order:-1}.eagle img{width:min(86vw,420px);margin-bottom:0}.eagle figcaption{display:none}
+  .first .wrap{grid-template-columns:1fr;min-height:0;padding-top:84px}
+  .eagle{order:-1}.eagle img{width:min(72vw,340px);margin-bottom:0}.eagle figcaption{display:none}
   .first .copy{padding:8px 0 56px}
   .sec .wrap{grid-template-columns:1fr}.sec h2,.sec .body{grid-column:1}
   .terms{grid-template-columns:repeat(2,minmax(0,1fr))}.terms div{padding-bottom:14px}
@@ -101,11 +101,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="band" clipPathUnits="userSpaceOnUse"><rect x="-20" y="0" width="4000" height="60"/></clipPath></defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wordmark" viewBox="0 0 432 60"><defs><clipPath id="wm-clip"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#wm-clip)" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"><path d="M3,-5 V65"/><path transform="translate(26 0)" d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5"/><path transform="translate(90 0)" d="M-1,-10 L24,62 L49,-10"/><path transform="translate(158 0)" d="M3,-5 V65"/><path transform="translate(184 0)" d="M47.5,13.8 A27,27 0 1 0 47.5,46.2"/><path transform="translate(258 0)" d="M-5,3 H49 M22,0 V65"/><path transform="translate(322 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(384 0)" d="M-1,70 L24,-2 L49,70"/><polygon transform="translate(384 0)" points="18,46 30,46 24,40" fill="#C9A04A" stroke="none"/></g></symbol></svg>
-<p class="draft">Draft for review. Not the live site.</p>
-<header class="bar"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra"><img src="/img/seal.svg" width="30" height="30" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a>
-<nav aria-label="Main"><a href="#report">The report</a><a href="#build">What we build</a><a class="to" href="#write">Write to S.V.</a></nav></div></header>
+
 <main id="top">
-<section class="first"><div class="wrap">
+<section class="first"><header class="bar"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra"><img src="/img/seal.svg" width="30" height="30" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a><span class="draft-tag">Draft, not live</span><nav aria-label="Main"><a href="#report">The report</a><a href="#build">What we build</a><a class="to" href="#write">Write to S.V.</a></nav></div></header><div class="wrap">
 <div class="copy">
 <h1><span class="vh">Get your AI through your customer’s security review.</span><span class="caps" aria-hidden="true"><svg class="cw" viewBox="-3 0 172 60" style="width:2.867em" aria-hidden="true"><g clip-path="url(#band)"><path d="M47.5,13.8 A27,27 0 1 0 52.9,30 H31"/><path transform="translate(67 0)" d="M3,-5 V65 M3,3 H42 M3,30 H35 M3,57 H42"/><path transform="translate(122 0)" d="M-5,3 H49 M22,0 V65"/></g></svg> <svg class="cw" viewBox="-3 0 241 60" style="width:4.017em" aria-hidden="true"><g clip-path="url(#band)"><path d="M-2,-8 L22,30 L46,-8 M22,30 V65"/><path transform="translate(57 0)" d="M56,30 A27,27 0 1 0 2,30 A27,27 0 1 0 56,30"/><path transform="translate(128 0)" d="M3,-5 V36 A21,21 0 0 0 45,36 V-5"/><path transform="translate(189 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/></g></svg> <svg class="cw" viewBox="-3 0 73 60" style="width:1.217em" aria-hidden="true"><g clip-path="url(#band)"><path d="M-1,70 L24,-2 L49,70 M10,45 H38"/><path transform="translate(61 0)" d="M3,-5 V65"/></g></svg> <svg class="cw" viewBox="-3 0 430 60" style="width:7.167em" aria-hidden="true"><g clip-path="url(#band)"><path d="M-5,3 H49 M22,0 V65"/><path transform="translate(57 0)" d="M3,-5 V65 M45,-5 V65 M3,30 H45"/><path transform="translate(118 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(177 0)" d="M56,30 A27,27 0 1 0 2,30 A27,27 0 1 0 56,30"/><path transform="translate(248 0)" d="M3,-5 V36 A21,21 0 0 0 45,36 V-5"/><path transform="translate(309 0)" d="M47.5,13.8 A27,27 0 1 0 52.9,30 H31"/><path transform="translate(376 0)" d="M3,-5 V65 M45,-5 V65 M3,30 H45"/></g></svg> <svg class="cw" viewBox="-3 0 241 60" style="width:4.017em" aria-hidden="true"><g clip-path="url(#band)"><path d="M-2,-8 L22,30 L46,-8 M22,30 V65"/><path transform="translate(57 0)" d="M56,30 A27,27 0 1 0 2,30 A27,27 0 1 0 56,30"/><path transform="translate(128 0)" d="M3,-5 V36 A21,21 0 0 0 45,36 V-5"/><path transform="translate(189 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/></g></svg> <svg class="cw" viewBox="-3 0 565 60" style="width:9.417em" aria-hidden="true"><g clip-path="url(#band)"><path d="M47.5,13.8 A27,27 0 1 0 47.5,46.2"/><path transform="translate(63 0)" d="M3,-5 V36 A21,21 0 0 0 45,36 V-5"/><path transform="translate(124 0)" d="M42,11 C38,5 31,3 24,3 C12,3 6,9 6,16 C6,26 16,28 24,30 C33,32 42,34 42,44 C42,52 35,57 23,57 C15,57 7,54 3,47"/><path transform="translate(183 0)" d="M-5,3 H49 M22,0 V65"/><path transform="translate(240 0)" d="M56,30 A27,27 0 1 0 2,30 A27,27 0 1 0 56,30"/><path transform="translate(311 0)" d="M3,65 V-5 M3,-7 L28,52 L53,-7 M53,-5 V65"/><path transform="translate(380 0)" d="M3,-5 V65 M3,3 H42 M3,30 H35 M3,57 H42"/><path transform="translate(435 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(494 0)" d="M3,-5 V15"/><path transform="translate(513 0)" d="M42,11 C38,5 31,3 24,3 C12,3 6,9 6,16 C6,26 16,28 24,30 C33,32 42,34 42,44 C42,52 35,57 23,57 C15,57 7,54 3,47"/></g></svg> <svg class="cw" viewBox="-3 0 423 60" style="width:7.050em" aria-hidden="true"><g clip-path="url(#band)"><path d="M42,11 C38,5 31,3 24,3 C12,3 6,9 6,16 C6,26 16,28 24,30 C33,32 42,34 42,44 C42,52 35,57 23,57 C15,57 7,54 3,47"/><path transform="translate(59 0)" d="M3,-5 V65 M3,3 H42 M3,30 H35 M3,57 H42"/><path transform="translate(114 0)" d="M47.5,13.8 A27,27 0 1 0 47.5,46.2"/><path transform="translate(177 0)" d="M3,-5 V36 A21,21 0 0 0 45,36 V-5"/><path transform="translate(238 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(297 0)" d="M3,-5 V65"/><path transform="translate(316 0)" d="M-5,3 H49 M22,0 V65"/><path transform="translate(373 0)" d="M-2,-8 L22,30 L46,-8 M22,30 V65"/></g></svg> <svg class="cw" viewBox="-3 0 336 60" style="width:5.600em" aria-hidden="true"><g clip-path="url(#band)"><path d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(59 0)" d="M3,-5 V65 M3,3 H42 M3,30 H35 M3,57 H42"/><path transform="translate(114 0)" d="M-1,-10 L24,62 L49,-10"/><path transform="translate(175 0)" d="M3,-5 V65"/><path transform="translate(194 0)" d="M3,-5 V65 M3,3 H42 M3,30 H35 M3,57 H42"/><path transform="translate(249 0)" d="M-1,-10 L16,62 L31,8 L46,62 L63,-10"/><path transform="translate(324 0)" d="M3,50 V57"/></g></svg></span></h1>
 <p class="lead">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. We prepare an answer the reviewer can check without taking your word for it.</p>
@@ -139,7 +137,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer
 <div class="body"><div class="two">
 <article><h3>Tallyward</h3><p class="state">Available, version 0.3.0. Free for organizations under 100 people and under $1M revenue.</p>
 <p>Proves what AI a company runs and whether its guardrails hold, as evidence an auditor can verify.</p>
-<p><code class="cmd">pip install tallyward</code><a href="https://github.com/Keelhold/tallyward">Source and license</a></p></article>
+<p class="inst"><code class="cmd">pip install tallyward</code><a href="https://github.com/Keelhold/tallyward">Source and license</a></p></article>
 <article><h3>Antidote</h3><p class="state">In development. Tested in our own attack lab, not yet generally available.</p>
 <p>Contains attacks that move at machine speed: it acts on stolen sign-ins and compromised machines in the minutes before a person can.</p>
 <p><a href="#write">Ask about early access</a></p></article>
