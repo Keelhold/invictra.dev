@@ -14,30 +14,23 @@ document.documentElement.classList.add('pf');
 // page you received. The ring is cut into 64 segments, one per hex digit of the fingerprint; each turns gold where
 // the two keys agree on that digit and stays red where they differ. A whole gold ring means the page is unaltered.
 const box = $('.eagle-box'), img = box.querySelector('img'), fpc = box.querySelector('.fp');
-fpc.width = 1040; fpc.height = 934;
+// the ring's place in the picture: data-ring="cx cy rx ry width height stroke" on .eagle-box
+const [CX, CY, RX, RY, W, H, LW] = box.dataset.ring.split(' ').map(Number);
+fpc.width = W; fpc.height = H;
 const fx = fpc.getContext('2d');
-const CX = 482, CY = 715, RX = 215, RY = 51;          // the ring in /img/eagle-hero-1040.webp
-let mask = null, shown = new Float32Array(64), bad = new Set(), tone = 'silver', nib = new Float32Array(64), live3d = null, glint = -9, pulse = 1;
-img.decode().then(() => {                              // the ring's own pixels, so keys and talons stay in front of it
-  const c = document.createElement('canvas'); c.width = 1040; c.height = 934;
-  const x = c.getContext('2d'); x.drawImage(img, 0, 0, 1040, 934);
-  const d = x.getImageData(0, 0, 1040, 934), p = d.data;
-  for (let i = 0; i < p.length; i += 4) { const red = p[i] - p[i + 1] > 50 && p[i] - p[i + 2] > 40 && p[i + 3] > 200 && i / 4 / 1040 > 600; p[i + 3] = red ? 255 : 0; }
-  x.putImageData(d, 0, 0); mask = c; paint(shown);
-}).catch(() => {});
+let shown = new Float32Array(64), bad = new Set(), tone = 'silver', nib = new Float32Array(64), live3d = null, glint = -9, pulse = 1;
+img.decode().then(() => paint(shown)).catch(() => {});   // the ring sits round the seal, nothing to mask
 function paint(lit) {
-  fx.clearRect(0, 0, 1040, 934);
-  if (!mask) return;
-  fx.lineWidth = 34; fx.lineCap = 'butt';
+  fx.clearRect(0, 0, W, H);
+  fx.lineWidth = LW; fx.lineCap = 'butt';
   for (let i = 0; i < 64; i++) {
     if (lit[i] <= 0) continue;
     const t0 = Math.PI + 2 * Math.PI * i / 64, t1 = t0 + 2 * Math.PI / 64 * .86;   // a hairline gap between segments
     const g = .78 + .22 * nib[i], w = Math.max(0, 1 - Math.abs(i - glint) / 3);   // lustre follows the digit; w = the passing light
     const mix = (a, b) => Math.round(a * g * (1 - w) + b * w);
-    fx.strokeStyle = bad.has(i) ? `rgba(255,96,80,${lit[i] * pulse})` : tone === 'gold' ? `rgba(${mix(255, 255)},${mix(198, 246)},${mix(92, 214)},${lit[i]})` : `rgba(214,220,230,${lit[i] * .9})`;
+    fx.strokeStyle = bad.has(i) ? `rgba(192,57,43,${lit[i] * pulse})` : tone === 'gold' ? `rgba(${mix(23, 143)},${mix(26, 42)},${mix(34, 29)},${lit[i]})` : `rgba(150,146,138,${lit[i] * .9})`;   // ink where they agree, red where they differ
     fx.beginPath(); fx.ellipse(CX, CY, RX, RY, 0, t0, t1); fx.stroke();
   }
-  fx.globalCompositeOperation = 'destination-in'; fx.drawImage(mask, 0, 0); fx.globalCompositeOperation = 'source-over';
   live3d && live3d.redrawFingerprint();
 }
 let anim = 0;

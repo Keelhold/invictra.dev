@@ -6,8 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Invictra eagle on its base, gripping a gold key and a silver key">
 <meta name="twitter:image" content="https://invictra.dev/og.png"><meta name="theme-color" content="#08080a">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="/img/eagle-hero-520.webp" imagesrcset="/img/eagle-hero-520.webp 1x, /img/eagle-hero-1040.webp 2x">
-<link rel="stylesheet" href="/site.css" integrity="sha384-poXhUGY68WiiupXJ+IbS4Xx51hoy7H1JEu0QMsuttGlaHs6JNpYtrSAC9khfQVen">
+<link rel="stylesheet" href="/site.css" integrity="sha384-MZPhlepGFGTuS1tFGExl7sba0q7khsCTg3abkbDwiP3YgM+B9YIamNrJod0G8EXQ">
 <script>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('js')</script>
 <style>
 /* hero */
@@ -103,37 +102,73 @@
 .how{margin-top:2px;font-size:13px}.how summary{cursor:pointer;display:inline-block;color:var(--mute)}.how summary:hover{color:var(--ink)}
 .how p{text-align:left;margin:12px auto 0;max-width:52ch;line-height:1.6}
 @media (prefers-reduced-motion:reduce){.sweep{display:none}}
-/* the envelope: a dark flap, the eagle pressed on its tip as the seal, the letter showing below */
-.hero{min-height:calc(100svh - 44px);display:block;padding:clamp(84px,10vh,120px) 0 clamp(40px,6vh,72px);background:#0d0c0b}
-.flap{position:absolute;left:0;top:0;width:100%;height:var(--tip);pointer-events:none}
-.hero{--tip:clamp(250px,32vh,330px)}
-.flap-fill{fill:#141210}.flap-edge{fill:none;stroke:rgba(236,231,221,.12);stroke-width:1}
-.env{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
-.hero-mark{display:block;gap:0;margin-top:calc(var(--tip) - clamp(84px,10vh,120px) - 172px)}
-.hero-mark img,.eagle-box{width:224px}.hero-mark img{filter:drop-shadow(0 14px 18px rgba(0,0,0,.75))}
-.hero-copy{margin-top:clamp(28px,4vh,44px)}
-.hero h1{font-size:clamp(34px,3.6vw,54px);line-height:1.08;max-width:20ch;margin:0 auto}
-.hero-copy .lead{margin:20px auto 22px;max-width:52ch;font-size:clamp(17px,1.25vw,19px)}
-.hero-next{margin:0 auto}
-.env .proof{margin-top:clamp(28px,4vh,44px);font-size:13px}
-.proof::before{margin-bottom:10px;font-size:11px}
-#review{padding-top:0}
-@media (max-width:960px){.hero{--tip:250px}.hero-mark img,.eagle-box{width:200px}.hero-mark{margin-top:calc(var(--tip) - 96px - 154px)}.hero{padding-top:96px}}
+/* daylight hero: the claim on the left, a real page of our work on the right, sealed in ink */
+.hero{min-height:0;display:block;padding:clamp(108px,14vh,150px) 0 clamp(48px,7vh,88px)}
+.hero .g{align-items:start;row-gap:48px}
+.hero-copy{grid-column:1/span 5;padding-top:clamp(8px,2vh,24px)}
+.hero h1{font-size:clamp(38px,4.1vw,60px);line-height:1.04;max-width:13ch}
+.hero-copy .lead{margin:26px 0 28px;max-width:40ch}
+.doc{grid-column:7/span 6;position:relative;margin:0}
+.doc-cap{font:13px/1.5 var(--sans);color:var(--mute);margin:0 0 12px}
+.doc-page{background:#fbf9f5;border:1px solid var(--line);box-shadow:var(--shadow);padding:clamp(22px,2.6vw,36px) clamp(22px,2.6vw,36px) 28px;font:14px/1.55 var(--sans);color:var(--body)}
+.doc-page p{max-width:none}
+.doc-h{font:600 19px/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
+.doc-meta{font-size:12.5px;color:var(--mute);margin:0 0 16px}
+.doc-sum{margin:0 0 18px;padding:10px 0 10px 14px;border-left:2px solid var(--ink);color:var(--ink)}
+.doc-t{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 16px}
+.doc-t caption{text-align:left;font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:6px}
+.doc-t th{text-align:left;font-weight:600;color:var(--mute);border-bottom:1px solid var(--ink);padding:4px 10px 4px 0}
+.doc-t td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;vertical-align:top}.doc-t td:first-child{font-family:var(--mono);font-size:12px;white-space:nowrap}
+.sev{font-size:12px;font-weight:600;color:var(--ink)}.sev.c{color:var(--red)}
+.doc-fix{margin:0 0 10px}.doc-ev{font-size:12.5px;color:var(--mute);margin:0 0 14px;padding-right:110px}.doc-ev code{font-size:12px}
+.doc-more{margin:0;font-weight:500}
+.hero-mark{position:absolute;right:-40px;bottom:-56px;width:184px}
+.eagle-box{width:184px}.hero-mark img{filter:drop-shadow(0 2px 2px rgba(23,26,34,.25))}
+.proof{grid-column:7/span 6;text-align:left;font-size:13px;margin-top:8px}
+.proof-line,.proof-acts{justify-content:flex-start}.how p{margin-left:0}
+.proof::before{margin:0 0 8px;font-size:11px}
+.proof[data-state=match]::before{color:var(--ink)}
+.proof[data-state=mismatch]::before,.proof[data-state=changed]::before{color:var(--red)}
+.dial line{stroke:var(--ink)}.dial line.x{stroke:var(--red)}
+.proof-line svg{color:var(--ink)}
+#review{padding-top:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
+.letter{background:none;box-shadow:none;clip-path:none}
+@media (max-width:960px){.hero-copy,.doc,.proof{grid-column:1/-1}.hero-mark{right:-8px;bottom:-36px;width:112px}.eagle-box{width:112px}.doc-ev{padding-right:90px}}
+@media (max-width:560px){.doc-t th:nth-child(4),.doc-t td:nth-child(4){display:none}}
+.eagle-box img{position:relative;z-index:1}   /* the eagle stands in front of the ring */
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wordmark" viewBox="0 0 432 60"><defs><clipPath id="wm-clip"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#wm-clip)" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"><path d="M3,-5 V65"/><path transform="translate(26 0)" d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5"/><path transform="translate(90 0)" d="M-1,-10 L24,62 L49,-10"/><path transform="translate(158 0)" d="M3,-5 V65"/><path transform="translate(184 0)" d="M47.5,13.8 A27,27 0 1 0 47.5,46.2"/><path transform="translate(258 0)" d="M-5,3 H49 M22,0 V65"/><path transform="translate(322 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(384 0)" d="M-1,70 L24,-2 L49,70"/><polygon transform="translate(384 0)" points="18,46 30,46 24,40" fill="#C9A04A" stroke="none"/></g></symbol><symbol id="seal" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M8 4.6 10.9 9.6H5.1Z" fill="currentColor"/><path d="M5.4 11.2h5.2" stroke="currentColor" stroke-width=".8"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra, top of page"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="36" height="32" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a>
+<header class="nav"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra, top of page"><img src="/img/seal.svg" width="30" height="30" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a>
 <nav aria-label="Main"><ul><li><a href="#review">The report</a></li><li><a href="#products">What we build</a></li><li><a href="#contact">Where to write</a></li></ul></nav>
 <a class="cta" href="#contact" data-mail="contact" data-subject="20 minutes">Write to S.V.</a></div></header>
 
 <main id="main">
-<div class="hero" id="top"><svg class="flap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="flap-fill" d="M0,0 L50,100 L100,0Z"/><path class="flap-edge" d="M0,0 L50,100 L100,0" vector-effect="non-scaling-stroke"/></svg><div class="wrap env">
-<div class="hero-mark"><div class="eagle-box"><img src="/img/eagle-hero-520.webp" srcset="/img/eagle-hero-520.webp 1x, /img/eagle-hero-1040.webp 2x" width="520" height="467" fetchpriority="high" alt="The Invictra eagle: a silver eagle with red-tipped wings, holding a silver key and a gold key"><canvas class="fp" width="1040" height="933" aria-hidden="true"></canvas></div></div>
+<div class="hero" id="top"><div class="wrap g">
 <div class="hero-copy">
 <h1 class="rv">Get your AI through your customer’s security review.</h1>
 <p class="lead rv">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. We prepare an answer the reviewer can check without taking your word for it.</p>
 <p class="rv hero-next"><a href="#review">Read the letter below</a> or <a href="#contact" data-mail="contact" data-subject="20 minutes">ask for twenty minutes</a>.</p>
 </div>
+<figure class="doc rv" aria-labelledby="doc-cap">
+<figcaption id="doc-cap" class="doc-cap">From our sample report, for a demo company. Every line below is quoted from it.</figcaption>
+<div class="doc-page">
+<p class="doc-h">AI agent governance readiness: acme-demo</p>
+<p class="doc-meta">Data as of 2026-12-10. Generated by tallyward 0.2.0 from an offline scan of exported platform configuration (no live cloud access).</p>
+<p class="doc-sum">40 AI assets on 6 platform(s): 15 agents, 3 ghost-agent candidate(s), 6 agent(s) without an active owner. 9 of 11 controls fail (6 high or critical); 16 risk(s) in the register.</p>
+<table class="doc-t"><caption>Risk register, first entries</caption>
+<thead><tr><th scope="col">Id</th><th scope="col">Severity</th><th scope="col">Risk</th><th scope="col">Asset</th></tr></thead>
+<tbody>
+<tr><td>R-001</td><td><span class="sev c">critical</span></td><td>Ghost agent candidate</td><td>Finance reconciliation agent</td></tr>
+<tr><td>R-005</td><td><span class="sev">high</span></td><td>Unverified MCP server on an agent that can write</td><td>release-notes</td></tr>
+<tr><td>R-007</td><td><span class="sev">high</span></td><td>Code execution without human approval</td><td>claims-triage</td></tr>
+</tbody></table>
+<p class="doc-fix"><b>Fix 1, TW-TOXIC-01.</b> For each ghost-agent candidate confirm it should exist, then revoke its grants or assign an owner and narrow its scopes.</p>
+<p class="doc-ev">Bundle file SHA-256 <code>ee374d76…edce5c7a</code> · Checked when this report was generated: verified OK</p>
+<p class="doc-more"><a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">Read the whole sample report</a></p>
+</div>
+<div class="hero-mark"><div class="eagle-box" data-ring="500 600 372 372 1000 1000 30"><img src="/img/seal.svg" width="1000" height="1000" alt="The Invictra seal: an eagle holding two keys, ringed by 64 marks"><canvas class="fp" width="1000" height="1000" aria-hidden="true"></canvas></div></div>
+</figure>
 <div class="proof" id="proof" hidden>
 <p class="proof-line"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg><span id="proof-line" tabindex="-1" aria-live="polite">Computing this page’s fingerprint…</span></p>
 <p class="proof-acts"><button type="button" class="lnk" id="proof-restore" hidden>Show this page’s fingerprint</button><button type="button" class="lnk" id="verify-open">Verify a file or text</button><button type="button" class="lnk" id="receipt">Keep a receipt</button></p>
@@ -187,7 +222,7 @@
 </article></div></section>
 </main>
 
-<footer><div class="wrap"><span class="foot-brand"><img src="/img/eagle-32.webp" srcset="/img/eagle-32.webp 1x, /img/eagle-64.webp 2x" width="27" height="24" alt="">© 2026 Invictra™</span>
+<footer><div class="wrap"><span class="foot-brand"><img src="/img/seal.svg" width="30" height="30" alt="">© 2026 Invictra™</span>
 <ul><li><a href="#review">Readiness report</a></li><li><a href="#products">Products</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul><span>invictra.dev</span></div></footer>
 <dialog id="verify" aria-labelledby="verify-h"><form id="verify-form">
 <h2 id="verify-h">Verify a file or text</h2>
@@ -198,7 +233,7 @@
 <div id="verify-out" aria-live="polite"></div>
 </form></dialog>
 <div id="claim-panel" class="cpanel" role="dialog" aria-label="Source for this claim" tabindex="-1" hidden></div>
-<script type="module" src="/js/proof.js" integrity="sha384-IzXn9+6qJlrJPRf5snkFQJpsQtnJ/OyJm70G8qPhFPdJzP9F9Bi7wOwwgPUxxa6P"></script>
+<script type="module" src="/js/proof.js" integrity="sha384-tTxL8zmGfr+orrQx6RRijIURQYNkPqrimsnfDg8L/freMFqM49xg/XIwLBx8rntA"></script>
 <script>
 if(document.documentElement.classList.contains('js')){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
 </script>
