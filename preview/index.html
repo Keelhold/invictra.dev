@@ -41,7 +41,7 @@ h2{font-size:clamp(20px,1.9vw,26px)}
 
 /* first screen: the steel field and the eagle */
 .first{background:linear-gradient(180deg,var(--steel-hi),var(--steel) 70%);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.first .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:end;column-gap:clamp(20px,4vw,64px);min-height:min(92svh,860px);padding-top:120px}
+.first>.wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:end;column-gap:clamp(20px,4vw,64px);min-height:min(92svh,860px);padding-top:120px}
 .first .copy{align-self:center;padding-bottom:clamp(40px,8vh,96px)}
 .lead{font-size:clamp(18px,1.4vw,20px);line-height:1.55;color:var(--body);max-width:40ch;margin:28px 0 30px}
 .acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:0}
@@ -89,7 +89,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer
 
 @media (max-width:900px){
   .bar nav a:not(.to){display:none}
-  .first .wrap{grid-template-columns:1fr;min-height:0;padding-top:84px}
+  .first>.wrap{grid-template-columns:1fr;min-height:0;padding-top:84px}
   .eagle{order:-1}.eagle img{width:min(72vw,340px);margin-bottom:0}.eagle figcaption{display:none}
   .first .copy{padding:8px 0 56px}
   .sec .wrap{grid-template-columns:1fr}.sec h2,.sec .body{grid-column:1}
