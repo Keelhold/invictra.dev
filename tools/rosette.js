@@ -4,11 +4,11 @@
   const NS = 'http://www.w3.org/2000/svg';
   const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
   const sha = async buf => hex(await crypto.subtle.digest('SHA-256', buf));
-  function curves(h, r0, r1) {
+  function curves(h, r0, r1, most) {
     // A classic guilloche: one wave, repeated round the circle. The hash picks the wave count, its second
     // harmonic, how many copies and their phase, so the whole drawing follows from the fingerprint.
     const b = h.match(/../g).map(x => parseInt(x, 16));
-    const k1 = 7 + b[0] % 8, k2 = 2 * k1 + 1 + b[1] % 3, n = 18 + b[2] % 12;
+    const k1 = 7 + b[0] % 8, k2 = 2 * k1 + 1 + b[1] % 3, n = Math.min(most || 99, 18 + b[2] % 12);
     const a2 = .14 + b[3] / 1800, p2 = b[4] / 40.7, twist = 1 + b[5] % 3;
     const mid = (r0 + r1) / 2, amp = (r1 - r0) / 2, out = [];
     for (let c = 0; c < n; c++) {
@@ -24,9 +24,9 @@
     }
     return out;
   }
-  function draw(g, h, r0, r1) {
+  function draw(g, h, r0, r1, most) {
     if (!g) return;
-    g.replaceChildren(...curves(h, r0, r1).map(d => {
+    g.replaceChildren(...curves(h, r0, r1, most).map(d => {
       const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); return p;
     }));
   }
@@ -86,11 +86,11 @@
   });
   const drop = document.getElementById('drop'), input = document.getElementById('drop-in'), out = document.getElementById('drop-out');
   const SAMPLE = 'ee374d76d2dc34f90baf93c4c529100a4dbed60ed93c8a76ffc3d7e5edce5c7a';
-  draw(document.getElementById('drop-ros'), SAMPLE, 70, 186);
+  draw(document.getElementById('drop-ros'), SAMPLE, 70, 186, 8);
   async function take(f) {
     if (!f) return;
     const h = await sha(await f.arrayBuffer());
-    draw(document.getElementById('drop-ros'), h, 70, 186);
+    draw(document.getElementById('drop-ros'), h, 70, 186, 8);
     out.textContent = (h === SAMPLE ? 'This is the sample report\u2019s evidence bundle, unchanged. ' : f.name + ': ') + h;
   }
   if (drop && input) {

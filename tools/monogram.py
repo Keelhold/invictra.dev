@@ -52,7 +52,7 @@ def letters(cx=100.0, base=131.0, height=62.0):
         pts += _bez(*seg, 40)[(1 if pts else 0):]
     s_poly = _sweep(pts, 0.9, 7.2)
     s_w, v_w, gap, loz = 39.5, 47.0, 9.0, 7.0
-    total = (s_w + gap + loz + gap + v_w) * s
+    total = (s_w + gap + loz + gap + v_w + 3.0 + loz) * s
     x0, top = cx - total / 2, base - height
     S = _d(s_poly, s, x0, top)
     # ball terminals at the two ends of the S
@@ -66,6 +66,9 @@ def letters(cx=100.0, base=131.0, height=62.0):
     v_thin = [(36.6, 0), (38.3, 0), (21.2, 60), (20.2, 60)]
     serifs = [[(-5.2, 0), (10.6, 0), (10.6, 1.1), (-5.2, 1.1)], [(32.6, 0), (42.4, 0), (42.4, 1.1), (32.6, 1.1)]]
     V = "".join(_d(p, s, vx, top) for p in [v_thick, v_thin] + serifs)
+    l2 = vx + 42.4 * s + 3.0 * s
+    L += (f"M{l2 + loz * s / 2:.2f} {base - 7 * s:.2f}l{loz * s / 2:.2f} {3.5 * s:.2f}"
+          f"l{-loz * s / 2:.2f} {3.5 * s:.2f}l{-loz * s / 2:.2f} {-3.5 * s:.2f}Z")
     return S + balls, L, V
 
 
@@ -76,7 +79,7 @@ if __name__ == "__main__":
           f'<path d="{S}" fill="#141a1f"/><path d="{V}" fill="#141a1f"/><path d="{L}" fill="#a3201b"/></svg>')
 
 
-def band(cx=100.0, cy=100.0, r_in=81.0, r_out=95.0, waves=30, copies=8, steps=960):
+def band(cx=100.0, cy=100.0, r_in=81.0, r_out=95.0, waves=22, copies=5, steps=960):
     """A fine engraved ribbon: `copies` sine rings of even height, each shifted by a fixed phase, so they cross in
     a regular lattice. The phases are fixed, so the band is the same every time it is drawn."""
     mid, amp = (r_in + r_out) / 2, (r_out - r_in) / 2
@@ -89,4 +92,14 @@ def band(cx=100.0, cy=100.0, r_in=81.0, r_out=95.0, waves=30, copies=8, steps=96
             r = mid + amp * math.sin(waves * t + ph)
             pts.append(f"{cx + r * math.cos(t):.2f} {cy + r * math.sin(t):.2f}")
         out.append("M" + "L".join(pts) + "Z")
+    return out
+
+
+def edge(width=1200, height=10, waves=60, copies=3):
+    """A thin straight strip of the same engraving, for the top of a sheet."""
+    mid, amp, out = height / 2, height / 2 - 1, []
+    for c in range(copies):
+        ph = 2 * math.pi * c / copies
+        pts = [f"{x:.1f} {mid + amp * math.sin(2 * math.pi * waves * x / width + ph):.2f}" for x in range(0, width + 1, 2)]
+        out.append("M" + "L".join(pts))
     return out

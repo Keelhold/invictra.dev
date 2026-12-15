@@ -120,7 +120,7 @@ FEED = _feed()
 
 
 # The founder's monogram: letterforms drawn for us (tools/monogram.py), no font, inside a fine engraved band.
-from monogram import band as _band, letters as _letters
+from monogram import band as _band, edge as _edge, letters as _letters
 _MS, _ML, _MV = _letters()
 _MB = "".join(f'<path d="{d}"/>' for d in _band())
 MONOGRAM = (f'<svg class="mono-seal" viewBox="0 0 200 200" role="img" aria-label="Signed S.V.">'
@@ -129,12 +129,16 @@ MONOGRAM = (f'<svg class="mono-seal" viewBox="0 0 200 200" role="img" aria-label
             f'<path class="lt" d="{_MS}{_MV}"/><path class="lz" d="{_ML}"/></svg>')
 
 
+EDGE = ('<svg class="edge" viewBox="0 0 1200 10" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">'
+        + "".join(f'<path d="{d}"/>' for d in _edge()) + '</svg>')
+
+
 def build() -> None:
     OUT.mkdir(exist_ok=True)
     (OUT / "rosette.js").write_text(JS, encoding="utf-8", newline="\n")
     js_hash = base64.b64encode(hashlib.sha384(JS.encode()).digest()).decode()
     body = (BODY_TPL.replace("{{WORDMARK}}", WORDMARK).replace("{{MARK}}", MARK).replace("{{ARROW}}", ARROW)
-            .replace("{{ROSETTE}}", ROSETTE).replace("{{SIGN}}", MONOGRAM)
+            .replace("{{ROSETTE}}", ROSETTE).replace("{{SIGN}}", MONOGRAM).replace("{{EDGE}}", EDGE)
             .replace("{{JS_SRI}}", f"sha384-{js_hash}").replace("{{RECORD}}", RECORD).replace("{{RECORD_PAGE}}", RECORD_PAGE).replace("{{RECORD_API}}", RECORD_API).replace("{{PAGE_URL}}", PAGE_URL)
             .replace("{{BUILT}}", NOW.strftime("%Y-%m-%d")).replace("{{BUILT_H}}", NOW.strftime("%b %-d, %Y")))
     assert "{{" not in body
