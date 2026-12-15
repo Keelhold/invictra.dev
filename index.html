@@ -140,7 +140,7 @@
 <p class="proof-line"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg><span id="proof-line" tabindex="-1" aria-live="polite">Computing this page’s fingerprint…</span></p>
 <p class="proof-acts"><button type="button" class="lnk" id="proof-restore" hidden>Show this page’s fingerprint</button><button type="button" class="lnk" id="verify-open">Verify a file or text</button><button type="button" class="lnk" id="receipt">Keep a receipt</button></p>
 <p id="receipt-out" class="proof-small" aria-live="polite"></p>
-<details class="how proof-check"><summary>Check it yourself</summary><p>The full fingerprint, in eight groups of eight. The marks cut into the eagle’s base are the same 64 digits, one mark each, longer for higher digits.</p><p id="proof-full" class="proof-small"></p><p>Compute it without this page’s code, then compare:</p><code id="proof-cmd" class="mono"></code><button type="button" class="lnk" id="proof-copy">Copy command</button></details>
+<details class="how proof-check"><summary>Check it yourself</summary><p>The eagle holds two keys. The gold one stands for the record published when this page was built, the silver one for the page your browser received. The ring on its base is cut into 64 segments, one for each digit below. A segment turns gold where the two agree and stays red where they differ, so a ring that closes all the way round means nothing was changed on the way to you.</p><p id="proof-full" class="proof-small"></p><p>Compute it without this page’s code, then compare:</p><code id="proof-cmd" class="mono"></code><button type="button" class="lnk" id="proof-copy">Copy command</button></details>
 <details class="how"><summary>What is hashed</summary><p>Your browser downloads this page’s address again, without cache, and computes the SHA-256 of the exact bytes of the HTML it receives. The stylesheet and the page’s two scripts (proof.js and mail.js) are covered through the HTML: it carries their own SHA-384 values (integrity attributes), and the browser refuses them if they differ. Images, the 3D eagle and the two records are not covered. The record, <a href="/page-fingerprint.json">page-fingerprint.json</a>, is written after the HTML is final, so it is not part of what is hashed. The lit tiles on the eagle’s breast are the first 194 bits of the fingerprint, one tile per bit. A match means the HTML you received is byte for byte the HTML we published. It is a consistency check, not a guarantee: whoever controls this server could change both.</p></details>
 </div>
 </div></div>
@@ -219,7 +219,7 @@
 <div id="verify-out" aria-live="polite"></div>
 </form></dialog>
 <div id="claim-panel" class="cpanel" role="dialog" aria-label="Source for this claim" tabindex="-1" hidden></div>
-<script type="module" src="/js/proof.js" integrity="sha384-bOiWuGMhVznqZgPvQR66m518UJcFIAoLgxZfUHVPx95jyZtnszgL+QoaqGvGRcGv"></script>
+<script type="module" src="/js/proof.js" integrity="sha384-gwa/4hGE2IRs2p8ER4XyQNT71o4FRSUyx5xPFa//qEl4m0852qx8FnZtk3PH76vz"></script>
 <script>
 if(document.documentElement.classList.contains('js')){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
 </script>

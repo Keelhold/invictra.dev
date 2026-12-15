@@ -10,39 +10,48 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;',
 const getJSON = url => fetch(url, {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
 document.documentElement.classList.add('pf');
 
-// ---- the engraving: the page's SHA-256 cut into the front of the eagle's base, one mark per hex digit (64 marks).
-// A mark's length is its digit, 0 to f. Marks that differ from the published record are cut in red.
+// ---- the seal: the enamel ring on the eagle's base. The gold key is the published record, the silver key is the
+// page you received. The ring is cut into 64 segments, one per hex digit of the fingerprint; each turns gold where
+// the two keys agree on that digit and stays red where they differ. A whole gold ring means the page is unaltered.
 const box = $('.eagle-box'), img = box.querySelector('img'), fpc = box.querySelector('.fp');
 fpc.width = 1040; fpc.height = 934;
 const fx = fpc.getContext('2d');
-const CX = 497, CY = 727, RX = 262, RY = 52;          // the base's front face in /img/eagle-hero-1040.webp
-const MARKS = Array.from({length: 64}, (_, i) => { const t = (22 + 136 * i / 63) * Math.PI / 180; return [CX - RX * Math.cos(t), CY + RY * Math.sin(t)]; });
-const digits = h => Array.from(h.slice(0, 64), c => parseInt(c, 16) / 15);
-let shown = new Float32Array(64), bad = new Set(), live3d = null;
-function paint(levels) {
-  fx.clearRect(0, 0, 1040, 934); fx.lineWidth = 2.4; fx.lineCap = 'butt';
-  MARKS.forEach(([x, y], i) => {
-    fx.strokeStyle = bad.has(i) ? 'rgba(229,138,122,.95)' : 'rgba(232,186,98,.96)';
-    fx.beginPath(); fx.moveTo(x, y); fx.lineTo(x, y + 4 + levels[i] * 18); fx.stroke();
-  });
+const CX = 482, CY = 710, RX = 213, RY = 54;          // the ring in /img/eagle-hero-1040.webp
+let mask = null, shown = new Float32Array(64), bad = new Set(), tone = 'silver', nib = new Float32Array(64), live3d = null;
+img.decode().then(() => {                              // the ring's own pixels, so keys and talons stay in front of it
+  const c = document.createElement('canvas'); c.width = 1040; c.height = 934;
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0, 1040, 934);
+  const d = x.getImageData(0, 0, 1040, 934), p = d.data;
+  for (let i = 0; i < p.length; i += 4) { const red = p[i] - p[i + 1] > 50 && p[i] - p[i + 2] > 40 && p[i + 3] > 200 && i / 4 / 1040 > 600; p[i + 3] = red ? 255 : 0; }
+  x.putImageData(d, 0, 0); mask = c; paint(shown);
+}).catch(() => {});
+function paint(lit) {
+  fx.clearRect(0, 0, 1040, 934);
+  if (!mask) return;
+  fx.lineWidth = 34; fx.lineCap = 'butt';
+  for (let i = 0; i < 64; i++) {
+    if (lit[i] <= 0) continue;
+    const t0 = Math.PI + 2 * Math.PI * i / 64, t1 = t0 + 2 * Math.PI / 64 * .86;   // a hairline gap between segments
+    const g = .78 + .22 * nib[i];                        // each segment's lustre follows its digit
+    fx.strokeStyle = bad.has(i) ? `rgba(255,96,80,${lit[i]})` : tone === 'gold' ? `rgba(${Math.round(255 * g)},${Math.round(198 * g)},${Math.round(92 * g)},${lit[i]})` : `rgba(214,220,230,${lit[i] * .9})`;
+    fx.beginPath(); fx.ellipse(CX, CY, RX, RY, 0, t0, t1); fx.stroke();
+  }
+  fx.globalCompositeOperation = 'destination-in'; fx.drawImage(mask, 0, 0); fx.globalCompositeOperation = 'source-over';
   live3d && live3d.redrawFingerprint();
 }
 let anim = 0;
-function reform(h) {           // the cut runs left to right across the base, like a stylus
-  const from = shown.slice(), to = digits(h), t0 = performance.now();
-  cancelAnimationFrame(anim);
-  if (still.matches) { shown = Float32Array.from(to); return paint(shown); }
+function reform(h, kind) {     // the ring closes from the gold key, round the back, to the silver key and home
+  tone = kind; nib = Float32Array.from(h.slice(0, 64), c => parseInt(c, 16) / 15);
+  const t0 = performance.now(); cancelAnimationFrame(anim); shown = new Float32Array(64);
+  if (still.matches) { shown.fill(1); return paint(shown); }
   const step = now => {
     let busy = false;
-    for (let i = 0; i < 64; i++) {
-      const k = Math.min(1, Math.max(0, (now - t0 - i * 16) / 420)), e = 1 - (1 - k) ** 3;
-      shown[i] = from[i] + (to[i] - from[i]) * e; if (k < 1) busy = true;
-    }
+    for (let i = 0; i < 64; i++) { const k = Math.min(1, Math.max(0, (now - t0 - i * 22) / 260)); shown[i] = 1 - (1 - k) ** 3; if (k < 1) busy = true; }
     paint(shown); if (busy) anim = requestAnimationFrame(step);
   };
   anim = requestAnimationFrame(step);
 }
-// the same 64 marks as a small dial, so the line under the eagle and the base can be compared at a glance
+// the same 64 segments as a small ring on the proof line
 const dial = (h, diff) => `<svg class="dial" viewBox="-12 -12 24 24" width="22" height="22" aria-hidden="true">${Array.from(h.slice(0, 64), (c, i) => {
   const a = i / 64 * 2 * Math.PI - Math.PI / 2, r1 = 6.2, r2 = r1 + 1 + parseInt(c, 16) * .32;
   return `<line x1="${(r1 * Math.cos(a)).toFixed(2)}" y1="${(r1 * Math.sin(a)).toFixed(2)}" x2="${(r2 * Math.cos(a)).toFixed(2)}" y2="${(r2 * Math.sin(a)).toFixed(2)}"${diff && diff.has(i) ? ' class="x"' : ''}/>`;
@@ -75,7 +84,7 @@ function showSelf() {
     : self.status === 'mismatch' ? `${fp} <b>does not match</b> the published record: ${bad.size} of 64 marks differ, shown in red.`
     : `${fp}. There is no published record to compare it with.`);
   full.innerHTML = `<span class="mono">${groups(self.hash)}</span>`;
-  reform(self.hash); restore.hidden = true;
+  reform(self.hash, self.status === 'none' ? 'silver' : 'gold'); restore.hidden = true;
 }
 // ---- check it yourself: the full value, and a command that computes it without this page's code
 const full = $('#proof-full'), cmd = `curl -s ${location.origin}${location.pathname} | sha256sum`;
@@ -113,7 +122,7 @@ async function verify(data, what) {
   bad = new Set(); const msg = `${esc(what)} · fingerprint ${dial(h)}<code title="SHA-256 ${h}">${pair(h)}</code>. ${verdict}`;
   out.innerHTML = `<p>${msg}</p><p class="mono">${groups(h)}</p><p class="mute">Computed on this device. Nothing was uploaded.</p>`;
   proof.dataset.state = 'other'; say(msg); restore.hidden = false;
-  reform(h);
+  reform(h, 'silver');
 }
 const fromFile = f => f.arrayBuffer().then(b => verify(b, f.name || 'File'));
 $('#verify-open').addEventListener('click', () => { out.textContent = ''; dlg.showModal(); });
