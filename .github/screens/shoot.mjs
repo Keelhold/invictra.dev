@@ -6,6 +6,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 
 const [live, draft, out] = process.argv.slice(2);
+setTimeout(() => { console.log('gave up after 4 minutes'); process.exit(1); }, 240000).unref();
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon','.json':'application/json','.wav':'audio/wav','.webmanifest':'application/manifest+json'};
 const serve = (root, port) => new Promise(ok => createServer(async (q, r) => {
   let p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
@@ -24,6 +25,9 @@ for (const [size, opts] of Object.entries(sizes)) {
   const ctx = await browser.newContext({...opts, reducedMotion: 'reduce'});
   for (const [name, port] of [['before', 8101], ['after', 8102]]) {
     const page = await ctx.newPage();
+    page.setDefaultTimeout(30000);
+    await page.route(/eagle3d|\/vendor\//, r => r.abort());   // the live 3D eagle is not part of these shots
+    console.log('open', size, name);
     await page.goto(`http://localhost:${port}/`, {waitUntil: 'load', timeout: 45000});
     await page.evaluate(() => document.querySelectorAll('.rv').forEach(e => e.classList.add('in')));
     for (const s of sections) {
