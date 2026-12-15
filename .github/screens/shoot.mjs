@@ -42,3 +42,4 @@ for (const [size, opts] of Object.entries(sizes)) {
 }
 await browser.close();
 console.log('done');
+process.exit(0);   // the two little servers would otherwise keep running
