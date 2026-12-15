@@ -269,24 +269,7 @@ $$('main section[id]').forEach(async (s, i) => {
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { s.classList.add('sealed'); o.disconnect(); } }, {rootMargin: '0px 0px -20% 0px'}).observe(s);
 });
 
-// ---- 2. go: hash the page now; bring the eagle to life later, only where it is affordable
+// ---- 2. go: hash the page now
 paint(shown);
 selfProof();
-async function want3D() {
-  if (still.matches) return false;
-  const c = navigator.connection;
-  if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return false;
-  if ((navigator.hardwareConcurrency || 8) < 4 || (navigator.deviceMemory || 8) < 4) return false;
-  try { const b = navigator.getBattery && await navigator.getBattery(); if (b && !b.charging && b.level < .2) return false; } catch (e) { /* no battery info */ }
-  const t = document.createElement('canvas');
-  return !!(t.getContext('webgl2') || t.getContext('webgl'));
-}
-const later = f => { const go = () => window.requestIdleCallback ? requestIdleCallback(f, {timeout: 2500}) : setTimeout(f, 1200);
-  document.readyState === 'complete' ? go() : addEventListener('load', go); };
-later(async () => {
-  if (!(await want3D()) || !img.complete) return;
-  try {
-    const m = await import('/js/eagle3d.js');
-    live3d = await m.start({box, img, fpCanvas: fpc, onFail: () => { live3d = null; }});
-  } catch (e) { live3d = null; }    // the still image stays
-});
+// shortcut: the WebGL moving-light eagle (eagle3d.js) is off: the owner judged its lighting artificial. The still render shows instead.

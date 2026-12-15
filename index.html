@@ -16,7 +16,7 @@
 .hero-copy{grid-column:1/span 7}
 .hero-copy .label::after{display:none}.hero-copy .lead{margin:30px 0 40px;max-width:46ch}
 .hero-mark{grid-column:8/span 5;position:relative;display:flex;flex-direction:column;align-items:center;gap:30px}
-.hero-mark::before{content:"";position:absolute;inset:-18% -30% 0;background:radial-gradient(closest-side at 50% 42%,rgba(222,214,200,.11),rgba(201,154,59,.05) 45%,transparent 75%);pointer-events:none}
+.hero-mark::before{display:none;content:"";position:absolute;inset:-18% -30% 0;background:radial-gradient(closest-side at 50% 42%,rgba(222,214,200,.11),rgba(201,154,59,.05) 45%,transparent 75%);pointer-events:none}
 .hero-mark img{position:relative;width:min(100%,480px);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7)) drop-shadow(0 0 1px rgba(255,255,255,.1))}
 .hero-mark .wm{position:relative;width:min(78%,340px);color:var(--ink)}
 .hero-mark .wm svg{display:block;width:100%;height:auto}
@@ -50,7 +50,6 @@
 .close p{margin:0}.yours{font-style:italic}
 .signed{font:italic 400 clamp(34px,3.2vw,44px)/1.15 var(--serif);color:var(--ink);letter-spacing:.01em}
 .role{font:13px/1.5 var(--sans);color:var(--mute);letter-spacing:.04em}
-.wax{position:absolute;left:min(52%,260px);top:.6em;width:72px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
 .addr{margin:0}.addr div{display:grid;grid-template-columns:minmax(0,15em) 1fr;gap:4px 24px;padding:.35em 0}
 .addr dt{color:var(--mute);font-style:italic}.addr dd{margin:0}.addr a{color:var(--ink)}
 .addr small{font:13px var(--sans);margin-left:10px}
@@ -66,6 +65,23 @@
   .hero-copy,.hero-mark{grid-column:1/-1}
   .hero-mark{order:-1}.hero-mark img,.eagle-box{width:min(78vw,340px)}.hero-mark .wm{width:min(64vw,260px)}
 }
+/* the letter is a sheet of paper laid on the dark: iron-gall ink, the eagle's red as sealing wax */
+.letter-sec{padding:0}
+#review{padding-top:clamp(56px,7vw,104px);border-top:0}
+#contact{padding-bottom:clamp(64px,8vw,120px)}
+.letter{--ink:#171a22;--body:#2a2c31;--mute:#6f685d;--gold:#8f2a1d;--gold2:#8f2a1d;--line2:#b9b0a1;
+  max-width:1000px;padding:clamp(14px,2vw,28px) clamp(22px,5vw,72px);clip-path:inset(0 -120px);color:var(--body);
+  background:#ece7dd linear-gradient(90deg,rgba(120,100,70,.05),transparent 14%,transparent 86%,rgba(120,100,70,.05));
+  box-shadow:-1px 0 0 rgba(0,0,0,.25),1px 0 0 rgba(0,0,0,.25),0 0 80px rgba(0,0,0,.55)}
+#review .letter{padding-top:clamp(48px,6vw,88px);border-radius:2px 2px 0 0;clip-path:inset(-120px -120px 0)}
+#contact .letter{padding-bottom:clamp(48px,6vw,88px);border-radius:0 0 2px 2px;clip-path:inset(0 -120px -120px)}
+.letter a{color:var(--ink);text-decoration-color:rgba(143,42,29,.6)}.letter a:hover{color:#8f2a1d}
+.letter .seal{color:#8f2a1d}
+.letter .inst code{color:#8f2a1d}
+.wax{position:absolute;left:min(52%,260px);top:.2em;width:78px;height:74px;border-radius:52% 48% 50% 47%/49% 53% 46% 51%;
+  background:radial-gradient(circle at 38% 32%,#c4473a,#8f2a1d 55%,#5e170f);box-shadow:0 2px 3px rgba(60,10,5,.45),inset 0 -3px 6px rgba(0,0,0,.25);
+  display:grid;place-items:center;font:600 30px/1 var(--serif);color:#7a2015;text-shadow:1px 1px 0 rgba(255,190,170,.35),-1px -1px 0 rgba(40,0,0,.45)}
+.wax::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid rgba(60,8,4,.45);box-shadow:1px 1px 0 rgba(255,190,170,.25)}
 /* the page is evidence: fingerprint tiles, live eagle, proof line */
 .eagle-box canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .eagle-box .fp{opacity:.95}.proof-line .dial{flex:none;position:relative;top:5px;margin:0 6px 0 2px}.dial line{stroke:var(--gold);stroke-width:.7}.dial line.x{stroke:#e58a7a}.proof-check code{display:block;overflow-x:auto;white-space:pre;padding:6px 0}#proof-full{letter-spacing:.06em;word-spacing:.25em}
@@ -74,6 +90,10 @@
 .hero-mark.drop .eagle-box{outline:1px dashed var(--gold);outline-offset:12px;border-radius:50%}
 .proof{grid-column:8/span 5;text-align:center;font-size:14px;color:var(--mute)}
 @media (max-width:960px){.proof{grid-column:1/-1;margin-top:8px}}
+.proof::before{display:block;margin:0 auto 14px;font:600 13px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--mute);content:"Checking the seal"}
+.proof[data-state=match]::before{content:"Seal intact";color:var(--gold2)}
+.proof[data-state=mismatch]::before,.proof[data-state=changed]::before{content:"Seal broken";color:#ef8f7e}
+.proof[data-state=none]::before,.proof[data-state=error]::before{content:"Seal not checked"}
 .proof-line{display:flex;justify-content:center;align-items:baseline;gap:9px;margin:0 auto 10px;max-width:none}
 .proof-line svg{flex:none;color:var(--gold);position:relative;top:2px}
 .proof-line code{font-size:13px;color:var(--ink)}.proof[data-state=match] .proof-line span{color:var(--body)}
@@ -97,7 +117,7 @@
 <p class="lead rv">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. We prepare an answer the reviewer can check without taking your word for it.</p>
 <p class="rv hero-next"><a href="#review">Read the letter below</a> or <a href="#contact" data-mail="contact" data-subject="20 minutes">ask for twenty minutes</a>.</p>
 </div>
-<div class="hero-mark"><div class="eagle-box"><img src="/img/eagle-hero-520.webp" srcset="/img/eagle-hero-520.webp 1x, /img/eagle-hero-1040.webp 2x" width="520" height="467" fetchpriority="high" alt="The Invictra eagle: a silver eagle with red-tipped wings, holding a silver key and a gold key"><canvas class="fp" width="1040" height="933" aria-hidden="true"></canvas><div class="sweep" aria-hidden="true"></div></div>
+<div class="hero-mark"><div class="eagle-box"><img src="/img/eagle-hero-520.webp" srcset="/img/eagle-hero-520.webp 1x, /img/eagle-hero-1040.webp 2x" width="520" height="467" fetchpriority="high" alt="The Invictra eagle: a silver eagle with red-tipped wings, holding a silver key and a gold key"><canvas class="fp" width="1040" height="933" aria-hidden="true"></canvas></div>
 <div class="plinth" aria-hidden="true"></div>
 <div class="wm"><svg viewBox="0 0 432 60" width="340" height="47" role="img" aria-label="Invictra"><use href="#wordmark"/></svg></div></div>
 <div class="proof" id="proof" hidden>
@@ -142,7 +162,7 @@
 <section id="founder" class="letter-sec"><div class="wrap"><article class="letter">
 <div class="row rv"><p class="mn">From me</p><div class="tx">
 <p>From the first call to the last page, you work with me directly. I am a cloud and security engineer. I started Invictra because AI companies keep losing months in reviews they could have passed on day one.</p>
-<div class="close"><p class="yours">Yours,</p><p class="signed">S.V.</p><p class="role">Founder, Invictra</p><img class="wax" src="/img/eagle-64.webp" width="64" height="57" alt="The Invictra seal"></div></div></div>
+<div class="close"><p class="yours">Yours,</p><p class="signed">S.V.</p><p class="role">Founder, Invictra</p><span class="wax" role="img" aria-label="The Invictra seal">I</span></div></div></div>
 </article></div></section>
 
 <section id="contact" class="letter-sec"><div class="wrap"><article class="letter">
@@ -164,7 +184,7 @@
 <div id="verify-out" aria-live="polite"></div>
 </form></dialog>
 <div id="claim-panel" class="cpanel" role="dialog" aria-label="Source for this claim" tabindex="-1" hidden></div>
-<script type="module" src="/js/proof.js" integrity="sha384-VmdyWvxQ6Wr3WXOsZgyZoYSfqJNN3hC5SuvBr+KgZilkePwP2GVH9gyCZz4pkdaz"></script>
+<script type="module" src="/js/proof.js" integrity="sha384-IzXn9+6qJlrJPRf5snkFQJpsQtnJ/OyJm70G8qPhFPdJzP9F9Bi7wOwwgPUxxa6P"></script>
 <script>
 if(document.documentElement.classList.contains('js')){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
 </script>
