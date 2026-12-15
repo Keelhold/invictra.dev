@@ -13,7 +13,7 @@ document.documentElement.classList.add('pf');
 // ---- the seal: the enamel ring on the eagle's base. The gold key is the published record, the silver key is the
 // page you received. The ring is cut into 64 segments, one per hex digit of the fingerprint; each turns gold where
 // the two keys agree on that digit and stays red where they differ. A whole gold ring means the page is unaltered.
-const box = $('.eagle-box'), img = box.querySelector('img'), fpc = box.querySelector('.fp');
+const box = $('.eagle-box'), img = box.querySelector('.bird'), fpc = box.querySelector('.fp');
 // the ring's place in the picture: data-ring="cx cy rx ry width height stroke" on .eagle-box
 const [CX, CY, RX, RY, W, H, LW] = box.dataset.ring.split(' ').map(Number);
 fpc.width = W; fpc.height = H;
@@ -114,7 +114,7 @@ function showSelf(quiet) {
 }
 // ---- the watch: once the fingerprint is taken, anything that alters the page in the browser (an injected script or
 // frame, a rewritten link, changed text) breaks the seal live. Only this site's own moving parts are ignored.
-const OWN = '#proof, #verify, #claim-panel, #receipt-out, .eagle-box, .stamp, .proof-check';
+const OWN = '#proof, #verify, #claim-panel, #receipt-out, .hero-mark, .stamp, .proof-check';   // .hero-mark: the seal, its slip and hint
 let watching = false; const changed = {n: 0, what: ''};
 const ours = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest(OWN); };
 const kindOf = n => n.nodeType === 3 ? 'new text' : n.nodeType === 1 ? `a new ${n.tagName.toLowerCase()} element` : '';
@@ -261,6 +261,89 @@ $$('main section[id]').forEach(async (s, i) => {
   s.appendChild(st);
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { s.classList.add('sealed'); o.disconnect(); } }, {rootMargin: '0px 0px -20% 0px'}).observe(s);
 });
+
+// ---- 7. open the seal: press, the ring turns in eight detents against the gear, a bolt gives, the lids part,
+// the eagle rises and the slip with the verdict comes out. Sound is made here (no files) and only after a click.
+let ac;
+const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.state === 'suspended' && ac.resume(); return ac; } catch (_) { return null; } };
+function noise(c, dur) { const b = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = c.createBufferSource(); n.buffer = b; return n; }
+function env(c, t, peak, dur, node) { const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + dur); node.connect(g); g.connect(c.destination); return g; }
+const sound = {
+  tick(t, k) {          // a pawl dropping into a tooth: a bright click with a little body
+    const c = ac, n = noise(c, .04), f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 3200 + k * 140; f.Q.value = 6;
+    n.connect(f); env(c, t, .22, .035, f); n.start(t);
+    const o = c.createOscillator(); o.frequency.value = 1500 + k * 60; env(c, t, .05, .02, o); o.start(t); o.stop(t + .03);
+  },
+  thud(t) {             // the bolt gives
+    const c = ac, o = c.createOscillator(); o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(48, t + .22);
+    env(c, t, .5, .28, o); o.start(t); o.stop(t + .3);
+    const n = noise(c, .1), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500; n.connect(f); env(c, t, .25, .09, f); n.start(t);
+  },
+  slide(t, dur, up) {   // the lids running on their rails
+    const c = ac, n = noise(c, dur), f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
+    f.frequency.setValueAtTime(up ? 700 : 2200, t); f.frequency.exponentialRampToValueAtTime(up ? 2200 : 700, t + dur);
+    n.connect(f); const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + dur * .3); g.gain.linearRampToValueAtTime(0, t + dur);
+    f.connect(g); g.connect(c.destination); n.start(t);
+  },
+  ring(t, ok) {         // the reveal: one struck steel note, a fifth above it; a low minor second if the seal is broken
+    const c = ac;
+    (ok ? [880, 1320, 2640] : [330, 349]).forEach((hz, i) => { const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = hz; env(c, t, [.06, .035, .012][i] || .05, ok ? 1.6 : .9, o); o.start(t); o.stop(t + 1.7); });
+  }
+};
+const hm = $('.hero-mark'), slip = $('#slip'), gearEl = box.querySelector('.gear'), lids = box.querySelectorAll('.lid');
+let opened = false, turning = false, turn = 0;
+const ease = 'cubic-bezier(.2,.8,.2,1)', spring = 'cubic-bezier(.34,1.56,.64,1)';
+const go = (el, to, ms, delay = 0, e = ease) => el.animate(to, {duration: ms, delay, easing: e, fill: 'forwards'});
+function fillSlip() {
+  const st = self.status, v = {match: 'Intact. This page is exactly as published.', mismatch: `Broken. ${bad.size} of 64 marks differ from the published record.`, changed: 'Broken in your browser after it arrived.', none: 'No published record to compare with.', error: 'Could not be checked here.', pending: 'Still checking…'}[st] || 'Checked.';
+  slip.dataset.state = st; slip.querySelector('.slip-v').textContent = v;
+  slip.querySelector('.slip-f').textContent = self.hash ? groups(self.hash) : '';
+}
+function toggleSeal() {
+  if (turning) return; turning = true; opened = !opened;
+  box.setAttribute('aria-expanded', String(opened)); box.setAttribute('aria-label', opened ? 'Close the seal' : 'Open the seal');
+  hm.classList.toggle('open', opened); fillSlip();
+  const c = audio(), t = c ? c.currentTime + .02 : 0, ok = self.status === 'match';
+  const buzz = ms => navigator.vibrate && navigator.vibrate(ms);
+  if (still.matches) { slip.hidden = !opened; c && sound.tick(t, 4); turning = false; return; }
+  const lift = opened ? [{transform: 'translateY(0) scale(1)'}, {transform: 'translateY(-26%) scale(1.06)'}] : [{transform: 'translateY(-26%) scale(1.06)'}, {transform: 'translateY(0) scale(1)'}];
+  const part = (sgn, open) => [{transform: `translateX(${open ? 0 : sgn * 30}%) rotate(${open ? 0 : sgn * 10}deg)`}, {transform: `translateX(${open ? sgn * 30 : 0}%) rotate(${open ? sgn * 10 : 0}deg)`}];
+  if (opened) {
+    go(box, [{transform: 'scale(1)'}, {transform: 'scale(.955)'}, {transform: 'scale(1)'}], 220);      // the press
+    c && sound.tick(t, 0); buzz(8);
+    for (let k = 1; k <= 8; k++) {                                                                       // eight detents
+      const at = 160 + k * 92;
+      setTimeout(() => {
+        turn += 11.25; go(fpc, [{transform: `rotate(${turn - 11.25}deg)`}, {transform: `rotate(${turn}deg)`}], 70, 0, 'cubic-bezier(.3,1.6,.6,1)');
+        go(gearEl, [{transform: `rotate(${-(turn - 11.25) * 1.5}deg)`}, {transform: `rotate(${-turn * 1.5}deg)`}], 70);
+        buzz(4);
+      }, at);
+      c && sound.tick(t + at / 1000, k);
+    }
+    const bolt = 160 + 9 * 92 + 60;
+    setTimeout(() => { go(box, [{transform: 'translateY(0)'}, {transform: 'translateY(1.5px)'}, {transform: 'translateY(0)'}], 160); buzz(18); }, bolt);
+    c && sound.thud(t + bolt / 1000);
+    setTimeout(() => {
+      go(lids[0], part(-1, true), 620, 0, spring); go(lids[1], part(1, true), 620, 0, spring);
+      go(img, lift, 700, 40, spring);
+      slip.hidden = false; go(slip, [{opacity: 0, transform: 'translate(40%,30%) scale(.6) rotate(6deg)'}, {opacity: 1, transform: 'translate(0,0) scale(1) rotate(-1.5deg)'}], 640, 240, spring);
+    }, bolt + 120);
+    if (c) { sound.slide(t + (bolt + 120) / 1000, .5, true); sound.ring(t + (bolt + 420) / 1000, ok); }
+    setTimeout(() => { turning = false; }, bolt + 900);
+  } else {
+    go(slip, [{opacity: 1, transform: 'rotate(-1.5deg)'}, {opacity: 0, transform: 'translate(40%,30%) scale(.6) rotate(6deg)'}], 320, 0, ease).onfinish = () => { slip.hidden = true; };
+    go(img, lift, 420, 80); go(lids[0], part(-1, false), 420, 120); go(lids[1], part(1, false), 420, 120);
+    if (c) { sound.slide(t + .12, .38, false); sound.thud(t + .54); [0, 1, 2, 3].forEach(k => sound.tick(t + .66 + k * .07, 8 - k * 2)); }
+    setTimeout(() => {
+      buzz(14); const from = turn; turn -= 90;     // the ring winds back the way it came
+      go(fpc, [{transform: `rotate(${from}deg)`}, {transform: `rotate(${turn}deg)`}], 300); go(gearEl, [{transform: `rotate(${-from * 1.5}deg)`}, {transform: `rotate(${-turn * 1.5}deg)`}], 300);
+    }, 640);
+    setTimeout(() => { turning = false; }, 1000);
+  }
+}
+box.addEventListener('click', toggleSeal);
+box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSeal(); } });
+document.addEventListener('keydown', e => e.key === 'Escape' && opened && toggleSeal());
 
 // ---- 2. go: hash the page now
 paint(shown);
