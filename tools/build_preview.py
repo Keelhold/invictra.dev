@@ -46,6 +46,7 @@ h2{font-size:clamp(20px,1.9vw,26px)}
 .bar nav{margin-left:auto;display:flex;gap:26px}
 .bar nav a{font-size:14px;color:var(--body);text-decoration:none}.bar nav a:hover{color:var(--ink)}
 .bar .to{font-size:14px;font-weight:500}
+.bar .draft-tag,.bar nav a{white-space:nowrap}
 
 /* first screen: the steel field and the eagle */
 .first{background:linear-gradient(180deg,var(--steel-hi),var(--steel) 70%);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
@@ -97,6 +98,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer
 
 @media (max-width:900px){
   .bar nav a:not(.to){display:none}
+  .bar .wrap{gap:14px;height:64px}.bar .draft-tag{font-size:11px;padding:2px 6px}
   .first>.wrap{grid-template-columns:1fr;min-height:0;padding-top:84px}
   .eagle{order:-1}.eagle img{width:min(72vw,340px);margin-bottom:0}.eagle figcaption{display:none}
   .first .copy{padding:8px 0 56px}
