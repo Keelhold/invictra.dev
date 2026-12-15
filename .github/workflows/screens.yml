@@ -1,4 +1,5 @@
-# Page screenshots for review: Safari's engine (WebKit) on macOS, at phone and desktop width.
+# Page screenshots for review: Safari's engine (WebKit) on Linux and macOS, at phone and desktop width.
+# macOS draws the Apple system fonts the site names first; Linux shows the fallback fonts.
 # Runs on draft branches only. It publishes nothing; the pictures are kept as a run artifact for 14 days.
 name: Page screenshots
 on:
@@ -9,7 +10,11 @@ permissions:
   contents: read
 jobs:
   shoot:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -18,9 +23,9 @@ jobs:
         with: {ref: gh-pages, path: live}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - run: npm i --no-save playwright@1.49.1 && npx playwright install webkit
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps webkit
         working-directory: draft/.github/screens
       - run: node shoot.mjs "$GITHUB_WORKSPACE/live" "$GITHUB_WORKSPACE/draft" "$GITHUB_WORKSPACE/out"
         working-directory: draft/.github/screens
       - uses: actions/upload-artifact@v4
-        with: {name: screens, path: out, retention-days: 14}
+        with: {name: screens-${{ matrix.os }}, path: out, retention-days: 14}
