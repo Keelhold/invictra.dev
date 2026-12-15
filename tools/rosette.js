@@ -5,19 +5,20 @@
   const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
   const sha = async buf => hex(await crypto.subtle.digest('SHA-256', buf));
   function curves(h, r0, r1) {
+    // A classic guilloche: one wave, repeated round the circle. The hash picks the wave count, its second
+    // harmonic, how many copies and their phase, so the whole drawing follows from the fingerprint.
     const b = h.match(/../g).map(x => parseInt(x, 16));
-    const k1 = 5 + b[0] % 9, k2 = 11 + b[1] % 13, k3 = 2 + b[2] % 5, n = 10 + b[3] % 9;
-    const a1 = .35 + b[4] / 640, a2 = .18 + b[5] / 1280, a3 = .12 + b[6] / 1800;
-    const p1 = b[7] / 40.7, p2 = b[8] / 40.7, p3 = b[9] / 40.7;
+    const k1 = 7 + b[0] % 8, k2 = 2 * k1 + 1 + b[1] % 3, n = 18 + b[2] % 12;
+    const a2 = .14 + b[3] / 1800, p2 = b[4] / 40.7, twist = 1 + b[5] % 3;
     const mid = (r0 + r1) / 2, amp = (r1 - r0) / 2, out = [];
     for (let c = 0; c < n; c++) {
       const ph = 2 * Math.PI * c / n;
       let d = '';
-      for (let s = 0; s < 900; s++) {
-        const t = 2 * Math.PI * s / 900;
-        const w = a1 * Math.sin(k1 * t + p1 + ph) + a2 * Math.sin(k2 * t + p2) + a3 * Math.cos(k3 * t + p3 + ph);
-        const r = mid + amp * w / (a1 + a2 + a3);
-        d += (s ? 'L' : 'M') + (200 + r * Math.cos(t + ph / k3)).toFixed(1) + ',' + (200 + r * Math.sin(t + ph / k3)).toFixed(1);
+      for (let s = 0; s < 720; s++) {
+        const t = 2 * Math.PI * s / 720;
+        const w = (Math.sin(k1 * t + ph * twist) + a2 * Math.sin(k2 * t + p2 + ph)) / (1 + a2);
+        const r = mid + amp * w;
+        d += (s ? 'L' : 'M') + (200 + r * Math.cos(t)).toFixed(1) + ',' + (200 + r * Math.sin(t)).toFixed(1);
       }
       out.push(d + 'Z');
     }
@@ -43,8 +44,8 @@
         fetch(location.pathname, {cache: 'no-store'}).then(r => r.arrayBuffer()),
         fetch('page-fingerprint.json', {cache: 'no-store'}).then(r => r.json())]);
       const got = await sha(page), pub = (rec.pages || {})[location.pathname] || '';
-      draw(document.getElementById('ros-pub'), pub || got, 50, 144);
-      draw(document.getElementById('ros-got'), got, 50, 144);
+      draw(document.getElementById('ros-pub'), pub || got, 62, 140);
+      draw(document.getElementById('ros-got'), got, 62, 140);
       if (pub === got) say('ok', 'Unchanged. Checked in your browser just now.', got);
       else say('bad', 'This copy differs from the published record.', got);
     } catch (e) { say('bad', 'This browser could not check the page.'); }

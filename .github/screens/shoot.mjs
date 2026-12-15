@@ -36,6 +36,8 @@ for (const [size, opts] of Object.entries(sizes)) {
     await page.waitForSelector('#ros-state:not([data-s="wait"])', {timeout: 10000}).catch(() => console.log('rosette state not set'));
     const tagp = path === '/' ? 'home' : path.replace(/\W+/g, '');
     await page.screenshot({path: join(out, `${tagp}-full-${size}-${name}.png`), fullPage: true});
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({path: join(out, `${tagp}-top-${size}-${name}.png`)});
     console.log('state:', await page.locator('#ros-state').innerText().catch(() => 'none'));
     for (const s of sections) {
       const el = page.locator(s).first();
