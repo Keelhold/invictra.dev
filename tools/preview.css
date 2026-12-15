@@ -147,6 +147,7 @@ td:first-child{white-space:nowrap;color:var(--mute)}
 .mono-seal .lt{fill:var(--ink)}
 .mono-seal .lz{fill:var(--red)}
 .sign .role{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.sign .title{display:block;margin-top:2px;font-size:14px;color:var(--body)}
 .sign .when{display:block;font-size:14px;color:var(--mute)}
 
 footer{border-top:1px solid var(--ink);padding:var(--s4) 0 var(--s5);font-size:14px;color:var(--mute)}
