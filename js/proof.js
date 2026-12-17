@@ -162,6 +162,7 @@ async function lookup(h) {    // same format as /v/registry.json (ops/sigtest.py
   return /^\d{4}-\d\d-\d\d$/.test(d) ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}) : 'an unrecorded date';
 }
 async function verify(data, what) {
+  await ready;   // the record names the registry; a fast reviewer must not get a false 'not in our record'
   const h = hex(await sha(data));
   const reg = self.record && self.record.registry;
   if (reg && registry === undefined) registry = await getJSON(reg) || [];
@@ -179,7 +180,8 @@ async function verify(data, what) {
 }
 const fromFile = f => f.arrayBuffer().then(b => verify(b, f.name || 'File'));
 $('#verify-open').addEventListener('click', () => { out.textContent = ''; dlg.showModal(); });
-if (location.hash === '#verify') dlg.showModal();   // the evidence badge links here
+const openFromLink = () => location.hash === '#verify' && !dlg.open && dlg.showModal();   // the evidence badge links here
+openFromLink(); addEventListener('hashchange', openFromLink);
 $('#verify-close').addEventListener('click', () => dlg.close());
 $('#verify-file').addEventListener('change', e => e.target.files[0] && fromFile(e.target.files[0]));
 $('#verify-form').addEventListener('submit', e => { e.preventDefault(); const t = $('#verify-text').value; t ? verify(t, 'Pasted text') : out.textContent = 'Paste some text or choose a file first.'; });
@@ -377,5 +379,5 @@ document.addEventListener('keydown', e => e.key === 'Escape' && opened && toggle
 
 // ---- 2. go: hash the page now
 paint(shown);
-selfProof();
+const ready = selfProof();
 // shortcut: the WebGL moving-light eagle (eagle3d.js) is off: the owner judged its lighting artificial. The still render shows instead.
