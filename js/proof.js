@@ -183,6 +183,7 @@ $('#verify-open').addEventListener('click', () => { out.textContent = ''; dlg.sh
 const openFromLink = () => location.hash === '#verify' && !dlg.open && dlg.showModal();   // the evidence badge links here
 openFromLink(); addEventListener('hashchange', openFromLink);
 $('#verify-close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('close', () => location.hash === '#verify' && history.replaceState(null, '', location.pathname + location.search));   // so the same badge link opens it again
 $('#verify-file').addEventListener('change', e => e.target.files[0] && fromFile(e.target.files[0]));
 $('#verify-form').addEventListener('submit', e => { e.preventDefault(); const t = $('#verify-text').value; t ? verify(t, 'Pasted text') : out.textContent = 'Paste some text or choose a file first.'; });
 const mark = $('.hero-mark');

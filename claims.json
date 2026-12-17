@@ -22,10 +22,10 @@
   },
   "sample": {
    "claim": "A sample readiness report you can read.",
-   "url": "https://raw.githubusercontent.com/Keelhold/tallyward/d80c4705aaccfd777fcaf3d4266d98a2f40a418b/examples/readiness-report/readiness-report.md",
-   "view": "https://github.com/Keelhold/tallyward/blob/d80c4705aaccfd777fcaf3d4266d98a2f40a418b/examples/readiness-report/readiness-report.md",
-   "sha256": "2ea1d37338cb690f5408f5356b769264d35b64339faa85c7e2f76b8fea57f90b",
-   "fetched": "2026-12-14T18:01:59Z",
+   "url": "https://raw.githubusercontent.com/Keelhold/tallyward/8e93ca0e38c532fe8cdfc5777e2fc5be506f6dd5/examples/readiness-report/readiness-report.md",
+   "view": "https://github.com/Keelhold/tallyward/blob/8e93ca0e38c532fe8cdfc5777e2fc5be506f6dd5/examples/readiness-report/readiness-report.md",
+   "sha256": "619a00d96186b1964cbd811c35c695cb21072cb888c178be91d4288bc8ef8b7b",
+   "fetched": "2026-12-17T20:10:00Z",
    "quote": "# AI agent governance readiness: acme-demo",
    "note": "The link on the page follows the main branch; the fingerprint is of this pinned commit."
   },
