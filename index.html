@@ -41,7 +41,7 @@
 .ledger{margin:1.4em 0 1.2em;max-width:60ch;font-size:.92em}
 .ledger div{display:flex;align-items:baseline;gap:10px}.ledger dt{flex:0 1 auto}.ledger dd,.day{white-space:nowrap}
 .ledger div::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line2);transform:translateY(-.3em)}
-.ledger dd{order:2;margin:0;color:var(--ink)}
+.ledger dd{order:2;margin:0;color:var(--ink);white-space:normal;text-align:right}
 .aside{font-size:.88em;font-style:italic;color:var(--mute)}
 .inst{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font:15px var(--sans);margin-top:-.2em}
 .inst code{color:var(--gold2)}
@@ -211,10 +211,11 @@
 <p><span class="day">Day 1.</span> A 45-minute call: your product, your buyers, the review in front of you. <span class="day">Days 2–5.</span> We map your AI systems and their access with read-only help from your team. <span class="day">Day 6.</span> You receive the report, the gaps and the evidence pack. <span class="day">Day 7.</span> A walkthrough, and a short note you can send to your customer’s reviewer.</p></div></div>
 
 <div class="row rv"><p class="mn mn-price"><span class="num" data-promise="Readiness report price">$12,500</span><small data-promise="Pricing">One fixed price.</small></p><div class="tx">
-<p>The report takes <span data-promise="Duration">about a week</span>. Subscription: <span data-promise="Subscription">none</span>. Ownership: <span data-promise="Ownership">you keep everything we produce</span>. You can <a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">read a sample report</a><button type="button" class="seal" data-claim="sample" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the sample report"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button> before you decide, then <a href="#contact" data-mail="contact" data-subject="Readiness report">start a report</a>.</p>
+<p>The report takes <span data-promise="Duration">about a week</span>. Subscription: <span data-promise="Subscription">none</span>. Ownership: <span data-promise="Ownership">you keep everything we produce</span>. <span data-promise="Fresh run">The price includes one fresh run within 90 days of delivery.</span> You can <a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">read a sample report</a><button type="button" class="seal" data-claim="sample" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the sample report"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button> before you decide, then <a href="#contact" data-mail="contact" data-subject="Readiness report">start a report</a>.</p>
 <dl class="ledger"><div><dt>Starter scan and fix list</dt><dd class="num" data-promise="Starter scan and fix list">$4,000</dd></div>
 <div><dt>Enterprise evidence pack</dt><dd class="num" data-promise="Enterprise evidence pack">From $35,000</dd></div>
 <div><dt>Ongoing evidence and attack reports</dt><dd class="num" data-promise="Ongoing evidence and attack reports">From $2,500 a month</dd></div></dl>
+<p class="aside" data-promise="Starter scan terms">You run the starter scan on your own machine, with no calls. <a href="#contact" data-mail="contact" data-subject="Starter scan">Ask for the starter scan</a>.</p>
 <p class="aside" data-promise="Scope">This is preparation, not an audit or a certification. We do not promise a result: we prepare the answer reviewers ask for.</p></div></div>
 </article></div></section>
 
