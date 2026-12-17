@@ -1,7 +1,7 @@
 /* Invictra — one stylesheet for every page. Daylight: paper, ink and the eagle's red. System fonts only: no font or script requests. */
 :root{
   --bg:#ece7dd;--bg2:#e4dfd4;--panel:#f4f1ea;--line:#cfc8ba;--line2:#b9b0a1;
-  --ink:#171a22;--body:#2a2c31;--mute:#6a645a;--gold:#8f2a1d;--gold2:#a8331f;--red:#c0392b;
+  --ink:#171a22;--body:#2a2c31;--mute:#635c52;--gold:#8f2a1d;--gold2:#a8331f;--red:#c0392b;
   --serif:ui-serif,"New York","Iowan Old Style",Charter,"Source Serif Pro",Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;

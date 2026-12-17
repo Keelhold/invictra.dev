@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Invictra evidence badge</title>
 <meta name="description" content="A badge for your trust page that links reviewers to evidence they can verify with Invictra.">
 <meta property="og:title" content="Invictra evidence badge"><meta property="og:description" content="Show reviewers where to verify your evidence.">
@@ -18,7 +18,7 @@
 .bx img{display:block;max-width:100%;height:auto}
 .dl{font-size:15px;margin:0 0 18px}
 pre{white-space:pre-wrap;word-break:break-all;margin:0}
-pre code{display:block;padding:16px 18px;font-size:13px;line-height:1.6;background:#08080a;border:1px solid var(--line);border-radius:3px;color:var(--body);user-select:all}
+pre code{display:block;padding:16px 18px;font-size:13px;line-height:1.6;background:#08080a;border:1px solid var(--line);border-radius:3px;color:#ece7dd;user-select:all}
 .after{grid-column:1/span 8;margin-top:48px;color:var(--mute)}
 .after code{font-size:14px;color:var(--ink)}
 @media (max-width:960px){.intro,.caveat,.after{grid-column:1/-1}.caveat{margin-top:40px}.badges{grid-template-columns:1fr}}
@@ -30,13 +30,13 @@ pre code{display:block;padding:16px 18px;font-size:13px;line-height:1.6;backgrou
 <a class="cta" href="/#contact" data-mail="contact" data-subject="20 minutes">Book 20 minutes</a></div></header>
 <main id="main"><section class="top"><div class="wrap g">
 <div class="intro"><p class="label">For your trust page</p><h1>Evidence badge.</h1>
-<p class="lead">If Invictra prepared your evidence pack, you can place this badge on your trust or security page. It links to your verify page on invictra.dev, where a reviewer can check the evidence for themselves instead of taking your word for it.</p></div>
+<p class="lead">If Invictra prepared your evidence pack, you can place this badge on your trust or security page. It opens the verify panel on invictra.dev. There a reviewer fingerprints your evidence pack on their own device and compares the result with the SHA-256 printed in your report, instead of taking your word for it.</p></div>
 <aside class="caveat"><strong>What the badge does not say</strong>The badge says your evidence can be verified with Invictra. It is not a certification or an audit result, and it does not say you are secure. Please do not present it as one.</aside>
 <div class="badges">
-<div class="bcard panel"><h2>For dark pages</h2><div class="bx" style="background:#0b0b0c"><img src="invictra-badge-dark.svg" width="224" height="60" alt="Evidence verifiable with Invictra, dark version"></div><p class="dl"><a href="invictra-badge-dark.svg" download>SVG</a> · <a href="invictra-badge-dark.png" download>PNG (448×120, use at 224×60)</a></p><pre><code>&lt;a href="https://invictra.dev/v/?id=YOUR-EVIDENCE-ID" title="Check this evidence with Invictra">&lt;img src="https://invictra.dev/badge/invictra-badge-dark.svg" width="224" height="60" alt="Evidence verifiable with Invictra">&lt;/a></code></pre></div>
-<div class="bcard panel"><h2>For light pages</h2><div class="bx" style="background:#f2efe9"><img src="invictra-badge-light.svg" width="224" height="60" alt="Evidence verifiable with Invictra, light version"></div><p class="dl"><a href="invictra-badge-light.svg" download>SVG</a> · <a href="invictra-badge-light.png" download>PNG (448×120, use at 224×60)</a></p><pre><code>&lt;a href="https://invictra.dev/v/?id=YOUR-EVIDENCE-ID" title="Check this evidence with Invictra">&lt;img src="https://invictra.dev/badge/invictra-badge-light.svg" width="224" height="60" alt="Evidence verifiable with Invictra">&lt;/a></code></pre></div>
+<div class="bcard panel"><h2>For dark pages</h2><div class="bx" style="background:#0b0b0c"><img src="invictra-badge-dark.svg" width="224" height="60" alt="Evidence verifiable with Invictra, dark version"></div><p class="dl"><a href="invictra-badge-dark.svg" download>SVG</a> · <a href="invictra-badge-dark.png" download>PNG (448×120, use at 224×60)</a></p><pre><code>&lt;a href="https://invictra.dev/#verify" title="Check this evidence with Invictra">&lt;img src="https://invictra.dev/badge/invictra-badge-dark.svg" width="224" height="60" alt="Evidence verifiable with Invictra">&lt;/a></code></pre></div>
+<div class="bcard panel"><h2>For light pages</h2><div class="bx" style="background:#f2efe9"><img src="invictra-badge-light.svg" width="224" height="60" alt="Evidence verifiable with Invictra, light version"></div><p class="dl"><a href="invictra-badge-light.svg" download>SVG</a> · <a href="invictra-badge-light.png" download>PNG (448×120, use at 224×60)</a></p><pre><code>&lt;a href="https://invictra.dev/#verify" title="Check this evidence with Invictra">&lt;img src="https://invictra.dev/badge/invictra-badge-light.svg" width="224" height="60" alt="Evidence verifiable with Invictra">&lt;/a></code></pre></div>
 </div>
-<p class="after">Replace <code>YOUR-EVIDENCE-ID</code> with the ID in your evidence pack. You can also download the file and host it yourself, so the badge makes no request to invictra.dev. Questions: <a data-mail="contact" data-show>contact at invictra dot dev</a></p>
+<p class="after">Publish your evidence pack next to the badge so a reviewer can download it and check it. You can also download the file and host it yourself, so the badge makes no request to invictra.dev. Questions: <a data-mail="contact" data-show>contact at invictra dot dev</a></p>
 </div></section></main>
 <footer><div class="wrap"><span class="foot-brand"><img src="/img/seal.svg" width="30" height="30" alt="">© 2026 Invictra™</span>
 <ul><li><a href="/#review">Readiness report</a></li><li><a href="/#products">Products</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul><span>invictra.dev</span></div></footer>

@@ -179,6 +179,7 @@ async function verify(data, what) {
 }
 const fromFile = f => f.arrayBuffer().then(b => verify(b, f.name || 'File'));
 $('#verify-open').addEventListener('click', () => { out.textContent = ''; dlg.showModal(); });
+if (location.hash === '#verify') dlg.showModal();   // the evidence badge links here
 $('#verify-close').addEventListener('click', () => dlg.close());
 $('#verify-file').addEventListener('change', e => e.target.files[0] && fromFile(e.target.files[0]));
 $('#verify-form').addEventListener('submit', e => { e.preventDefault(); const t = $('#verify-text').value; t ? verify(t, 'Pasted text') : out.textContent = 'Paste some text or choose a file first.'; });
