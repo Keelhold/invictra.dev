@@ -8,8 +8,8 @@
 <meta property="og:type" content="website"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Invictra mark: a V and an I, with one cut that draws a check">
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css" integrity="sha384-cLzoWLRPxyq+64xduM8oZZdHTDck4sx0zSxGRr5VKiGOPPOPnVyboxtnodUW4xfJ">
+<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css" integrity="sha384-y/2lKc2jaj2Iz9Ht9J4K2bKg75iuc7Y/K3urm6kB+q6Bv0wE6+R9GQWL4Gk8LOTG">
 <script src="js/first.js" integrity="sha384-VmY3X0e/hbT8VQjm8U1gRWMgM0VZsqHjq8vxUJyrhAxbftooOpBjCBHrt/xFSHAx"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +43,7 @@
 
 <div class="strip" id="strip" hidden><div class="wrap">
 <p><b>This page’s fingerprint</b>, as your browser received it. <a href="#check">Check it yourself</a></p>
-<p class="fp" id="fp" aria-label="SHA-256 fingerprint of this page"></p>
+<p class="fp mono" id="fp" aria-label="SHA-256 fingerprint of this page"></p>
 </div></div>
 
 <section class="ch" id="start"><div class="wrap">
@@ -91,10 +91,10 @@
 <table><caption>Risk register, four of sixteen</caption>
 <thead><tr><th scope="col">Id</th><th scope="col">Severity</th><th scope="col">Risk</th><th scope="col">Asset</th><th scope="col">Blast radius</th></tr></thead>
 <tbody>
-<tr><td><span class="nb">R-001</span></td><td class="sev-c">critical</td><td>Ghost agent candidate</td><td>Finance reconciliation agent</td><td>13</td></tr>
-<tr><td><span class="nb">R-005</span></td><td class="sev-h">high</td><td>Unverified MCP server on an agent that can write</td><td>release-notes</td><td>13</td></tr>
-<tr><td><span class="nb">R-007</span></td><td class="sev-h">high</td><td>Code execution without human approval</td><td>claims-triage</td><td>11</td></tr>
-<tr><td><span class="nb">R-013</span></td><td>medium</td><td>Agent calls another agent without authentication</td><td>Procurement agent</td><td>7</td></tr>
+<tr><td class="mono"><span class="nb">R-001</span></td><td class="sev-c">critical</td><td>Ghost agent candidate</td><td>Finance reconciliation agent</td><td>13</td></tr>
+<tr><td class="mono"><span class="nb">R-005</span></td><td class="sev-h">high</td><td>Unverified MCP server on an agent that can write</td><td>release-notes</td><td>13</td></tr>
+<tr><td class="mono"><span class="nb">R-007</span></td><td class="sev-h">high</td><td>Code execution without human approval</td><td>claims-triage</td><td>11</td></tr>
+<tr><td class="mono"><span class="nb">R-013</span></td><td>medium</td><td>Agent calls another agent without authentication</td><td>Procurement agent</td><td>7</td></tr>
 </tbody></table>
 <p><b>Fix 1, <span class="nb">TW-TOXIC-01</span>.</b> For each ghost-agent candidate confirm it should exist, then revoke its grants or assign an owner and narrow its scopes.</p>
 <p class="ev">Evidence bundle, SHA-256 <button type="button" class="figb mono" data-trail="t-bundle">ee374d76…edce5c7a</button>. Checked when this report was generated: verified OK.</p>
@@ -223,8 +223,8 @@
 <p>We ask your customer’s reviewer to check our work, so you can check this page. A fingerprint is a short code computed from a file: change one character of the file and the code changes. Everything here runs in your browser, and nothing you drop or paste is sent anywhere.</p></div>
 <div class="check">
 <div id="proof">
-<dl class="pair"><div><dt>Published when the page was built</dt><dd id="fp-pub">Waiting for the check.</dd></div>
-<div><dt>Received by your browser just now</dt><dd id="fp-got">Waiting for the check.</dd></div></dl>
+<dl class="pair"><div><dt>Published when the page was built</dt><dd class="mono" id="fp-pub">Waiting for the check.</dd></div>
+<div><dt>Received by your browser just now</dt><dd class="mono" id="fp-got">Waiting for the check.</dd></div></dl>
 <p id="proof-line" tabindex="-1" aria-live="polite">Turn on JavaScript to run the check here, or run the command below.</p>
 <p class="small quiet" style="margin:1.6rem 0 .5rem">For engineers: compute it in a terminal, without this page’s code, then compare.</p>
 <div class="cmd long"><code id="proof-cmd">curl -s https://invictra.dev/ | perl -0pe 's#&lt;script&gt;\(function\(\)\{function c\(\).*?&lt;/script&gt;(?=&lt;/body&gt;&lt;/html&gt;\n\z)##s' | sha256sum</code><button type="button" id="proof-copy" data-copy="#proof-cmd">Copy</button></div>
