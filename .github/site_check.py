@@ -11,7 +11,7 @@ Fails when a page:
   - shows a price ($ amount within 80 characters of report, licence/license, month or year) that is not on the
     owner's price list, PRICES below. Amounts with a scale word ("$4.99 million") are statistics, not prices.
 """
-import base64, hashlib, html as htmllib, json, os, re, sys, urllib.parse
+import base64, hashlib, html as htmllib, json, os, re, sys, tomllib, urllib.parse
 
 ROOT = os.path.realpath(os.getcwd())
 ARROWS = "\u2197\u2198\u2196\u2199\u2194\u2195\u25b6\u2713\u2714\u26a0"   # drawn as emoji tiles on phones
@@ -26,8 +26,8 @@ def stray_en_dash(line):
                for m in re.finditer("\u2013", line))
 
 
-# owner decision D-0066, 2026-12-18: report $4,000; Console $12,000 / $36,000 / $96,000 a year. No other figures.
-PRICES = {"4,000", "12,000", "36,000", "96,000"}
+# owner decision D-0066: the one list lives in keelhold-drafts standards/PRICES.toml; ship.py copies it here, test_prices.py checks the copy
+PRICES = {f"{v:,}" for v in tomllib.load(open(os.path.join(os.path.dirname(__file__), "prices.toml"), "rb"))["usd"].values()}
 PRICE_WORD = re.compile(r"report|licen[cs]e|month|year", re.I)
 
 
