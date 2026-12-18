@@ -1,20 +1,20 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-18T19:21:56Z",
+  "built": "2026-12-18T20:02:46Z",
   "pages": {
-    "/": "34282d3633a13cf148e8410191f52cb396d87dd32e15f82232334c0c5c69ac9c",
-    "/docs/flight-recorder/": "5330ec94f99588cd514c951b2432c6cb02cc1f0144dd10c367e83cf2e68f50a5",
-    "/docs/": "e4fbe48fe94d67a3628e8d9201642259778422d9fa391ce8c58a4ea952ad9c0e",
-    "/docs/mcp/": "5174ebf50c96d29f5eab8d894a75193dbe40c799bdcfccf82139684b9e45bace",
-    "/guides/ai-security-review-questions/": "a40db447d4270c9e3a708a5f5a739f64710434b725699df4f932630f296bfad0",
-    "/guides/aiuc-1/": "e706750b98e1907d3c773fb4075300778648c4ddf67c2d61eeb9e58bea94d677",
-    "/guides/cost-of-a-stalled-review/": "c4fdc1cd89fc74388654bfda097810663f2f5aa364e9e62325f6b82ea30fb929",
-    "/guides/eu-ai-act-high-risk/": "9be6fded5619d1dc4b52145dc70ea1ae19f5272f5fdf9c238e44d62d5885c2ac",
-    "/guides/": "3278d34de649656a315b506c09cb3ed0045561c7631f052c12ef366e668f733d",
-    "/guides/soc2-2027/": "46cee0eec3d1ab40e64e16beb245e93f13e6544aea59af2941bec32864fb6914",
-    "/security/": "a255b41562e80380ef8eb33a32acc342fe9d853018bfe200510669a8b892cb3f",
-    "/security/report/": "90eda0ba5193aa200d18bbc57d5f0ed96c8bf5c384af720410816051171bfbb5",
-    "/tallyward/": "5a460171034b6f33dbba79911ff3c396972a417562b47e6a82eda4f3a03da657"
+    "/": "4fe6079f787b15d13558eeb7850b4c4802196bfb85c3403450ea04042c4a6618",
+    "/docs/flight-recorder/": "01344470b79cb4e1d194d1ca45329a136e0f34c767df30363656964827417d5c",
+    "/docs/": "77ac660453628f3870b3a5cf7649e8343eef949f6e4a0791ae3883fedaaea180",
+    "/docs/mcp/": "bd7089db2926796402c3152f3a9280ad3ecc8a2f753ca9de1a6ca5d72e3350b6",
+    "/guides/ai-security-review-questions/": "854c88857602eb4323aa9ec8bcf3b96c320a83ef1c0853861f6dbfa889f7f7cc",
+    "/guides/aiuc-1/": "976560a33308597002c2359e854379ba8c317a132e38c07ee9e8306bb2f40c78",
+    "/guides/cost-of-a-stalled-review/": "e6966a8df6997682defe04ec2770f89af1bc6bbad17c4088e677994a5095df12",
+    "/guides/eu-ai-act-high-risk/": "cb62fa1667d9936f79c66f347b3af18c6601ede85b734448501e1fb3d2fd6c88",
+    "/guides/": "9b909a46b1d59426262b4bbdfbfbad5539ece73de397ba282f975d5ee0d5e620",
+    "/guides/soc2-2027/": "955a5c4d35fd33731a0ea82ab86bd1379d97ab963a8b518cd46bdb6ecba46ca6",
+    "/security/": "6fce61cc38ecce4dbdb474114b41dd01383accee00f07c8a8dd4181562cbb0ad",
+    "/security/report/": "f7187b794adfbb2e9f8a71246f3ff219c92c6257d21a6c5ef0cba74402ef4659",
+    "/tallyward/": "3f267ee2b7bb7da8f4fb1c63ed43e500a01695bbc931fb77c77860405d657f00"
   },
   "files": {
     "/schemas/kel/kel-0.1.schema.json": "99197292c145bf199466b733c9a7c0dee839c287745df6e060e42ca9cf1398b9",
@@ -25,8 +25,8 @@
   "history": [
     {
       "date": "2026-12-18",
-      "note": "Adds sitemap.xml, robots.txt, llms.txt and schema.org data for search engines and AI search.",
-      "sha256": "34282d3633a13cf148e8410191f52cb396d87dd32e15f82232334c0c5c69ac9c"
+      "note": "The readiness questions become an instrument: a live evidence map, the check and clauses behind each gap, a fingerprinted result and a local questionnaire fingerprint.",
+      "sha256": "4fe6079f787b15d13558eeb7850b4c4802196bfb85c3403450ea04042c4a6618"
     },
     {
       "date": "2026-12-18",

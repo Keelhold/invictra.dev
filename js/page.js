@@ -260,35 +260,93 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; clos
   tick();
 }
 
-// ---- 8. the readiness check: eight questions, answered on this page. Saved only if the person asks for it.
+// ---- 8. the readiness instrument: eight answers fill an evidence map on this page. Nothing leaves it unless the person sends it.
 {
-  const quiz = $('#quiz'), qout = $('#quiz-out'), sets = $$('#quiz fieldset'), KEY = 'invictra-readiness';
+  const quiz = $('#quiz'), qout = $('#quiz-out'), sets = $$('#quiz fieldset'), KEY = 'invictra-readiness', map = $('#emap');
+  const EV = JSON.parse($('#evidence').textContent), areas = EV.areas;
   const answers = () => sets.map(f => (f.querySelector('input:checked') || {}).value || '');
   const word = {y: 'Yes', n: 'No', u: 'Not sure', '': 'Not answered'};
-  const asText = a => 'Invictra readiness check, ' + new Date().toISOString().slice(0, 10) + '\n\n' +
-    sets.map((f, i) => `${i + 1}. ${f.querySelector('legend').textContent}\n   ${word[a[i]]}`).join('\n') + '\n';
-  let savedNote = '';
+  const today = () => new Date().toISOString().slice(0, 10);
+  let savedNote = '', qfile = null, saved = null;
+  // the map: one cell per area, each a button that takes you to its question
+  map.innerHTML = areas.map((a, i) => `<button type="button" data-i="${i}"><span class="n">${i + 1}</span>${esc(a.area)}<em>Not answered</em></button>`).join('');
+  map.hidden = false;
+  const cells = $$('#emap button');
+  // under each question, what a No or Not sure opens: the check, what the reviewer asks for, and where it maps
+  sets.forEach((f, i) => {
+    const a = areas[i], d = document.createElement('div');
+    d.className = 'gap'; d.hidden = true;
+    const fw = [...a.aiuc.map(x => `AIUC-1 ${x.id}, ${x.title} (${x.coverage === 'partial' ? 'Tallyward covers part of it' : 'Tallyward output is evidence only'})`),
+                ...a.eu.map(x => `EU AI Act ${x}`), ...a.nist.map(x => `NIST AI RMF ${x}`)];
+    d.innerHTML = `<p><b>The check that proves it.</b> ${a.checks.map(c => `<code class="nb">${esc(c.id)}</code> ${esc(c.title)}.`).join(' ')}${a.limit ? ' ' + esc(a.limit) : ''}</p>
+      <p><b>What the reviewer asks to see.</b> ${esc(a.ask)}</p>
+      <p><b>Where it maps.</b></p><ul>${fw.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p><b>First step.</b> ${esc(f.dataset.fix)}</p>`;
+    f.appendChild(d);
+  });
   function render() {
     const a = answers(), done = a.filter(Boolean).length;
+    saved = null;
+    a.forEach((v, i) => {
+      cells[i].className = v; cells[i].querySelector('em').textContent = v === 'y' ? 'You can show it' : v ? 'A reviewer will find it' : 'Not answered';
+      sets[i].querySelector('.gap').hidden = !(v === 'n' || v === 'u');
+    });
     if (!done) { qout.innerHTML = ''; return; }
-    const yes = a.filter(v => v === 'y').length;
-    const gaps = sets.filter((f, i) => a[i] === 'n' || a[i] === 'u').map(f => f.dataset.fix);
-    const head = done < sets.length ? `${done} of ${sets.length} answered.` : `You can answer ${yes} of ${sets.length} with confidence today.`;
-    qout.innerHTML = `<p class="score">${esc(head)}</p>
-      <div class="meter" role="img" aria-label="${yes} yes, ${a.filter(v => v === 'n').length} no, ${a.filter(v => v === 'u').length} not sure">${a.map(v => `<i class="${v}"></i>`).join('')}</div>
-      ${gaps.length ? `<p><b>Where a reviewer will push.</b> If you are not sure, they will assume the answer is no.</p><ol>${gaps.map(g => `<li>${esc(g)}</li>`).join('')}</ol>` : done === sets.length ? '<p>Every answer is yes. The next question a reviewer asks is how you know: that is what the evidence pack shows.</p>' : ''}
-      ${done === sets.length ? `<p class="acts"><button type="button" class="btn" id="quiz-send">Send my answers</button><button type="button" class="lnk" id="quiz-file">Save as a file</button><button type="button" class="lnk" id="quiz-keep">${savedNote ? 'Forget my answers on this device' : 'Keep my answers on this device'}</button></p><p class="small quiet" id="quiz-note">${esc(savedNote || 'Nothing is kept unless you ask. Sending opens your own email, with your answers written in.')}</p>` : ''}`;
+    const show = areas.filter((x, i) => a[i] === 'y'), gaps = areas.filter((x, i) => a[i] === 'n' || a[i] === 'u');
+    const unsure = a.filter(v => v === 'u').length;
+    qout.innerHTML = `<p class="score">${done < sets.length ? `${done} of ${sets.length} answered.` : gaps.length ? `${gaps.length} of ${sets.length} areas a reviewer will find open.` : 'Every area answered yes.'}</p>
+      ${show.length ? `<p><b>What you can show today</b>, if you bring the evidence:</p><ul>${show.map(x => `<li>${esc(x.area)}: ${esc(x.ask)}</li>`).join('')}</ul>` : ''}
+      ${gaps.length ? `<p><b>What you cannot show yet.</b>${unsure ? ' A reviewer reads “not sure” as no.' : ''}</p><ul>${gaps.map(x => `<li>${esc(x.area)}: run <code class="nb">${esc(x.checks[0].id)}</code>, then close what it finds.</li>`).join('')}</ul>` : ''}
+      ${done === sets.length ? `<p class="acts"><button type="button" class="btn" id="quiz-file">Keep my result</button><button type="button" class="lnk" id="quiz-send">Send my answers</button><button type="button" class="lnk" id="quiz-keep">${savedNote ? 'Forget my answers on this device' : 'Keep my answers on this device'}</button></p><div id="quiz-saved" aria-live="polite"></div><p class="small quiet" id="quiz-note">${esc(savedNote || 'Nothing is kept unless you ask. Sending opens your own email, with your answers written in.')}</p>` : ''}`;
   }
-  quiz.addEventListener('change', render);
+  const asText = a => 'Invictra readiness check, ' + today() + '\n\n' + sets.map((f, i) => `${i + 1}. ${f.querySelector('legend').textContent}\n   ${word[a[i]]}`).join('\n') + '\n' +
+    (qfile ? `\nQuestionnaire: ${qfile.name}, SHA-256 ${qfile.sha256}\n` : '');
+  const result = a => JSON.stringify({made: new Date().toISOString(), page: 'https://invictra.dev/#quiz', tallyward: EV.tallyward, questionnaire: qfile,
+    answers: areas.map((x, i) => ({area: x.area, question: sets[i].querySelector('legend').textContent, answer: word[a[i]], checks: x.checks.map(c => c.id), evidence: x.ask}))}, null, 1) + '\n';
+  // keyboard first: Y, N or ? answers the question you are on and moves to the next
+  quiz.addEventListener('keydown', e => {
+    const f = e.target.closest('fieldset'), v = {y: 'y', n: 'n', '?': 'u'}[e.key.toLowerCase()];
+    if (!f || !v || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    const r = f.querySelector(`input[value="${v}"]`); r.checked = true; render();
+    const next = sets[sets.indexOf(f) + 1];
+    (next ? next.querySelector('input:checked') || next.querySelector('input') : qout.querySelector('button') || r).focus();
+  });
+  map.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const f = sets[+b.dataset.i]; (f.querySelector('input:checked') || f.querySelector('input')).focus();
+    f.scrollIntoView({block: 'center', behavior: still.matches ? 'auto' : 'smooth'});
+  });
+  // the questionnaire: fingerprinted here, never uploaded
+  const qin = $('#qfile-in'), qbox = $('#qfile'), qres = $('#qfile-out');
+  async function takeFile(file) {
+    const h = hex(await sha(await file.arrayBuffer()));
+    qfile = {name: file.name, bytes: file.size, sha256: h};
+    qres.innerHTML = `<p class="mono">${esc(h.match(/.{8}/g).join(' '))}</p><p class="small">${esc(file.name)}, ${file.size.toLocaleString('en-US')} bytes, fingerprinted on this device at ${new Date().toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'})}. The file was read here and was not uploaded.</p>`;
+    render();
+  }
+  qin.addEventListener('change', () => qin.files[0] && takeFile(qin.files[0]));
+  ['dragenter', 'dragover'].forEach(t => qbox.addEventListener(t, e => { e.preventDefault(); e.stopPropagation(); qbox.classList.add('drop'); }));
+  ['dragleave', 'drop'].forEach(t => qbox.addEventListener(t, () => qbox.classList.remove('drop')));
+  qbox.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); const f = e.dataTransfer.files[0]; if (f) takeFile(f); });
+  quiz.addEventListener('change', e => e.target.name && e.target.name.startsWith('q') && render());
   quiz.addEventListener('submit', e => e.preventDefault());
-  qout.addEventListener('click', e => {
+  qout.addEventListener('click', async e => {
     const id = e.target.id, a = answers();
     if (id === 'quiz-send') {
       const to = ($('#mail-contact').getAttribute('href') || '').replace(/^mailto:/, '').split('?')[0];
       location.href = `mailto:${to}?subject=${encodeURIComponent('Readiness check')}&body=${encodeURIComponent(asText(a))}`;
     } else if (id === 'quiz-file') {
-      const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([asText(a)], {type: 'text/plain'}));
-      l.download = 'invictra-readiness-check.txt'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4000);
+      const body = saved || result(a), name = `invictra-readiness-${today()}.json`, h = hex(await sha(body));
+      saved = body;
+      const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([body], {type: 'application/json'}));
+      l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4000);
+      $('#quiz-saved').innerHTML = `<p><b>Saved ${esc(name)}.</b> Its SHA-256, computed on this device:</p><p class="mono">${esc(h.match(/.{8}/g).join(' '))}</p>
+        <p class="small">To check later that the file is unchanged, run this where you saved it and compare:</p>
+        <div class="cmd"><code id="quiz-cmd">shasum -a 256 ${esc(name)}</code><button type="button" data-copy="#quiz-cmd">Copy</button></div>
+        <p class="small quiet">On Windows: <code>certutil -hashfile ${esc(name)} SHA256</code>. The fingerprint shows the file is unchanged, not who made it: your answers become signed evidence when Tallyward runs the checks on your own exports.</p>`;
+      const b = $('#quiz-saved [data-copy]');
+      b.addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#quiz-cmd').textContent); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Select it'; } setTimeout(() => b.textContent = 'Copy', 1800); });
     } else if (id === 'quiz-keep') {
       try {
         if (savedNote) { localStorage.removeItem(KEY); savedNote = ''; }
@@ -302,9 +360,8 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; clos
     if (kept && Array.isArray(kept.a)) {
       kept.a.forEach((v, i) => { const r = sets[i] && sets[i].querySelector(`input[value="${v}"]`); if (r) r.checked = true; });
       savedNote = `Your answers from ${new Date(kept.when).toLocaleDateString('en-US', {day: 'numeric', month: 'long', year: 'numeric'})}, kept on this device because you asked.`;
-      render();
     }
   } catch (_) {}
+  render();
 }
-
 selfProof();
