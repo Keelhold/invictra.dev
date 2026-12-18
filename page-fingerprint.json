@@ -1,15 +1,78 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-18T05:52:05Z",
+  "built": "2026-12-18T20:24:58Z",
   "pages": {
-    "/": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
+    "/": "4fe6079f787b15d13558eeb7850b4c4802196bfb85c3403450ea04042c4a6618",
+    "/docs/flight-recorder/": "01344470b79cb4e1d194d1ca45329a136e0f34c767df30363656964827417d5c",
+    "/docs/": "77ac660453628f3870b3a5cf7649e8343eef949f6e4a0791ae3883fedaaea180",
+    "/docs/mcp/": "bd7089db2926796402c3152f3a9280ad3ecc8a2f753ca9de1a6ca5d72e3350b6",
+    "/guides/ai-security-review-questions/": "843ce0899be79bf22a453d8f5a22152150f59eb29246950cdc7aaff1a25dc71a",
+    "/guides/aiuc-1/": "fdf2a43f8dd3cda7a2be38eb080dff61ad8d40a9062b28bbf5abbeb356312446",
+    "/guides/cost-of-a-stalled-review/": "e6966a8df6997682defe04ec2770f89af1bc6bbad17c4088e677994a5095df12",
+    "/guides/eu-ai-act-high-risk/": "8c6b3d92ec7c83209863bdcdeaf9ac64f6d11e24f77c7f2ef0d256a7a0b5550a",
+    "/guides/": "251268cec218bde047074a7dc74e495ad83cca614cf5654166f74bb2db3336e9",
+    "/guides/prove-what-your-ai-agent-did/": "cb5548c6c8708bd78b09f6b14dab18532b1e5d7eba5b40c15bad252b99193e20",
+    "/guides/soc2-2027/": "c18c93827f0fcf6a8bd6627c32293032139d6595526d1d6e292083bbddf2517b",
+    "/security/": "6fce61cc38ecce4dbdb474114b41dd01383accee00f07c8a8dd4181562cbb0ad",
+    "/security/report/": "f7187b794adfbb2e9f8a71246f3ff219c92c6257d21a6c5ef0cba74402ef4659",
+    "/tallyward/": "3f267ee2b7bb7da8f4fb1c63ed43e500a01695bbc931fb77c77860405d657f00"
+  },
+  "files": {
+    "/schemas/kel/kel-0.1.schema.json": "99197292c145bf199466b733c9a7c0dee839c287745df6e060e42ca9cf1398b9",
+    "/schemas/kel/kel-0.2.schema.json": "c0d85f2151744e0903d1fb829bb0df40f48a3b3d4cb54c85817e54e0875bae46",
+    "/schemas/openscan/export-0.1.schema.json": "eb47215da1df3945f27d1c48650104322241c61a8c83ed915b80814ef4186917"
   },
   "registry": null,
   "history": [
     {
       "date": "2026-12-18",
-      "note": "First publication of this page.",
+      "note": "The readiness questions become an instrument: a live evidence map, the check and clauses behind each gap, a fingerprinted result and a local questionnaire fingerprint.",
+      "sha256": "4fe6079f787b15d13558eeb7850b4c4802196bfb85c3403450ea04042c4a6618"
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Published.",
       "sha256": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "63def5f1b532e64a5851dddabf3891fb8d05ef67f486e26edb43fe702ca424d5"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "8e4c233595df22b375dcadcef42822915db6742b28e9667fcf9989b67361f425"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "d30f0caae2e43347fd54a2489f353d4833b26990b8ac852155b8146e8b9b71b7"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "3ef6c036a692b67a5fd517ac4902562cbcca61778ee4c3413dd6781a33994e45"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "494a6b76cfedd33a643a381af8ca8fe9b4b4870c68ea544012eb99d701676a21"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "d5198ac6ed1e9f4a6542a17daa2be15160f64c1a18a9767e9a96b021595a4258"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "b511ed5d3caca02cea85a91157917b8c14ea6922443b22ac7072a87d4997e563"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "First version with a published fingerprint. The site was first published on December 13, 2026, without one.",
+      "sha256": "c53cdc34547c9f293f6aabed2c70039e85d360816903396a29e06494cb18132a"
     }
   ]
 }

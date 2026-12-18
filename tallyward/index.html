@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tallyward flight recorder · Invictra</title>
+<meta name="description" content="A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, record, export and verify in four commands.">
+<link rel="canonical" href="https://invictra.dev/tallyward/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Tallyward flight recorder","url":"https://invictra.dev/tallyward/","description":"A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, record, export and verify in four commands.","applicationCategory":"SecurityApplication","softwareVersion":"0.3.0","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://invictra.dev/#org"}}]}</script>
+<meta property="og:title" content="Tallyward flight recorder"><meta property="og:description" content="A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, record, export and verify in four commands."><meta property="og:url" content="https://invictra.dev/tallyward/">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1620">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-7hqkSVW9utvufaKGYhRY525WaHl/9wvH5voV69+U4FBPlgYLon4+uaJfYwVpT2Nc">
+</head><body class="docpage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
+<nav aria-label="Main"><ul><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
+
+<main id="main" class="doc"><div class="wrap"><article>
+<p class="kicker">Tallyward</p>
+<h1 id="a-record-of-what-your-agents-did-that-nobody-can-quietly-edit">A record of what your agents did, that nobody can quietly edit</h1>
+<p>Tallyward's flight recorder writes down each action an AI agent, bot, script or service account takes, and signs
+each entry as it is written. Anyone with your public keys can check the record on their own machine, with no
+server and no account. Change one line, or take one out, and the check fails and says where.</p>
+<p>It runs on a laptop, in CI or on a server. Nothing it records is sent to us.</p>
+<nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#four-commands-from-install-to-a-checked-record">Four commands, from install to a checked record</a></li><li><a href="#what-the-record-proves-and-what-it-does-not">What the record proves, and what it does not</a></li><li><a href="#what-it-records">What it records</a></li><li><a href="#the-terms">The terms</a></li></ol></nav><h2 id="four-commands-from-install-to-a-checked-record">Four commands, from install to a checked record</h2>
+<p>These are run against release 0.3.0, the latest one published, on December 18, 2026. <code class="nb">my_agent.py</code> stands for
+whatever you run.</p>
+<pre tabindex="0"><code>pip install &quot;tallyward[kel]&quot;
+
+# signing keys, once
+tallyward-recorder keygen --keys keys --producer me
+
+# record a run: a receipt at the start, one with the result,
+# and a seal at the end
+tallyward-record --store runs/demo --keys keys --producer me \
+  --actor my-agent --actor-type ai_agent --seal -- python my_agent.py
+
+# export the record, then check it with the public keys only
+tallyward-recorder export --store runs/demo --keys keys \
+  --producer me --out proof
+tallyward-recorder verify --trust keys/kel-public-keys.json proof
+</code></pre>
+<p>The last command printed, on our run:</p>
+<pre tabindex="0"><code>OK   proof: run fr-a86f9fed68fc1e38212317f7c8bab0cb from me: 4 entries, 4 under 2 hybrid-signed checkpoint(s), sealed=True, KEL bundles 1, time-stamps 0
+</code></pre>
+<p>We then changed one entry and checked again. It refused the record:</p>
+<pre tabindex="0"><code>- entry 2: hash chain broken (an earlier entry was changed or removed)
+- checkpoint 1: entries do not hash to its signed root (history rewritten)
+</code></pre>
+<h2 id="what-the-record-proves-and-what-it-does-not">What the record proves, and what it does not</h2>
+<p>It proves the record was not edited after it was signed. Each entry is chained to the one before and signed with
+Ed25519. Every 256 entries or 5 seconds by default, and at the end of the run, a checkpoint over all of them is signed twice, with
+Ed25519 and with ML-DSA-65, the post-quantum signature NIST standardized in FIPS 204.</p>
+<p>It does not prove the record is complete or true. Whoever holds the signing keys can write a different history
+from the start. So keep the keys away from the agent being recorded. In release 0.3.0 nothing outside your own
+machine dates the record unless you run the recorder as a service with a public time-stamp authority (the
+&quot;time-stamps 0&quot; above is a run without one). Tallyward's main line, not yet released, time-stamps every checkpoint by
+default; the <a href="/docs/flight-recorder/">flight recorder documentation</a> says how.</p>
+<h2 id="what-it-records">What it records</h2>
+<ul>
+<li>Claude Code, through a hook on each tool call.</li>
+<li>MCP servers, through a local proxy in front of them.</li>
+<li>Any browser or agent, through a local gateway.</li>
+<li>Python functions, LangChain runs and OpenTelemetry spans.</li>
+<li>Shell commands and scheduled jobs.</li>
+<li>Webhooks and JSON events from anything else.</li>
+</ul>
+<h2 id="the-terms">The terms</h2>
+<p>The recorder is open source under Apache-2.0. Its receipts follow KEL 0.2, an open format with
+<a href="/docs/#schemas">published schemas</a>. Incident replay and the chain-of-custody package are under PolyForm
+Small Business 1.0.0: free for organizations under 100 people and under $1M revenue, licensed for everyone else.
+The <a href="/#console">Tallyward Console</a> is a separate, paid product.</p>
+<p>Read the <a href="/docs/flight-recorder/">full documentation</a>, or report a problem through the <a href="/security/">security policy</a>.</p>
+</article></div></main>
+
+<footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">
+<ul><li><a href="/">Invictra</a></li><li><a href="/tallyward/">Tallyward</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<span>© 2026 Invictra™</span>
+<p class="privacy"><b>What this page counts.</b> Nothing. No cookies, no counters and no scripts.</p>
+</div></footer>
+</body></html>

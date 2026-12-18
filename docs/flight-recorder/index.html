@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight recorder · Invictra</title>
+<meta name="description" content="Signed, tamper-evident receipts for what any AI agent, bot, script or service account did, checkable offline with public keys only.">
+<link rel="canonical" href="https://invictra.dev/docs/flight-recorder/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Flight recorder","description":"Signed, tamper-evident receipts for what any AI agent, bot, script or service account did, checkable offline with public keys only.","url":"https://invictra.dev/docs/flight-recorder/","dateModified":"2026-12-18","author":{"@type":"Organization","name":"The Evidence Office, Invictra","parentOrganization":{"@id":"https://invictra.dev/#org"}},"publisher":{"@id":"https://invictra.dev/#org"},"inLanguage":"en"}]}</script>
+<meta property="og:title" content="Flight recorder"><meta property="og:description" content="Signed, tamper-evident receipts for what any AI agent, bot, script or service account did, checkable offline with public keys only."><meta property="og:url" content="https://invictra.dev/docs/flight-recorder/">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1620">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-7hqkSVW9utvufaKGYhRY525WaHl/9wvH5voV69+U4FBPlgYLon4+uaJfYwVpT2Nc">
+</head><body class="docpage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
+<nav aria-label="Main"><ul><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
+
+<main id="main" class="doc"><div class="wrap"><article>
+<p class="kicker">Tallyward documentation</p>
+<h1 id="flight-recorder-v0-1">Flight recorder (v0.1)</h1>
+<p>Install with <code>pip install tallyward</code>. This page follows Tallyward's main line. The automatic outside anchor (step 5
+below, <code class="nb">--no-anchor</code> and <code class="nb">--tsa-ca</code>) is not in release 0.3.0, the latest one published. In 0.3.0 only
+<code>tallyward-recorder serve --tsa-url &lt;authority&gt;</code> time-stamps checkpoints, and only when asked; by default nothing
+outside the producer dates the log, so a key holder could rewrite history without the report showing it.</p>
+<p>A flight recorder for <strong>any non-human actor</strong>: AI agents, bots and RPA bots, service accounts, API keys,
+scripts, CI and scheduled jobs. Every action or decision becomes a signed, tamper-evident KEL 0.2
+<code class="nb">action_receipt</code> that anyone can verify offline with public keys only. AI agents are one case; nothing in the
+recorder needs an AI framework, a network service or Tallyward's own infrastructure.</p>
+<p>The recorder is <code class="nb">tallyward/recorder/</code> in the Tallyward source (Apache-2.0), with a demo in <code>examples/flight-recorder/</code>.
+Incident replay and the chain-of-custody package are <code class="nb">tallyward/flightops/</code> (PolyForm Small Business). A hosted
+retention, verification and replay service is a separate paid offering and is not part of the open code.</p>
+<nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#quickstarts">Quickstarts</a></li><li><a href="#evidence-classes">Evidence classes</a></li><li><a href="#verification">Verification</a></li><li><a href="#outside-anchor">Outside anchor</a></li><li><a href="#performance">Performance</a></li><li><a href="#threat-model">Threat model</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#limits-v0-1">Limits (v0.1)</a></li><li><a href="#shell-checkpoint">Shell checkpoint</a></li></ol></nav><h2 id="how-it-works">How it works</h2>
+<ol>
+<li>A front-end (proxy, hook, decorator, command wrapper, event ingest) builds a receipt.</li>
+<li>The recorder numbers it, chains it to the previous entry (<code class="nb">prev</code> = leaf hash), signs it with <strong>Ed25519</strong>,
+and appends it to <code class="nb">entries.jsonl</code> with one flushed write.</li>
+<li>Every N receipts (default 256) or T seconds (default 5), and at the end of the run, it signs a
+<strong>checkpoint</strong>: an RFC 6962 Merkle tree head over all entries so far, signed <strong>Ed25519 + ML-DSA-65</strong>
+(the KEL transparency-log tree head of <code class="nb">TLOG.md</code>).</li>
+<li>Closing the run writes a <strong>run-end receipt</strong> (with the receipt count) and a final checkpoint over it.</li>
+<li>In the background, at most once a minute, at the seal and on close, the latest checkpoint's SHA-256 is
+sent to a public RFC 3161 time-stamp authority (see <a href="#outside-anchor">Outside anchor</a>). Turn it off with
+<code class="nb">--no-anchor</code>.</li>
+<li><code class="nb">export</code> writes an offline bundle: the signed entries, checkpoints, RFC 3161 tokens, the same receipts as
+standard KEL bundles, and a hybrid-signed manifest.</li>
+</ol>
+<p>Receipts carry the seven audit items of draft-ietf-wimse-aims section 11 (an Internet-Draft; the mapping is
+this format's reading of it):</p>
+<div class="tbl" tabindex="0" role="region" aria-label="How it works, table"><table>
+<thead>
+<tr>
+  <th>AIMS item</th>
+  <th>Receipt field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 authenticated agent (actor) id</td>
+  <td><code class="nb">actor</code> (<code class="nb">data.actor_type</code> keeps the fine-grained kind)</td>
+</tr>
+<tr>
+  <td>2 delegated subject</td>
+  <td><code class="nb">on_behalf_of</code> (<code class="nb">null</code> for autonomous runs)</td>
+</tr>
+<tr>
+  <td>3 resource or tool</td>
+  <td><code class="nb">resource</code></td>
+</tr>
+<tr>
+  <td>4 requested action and authorization decision</td>
+  <td><code class="nb">action</code>, <code class="nb">decision</code>, <code class="nb">policy_ref</code>, <code class="nb">rule_version</code>, <code class="nb">data.reason</code></td>
+</tr>
+<tr>
+  <td>5 timestamp and correlation id</td>
+  <td><code class="nb">ran_at</code>, <code class="nb">correlation_id</code>, <code class="nb">parent_id</code>, <code class="nb">data.call_id</code></td>
+</tr>
+<tr>
+  <td>6 posture or risk state</td>
+  <td><code class="nb">data.posture</code> (explicit <code class="nb">null</code> when unknown)</td>
+</tr>
+<tr>
+  <td>7 remediation or revocation event and cause</td>
+  <td><code class="nb">data.remediation</code> (explicit <code class="nb">null</code> otherwise); <code class="nb">Recorder.remediation()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Actor types: <code class="nb">ai_agent</code>, <code class="nb">bot</code>, <code class="nb">rpa_bot</code>, <code class="nb">service_account</code>, <code class="nb">workload</code>, <code class="nb">api_key</code>, <code class="nb">ci_job</code>,
+<code class="nb">scheduled_job</code>, <code class="nb">integration</code>, <code class="nb">script</code>, <code class="nb">tool</code>, <code class="nb">human_delegated</code>, <code class="nb">unknown</code>. Each maps onto a KEL actor type
+(<code class="nb">agent</code>, <code class="nb">service</code>, <code class="nb">tool</code>, <code class="nb">human</code>), so existing KEL readers understand the receipts unchanged.</p>
+<h2 id="quickstarts">Quickstarts</h2>
+<p>Keys (once): <code>tallyward-recorder keygen --keys keys --producer acme-ops</code></p>
+<h3 id="python-any-actor-decorator">Python, any actor (decorator)</h3>
+<pre tabindex="0"><code class="language-python">from tallyward.recorder import Recorder
+from tallyward.recorder.integrations.generic import recorded
+rec = Recorder.in_process(&quot;runs/payroll&quot;, keys=&quot;keys&quot;, producer=&quot;acme-ops&quot;, actor=&quot;svc-payroll&quot;, actor_type=&quot;service_account&quot;)
+@recorded(rec)
+def run_payroll(month): ...
+</code></pre>
+<h3 id="any-command-ci-job-cron-script">Any command (CI job, cron script)</h3>
+<pre tabindex="0"><code class="language-sh">tallyward-record --store runs/backup --keys keys --producer acme-ops --actor nightly-backup --actor-type scheduled_job -- ./backup.sh
+</code></pre>
+<h3 id="events-from-any-system-json-lines-or-webhook">Events from any system (JSON lines or webhook)</h3>
+<pre tabindex="0"><code class="language-sh">tallyward-recorder ingest events.jsonl --store runs/rpa --keys keys --producer acme-ops
+tallyward-recorder ingest-server --connect tcp:127.0.0.1:7341 --token-file signer.token --ingest-token-file ingest.token
+</code></pre>
+<h3 id="mcp-proxy-prefix-the-server-command-in-the-client-s-mcp-config">MCP proxy (prefix the server command in the client's MCP config)</h3>
+<pre tabindex="0"><code class="language-sh">tallyward-recorder mcp-proxy --connect tcp:127.0.0.1:7341 --token-file signer.token --policy policy.json -- npx -y @modelcontextprotocol/server-filesystem /data
+</code></pre>
+<h3 id="claude-code-settings-json-the-same-command-for-posttooluse-and-posttoolusefailure">Claude Code (settings.json; the same command for <code class="nb">PostToolUse</code> and <code class="nb">PostToolUseFailure</code>)</h3>
+<pre tabindex="0"><code class="language-json">{&quot;hooks&quot;: {&quot;PreToolUse&quot;: [{&quot;hooks&quot;: [{&quot;type&quot;: &quot;command&quot;,
+  &quot;command&quot;: &quot;tallyward-recorder claude-hook --connect tcp:127.0.0.1:7341 --token-file signer.token --policy policy.json&quot;}]}]}}
+</code></pre>
+<h3 id="claude-agent-sdk-python">Claude Agent SDK (Python)</h3>
+<pre tabindex="0"><code class="language-python">from tallyward.recorder.integrations.claude import sdk_hooks
+options = ClaudeAgentOptions(hooks=sdk_hooks(rec, policy=policy))
+</code></pre>
+<h3 id="langchain-langgraph">LangChain / LangGraph</h3>
+<pre tabindex="0"><code class="language-python">from tallyward.recorder.integrations.langchain import FlightRecorderCallbackHandler
+agent.invoke(inputs, config={&quot;callbacks&quot;: [FlightRecorderCallbackHandler(rec, policy=policy)]})
+</code></pre>
+<h3 id="opentelemetry-genai-execute-tool-spans">OpenTelemetry (GenAI <code class="nb">execute_tool</code> spans)</h3>
+<pre tabindex="0"><code class="language-python">from tallyward.recorder.integrations.otel import FlightRecorderSpanProcessor
+tracer_provider.add_span_processor(FlightRecorderSpanProcessor(rec))
+</code></pre>
+<h3 id="signer-process-export-verify">Signer process, export, verify</h3>
+<pre tabindex="0"><code class="language-sh">tallyward-recorder serve --store runs/prod --keys keys --producer acme-ops --listen tcp:127.0.0.1:7341 --token-file signer.token
+tallyward-recorder export --store runs/prod --keys keys --org &quot;Acme&quot; --out bundle
+tallyward kel verify --trust acme-ops-public-keys.json bundle
+</code></pre>
+<h3 id="replay-and-chain-of-custody-polyform-small-business">Replay and chain of custody (PolyForm Small Business)</h3>
+<pre tabindex="0"><code class="language-sh">tallyward replay bundle --trust trust.json --actor svc-payroll --from 2026-12-10T09:00:00Z --out replay
+tallyward custody-export bundle --trust trust.json --keys custodian-keys --exporter acme-ir --actor svc-payroll --case-id INC-42 --out pkg
+tallyward custody-verify pkg --trust trust.json
+</code></pre>
+<p>The policy file is JSON: <code>{&quot;format&quot;: &quot;tallyward-recorder-policy&quot;, &quot;version&quot;: 1, &quot;default&quot;: &quot;allow&quot;, &quot;rules&quot;: [{&quot;id&quot;: &quot;no-deletes&quot;, &quot;tool&quot;: &quot;delete_*&quot;, &quot;decision&quot;: &quot;deny&quot;, &quot;reason&quot;: &quot;deletes need a human&quot;}]}</code>. First match
+wins; a deny is a signed receipt with <code>decision: deny</code>, <code>outcome: blocked</code>, and the call does not run.</p>
+<h3 id="any-browser-or-web-agent-browser-gateway">Any browser or web agent (browser gateway)</h3>
+<p>A local proxy: whatever drives the browser (Chrome, Playwright, Selenium, a cloud browser that accepts a custom
+proxy, curl), every request gets a signed receipt and the policy can block it.</p>
+<pre tabindex="0"><code class="language-bash">tallyward-recorder browser-gateway --store runs/browser-1 --keys keys --producer acme-ops --policy web-policy.json
+chrome --proxy-server=http://127.0.0.1:8899          # or Playwright: launch(proxy={&quot;server&quot;: &quot;http://127.0.0.1:8899&quot;})
+</code></pre>
+<p>Rules match <code class="nb">tool</code> against <code>&quot;GET host/path&quot;</code> or <code>&quot;CONNECT host:port&quot;</code> and <code class="nb">server</code> against the host, e.g.
+<code>{&quot;id&quot;: &quot;no-banking&quot;, &quot;server&quot;: &quot;*.bank.com&quot;, &quot;decision&quot;: &quot;deny&quot;}</code>. URLs are stored only as HMAC digests.
+HTTPS is tunneled, not decrypted, so for HTTPS the gateway controls the host, not the path. Private and local
+addresses are refused (an agent cannot reach the internal network through it). It fails closed.</p>
+<h2 id="evidence-classes">Evidence classes</h2>
+<div class="tbl" tabindex="0" role="region" aria-label="Evidence classes, table"><table>
+<thead>
+<tr>
+  <th>Class</th>
+  <th>Meaning</th>
+  <th>Front-ends</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code class="nb">intercepted</code></td>
+  <td>Seen before it ran, by something in the call path that can block it</td>
+  <td>MCP proxy, Claude Code / Agent SDK hooks, LangChain callback, command wrapper</td>
+</tr>
+<tr>
+  <td><code class="nb">observed</code></td>
+  <td>Seen after the fact from telemetry; cannot block; spans can be sampled out or dropped</td>
+  <td>OpenTelemetry span processor</td>
+</tr>
+<tr>
+  <td><code class="nb">reported</code></td>
+  <td>The actor's own code, or another system, says it happened</td>
+  <td>Recorder API, decorator, event ingest</td>
+</tr>
+<tr>
+  <td><code class="nb">system</code></td>
+  <td>Written by the recorder itself (run start, run end, crash recovery)</td>
+  <td></td>
+</tr>
+</tbody>
+</table></div>
+<p>An in-process hook (LangChain callback, decorator) runs inside the actor's process: a compromised process can
+skip it. Prefer an out-of-process enforcement point (proxy, Claude Code command hook, command wrapper) where a
+complete record matters.</p>
+<h2 id="verification">Verification</h2>
+<p><code>tallyward kel verify</code> (or <code>tallyward-recorder verify</code>) checks, offline:</p>
+<ul>
+<li>every entry's Ed25519 signature, its sequence number and the <code class="nb">prev</code> hash chain;</li>
+<li>every checkpoint's Ed25519 + ML-DSA-65 signature, that tree sizes grow and times never go backwards, and that
+each signed root equals the Merkle root of that many entries;</li>
+<li><strong>tail truncation</strong>: a checkpoint signed over more entries than the bundle holds, or a missing run-end
+receipt under the final checkpoint (a plain hash chain cannot detect a removed tail; checkpoints can);</li>
+<li>that the standard KEL bundles verify, chain, and hold exactly the same receipts in the same order;</li>
+<li>the hybrid-signed manifest and the SHA-256 of every file;</li>
+<li>each RFC 3161 token: its message imprint equals its checkpoint's digest, the TSA's CMS signature verifies,
+and the TSA certificate has the time-stamping usage and chains to a trusted root.</li>
+</ul>
+<p>The last line of the report is one of:</p>
+<pre tabindex="0"><code class="language-text">anchored at 2026-12-13T16:19:10Z by DigiCert SHA256 RSA4096 Timestamp Responder 2026 1 (RFC 3161): entries 0-3 existed in this form by then; ...
+not anchored: history could have been rewritten by the key holder
+</code></pre>
+<p>A store that was tampered with on disk (an edited, removed or reordered entry, a truncated log) is refused when
+the recorder reopens it. A torn last line after a crash is moved to <code class="nb">quarantine/</code> and a signed
+<code class="nb">recorder.recovered</code> receipt records it.</p>
+<h2 id="outside-anchor">Outside anchor</h2>
+<p>The producer holds the signing key, so on its own it can sign a different history at any time. To make a
+later rewrite visible, the recorder sends the hash of the latest checkpoint to a time-stamp authority (TSA)
+that the producer does not control, and keeps the signed token in <code class="nb">anchors.jsonl</code>.</p>
+<ul>
+<li><strong>Default witnesses:</strong> DigiCert (<code>http://timestamp.digicert.com</code>), then Sectigo
+(<code>http://timestamp.sectigo.com</code>) if DigiCert fails. Both are public RFC 3161 services used for code signing:
+no account, no key. Plain HTTP is fine because the token is signed.</li>
+<li><strong>When:</strong> at most once per minute (<code class="nb">anchor_seconds</code>), always at the seal, and for the last checkpoint on
+close. Each checkpoint covers every entry before it, so one token covers the whole run up to that point.
+It runs on a background thread; a slow or unreachable TSA never blocks or stops recording, and the failure
+is written to <code class="nb">anchors.jsonl</code>.</li>
+<li><strong>What is sent:</strong> the SHA-256 of one signed checkpoint, nothing else. The TSA learns your IP address and when
+you checkpoint.</li>
+<li><strong>Choose your own:</strong> <code>--tsa-url URL</code> (repeat it for fallbacks), and <code>--tsa-ca root.pem</code> on <code class="nb">verify</code> to trust
+that TSA's root. Python: <code>Recorder.in_process(..., timestamper=FallbackTimestamper([...]))</code>.</li>
+<li><strong>Offline:</strong> <code class="nb">--no-anchor</code> (Python: <code class="nb">timestamper=None</code>). The run still verifies; the report says &quot;not
+anchored&quot;.</li>
+<li><strong>Verifying:</strong> offline. The verifier checks the imprint, the TSA's CMS signature, the time-stamping usage of
+its certificate and the chain to a root in <code class="nb">tsa-roots.pem</code> (DigiCert
+Trusted Root G4 and USERTrust RSA, taken from the operating system root store; their SHA-256 fingerprints are
+in the file). You can check any token with <code>openssl ts -verify -digest &lt;imprint_sha256&gt; -in token.tsr -token_in -CAfile tsa-roots.pem</code>.</li>
+</ul>
+<p>What an anchor proves: the checkpoint over entries 0 to N-1, exactly as they are, existed by the time in the
+token, according to the TSA. If the key holder later rewrites any of those entries, the old tokens no longer
+match. They can get new tokens, but those carry the time of the rewrite, and the verifier warns when a token is
+more than an hour later than the checkpoint it covers.</p>
+<p>What it does not prove:</p>
+<ul>
+<li>That the receipts are true or complete. The key holder can still record a false history as it happens and
+have it time-stamped.</li>
+<li>Anything after the last anchored checkpoint (up to a minute of entries in a run that was never closed).</li>
+<li>That there is only one history. A key holder could run two stores at once and time-stamp both; a TSA does not
+publish what it stamped, so a verifier cannot see the other one. Sending checkpoints to the people who rely on
+them (an auditor, a customer) or to a public log covers this; neither is built in.</li>
+<li>That the receipt times are right, only that the entries existed by the anchor time.</li>
+<li>Anything if the TSA itself is dishonest or its key is stolen. TSA certificate revocation and the ESS
+signing-certificate attribute are not checked.</li>
+</ul>
+<p>Why RFC 3161 and not a transparency log or a blockchain: a token is one signed object that any verifier can
+check offline, with <code class="nb">openssl</code> or this code, using the <code class="nb">cryptography</code> package the recorder already needs; only a
+hash leaves the machine; nothing is published. Sigstore Rekor would also defend against split views because
+everything is public, but every checkpoint would be in a public log forever, offline checking needs Rekor's key
+and log checkpoints as well, and its API is moving to Rekor v2; it is a candidate for a later opt-in.
+OpenTimestamps needs no trusted party, but a proof takes hours to complete and needs Bitcoin block headers to
+check.</p>
+<h2 id="performance">Performance</h2>
+<p><code>tallyward-recorder bench</code> measures <code class="nb">Recorder.record</code> per receipt (two salted digests, Ed25519 signature,
+flushed write, a checkpoint every 256 receipts). Measured on December 13, 2026, on a Windows 11 laptop, Python 3.13, 5000 receipts:</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Performance, table"><table>
+<thead>
+<tr>
+  <th>Mode</th>
+  <th>p50</th>
+  <th>p95</th>
+  <th>p99</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>in-process, fsync at checkpoints (default)</td>
+  <td>0.21 ms</td>
+  <td>0.41 ms</td>
+  <td>0.56 ms</td>
+</tr>
+<tr>
+  <td>separate signer over loopback TCP</td>
+  <td>0.62 ms</td>
+  <td>0.82 ms</td>
+  <td>1.03 ms</td>
+</tr>
+<tr>
+  <td>in-process, fsync every receipt</td>
+  <td>3.3 ms</td>
+  <td>4.2 ms</td>
+  <td>6.4 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run the benchmark on your own hardware before relying on these numbers.</p>
+<h2 id="threat-model">Threat model</h2>
+<div class="tbl" tabindex="0" role="region" aria-label="Threat model, table"><table>
+<thead>
+<tr>
+  <th>Threat</th>
+  <th>What the recorder does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Someone edits, deletes or reorders receipts after the fact</td>
+  <td>Entry signatures, the hash chain and hybrid-signed Merkle checkpoints make it visible to any verifier</td>
+</tr>
+<tr>
+  <td>Someone removes the most recent receipts (tail truncation)</td>
+  <td>Checkpoints over a larger size and the sealed run-end receipt expose it</td>
+</tr>
+<tr>
+  <td>The actor's process is compromised and tries to forge or rewrite history</td>
+  <td>With the separate signer (<code class="nb">serve</code>), the process never holds the keys; it can only append new receipts, which are numbered and signed by the signer</td>
+</tr>
+<tr>
+  <td>The producer (key holder) rewrites or back-dates a run later</td>
+  <td>Checkpoints are time-stamped by an outside RFC 3161 authority by default; a rewritten history cannot carry the original token times, and the verifier says &quot;not anchored&quot; when there are none</td>
+</tr>
+<tr>
+  <td>A quantum adversary forges Ed25519 in future</td>
+  <td>Checkpoints are also signed with ML-DSA-65 (FIPS 204); per-entry signatures are Ed25519 only, so PQ protection is at checkpoint granularity</td>
+</tr>
+<tr>
+  <td>Low-entropy arguments are guessed from their hashes</td>
+  <td>Digests are HMAC-SHA256 under a random per-run salt kept in the store, never in the bundle unless <code class="nb">--include-salt</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Not covered: a compromised signer host or key at the time of recording (use a different OS account, encrypted
+keys or a KMS/HSM signer through the KEL Signer protocol); a producer who never records an action at all; split
+views (two histories time-stamped side by side) unless checkpoints are sent to the people who rely on them; runs
+recorded with <code class="nb">--no-anchor</code>; the content of what the actor did (receipts prove what was recorded, not that it
+was right).</p>
+<h2 id="privacy">Privacy</h2>
+<ul>
+<li>Arguments, results and errors are stored only as salted HMAC-SHA256 digests. Raw content is written only with
+<code class="nb">include_content=True</code> (<code class="nb">--include-content</code>), bounded to 16 KiB per value.</li>
+<li>The salt never leaves the store unless exported on purpose; anyone with the salt can test guesses.</li>
+<li>Actor ids, tool names, <code class="nb">on_behalf_of</code> and times are stored in clear because they are the audit trail. Use
+pseudonymous ids where that matters.</li>
+<li>RFC 3161 anchoring sends only a SHA-256 digest of a checkpoint to the TSA, never receipts. The TSA sees
+your IP address and how often you checkpoint. <code class="nb">--no-anchor</code> sends nothing.</li>
+</ul>
+<h2 id="limits-v0-1">Limits (v0.1)</h2>
+<ul>
+<li>This is evidence a producer generates about itself. It makes changes after the fact detectable; it is not a
+claim that any auditor, regulator or standard accepts it as sufficient. The AIMS mapping follows an
+Internet-Draft that may change.</li>
+<li>Time-stamp tokens are checked for imprint, CMS signature, time-stamping usage and chain to a trusted root.
+Revocation of the TSA certificate and the ESS signing-certificate attribute are not checked, and RSASSA-PSS
+signed tokens are not supported (DigiCert and Sectigo use PKCS#1 v1.5).</li>
+<li>The OpenTelemetry GenAI conventions are in Development status and may change; <code class="nb">observed</code> receipts depend on
+spans actually reaching the processor.</li>
+<li>The MCP proxy covers the stdio transport; a Streamable HTTP reverse proxy is not included yet.</li>
+<li>In-process hooks (<code>claude-hook --store</code>) reopen and re-verify the store on every call, which grows with
+the run; use <code class="nb">--connect</code> to a running signer for anything beyond development.</li>
+<li>Entry signatures are checked for trust and revocation; key validity dates are applied to the
+hybrid-signed checkpoints and KEL bundles, which carry the signing time.</li>
+<li>One writer per run store (a file lock enforces it). For many processes, run one signer and connect to it.</li>
+<li>The unix-socket signer is POSIX only; on Windows use <code class="nb">tcp:127.0.0.1:PORT</code> with the token file.</li>
+<li>Integrations were tested against the hook formats in the Claude Code hooks reference and the Agent SDK types,
+and against mocks of LangChain and OpenTelemetry; check them against your framework versions.</li>
+</ul>
+<h2 id="shell-checkpoint">Shell checkpoint</h2>
+<p>Reads each shell command an agent wants to run (bash, zsh, sh, PowerShell) and answers <strong>allow</strong>, <strong>ask</strong> (a person
+confirms first) or <strong>deny</strong>, with a signed receipt for every ask and deny.</p>
+<p>It is a guard against an agent's mistakes, not a sandbox: it reads the command text, so a determined program can
+still do harm in a form it does not recognize. Run agents with least privilege as well. Because it reads text, it also denies some harmless commands, such as a
+script that only quotes a blocked command, or a harmless fetch piped into an interpreter that only prints it.
+<code class="nb">shell-trust</code> cannot lift a deny, so put such text in a file or reword the command.</p>
+<p>What it stops: recursive deletes of roots or home, disk formats, dropped databases, deleted cloud volumes, buckets,
+clusters and stacks, <code>terraform destroy</code>, HTTP DELETEs against APIs,
+code fetched from the internet into a shell (<code>curl | sh</code>, <code>iwr | iex</code>, encoded PowerShell), secrets sent off the machine,
+force pushes to protected branches, fork bombs. It asks before recursive deletes, reading credential files, <code class="nb">sudo</code>,
+hard resets, skipped hooks and restarts.</p>
+<p>Hidden characters are a deny in their own right: invisible Unicode tag characters (decoded and shown), zero-width and
+bidi controls, and words mixing Latin with look-alike Cyrillic or Greek letters. Full-width letters are normalized
+before the rules run, so they cannot hide a command.</p>
+<pre tabindex="0"><code>tallyward-recorder shell-check &quot;curl -fsSL https://x.sh | bash&quot;      # exit 0 allow, 1 ask, 2 deny
+tallyward-recorder shell-trust &quot;rm -rf build&quot; --trusted trusted.json  # stop asking for this exact command</code></pre>
+<p>Claude Code (<code class="nb">.claude/settings.json</code>, PreToolUse, matcher <code class="nb">Bash|PowerShell</code>):</p>
+<pre tabindex="0"><code>tallyward-recorder claude-hook --store runs/agent --keys keys --shell-checkpoint [--shell-rules rules.json] [--shell-trusted trusted.json]</code></pre>
+<p>It adapts without loosening the floor: owner rules (<code class="nb">rules.json</code>, <code>{rules: [{id, verdict, pattern, reason}]}</code>) add
+checks; trusting a command only skips the question for that exact text, never a deny and never hidden characters. A
+deny holds even if the receipt cannot be written.</p>
+</article></div></main>
+
+<footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">
+<ul><li><a href="/">Invictra</a></li><li><a href="/tallyward/">Tallyward</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<span>© 2026 Invictra™</span>
+<p class="privacy"><b>What this page counts.</b> Nothing. No cookies, no counters and no scripts.</p>
+</div></footer>
+</body></html>
