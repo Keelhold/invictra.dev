@@ -11,6 +11,7 @@ Prices and how to start a report: https://invictra.dev/#price
 ## Guides
 
 - [Guides](https://invictra.dev/guides/): Short guides to the rules and reviews AI vendors meet: SOC 2 in 2027, the EU AI Act's high-risk dates, AIUC-1, the questions customers ask, how to prove what an AI agent did, and what a stalled review costs.
+- [AI agent permissions: what a security reviewer will ask, and good answers](https://invictra.dev/guides/ai-agent-permissions/): Eight questions reviewers ask about what your AI agent may do, and the controls and evidence that answer each one.
 - [AI security review questions: what customers ask, and what a strong answer shows](https://invictra.dev/guides/ai-security-review-questions/): The questions AI vendors meet in customer security reviews, and what a strong answer shows for each one.
 - [What is AIUC-1? The AI agent certification, its audits and how to prepare](https://invictra.dev/guides/aiuc-1/): What AIUC-1 is, who audits it, how its testing works, and how to get ready before an auditor looks.
 - [What a stalled security review costs you](https://invictra.dev/guides/cost-of-a-stalled-review/): Work out what slow or failed customer security reviews cost your company each year, beside sourced breach-cost figures.

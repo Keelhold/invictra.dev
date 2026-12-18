@@ -1,16 +1,17 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-18T21:53:44Z",
+  "built": "2026-12-18T22:58:53Z",
   "pages": {
     "/": "78e44c90f5c8a00d9fad50e9c9c99614b9575aa7d1173b0c7d8dbcfb9faf044a",
     "/docs/flight-recorder/": "65878ee5fe03670f645fd6a0342e5aefd207658e2aedec2d8f377a1a05236f5a",
     "/docs/": "16cb8312267c42debeccccd23398f8741eea735522b8228ddca2b309942b359e",
     "/docs/mcp/": "59dea7f6d88d6228cef5ac4ac465fbab788a41c43108813bf6147820779f1d3e",
+    "/guides/ai-agent-permissions/": "629f8951f79240f0822db69edc6cdd4ee91ec46f3ca5bc6e263d71b09b8334e6",
     "/guides/ai-security-review-questions/": "1160b5de84d099693fb9d5b46bb0282b3df18395fb38e1e21a1f6a197077e6a7",
     "/guides/aiuc-1/": "cfe7a78a63bb6d0c0b11c7c342b98da858ce43cd72be2cfdb87ef81022598a22",
     "/guides/cost-of-a-stalled-review/": "d1bba6b3ff7d746939b92cc15b463c8da742308812b14a837d43b6a70f189417",
     "/guides/eu-ai-act-high-risk/": "11275b55bf3583c17eebf1f4934a5225e6eda02d2a89e7adf8606f3f27b45460",
-    "/guides/": "cf7be90e70e8831fddcfabb5f040e8dcee2103f73d908bffba6c7343c4018603",
+    "/guides/": "38c5a4ee4bac5dd85fbbf63d6a8cd9024869dbf02045ad90c5d9bd0a3e14cb29",
     "/guides/prove-what-your-ai-agent-did/": "7bf087494ca1c8fb1c4f35690c8e6068f2e65d4188b80a7fced9fe3e8885f359",
     "/guides/soc2-2027/": "78631102987af23700ccc8cc362789548ba9b6db6f088ea1455d6c52491dfdeb",
     "/security/": "be884ed22e53dec45e5743bcbcace0334d2b1100dc003f6dbd8075e1cd8899cf",
@@ -26,7 +27,7 @@
   "history": [
     {
       "date": "2026-12-18",
-      "note": "Every lone link and button now reaches 44 pixels, and the short columns beside the readiness check and the page check stay in view as you scroll.",
+      "note": "A new guide answers the eight questions reviewers ask about what an AI agent may do, with a control table and the evidence for each.",
       "sha256": "78e44c90f5c8a00d9fad50e9c9c99614b9575aa7d1173b0c7d8dbcfb9faf044a"
     },
     {
