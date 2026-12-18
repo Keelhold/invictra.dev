@@ -1,14 +1,19 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-18T05:52:05Z",
+  "built": "2026-12-18T17:20:03Z",
   "pages": {
-    "/": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
+    "/": "15cb0693f733b3df8013c82f421b24569cfb426b4dcd2615ae1d110144b2c2aa"
   },
   "registry": null,
   "history": [
     {
       "date": "2026-12-18",
-      "note": "First publication of this page.",
+      "note": "Prices set to the owner's December 18, 2026 list: the readiness report is $4,000 and counts in full toward the first year of a Console license; Console $12,000, $36,000 and $96,000 a year. The starter, enterprise and monthly lines and the contract-worth calculator are removed.",
+      "sha256": "15cb0693f733b3df8013c82f421b24569cfb426b4dcd2615ae1d110144b2c2aa"
+    },
+    {
+      "date": "2026-12-18",
+      "note": "The page as published on December 18, 2026. It was first published on December 13, 2026 and changed many times before this record began; every earlier version is in this site's public source history.",
       "sha256": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
     }
   ]
