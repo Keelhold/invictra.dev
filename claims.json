@@ -1,6 +1,6 @@
 {
  "about": "Sources behind the sealed claims on https://invictra.dev/, each downloaded and fingerprinted (SHA-256 of the exact bytes) when the page was built.",
- "built": "2026-12-18T05:55:09Z",
+ "built": "2026-12-18T06:18:09Z",
  "claims": {
   "tallyward-version": {
    "claim": "Tallyward is available, version 0.3.0 (pip install tallyward).",
@@ -16,7 +16,7 @@
    "url": "https://polyformproject.org/licenses/small-business/1.0.0",
    "view": "https://polyformproject.org/licenses/small-business/1.0.0",
    "sha256": "680df7a153213878242b67b3635a8efb6d7013c3971e6f76cd1c332f70d8807a",
-   "fetched": "2026-12-18T05:55:09Z",
+   "fetched": "2026-12-18T06:18:09Z",
    "quote": "Use of the software for the benefit of your company is use for a permitted purpose if your company has fewer than 100 total individuals working as employees and independent contractors, and less than 1,000,000 USD (2019) total revenue in the prior tax year.",
    "note": "The license is the PolyForm Small Business License 1.0.0, as published by the PolyForm Project; Tallyward's PyPI metadata names it (see the version source). Its revenue limit is USD 1,000,000 in 2019 dollars, adjusted for inflation; the page rounds this to $1M."
   },
@@ -25,7 +25,7 @@
    "url": "https://invictra.dev/tallyward-sample-report.html",
    "view": "tallyward-sample-report.html",
    "sha256": "b83be9ae2f90dd82d531a3785e310b191a5de9062f86c5bd6feca825e80fdbb0",
-   "fetched": "2026-12-18T05:55:09Z",
+   "fetched": "2026-12-18T06:18:09Z",
    "quote": "AI agent governance readiness: acme-demo",
    "note": "The readiness report Tallyward wrote for its example (commit 5954e4c), published on this site. Two lines differ: the footer no longer names the source repository, and the page may load this site's icon."
   },

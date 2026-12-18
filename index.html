@@ -65,7 +65,7 @@
 <div class="cmd"><code id="pip-cmd2">pip install tallyward</code><button type="button" data-copy="#pip-cmd2">Copy</button></div></li>
 <li><h3>Send the questionnaire you were given</h3><p>A spreadsheet, a Word file, a PDF or an export from your customer’s portal: send it as it came. We tell you which questions can be answered with evidence and which cannot yet. <a class="lnk" href="#verify-form">Fingerprint it first</a> and you can check that what we received is what you sent.</p></li>
 <li><h3>Share a folder you control</h3><p>Give us read-only access to a folder in your own SharePoint, Google Drive or Box. You decide what is in it, and you can take our access away at any time.</p></li>
-<li><h3>Write, or ask for twenty minutes</h3><p>Tell us about the review in front of you. <a class="lnk" href="#book">Book a time</a> or see <a class="lnk" href="#write">where to write</a>.</p></li>
+<li><h3>Write, or ask for twenty minutes</h3><p>Tell us about the review in front of you. <a class="lnk" href="#write">Write to the Evidence Office</a> and we will offer three times.</p></li>
 </ul>
 </div>
 </div></section>
@@ -155,9 +155,9 @@
 <p class="maps quiet">Every finding is mapped to the texts your customer’s reviewer works from: NIST AI RMF 1.0 and AI 600-1, the EU AI Act, and the OWASP Top 10 lists for LLM and agentic applications.</p>
 <div class="worth" id="worth"><label for="worth-in">What is the contract behind this review worth in a year?</label><input type="text" id="worth-in" inputmode="decimal" autocomplete="off" placeholder="$" maxlength="20">
 <p id="worth-out" aria-live="polite"></p><p class="small quiet">Worked out on this device from your own figure. Nothing you type here is sent or kept.</p></div>
-<p class="acts"><a class="btn inv" href="#book">Start a report</a> <a class="lnk" href="#report">Read the sample first</a></p></div>
+<p class="acts"><a class="btn inv" href="#write">Start a report</a> <a class="lnk" href="#report">Read the sample first</a></p></div>
 <div><p class="tiers-h">Smaller, larger and ongoing versions of the same work</p><dl class="tiers">
-<div><dt>Starter scan and fix list<br><span class="small quiet">You run it on your own machine. No calls, and nothing leaves your side. <a class="lnk" href="/book/buy/starter">Pay and start today</a></span></dt><dd data-promise="Starter scan and fix list">$4,000</dd></div>
+<div><dt>Starter scan and fix list<br><span class="small quiet">You run it on your own machine. No calls, and nothing leaves your side. <a class="lnk" href="#write">Write to start</a></span></dt><dd data-promise="Starter scan and fix list">$4,000</dd></div>
 <div><dt>Enterprise evidence pack</dt><dd data-promise="Enterprise evidence pack">From $35,000</dd></div>
 <div><dt>Ongoing evidence and attack reports</dt><dd data-promise="Ongoing evidence and attack reports">From $2,500 a month</dd></div></dl>
 <p class="scope quiet">We treat a scan older than 90 days as stale. The price includes one fresh run of the scan within 90 days of delivery, and the signatures on both stay checkable for good.</p>
@@ -176,9 +176,9 @@
 <details><summary>Try it before you pay</summary>
 <p>Follow the run sheet below on your own exports. The console reads the same scan folder, so nothing you do first is wasted.</p></details></div>
 <div><p class="tiers-h">A year’s license, one payment<br><span class="small quiet">Version 0.1.0, first built in December 2026</span></p><dl class="tiers">
-<div><dt>Up to 1,000 people<br><a class="lnk small" href="/book/buy/console">Pay and get the license</a></dt><dd data-promise="Console, up to 1,000 people">$12,000</dd></div>
-<div><dt>Up to 10,000 people<br><a class="lnk small" href="/book/buy/consolemid">Pay and get the license</a></dt><dd data-promise="Console, up to 10,000 people">$36,000</dd></div>
-<div><dt>Any size<br><a class="lnk small" href="/book/buy/consoleany">Pay and get the license</a></dt><dd data-promise="Console, any size">$96,000</dd></div></dl>
+<div><dt>Up to 1,000 people<br><a class="lnk small" href="#write">Write for the license</a></dt><dd data-promise="Console, up to 1,000 people">$12,000</dd></div>
+<div><dt>Up to 10,000 people<br><a class="lnk small" href="#write">Write for the license</a></dt><dd data-promise="Console, up to 10,000 people">$36,000</dd></div>
+<div><dt>Any size<br><a class="lnk small" href="#write">Write for the license</a></dt><dd data-promise="Console, any size">$96,000</dd></div></dl>
 <p class="scope quiet" data-promise="Console license">The license names your organization and its email domains, and that name is printed on everything the console writes. A group with several domains gets one license naming them all: write to us.</p></div>
 </div>
 </div></section>
@@ -265,26 +265,6 @@ tallyward readiness-check scan scan/readiness-report.html --trust keys/kel-publi
 <p class="acts"><button type="submit" class="btn">Countersign</button></p><div id="issue-out" role="status" tabindex="-1"></div></div></form>
 <p class="small quiet">A question the commands do not answer: write to <a class="lnk" href="#write">the Evidence Office</a>.</p></div>
 </div></section>
-<section class="ch" id="book"><div class="wrap">
-<div class="ch-head stack"><h2>Book twenty minutes</h2><p>Pick a time and tell us about the review in front of you. You speak with the person who would write your report. The booking runs on our own system, and the receipt it hands you is signed.</p></div>
-<form class="verify book" id="book-form" hidden>
-<div><h3>The time</h3><p class="small quiet" id="book-zone"></p>
-<div class="pick" id="book-days" role="radiogroup" aria-label="Day"></div><div class="pick" id="book-times" role="radiogroup" aria-label="Time"></div>
-<ol class="agenda"><li><b>The first five minutes.</b> You show us the questionnaire, or the message that asked for it.</li><li><b>The next ten.</b> We tell you which questions evidence can answer today, and which it cannot answer yet.</li><li><b>The last five.</b> A fixed price and a start date, or a plain no if we are the wrong help.</li></ol></div>
-<div><h3>About you</h3>
-<label for="bk-name">Your name</label><input type="text" id="bk-name" name="name" required maxlength="100" autocomplete="name">
-<label for="bk-email">Work email</label><input type="email" id="bk-email" name="email" required maxlength="200" autocomplete="email">
-<label for="bk-org">Company</label><input type="text" id="bk-org" name="org" required maxlength="120" autocomplete="organization">
-<fieldset><legend>Who is asking you for the review</legend><span class="pick"><label><input type="radio" name="asker" value="bank" checked> A bank</label><label><input type="radio" name="asker" value="insurer"> An insurer</label><label><input type="radio" name="asker" value="health"> A health system</label><label><input type="radio" name="asker" value="other"> Someone else</label></span></fieldset>
-<label for="bk-deadline">Their deadline, if they gave one</label><input type="date" id="bk-deadline" name="deadline">
-<label for="bk-note">Anything we should read first, if you like</label><textarea id="bk-note" name="note" rows="3" maxlength="1000"></textarea>
-<div class="hp" aria-hidden="true"><label for="bk-site">Leave this empty</label><input type="text" id="bk-site" name="hp" tabindex="-1" autocomplete="off"></div>
-<p class="small quiet keep">No account, and no confirmation email to wait for: the calendar file you get holds the time and a private link to move or cancel the call yourself. We keep what you enter here for 90 days after the call, then delete it.</p>
-<p class="acts"><button class="btn" type="submit">Book the call</button></p></div>
-</form>
-<div id="book-out" aria-live="polite" tabindex="-1"></div>
-<p id="book-off">If no times show here, write to <a class="lnk" href="#write">the Evidence Office</a> and we will offer three.</p>
-</div></section>
 <section class="ch" id="write" style="padding-top:0"><div class="wrap">
 <div class="ch-head stack"><h2>Where to write</h2><p>Every address reaches the Evidence Office. We reply within one business day.</p></div>
 <dl class="write">
@@ -298,12 +278,10 @@ tallyward readiness-check scan scan/readiness-report.html --trust keys/kel-publi
 <footer><div class="wrap"><img src="invictra-icon.svg" width="60" height="60" alt="">
 <ul><li><a href="#report">Readiness report</a></li><li><a href="#build">Products</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul>
 <span>© 2026 Invictra™</span>
-<p class="privacy" id="privacy"><b>What this page counts.</b> No cookies and nothing that names you. We count where on the page people press, how far they scroll, which steps of the check they reach, the kind of device and the local hour. We never record what you type or paste. Only daily totals are kept, so no single visit can be read back. The code is <a href="js/measure.js">js/measure.js</a>.</p>
+<p class="privacy" id="privacy"><b>What this page counts.</b> Nothing. No cookies and no counters.</p>
 <p class="key"><span><i class="p"></i>Solid ink: you can check it today.</span></p>
 </div></footer>
 <div id="claim-panel" class="cpanel" role="dialog" aria-label="Source for this claim" tabindex="-1" hidden></div>
 <script src="js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
-<script src="js/measure.js" integrity="sha384-UY6GsZ/hAstNUaU+ZlQuZF19WwX2qCVuekVkcyGDXKcUpuYbf7B1GgsIjWpn4yLF" defer></script>
-<script src="js/book.js" integrity="sha384-+n2/5saX/PeSeQp4CM+4pY9j9RkfuhnmB5xGSzHQ53gK21ced6hRMM4gOCR0Wfnp" defer></script>
 <script type="module" src="js/page.js" integrity="sha384-FdEB8by/w6Wn7A3x/G2IPhGQ7rKpNEQqdhfsKX7X1jOecwVw2Xg/q2A1PlVtB2gg"></script>
 </body></html>
