@@ -10,12 +10,13 @@ Prices and how to start a report: https://invictra.dev/#price
 
 ## Guides
 
-- [Guides](https://invictra.dev/guides/): Short guides to the rules and reviews AI vendors meet: SOC 2 in 2027, the EU AI Act's high-risk dates, AIUC-1, the questions customers ask, and what a stalled review costs.
-- [The questions customers ask about your AI](https://invictra.dev/guides/ai-security-review-questions/): The questions AI vendors meet in customer security reviews, and what a strong answer shows for each one.
-- [AIUC-1: the certification standard for AI agents](https://invictra.dev/guides/aiuc-1/): What AIUC-1 is, who audits it, how its testing works, and how to get ready before an auditor looks.
+- [Guides](https://invictra.dev/guides/): Short guides to the rules and reviews AI vendors meet: SOC 2 in 2027, the EU AI Act's high-risk dates, AIUC-1, the questions customers ask, how to prove what an AI agent did, and what a stalled review costs.
+- [AI security review questions: what customers ask, and what a strong answer shows](https://invictra.dev/guides/ai-security-review-questions/): The questions AI vendors meet in customer security reviews, and what a strong answer shows for each one.
+- [What is AIUC-1? The AI agent certification, its audits and how to prepare](https://invictra.dev/guides/aiuc-1/): What AIUC-1 is, who audits it, how its testing works, and how to get ready before an auditor looks.
 - [What a stalled security review costs you](https://invictra.dev/guides/cost-of-a-stalled-review/): Work out what slow or failed customer security reviews cost your company each year, beside sourced breach-cost figures.
-- [EU AI Act: the new dates for high-risk AI](https://invictra.dev/guides/eu-ai-act-high-risk/): The EU AI Act's high-risk rules now apply from December 2, 2027 for stand-alone systems and August 2, 2028 for AI in regulated products. Who they reach and what to do before then.
-- [SOC 2 and AI: the proposed 2027 changes](https://invictra.dev/guides/soc2-2027/): The AICPA has proposed SOC 2 updates that add points of focus on AI. What is proposed, the dates, and how to prepare.
+- [EU AI Act high-risk deadlines: December 2, 2027 and August 2, 2028](https://invictra.dev/guides/eu-ai-act-high-risk/): The EU AI Act's high-risk rules now apply from December 2, 2027 for stand-alone systems and August 2, 2028 for AI in regulated products. Who they reach and what to do before then.
+- [How to prove what your AI agent did](https://invictra.dev/guides/prove-what-your-ai-agent-did/): What a reviewer accepts as a record of an AI agent's actions, why ordinary logs fall short, what the EU AI Act asks for, and how to make a record anyone can check.
+- [SOC 2 for AI in 2027: the proposed AICPA changes and how to prepare](https://invictra.dev/guides/soc2-2027/): The AICPA has proposed SOC 2 updates that add points of focus on AI. What is proposed, the dates, and how to prepare.
 
 ## Documentation
 
