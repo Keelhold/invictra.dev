@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-UA9xd8yud2/Exmyqe39yG5uoupQTmkTjxSsVUXnzZJOhWi0jDMv+ZcEj1oVjPy0c">
+<link rel="stylesheet" href="/site.css" integrity="sha384-RUs6FMUnM2+KMthbbULVYoHbP7gLHMwg1Rv2cxP87DMoCWIu0SFpmBzxpGfoY1Wd">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
 <nav aria-label="Main"><ul><li><a href="/docs/flight-recorder/">Flight recorder</a></li><li><a href="/docs/mcp/">MCP server</a></li><li><a href="/security/" aria-current="page">Security</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
 
-<main id="main" class="doc"><div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#what-we-promise">What we promise</a><a href="#safe-harbor">Safe harbor</a><a href="#what-counts">What counts</a><a href="#supported-versions">Supported versions</a><a href="#signing-keys">Signing keys</a><a href="#machine-readable-contact">Machine-readable contact</a></nav><article>
+<main id="main" class="doc"><div class="wrap"><article>
 <p class="kicker">Security</p>
 <h1 id="security-policy">Security policy</h1>
 <p>Version 1, December 18, 2026. &quot;We&quot; here means Invictra and its Evidence Office.</p>
@@ -21,13 +21,13 @@
 problem, write to <a href="mailto:security@invictra.dev">security@invictra.dev</a>. <a href="/security/report/">How to write a report</a>
 lists what helps us most. You can also use private vulnerability reporting on the Tallyward
 repository. Please do not open a public issue for a security problem.</p>
-<h2 id="what-we-promise">What we promise</h2>
+<nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#what-we-promise">What we promise</a></li><li><a href="#safe-harbor">Safe harbor</a></li><li><a href="#what-counts">What counts</a></li><li><a href="#supported-versions">Supported versions</a></li><li><a href="#signing-keys">Signing keys</a></li><li><a href="#machine-readable-contact">Machine-readable contact</a></li></ol></nav><h2 id="what-we-promise">What we promise</h2>
 <ul>
-<li><strong>Acknowledgment</strong> within 7 days, and a first assessment (confirmed or not, and how severe) within 14 days.</li>
-<li><strong>A fix or mitigation</strong> for a confirmed issue, aimed at within 90 days.</li>
-<li><strong>A disclosure date agreed with you</strong>, normally when the fix ships or 90 days after the report, whichever comes
+<li>Acknowledgment within 7 days, and a first assessment (confirmed or not, and how severe) within 14 days.</li>
+<li>A fix or mitigation for a confirmed issue, aimed at within 90 days.</li>
+<li>A disclosure date agreed with you, normally when the fix ships or 90 days after the report, whichever comes
 first. If an issue is being exploited we may publish sooner, and we will tell you first.</li>
-<li><strong>Credit</strong> in the advisory and the changelog, unless you ask us not to name you. Confirmed issues get a CVE where
+<li>Credit in the advisory and the changelog, unless you ask us not to name you. Confirmed issues get a CVE where
 one applies.</li>
 </ul>
 <p>There is no paid bug bounty.</p>
@@ -42,7 +42,7 @@ issue before you disclose it. If you are unsure, write first and ask.</p>
 <li>a collector executing, importing or launching anything it reads, or following a symbolic link out of the scan
 root;</li>
 <li>a secret value from a scanned config ending up in any output file;</li>
-<li><code>prove</code> sending a request without a valid, signed-off, in-window, in-budget engagement, or to an address the
+<li><code class="nb">prove</code> sending a request without a valid, signed-off, in-window, in-budget engagement, or to an address the
 engagement does not name;</li>
 <li>a crafted input file that causes code execution, path traversal on write, or unbounded resource use;</li>
 <li>a KEL bundle, key file, trust file or auditor package that the verifier accepts although it was forged, changed,
@@ -61,7 +61,7 @@ the current verifier lists as supported (0.1 and 0.2) stay in scope. Their schem
 <h2 id="signing-keys">Signing keys</h2>
 <p>Invictra has not yet published production KEL signing-key fingerprints. Until it does, treat any bundle that claims
 to come from Tallyward as unverified unless you got the public keys directly from whoever ran the scan. If a signing
-key is compromised, its producer adds the key id to the <code>revoked</code> list in its public key file, and verifiers then
+key is compromised, its producer adds the key id to the <code class="nb">revoked</code> list in its public key file, and verifiers then
 refuse every bundle signed with that key, whatever the bundle's date.</p>
 <h2 id="machine-readable-contact">Machine-readable contact</h2>
 <p><a href="/.well-known/security.txt">security.txt</a> follows RFC 9116 and points back to this page.</p>

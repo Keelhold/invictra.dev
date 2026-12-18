@@ -344,11 +344,15 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 
 /* documents: docs, security and guides (doc.src.html). One reading column; tables and code scroll inside it. */
 .doc{padding:clamp(2rem,6vh,4.5rem) 0 var(--gap)}
-.doc .wrap{display:grid;grid-template-columns:minmax(0,46rem) 15rem;column-gap:clamp(3rem,8vw,8rem);align-items:start}
-.doc article{grid-column:1;grid-row:1}.doc .toc{grid-column:2;grid-row:1;position:sticky;top:1.5rem;font-size:.95rem;line-height:1.3;padding-top:2.4rem}
+.doc article{max-width:46rem}
+.doc .toc{margin:2.4rem 0 1rem;padding:1.2rem 0;border-block:1px solid var(--rule);counter-reset:sec}
 .doc .toc p{color:var(--graphite);font-weight:600;margin-bottom:.4rem}
-.doc .toc a{display:block;padding:.62rem 0;min-height:44px;box-sizing:border-box;text-decoration:none;border-bottom:1px solid var(--rule)}.doc .toc a:hover{text-decoration:underline}
-@media (max-width:1100px){.doc .wrap{display:block}.doc article{max-width:46rem}.doc .toc{position:static;padding:0 0 1.2rem;margin-bottom:2rem;border-bottom:1px solid var(--rule);columns:2 14rem;column-gap:2rem}.doc .toc p{column-span:all}.doc .toc a{break-inside:avoid}}
+.doc .toc ol{list-style:none;padding:0;margin:0;columns:2 15rem;column-gap:2.5rem}
+.doc .toc li{break-inside:avoid;counter-increment:sec}
+.doc .toc a{display:flex;gap:.8rem;align-items:center;min-height:44px;text-decoration:none}.doc .toc a:hover{text-decoration:underline}
+.doc .toc a::before{content:counter(sec);font:400 1.15rem/1 var(--display);color:var(--copper);min-width:1.4rem}
+.doc article:has(.toc){counter-reset:h2n}.doc article:has(.toc) h2{counter-increment:h2n}
+.doc article:has(.toc) h2::before{content:counter(h2n);display:block;font-size:.5em;color:var(--copper);margin-bottom:.3rem}
 .doc .kicker{font:600 .95rem/1.3 var(--text);color:var(--copper);letter-spacing:.02em;margin-bottom:1.1rem}
 .doc h1{font-size:clamp(2.5rem,4.6vw,4.2rem);line-height:1;margin-bottom:2rem}
 .doc h2{font-size:clamp(1.75rem,2.8vw,2.5rem);max-width:none;margin:3.6rem 0 1.1rem;padding-top:1.4rem;border-top:1px solid var(--rule)}
