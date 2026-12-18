@@ -1,19 +1,29 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-18T14:53:36Z",
+  "built": "2026-12-18T15:45:19Z",
   "pages": {
-    "/": "ceff5de995a7114e857377a7d2da93cc5a112eedd6c331ad714d6a49a3ecce14",
-    "/docs/flight-recorder/": "974dbbb5f98ae11e86cd4a7873355a9e8b955bb01804392a35e3b44d31026275",
-    "/docs/mcp/": "a7a521ce4f7f664b4ce5a31023954cb208723d7dae7b6473c06f3301134cc0ec",
-    "/security/": "ed023f742855ea6a93b78a37788ca8260cf4c03704dc3a89ade47bedb05c7c86",
-    "/security/report/": "5525cfdc967b7766e41d67753fa5b4fc4738b298927ab929c97f204d083b71d2"
+    "/": "03206137c92b6952f11777dcc818d3a2e00a42cbf1165e8e0832b2932384a709",
+    "/docs/flight-recorder/": "c7ca81bb54a7ba6ab25350fd8b2360d34eb6c38ed6c6cf4508e1904487377d48",
+    "/docs/mcp/": "344a0f146e83cf5eb386cb013197a70fd10dfcaf766c4dad0a8e3c3f576ce7cc",
+    "/security/": "186107f56836734d61a02ad7bd2795e1dfbd777784a0095d506714fd247038cf",
+    "/security/report/": "fa41df63d81a7cbb48b1c43860c6ee106e33f6dbfda94727f302337ac2e2f6d5"
+  },
+  "files": {
+    "/schemas/kel/kel-0.1.schema.json": "99197292c145bf199466b733c9a7c0dee839c287745df6e060e42ca9cf1398b9",
+    "/schemas/kel/kel-0.2.schema.json": "c0d85f2151744e0903d1fb829bb0df40f48a3b3d4cb54c85817e54e0875bae46",
+    "/schemas/openscan/export-0.1.schema.json": "eb47215da1df3945f27d1c48650104322241c61a8c83ed915b80814ef4186917"
   },
   "registry": null,
   "history": [
     {
       "date": "2026-12-18",
-      "note": "First publication of this page.",
-      "sha256": "ceff5de995a7114e857377a7d2da93cc5a112eedd6c331ad714d6a49a3ecce14"
+      "note": "Adds the documentation, schema and security pages, and the fixes from the first panel review.",
+      "sha256": "03206137c92b6952f11777dcc818d3a2e00a42cbf1165e8e0832b2932384a709"
+    },
+    {
+      "date": "2026-12-18",
+      "note": "First version with a published fingerprint. Earlier versions of this site, from December 13, 2026, carried none.",
+      "sha256": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
     }
   ]
 }

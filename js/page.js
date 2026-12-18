@@ -189,6 +189,10 @@ async function openClaim(btn) {
   panel.querySelector('.x').addEventListener('click', () => closeClaim(true));
   panel.focus();
 }
+// the source dialog is modal: Tab stays inside it until it closes
+panel.addEventListener('keydown', e => { if (e.key !== 'Tab') return; const f = [...panel.querySelectorAll('a, button')], a = f[0], z = f[f.length - 1];
+  if (e.shiftKey && (document.activeElement === a || document.activeElement === panel)) { e.preventDefault(); z.focus(); }
+  else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } });
 function closeClaim(back) {
   if (panel.hidden) return;
   panel.hidden = true;
@@ -237,8 +241,8 @@ closer.addEventListener('click', () => { const b = figOpen; showTrail('t-intro')
 showTrail('t-intro');
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; closeClaim(true); if (figOpen) closer.click(); });
 
-// ---- 7. the figure that changes: published, sourced figures, one at a time, no controls in the way.
-// It holds while the pointer or focus is on it, and a tap on the figure holds it until the next tap (WCAG 2.2.2).
+// ---- 7. the figure that changes: published, sourced figures, one at a time, with pause and next (D-0003, WCAG 2.2.2).
+// It also holds while the pointer or focus is on it. With reduced motion it never turns by itself.
 {
   const lines = $$('#impact .line'), box = $('#impact');
   let k = 0, timer = 0, held = false, hover = false;
@@ -247,7 +251,10 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; clos
   const tick = () => { clearInterval(timer); box.classList.toggle('held', held || hover);
     if (!held && !hover && !still.matches) timer = setInterval(() => show(k + 1), 7000); };
   show(Math.floor(Math.random() * lines.length));   // a random first figure keeps the headline test fair
-  box.addEventListener('click', e => { if (e.target.closest('a')) return; held = !held; tick(); });
+  const pause = $('#impact-pause');
+  pause.hidden = still.matches;
+  pause.addEventListener('click', () => { held = !held; pause.setAttribute('aria-pressed', held); pause.textContent = held ? 'Play' : 'Pause'; tick(); });
+  $('#impact-next').addEventListener('click', () => { show(k + 1); tick(); });
   ['mouseenter', 'focusin'].forEach(t => box.addEventListener(t, () => { hover = true; tick(); }));
   ['mouseleave', 'focusout'].forEach(t => box.addEventListener(t, () => { hover = false; tick(); }));
   tick();
@@ -302,12 +309,13 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; clos
 
 // ---- the price against the visitor's own figure: plain arithmetic on what they type, to the cent. Never sent, never kept.
 { const inp = $('#worth-in'), out = $('#worth-out'), price = Number(($('#price .fig') || {textContent: ''}).textContent.replace(/[^\d.]/g, ''));
-  const money = n => n.toLocaleString('en-US', {style: 'currency', currency: 'USD'});
+  const money = n => n.toLocaleString('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0});
   if (inp && price) inp.addEventListener('input', () => {
     const v = Number(inp.value.replace(/[^\d.]/g, ''));
     if (!(v > 0) || v > 1e12) { out.textContent = ''; return; }
-    const all = v * 3, per = price / all * 100;   // three years is the buyer's "if", said in the sentence; the rest is their own figure
-    out.textContent = `If it runs three years, that contract is ${money(all)}. The report costs ${per < 0.01 ? 'less than one cent' : per < 1 ? Math.round(per * 100) + ' cents' : money(per)} for every $100 of it.`;
+    const per = price / v * 100;   // one year, as the question asks: no term is assumed
+    out.textContent = price >= v ? `The report costs more than one year of a ${money(v)} contract.`
+      : `Against one year of a ${money(v)} contract, the report costs ${per < 0.01 ? 'less than one cent' : per < 1 ? Math.round(per * 100) + ' cents' : '$' + per.toFixed(2)} for every $100.`;
   }); }
 
 selfProof();

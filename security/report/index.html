@@ -6,8 +6,8 @@
 <meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-MbgE+c72PGqxJmUDlX0BdkfDLvwkPxq+a2OK6SfMxKnEZRAsIhDKw9yZ7CuTxotx">
+<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-UA9xd8yud2/Exmyqe39yG5uoupQTmkTjxSsVUXnzZJOhWi0jDMv+ZcEj1oVjPy0c">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
@@ -17,7 +17,8 @@
 <p class="kicker">Security</p>
 <h1 id="how-to-write-a-security-report">How to write a security report</h1>
 <p>Send it to <a href="mailto:security@invictra.dev">security@invictra.dev</a>, which reaches the Evidence Office. There is no form
-on this site; your report goes only as far as your own mail provider and ours.</p>
+on this site. Mail to that address passes through your mail provider, Cloudflare Email Routing (which
+forwards it) and our mailbox provider.</p>
 <h2 id="what-helps-us-most">What helps us most</h2>
 <ol>
 <li><strong>The version.</strong> The Tallyward release or commit, or the page address and the time you saw the problem.</li>
@@ -32,10 +33,10 @@ who could use it.</li>
 we need more.</p>
 <h2 id="encrypted-reports">Encrypted reports</h2>
 <p>We have not published an encryption key yet. If your report holds something you will not send in plain email,
-write a short first message without the details and we will agree a way to receive them.</p>
+write a short first message without the details and we will agree on a way to receive them.</p>
 <h2 id="after-you-send-it">After you send it</h2>
-<p>We acknowledge within 7 days and give a first assessment within 14 days. We keep you told while we work on a fix,
-and we agree the disclosure date with you. The full terms, including safe harbor, are in the
+<p>We acknowledge within 7 days and give a first assessment within 14 days. We keep you updated while we work on a fix,
+and we agree on the disclosure date with you. The full terms, including safe harbor, are in the
 <a href="/security/">security policy</a>.</p>
 </article></div></main>
 

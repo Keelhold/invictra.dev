@@ -6,16 +6,19 @@
 <meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-MbgE+c72PGqxJmUDlX0BdkfDLvwkPxq+a2OK6SfMxKnEZRAsIhDKw9yZ7CuTxotx">
+<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-UA9xd8yud2/Exmyqe39yG5uoupQTmkTjxSsVUXnzZJOhWi0jDMv+ZcEj1oVjPy0c">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
 <nav aria-label="Main"><ul><li><a href="/docs/flight-recorder/" aria-current="page">Flight recorder</a></li><li><a href="/docs/mcp/">MCP server</a></li><li><a href="/security/">Security</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
 
-<main id="main" class="doc"><div class="wrap"><article>
+<main id="main" class="doc"><div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#how-it-works">How it works</a><a href="#quickstarts">Quickstarts</a><a href="#evidence-classes">Evidence classes</a><a href="#verification">Verification</a><a href="#outside-anchor">Outside anchor</a><a href="#performance">Performance</a><a href="#threat-model">Threat model</a><a href="#privacy">Privacy</a><a href="#limits-v0-1">Limits (v0.1)</a><a href="#shell-checkpoint">Shell checkpoint</a></nav><article>
 <p class="kicker">Tallyward documentation</p>
 <h1 id="flight-recorder-v0-1">Flight recorder (v0.1)</h1>
+<p>Install with <code>pip install tallyward</code>. This page follows Tallyward's main line. The outside anchor (step 5
+below, <code>--no-anchor</code>, <code>--tsa-url</code> and <code>--tsa-ca</code>) is not in release 0.3.0, the latest one published: in 0.3.0
+nothing outside the producer dates the log, so a key holder could rewrite history without the report showing it.</p>
 <p>A flight recorder for <strong>any non-human actor</strong>: AI agents, bots and RPA bots, service accounts, API keys,
 scripts, CI and scheduled jobs. Every action or decision becomes a signed, tamper-evident KEL 0.2
 <code>action_receipt</code> that anyone can verify offline with public keys only. AI agents are one case; nothing in the
@@ -83,45 +86,45 @@ this format's reading of it):</p>
 (<code>agent</code>, <code>service</code>, <code>tool</code>, <code>human</code>), so existing KEL readers understand the receipts unchanged.</p>
 <h2 id="quickstarts">Quickstarts</h2>
 <p>Keys (once): <code>tallyward-recorder keygen --keys keys --producer acme-ops</code></p>
-<p><strong>Python, any actor (decorator)</strong></p>
+<h3 id="python-any-actor-decorator">Python, any actor (decorator)</h3>
 <pre tabindex="0"><code class="language-python">from tallyward.recorder import Recorder
 from tallyward.recorder.integrations.generic import recorded
 rec = Recorder.in_process(&quot;runs/payroll&quot;, keys=&quot;keys&quot;, producer=&quot;acme-ops&quot;, actor=&quot;svc-payroll&quot;, actor_type=&quot;service_account&quot;)
 @recorded(rec)
 def run_payroll(month): ...
 </code></pre>
-<p><strong>Any command (CI job, cron script)</strong></p>
+<h3 id="any-command-ci-job-cron-script">Any command (CI job, cron script)</h3>
 <pre tabindex="0"><code class="language-sh">tallyward-record --store runs/backup --keys keys --producer acme-ops --actor nightly-backup --actor-type scheduled_job -- ./backup.sh
 </code></pre>
-<p><strong>Events from any system (JSON lines or webhook)</strong></p>
+<h3 id="events-from-any-system-json-lines-or-webhook">Events from any system (JSON lines or webhook)</h3>
 <pre tabindex="0"><code class="language-sh">tallyward-recorder ingest events.jsonl --store runs/rpa --keys keys --producer acme-ops
 tallyward-recorder ingest-server --connect tcp:127.0.0.1:7341 --token-file signer.token --ingest-token-file ingest.token
 </code></pre>
-<p><strong>MCP proxy</strong> (prefix the server command in the client's MCP config)</p>
+<h3 id="mcp-proxy-prefix-the-server-command-in-the-client-s-mcp-config">MCP proxy (prefix the server command in the client's MCP config)</h3>
 <pre tabindex="0"><code class="language-sh">tallyward-recorder mcp-proxy --connect tcp:127.0.0.1:7341 --token-file signer.token --policy policy.json -- npx -y @modelcontextprotocol/server-filesystem /data
 </code></pre>
-<p><strong>Claude Code</strong> (settings.json; the same command for <code>PostToolUse</code> and <code>PostToolUseFailure</code>)</p>
+<h3 id="claude-code-settings-json-the-same-command-for-posttooluse-and-posttoolusefailure">Claude Code (settings.json; the same command for <code>PostToolUse</code> and <code>PostToolUseFailure</code>)</h3>
 <pre tabindex="0"><code class="language-json">{&quot;hooks&quot;: {&quot;PreToolUse&quot;: [{&quot;hooks&quot;: [{&quot;type&quot;: &quot;command&quot;,
   &quot;command&quot;: &quot;tallyward-recorder claude-hook --connect tcp:127.0.0.1:7341 --token-file signer.token --policy policy.json&quot;}]}]}}
 </code></pre>
-<p><strong>Claude Agent SDK (Python)</strong></p>
+<h3 id="claude-agent-sdk-python">Claude Agent SDK (Python)</h3>
 <pre tabindex="0"><code class="language-python">from tallyward.recorder.integrations.claude import sdk_hooks
 options = ClaudeAgentOptions(hooks=sdk_hooks(rec, policy=policy))
 </code></pre>
-<p><strong>LangChain / LangGraph</strong></p>
+<h3 id="langchain-langgraph">LangChain / LangGraph</h3>
 <pre tabindex="0"><code class="language-python">from tallyward.recorder.integrations.langchain import FlightRecorderCallbackHandler
 agent.invoke(inputs, config={&quot;callbacks&quot;: [FlightRecorderCallbackHandler(rec, policy=policy)]})
 </code></pre>
-<p><strong>OpenTelemetry</strong> (GenAI <code>execute_tool</code> spans)</p>
+<h3 id="opentelemetry-genai-execute-tool-spans">OpenTelemetry (GenAI <code>execute_tool</code> spans)</h3>
 <pre tabindex="0"><code class="language-python">from tallyward.recorder.integrations.otel import FlightRecorderSpanProcessor
 tracer_provider.add_span_processor(FlightRecorderSpanProcessor(rec))
 </code></pre>
-<p><strong>Signer process, export, verify</strong></p>
+<h3 id="signer-process-export-verify">Signer process, export, verify</h3>
 <pre tabindex="0"><code class="language-sh">tallyward-recorder serve --store runs/prod --keys keys --producer acme-ops --listen tcp:127.0.0.1:7341 --token-file signer.token
 tallyward-recorder export --store runs/prod --keys keys --org &quot;Acme&quot; --out bundle
 tallyward kel verify --trust acme-ops-public-keys.json bundle
 </code></pre>
-<p><strong>Replay and chain of custody</strong> (PolyForm Small Business)</p>
+<h3 id="replay-and-chain-of-custody-polyform-small-business">Replay and chain of custody (PolyForm Small Business)</h3>
 <pre tabindex="0"><code class="language-sh">tallyward replay bundle --trust trust.json --actor svc-payroll --from 2026-12-10T09:00:00Z --out replay
 tallyward custody-export bundle --trust trust.json --keys custodian-keys --exporter acme-ir --actor svc-payroll --case-id INC-42 --out pkg
 tallyward custody-verify pkg --trust trust.json
@@ -363,7 +366,7 @@ tallyward-recorder shell-trust &quot;rm -rf build&quot; --trusted trusted.json  
 <p>It adapts without loosening the floor: owner rules (<code>rules.json</code>, <code>{rules: [{id, verdict, pattern, reason}]}</code>) add
 checks; trusting a command only skips the question for that exact text, never a deny and never hidden characters. A
 deny holds even if the receipt cannot be written.</p>
-</article><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#how-it-works">How it works</a><a href="#quickstarts">Quickstarts</a><a href="#evidence-classes">Evidence classes</a><a href="#verification">Verification</a><a href="#outside-anchor">Outside anchor</a><a href="#performance">Performance</a><a href="#threat-model">Threat model</a><a href="#privacy">Privacy</a><a href="#limits-v0-1">Limits (v0.1)</a><a href="#shell-checkpoint">Shell checkpoint</a></nav></div></main>
+</article></div></main>
 
 <footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">
 <ul><li><a href="/">Invictra</a></li><li><a href="/security/">Security</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
