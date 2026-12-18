@@ -1,15 +1,77 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-18T05:52:05Z",
+  "built": "2026-12-18T19:21:56Z",
   "pages": {
-    "/": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
+    "/": "34282d3633a13cf148e8410191f52cb396d87dd32e15f82232334c0c5c69ac9c",
+    "/docs/flight-recorder/": "5330ec94f99588cd514c951b2432c6cb02cc1f0144dd10c367e83cf2e68f50a5",
+    "/docs/": "e4fbe48fe94d67a3628e8d9201642259778422d9fa391ce8c58a4ea952ad9c0e",
+    "/docs/mcp/": "5174ebf50c96d29f5eab8d894a75193dbe40c799bdcfccf82139684b9e45bace",
+    "/guides/ai-security-review-questions/": "a40db447d4270c9e3a708a5f5a739f64710434b725699df4f932630f296bfad0",
+    "/guides/aiuc-1/": "e706750b98e1907d3c773fb4075300778648c4ddf67c2d61eeb9e58bea94d677",
+    "/guides/cost-of-a-stalled-review/": "c4fdc1cd89fc74388654bfda097810663f2f5aa364e9e62325f6b82ea30fb929",
+    "/guides/eu-ai-act-high-risk/": "9be6fded5619d1dc4b52145dc70ea1ae19f5272f5fdf9c238e44d62d5885c2ac",
+    "/guides/": "3278d34de649656a315b506c09cb3ed0045561c7631f052c12ef366e668f733d",
+    "/guides/soc2-2027/": "46cee0eec3d1ab40e64e16beb245e93f13e6544aea59af2941bec32864fb6914",
+    "/security/": "a255b41562e80380ef8eb33a32acc342fe9d853018bfe200510669a8b892cb3f",
+    "/security/report/": "90eda0ba5193aa200d18bbc57d5f0ed96c8bf5c384af720410816051171bfbb5",
+    "/tallyward/": "5a460171034b6f33dbba79911ff3c396972a417562b47e6a82eda4f3a03da657"
+  },
+  "files": {
+    "/schemas/kel/kel-0.1.schema.json": "99197292c145bf199466b733c9a7c0dee839c287745df6e060e42ca9cf1398b9",
+    "/schemas/kel/kel-0.2.schema.json": "c0d85f2151744e0903d1fb829bb0df40f48a3b3d4cb54c85817e54e0875bae46",
+    "/schemas/openscan/export-0.1.schema.json": "eb47215da1df3945f27d1c48650104322241c61a8c83ed915b80814ef4186917"
   },
   "registry": null,
   "history": [
     {
       "date": "2026-12-18",
-      "note": "First publication of this page.",
+      "note": "Adds sitemap.xml, robots.txt, llms.txt and schema.org data for search engines and AI search.",
+      "sha256": "34282d3633a13cf148e8410191f52cb396d87dd32e15f82232334c0c5c69ac9c"
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Published.",
       "sha256": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "63def5f1b532e64a5851dddabf3891fb8d05ef67f486e26edb43fe702ca424d5"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "8e4c233595df22b375dcadcef42822915db6742b28e9667fcf9989b67361f425"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "d30f0caae2e43347fd54a2489f353d4833b26990b8ac852155b8146e8b9b71b7"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "3ef6c036a692b67a5fd517ac4902562cbcca61778ee4c3413dd6781a33994e45"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "494a6b76cfedd33a643a381af8ca8fe9b4b4870c68ea544012eb99d701676a21"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "d5198ac6ed1e9f4a6542a17daa2be15160f64c1a18a9767e9a96b021595a4258"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "b511ed5d3caca02cea85a91157917b8c14ea6922443b22ac7072a87d4997e563"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "First version with a published fingerprint. The site was first published on December 13, 2026, without one.",
+      "sha256": "c53cdc34547c9f293f6aabed2c70039e85d360816903396a29e06494cb18132a"
     }
   ]
 }

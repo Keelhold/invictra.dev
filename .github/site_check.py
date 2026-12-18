@@ -7,9 +7,13 @@ Fails when a page:
   - carries a long dash, an en dash outside a number or date range ("2–4" and "Jan–Mar" pass), or an arrow that phones draw as an emoji (add U+FE0E after it);
   - loads a script or stylesheet whose integrity hash no longer matches the file;
   - has an inline script whose hash is missing from the page's CSP;
-  - no longer matches page-fingerprint.json, when the site publishes one.
+  - no longer matches page-fingerprint.json, when the site publishes one;
+  - has a schema.org (JSON-LD) block that does not parse, or that offers a price not on the list;
+  - is listed in sitemap.xml but missing, or names a different canonical URL, or has a canonical URL the sitemap leaves out;
+  - shows a price ($ amount within 80 characters of report, licence/license, month or year) that is not on the
+    owner's price list, PRICES below. Amounts with a scale word ("$4.99 million") are statistics, not prices.
 """
-import base64, hashlib, html as htmllib, json, os, re, sys, urllib.parse
+import base64, hashlib, html as htmllib, json, os, re, sys, tomllib, urllib.parse
 
 ROOT = os.path.realpath(os.getcwd())
 ARROWS = "\u2197\u2198\u2196\u2199\u2194\u2195\u25b6\u2713\u2714\u26a0"   # drawn as emoji tiles on phones
@@ -22,6 +26,22 @@ def stray_en_dash(line):
     side = r"(?:\d|" + MONTH + r")"
     return any(not (re.search(side + r"$", line[:m.start()]) and re.match(side, line[m.end():]))
                for m in re.finditer("\u2013", line))
+
+
+# owner decision D-0066: the one list lives in keelhold-drafts standards/PRICES.toml; ship.py copies it here, test_prices.py checks the copy
+PRICES = {f"{v:,}" for v in tomllib.load(open(os.path.join(os.path.dirname(__file__), "prices.toml"), "rb"))["usd"].values()}
+PRICE_WORD = re.compile(r"report|licen[cs]e|month|year", re.I)
+
+
+def wrong_prices(live):
+    """Every $ amount near a price word that is not on the list, as written on the page."""
+    text = re.sub(r"<(script|style)\b.*?</\1>", " ", live, flags=re.S | re.I)
+    text = htmllib.unescape(re.sub(r"<[^>]+>", "", text))   # "" not " ": the figure is split by a <span> for the comma
+    out = []
+    for m in re.finditer(r"\$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|\.\d|\s*(?:million|billion|thousand|trillion|[MBK]\b))", text, flags=re.I):
+        if m.group(1).rstrip(",.") not in PRICES and PRICE_WORD.search(text[max(0, m.start() - 80):m.end() + 80]):
+            out.append(m.group(0))
+    return out
 
 
 DATA_SCRIPTS = ("application/ld+json", "application/json", "importmap", "text/plain")
@@ -130,6 +150,45 @@ def check(path):
         h = "'sha256-" + b64(body.replace("\r\n", "\n").encode(), "sha256") + "'"   # browsers hash after CRLF becomes LF
         if src is not None and "'unsafe-inline'" not in src and h not in src:
             bad(f"inline script {h} is not allowed by the CSP, so it will not run")
+    for fig in wrong_prices(live):
+        bad(f"price {fig} is not on the owner's price list (D-0066)")
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', live, flags=re.S):
+        try:
+            data = json.loads(block)
+        except ValueError as e:
+            bad(f"schema.org block does not parse: {e}")
+            continue
+        for fig in ld_prices(data):
+            if fig != "0" and f"{int(float(fig)):,}" not in PRICES:
+                bad(f"schema.org price {fig} is not on the owner's price list (D-0066)")
+    if m := re.search(r'<link rel="canonical" href="([^"]+)"', live):
+        CANON[m.group(1)] = path
+
+
+def ld_prices(x):
+    if isinstance(x, dict):
+        yield from ([str(x["price"])] if "price" in x else [])
+        for v in x.values():
+            yield from ld_prices(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from ld_prices(v)
+
+
+def sitemap():
+    f = os.path.join(ROOT, "sitemap.xml")
+    if not os.path.exists(f):
+        return
+    locs = re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
+    for loc in locs:
+        p = os.path.join(ROOT, urllib.parse.urlsplit(loc).path.lstrip("/"), "index.html")
+        if not os.path.isfile(p):
+            problems.append(f"sitemap.xml: {loc} is listed but the page is gone")
+        elif os.path.realpath(CANON.get(loc, "")) != os.path.realpath(p):
+            problems.append(f"sitemap.xml: {loc} does not name itself as canonical")
+    for loc, path in CANON.items():
+        if loc not in locs:
+            problems.append(f"{os.path.relpath(path, ROOT).replace(chr(92), '/')}: canonical {loc} is missing from sitemap.xml")
 
 
 def fingerprint():
@@ -144,8 +203,10 @@ def fingerprint():
             problems.append(f"page-fingerprint.json: {page} no longer matches the page; rebuild the record")
 
 
+CANON = {}
 for p in pages():
     check(p)
 fingerprint()
+sitemap()
 print("\n".join(problems) or f"site check: every page passed (own domain: {HOST or 'none'})")
 sys.exit(1 if problems else 0)

@@ -1,4 +1,5 @@
 Contact: mailto:security@invictra.dev
-Expires: 2027-12-31T23:59:59Z
+Expires: 2027-12-01T00:00:00Z
 Preferred-Languages: en
 Canonical: https://invictra.dev/.well-known/security.txt
+Policy: https://invictra.dev/security/

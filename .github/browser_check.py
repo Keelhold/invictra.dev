@@ -92,6 +92,7 @@ def main():
                         if status > 399:
                             errs.append(f"dead link {status} {link}")
                 pg.evaluate("document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} })")   # axe reads end states, not a fade caught halfway
+                pg.evaluate("addEventListener('transitionrun', e => e.target.getAnimations().forEach(a => { try { a.finish() } catch (x) {} }), true)")   # a timer that starts a new fade mid-run does not leave axe a halfway state either
                 pg.evaluate(axe)   # through the driver, so the page's CSP does not apply to it
                 for v in pg.evaluate("()=>axe.run(document,{rules:{'target-size':{enabled:true}}})")["violations"]:
                     errs.append(f"axe {v['id']} x{len(v['nodes'])}: {v['nodes'][0]['target']}")

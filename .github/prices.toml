@@ -1,0 +1,8 @@
+# The one price list (D-0066, 2026-12-18). Every checker reads this file; nothing else may hold prices.
+# Change only with a new owner decision recorded by company/decide.py.
+decision = "D-0066"
+[usd]
+readiness_report = 4000   # one-time, credited in full toward the first Console year
+console_small    = 12000  # a year
+console_mid      = 36000
+console_large    = 96000
