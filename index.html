@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css" integrity="sha384-oRNcrW1fCwHLE1jkl+aMFUrVmwQ9payqbIEmlkCkrIu/fpB28kvqG2QNf819RoH0">
+<link rel="stylesheet" href="site.css" integrity="sha384-AWkvLrao0wx1nXE7Ii77PEwHlgqwyvbBdY6nseJnd6jymc8nQpeY8rDWblSQL1ae">
 <script src="js/first.js" integrity="sha384-VmY3X0e/hbT8VQjm8U1gRWMgM0VZsqHjq8vxUJyrhAxbftooOpBjCBHrt/xFSHAx"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -155,12 +155,12 @@
 <p class="maps quiet">Every finding is mapped to the texts your customer’s reviewer works from: NIST AI RMF 1.0 and AI 600-1, the EU AI Act, and the OWASP Top 10 lists for LLM and agentic applications.</p>
 <div class="worth" id="worth"><label for="worth-in">What is the contract behind this review worth in a year?</label><input type="text" id="worth-in" inputmode="decimal" autocomplete="off" placeholder="$" maxlength="20">
 <p id="worth-out" aria-live="polite"></p><p class="small quiet">Worked out on this device from your own figure. Nothing you type here is sent or kept.</p></div>
-<p class="acts"><a class="btn inv" href="#write">Start a report</a> <a class="lnk" href="#report">Read the sample first</a></p></div>
+<p class="acts"><a class="btn inv" href="#write">Write to start a report</a> <a class="lnk" href="#report">Read the sample first</a></p></div>
 <div><p class="tiers-h">Smaller, larger and ongoing versions of the same work</p><dl class="tiers">
 <div><dt>Starter scan and fix list<br><span class="small quiet">You run it on your own machine. No calls, and nothing leaves your side. <a class="lnk" href="#write">Write to start</a></span></dt><dd data-promise="Starter scan and fix list">$4,000</dd></div>
 <div><dt>Enterprise evidence pack</dt><dd data-promise="Enterprise evidence pack">From $35,000</dd></div>
 <div><dt>Ongoing evidence and attack reports</dt><dd data-promise="Ongoing evidence and attack reports">From $2,500 a month</dd></div></dl>
-<p class="scope quiet">We treat a scan older than 90 days as stale. The price includes one fresh run of the scan within 90 days of delivery, and the signatures on both stay checkable for good.</p>
+<p class="scope quiet">We treat a scan older than 90 days as stale. The $12,500 report includes one fresh run of the scan within 90 days of delivery, and the signatures on both stay checkable for good.</p>
 <p class="scope quiet" data-promise="Scope">This is preparation, not an audit or a certification. We do not promise a result: we prepare the answer reviewers ask for.</p></div>
 </div>
 <div class="price console" id="console">
@@ -173,8 +173,7 @@
 <p>Organizations under 100 people and under $1M revenue: open Tallyward is free for you and runs the same scan, without the sign-off sheets and the leaver check.</p>
 <p>Teams who want live monitoring: the console reads exports and Terraform files. It holds no sign-in to your cloud.</p>
 <p>Anyone who needs a certificate: it prepares evidence for the people who certify. It certifies nothing itself.</p></details>
-<details><summary>Try it before you pay</summary>
-<p>Follow the run sheet below on your own exports. The console reads the same scan folder, so nothing you do first is wasted.</p></details></div>
+</div>
 <div><p class="tiers-h">A year’s license, one payment<br><span class="small quiet">Version 0.1.0, first built in December 2026</span></p><dl class="tiers">
 <div><dt>Up to 1,000 people<br><a class="lnk small" href="#write">Write for the license</a></dt><dd data-promise="Console, up to 1,000 people">$12,000</dd></div>
 <div><dt>Up to 10,000 people<br><a class="lnk small" href="#write">Write for the license</a></dt><dd data-promise="Console, up to 10,000 people">$36,000</dd></div>
@@ -245,26 +244,6 @@
 </div>
 </div></section>
 
-<section class="ch" id="run" hidden><div class="wrap">
-<div class="ch-head stack"><h2>Your run sheet</h2><div id="run-out" tabindex="-1"></div></div>
-<div id="run-steps"><p>Seven commands, on a machine of your own. Nothing they read or write leaves it.</p>
-<div class="cmd long"><code id="run-cmd">pip install tallyward
-python -m tallyward.openscan.recipes commands github
-tallyward kel keygen --keys keys
-tallyward scan exports/ --out scan --keys keys
-tallyward missing scan --md sign-off.md
-tallyward readiness-report scan --trust keys/kel-public-keys.json
-tallyward readiness-check scan scan/readiness-report.html --trust keys/kel-public-keys.json</code><button type="button" data-copy="#run-cmd">Copy</button></div>
-<ol class="agenda"><li><b>Export.</b> The second command prints the read-only calls for GitHub; put <code>entra</code> or <code>bedrock</code> in its place for those. You run them with your own sign-in and save the results under <code>exports/</code>.</li><li><b>Scan and sign.</b> The keys are made on your machine and stay there. The scan signs its findings with them.</li><li><b>What was not given.</b> <code>missing</code> names anything your exports point to that no export describes, and writes a sign-off sheet with one line for each platform owner.</li><li><b>The report, and its proof.</b> The last command rebuilds the report from the scan and fails if a single figure differs. Your reviewer can run it too.</li></ol>
-<form class="verify book" id="issue"><div><h3>Have it countersigned</h3>
-<p>The commands make a report. Our signature makes it a report issued to your company by name, which your reviewer can test against our public key. A report made from a copy of this page has no such signature.</p>
-<p class="small quiet">One payment signs for one organization: the first name signed is the name on every later one. Twelve scans in ninety days, or in each paid month on a monthly plan, so you can fix and scan again.</p></div>
-<div><label for="is-bom">The inventory: <code>scan/aibom.json</code></label><input type="file" id="is-bom" accept=".json,application/json" required>
-<label for="is-rep">The report: <code>scan/readiness-report.html</code></label><input type="file" id="is-rep" accept=".html,.md,.json" required>
-<p class="small quiet">Both files are read on this page and stay on your machine. What is sent: your organization's name, as the inventory states it, and one fingerprint of each file.</p>
-<p class="acts"><button type="submit" class="btn">Countersign</button></p><div id="issue-out" role="status" tabindex="-1"></div></div></form>
-<p class="small quiet">A question the commands do not answer: write to <a class="lnk" href="#write">the Evidence Office</a>.</p></div>
-</div></section>
 <section class="ch" id="write" style="padding-top:0"><div class="wrap">
 <div class="ch-head stack"><h2>Where to write</h2><p>Every address reaches the Evidence Office. We reply within one business day.</p></div>
 <dl class="write">
@@ -283,5 +262,5 @@ tallyward readiness-check scan scan/readiness-report.html --trust keys/kel-publi
 </div></footer>
 <div id="claim-panel" class="cpanel" role="dialog" aria-label="Source for this claim" tabindex="-1" hidden></div>
 <script src="js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
-<script type="module" src="js/page.js" integrity="sha384-FdEB8by/w6Wn7A3x/G2IPhGQ7rKpNEQqdhfsKX7X1jOecwVw2Xg/q2A1PlVtB2gg"></script>
+<script type="module" src="js/page.js" integrity="sha384-T2jyjmA6zhzgNNqtfjblLFUU9aZsTCcYYnnNIzuK4geqkAj9DaKcjZdobXGMlz/D"></script>
 </body></html>

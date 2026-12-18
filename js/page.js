@@ -79,7 +79,7 @@ function showSelf() {
 }
 // ---- the watch: once the fingerprint is taken, anything that alters the page in the browser (an injected script or
 // frame, a rewritten link, changed text) breaks the seal live. Only this page's own moving parts are ignored.
-const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #impact, #quiz, #book, #run, #worth, [data-copy]';
+const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #impact, #quiz, #worth, [data-copy]';
 let watching = false; const changed = {n: 0, what: ''};
 const ours = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest(OWN); };
 const kindOf = n => n.nodeType === 3 ? 'new text' : n.nodeType === 1 ? `a new ${n.tagName.toLowerCase()} element` : '';

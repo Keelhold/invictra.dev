@@ -2,14 +2,14 @@
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
   "built": "2026-12-18T05:52:05Z",
   "pages": {
-    "/": "e381f38dd7f091a152c45d0fc29e17a295c2c78670e3612a94726f9a9846ecd5"
+    "/": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
   },
   "registry": null,
   "history": [
     {
       "date": "2026-12-18",
       "note": "First publication of this page.",
-      "sha256": "e381f38dd7f091a152c45d0fc29e17a295c2c78670e3612a94726f9a9846ecd5"
+      "sha256": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
     }
   ]
 }
