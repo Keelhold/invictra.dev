@@ -7,7 +7,9 @@ Fails when a page:
   - carries a long dash, an en dash outside a number or date range ("2–4" and "Jan–Mar" pass), or an arrow that phones draw as an emoji (add U+FE0E after it);
   - loads a script or stylesheet whose integrity hash no longer matches the file;
   - has an inline script whose hash is missing from the page's CSP;
-  - no longer matches page-fingerprint.json, when the site publishes one.
+  - no longer matches page-fingerprint.json, when the site publishes one;
+  - shows a price ($ amount within 80 characters of report, licence/license, month or year) that is not on the
+    owner's price list, PRICES below. Amounts with a scale word ("$4.99 million") are statistics, not prices.
 """
 import base64, hashlib, html as htmllib, json, os, re, sys, urllib.parse
 
@@ -22,6 +24,22 @@ def stray_en_dash(line):
     side = r"(?:\d|" + MONTH + r")"
     return any(not (re.search(side + r"$", line[:m.start()]) and re.match(side, line[m.end():]))
                for m in re.finditer("\u2013", line))
+
+
+# owner decision D-0066, 2026-12-18: report $4,000; Console $12,000 / $36,000 / $96,000 a year. No other figures.
+PRICES = {"4,000", "12,000", "36,000", "96,000"}
+PRICE_WORD = re.compile(r"report|licen[cs]e|month|year", re.I)
+
+
+def wrong_prices(live):
+    """Every $ amount near a price word that is not on the list, as written on the page."""
+    text = re.sub(r"<(script|style)\b.*?</\1>", " ", live, flags=re.S | re.I)
+    text = htmllib.unescape(re.sub(r"<[^>]+>", "", text))   # "" not " ": the figure is split by a <span> for the comma
+    out = []
+    for m in re.finditer(r"\$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|\.\d|\s*(?:million|billion|thousand|trillion|[MBK]\b))", text, flags=re.I):
+        if m.group(1).rstrip(",.") not in PRICES and PRICE_WORD.search(text[max(0, m.start() - 80):m.end() + 80]):
+            out.append(m.group(0))
+    return out
 
 
 DATA_SCRIPTS = ("application/ld+json", "application/json", "importmap", "text/plain")
@@ -130,6 +148,8 @@ def check(path):
         h = "'sha256-" + b64(body.replace("\r\n", "\n").encode(), "sha256") + "'"   # browsers hash after CRLF becomes LF
         if src is not None and "'unsafe-inline'" not in src and h not in src:
             bad(f"inline script {h} is not allowed by the CSP, so it will not run")
+    for fig in wrong_prices(live):
+        bad(f"price {fig} is not on the owner's price list (D-0066)")
 
 
 def fingerprint():

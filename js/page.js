@@ -307,15 +307,4 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; clos
   } catch (_) {}
 }
 
-// ---- the price against the visitor's own figure: plain arithmetic on what they type, to the cent. Never sent, never kept.
-{ const inp = $('#worth-in'), out = $('#worth-out'), price = Number(($('#price .fig') || {textContent: ''}).textContent.replace(/[^\d.]/g, ''));
-  const money = n => n.toLocaleString('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0});
-  if (inp && price) inp.addEventListener('input', () => {
-    const v = Number(inp.value.replace(/[^\d.]/g, ''));
-    if (!(v > 0) || v > 1e12) { out.textContent = ''; return; }
-    const per = price / v * 100;   // one year, as the question asks: no term is assumed
-    out.textContent = price >= v ? `The report costs more than one year of a ${money(v)} contract.`
-      : `Against one year of a ${money(v)} contract, the report costs ${per < 0.01 ? 'less than one cent' : per < 1 ? Math.round(per * 100) + ' cents' : '$' + per.toFixed(2)} for every $100.`;
-  }); }
-
 selfProof();

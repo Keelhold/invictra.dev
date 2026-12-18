@@ -1,12 +1,19 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-18T16:02:58Z",
+  "built": "2026-12-18T16:58:09Z",
   "pages": {
-    "/": "68571aba8c12849b50843a1735b9099aee861d5764dd74446bad0c91cff5c386",
-    "/docs/flight-recorder/": "de482ff5d7961859c12180faf938e961a29addd5767791b7ff70f16411198f32",
-    "/docs/mcp/": "508db4838a7f701abab92d790ace992401a1a18284325c762b96889f937f4d36",
-    "/security/": "0e6c4336909e60a393dba307880c7aab5043d060522c17118d6512a5fcb47632",
-    "/security/report/": "79941a8662eaf53dc08f5de28cff1b6b067a336012e17982875a26fcb4b5496f"
+    "/": "910880234c7412b8382a164303865a68a27951e739a5e3c516eadf2be00cfce0",
+    "/docs/flight-recorder/": "d03606684dc81951ded1dc77f6d4d9257b30ec8c28afd15a10598d40af2e3d98",
+    "/docs/": "afa0f2879f2ec1f937d4ed2956918ad5003faef0f43c2f7bd125997bc4fb8ef0",
+    "/docs/mcp/": "1741078da980f5c60167079cd0e40fda1444d20b9f174c0f629d1f3aad38d302",
+    "/guides/ai-security-review-questions/": "33e79a3329099a82eab2a60ab32aa9542d1a349c73ca8a4cc633ae5fa2a7c796",
+    "/guides/aiuc-1/": "2445feb60df6d283ccec07239ca29eb7eb0e4e23c6f5836c0d33e4ea56be5c2d",
+    "/guides/cost-of-a-stalled-review/": "3a9321e0ba11ad1494a7eb7abba863d7d25d5ec09660e52180b072b8b2ddddd1",
+    "/guides/eu-ai-act-high-risk/": "e625307dbfde66d85bfa6f0322971991f6c66a8cbcc48b26cc17e506c064dcb1",
+    "/guides/": "76d5438c23bb84f496cf37117a4e29f377284142c6f450da22dbc0f5151bc89c",
+    "/guides/soc2-2027/": "2b47344cad7a39eaf97bf1355c1ba8fd584851dfdb35ff20d7eed98991a01376",
+    "/security/": "9054b7c308155d916c1f8e44178ab250da372cab9c9eebadde23b3fe70848bf1",
+    "/security/report/": "fa71c1809eea87621a41b1d208e238eaac5c8c41ca51520fe480e32ffd8d607c"
   },
   "files": {
     "/schemas/kel/kel-0.1.schema.json": "99197292c145bf199466b733c9a7c0dee839c287745df6e060e42ca9cf1398b9",
@@ -17,8 +24,8 @@
   "history": [
     {
       "date": "2026-12-18",
-      "note": "Adds the documentation, schema and security pages, and the fixes from the first panel review.",
-      "sha256": "68571aba8c12849b50843a1735b9099aee861d5764dd74446bad0c91cff5c386"
+      "note": "Adds the documentation, schema, security and guide pages, and the fixes from the first court hearings.",
+      "sha256": "910880234c7412b8382a164303865a68a27951e739a5e3c516eadf2be00cfce0"
     },
     {
       "date": "2026-12-18",

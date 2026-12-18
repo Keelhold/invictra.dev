@@ -267,11 +267,6 @@ details[open]>summary::after{content:"\2013"}
 .verify .acts{margin-top:1.2rem}
 #verify-out,#receipt-out{margin-top:1rem;font-size:1rem;overflow-wrap:anywhere}
 @media (max-width:820px){.check{grid-template-columns:1fr}}
-.worth{margin-top:2rem;max-width:34em}.worth label{display:block;font-weight:700;margin-bottom:.5rem}
-.worth input{width:100%;max-width:14em;font:inherit;font-size:1.45rem;font-variant-numeric:tabular-nums;padding:.3rem 0;border:0;border-bottom:1.5px solid #fff;background:transparent;color:#fff;border-radius:0}
-.worth input:focus-visible{outline:0;border-bottom-color:var(--mint);box-shadow:0 1.5px 0 var(--mint)}
-.worth input::placeholder{color:#cfdcd4}
-#worth-out{font-size:clamp(1.2rem,1.55vw,1.45rem);line-height:1.45;margin:.9rem 0 .5rem;min-height:1.45em;color:var(--mint)}
 
 /* where to write */
 .write div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(2rem,5vw,5rem);padding:1.5rem 0;border-top:1.5px solid var(--ink);align-items:baseline}
@@ -345,7 +340,7 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 /* documents: docs, security and guides (doc.src.html). One reading column; tables and code scroll inside it. */
 .doc{padding:clamp(2rem,6vh,4.5rem) 0 var(--gap)}
 .doc article{max-width:46rem}
-.doc .toc{margin:2.4rem 0 1rem;padding:1.2rem 0;border-block:1px solid var(--rule);counter-reset:sec}
+.doc .toc{margin:2.4rem 0 1rem;padding:1.2rem 0 0;border-top:1px solid var(--rule);counter-reset:sec}
 .doc .toc p{color:var(--graphite);font-weight:600;margin-bottom:.4rem}
 .doc .toc ol{list-style:none;padding:0;margin:0;columns:2 15rem;column-gap:2.5rem}
 .doc .toc li{break-inside:avoid;counter-increment:sec}
@@ -379,3 +374,16 @@ html:not(.js) .impact .ctl{display:none}
 @media (min-width:701px){.hero .seal{align-self:center}}
 a[href^="mailto:"]{padding-block:.25rem}
 @media (max-width:340px){.top nav ul{gap:0 .9rem}}
+/* guides: dated deadlines with a day count, sourced figures, and the cost calculator (guide.src.js) */
+.doc .dates-list,.doc .facts,.doc .outputs{margin:1.6rem 0;border-top:1px solid var(--rule)}
+.doc .dates-list dt,.doc .facts dt{font:400 clamp(1.5rem,2.4vw,1.9rem)/1.2 var(--display);margin-top:1.2rem;font-variant-numeric:lining-nums}
+.doc .dates-list dd,.doc .facts dd{margin:.35rem 0 1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--rule)}
+.doc .until{display:block;font:600 .95rem/1.4 var(--text);color:var(--mint);margin-top:.3rem}.doc .until:empty{display:none}
+.doc .calc{margin:1.6rem 0 2rem;padding:clamp(1.2rem,3vw,2rem);background:var(--card);border-left:2px solid var(--copper)}
+.doc .calc .inputs{display:grid;grid-template-columns:minmax(0,1fr) 9em;gap:1rem 1.5rem;align-items:end;margin:1.2rem 0}
+.doc .calc label{font-weight:600}
+.doc .calc input{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:1.3rem;font-variant-numeric:tabular-nums;padding:.3rem 0;border:0;border-bottom:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0}
+.doc .calc input:focus-visible{outline:0;border-bottom-color:var(--mint);box-shadow:0 1.5px 0 var(--mint)}
+.doc .outputs dt{margin-top:1rem;color:var(--graphite)}
+.doc .outputs dd{font:400 clamp(1.7rem,3vw,2.3rem)/1.2 var(--display);margin:.2rem 0 0}
+@media (max-width:520px){.doc .calc .inputs{grid-template-columns:1fr;gap:.3rem}.doc .calc input{margin-bottom:.8rem}}

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css" integrity="sha384-RUs6FMUnM2+KMthbbULVYoHbP7gLHMwg1Rv2cxP87DMoCWIu0SFpmBzxpGfoY1Wd">
+<link rel="stylesheet" href="site.css" integrity="sha384-4rWmpH/u+TeM4pg4wvU7mv6e+Be8qWAUO3AXjholA+npugZ51iRMWO4BkohJSTms">
 <script src="js/first.js" integrity="sha384-VmY3X0e/hbT8VQjm8U1gRWMgM0VZsqHjq8vxUJyrhAxbftooOpBjCBHrt/xFSHAx"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -150,25 +150,19 @@
 
 <section class="ch black" id="price"><div class="wrap">
 <h2 class="sr">Price</h2>
-<p class="fig" data-promise="Readiness report price">$12<span class="cm">,</span>500</p>
+<p class="fig" data-promise="Readiness report price">$4<span class="cm">,</span>000</p>
 <div class="price">
-<div><p class="terms"><span data-promise="Pricing">One fixed price.</span> The report takes <span data-promise="Duration">about a week</span>. It is <span data-promise="Subscription">a single payment, not a subscription</span>, and <span data-promise="Ownership">you keep everything we produce</span>.</p>
+<div><p class="terms"><span data-promise="Pricing">One fixed price.</span> The report takes <span data-promise="Duration">about a week</span>. It is <span data-promise="Subscription">a single payment, not a subscription</span>, and <span data-promise="Ownership">you keep everything we produce</span>. If you later take a <a class="lnk" href="#console">Tallyward Console license</a>, the whole $4,000 counts toward its first year.</p>
 <p class="maps quiet">Every finding is mapped to the texts your customer’s reviewer works from: NIST AI RMF 1.0 and AI 600-1, the EU AI Act, and the OWASP Top 10 lists for LLM and agentic applications.</p>
-<div class="worth" id="worth"><label for="worth-in">What is the contract behind this review worth in a year?</label><input type="text" id="worth-in" inputmode="decimal" autocomplete="off" placeholder="$" maxlength="20">
-<p id="worth-out" aria-live="polite"></p><p class="small quiet">Worked out on this device from your own figure. Nothing you type here is sent or kept.</p></div>
 <p class="acts"><a class="btn inv" href="#write">Write to start a report</a> <a class="lnk" href="#report">Read the sample first</a></p></div>
-<div><p class="tiers-h">Smaller, larger and ongoing versions of the same work</p><dl class="tiers">
-<div><dt>Starter scan and fix list<br><span class="small quiet">You run it on your own machine. No calls, and nothing leaves your side. <a class="lnk" href="#write">Write to start</a></span></dt><dd data-promise="Starter scan and fix list">$4,000</dd></div>
-<div><dt>Enterprise evidence pack</dt><dd data-promise="Enterprise evidence pack">From $35,000</dd></div>
-<div><dt>Ongoing evidence and attack reports</dt><dd data-promise="Ongoing evidence and attack reports">From $2,500 a month</dd></div></dl>
-<p class="scope quiet">We treat a scan older than 90 days as stale. The $12,500 report includes one fresh run of the scan within 90 days of delivery, and the signatures on both stay checkable for good.</p>
+<div><p class="scope quiet">We treat a scan older than 90 days as stale. The $4,000 report includes one fresh run of the scan within 90 days of delivery, and the signatures on both stay checkable for good.</p>
 <p class="scope quiet" data-promise="Scope">This is preparation, not an audit or a certification. We do not promise a result: we prepare the answer reviewers ask for.</p></div>
 </div>
 <div class="price console" id="console">
 <div><h3>Or do the week yourselves, all year</h3>
 <p class="terms">The Tallyward Console puts the work of our week in your team’s hands, licensed to your organization. <span data-promise="Console scope">Your team runs the intake, writes each agent owner a sheet to sign, checks owners against your leavers list, reads your Terraform and SBOM files, and sees which areas have signed evidence and which are still open.</span> <span data-promise="Console data">It runs on your machines, checks its license offline, and sends nothing to us.</span></p>
 <details><summary>How we set these prices</summary>
-<p>The first tier costs less than one report. A report is one week of our work; the console gives your team the same tools to run as often as it needs, for a year. Our review, the walkthrough and the note to your customer’s reviewer are not included.</p>
+<p>A report is one week of our work, and what you paid for it counts in full toward the first year of any tier. The console gives your team the same tools to run as often as it needs, for a year. Our review, the walkthrough and the note to your customer’s reviewer are not included.</p>
 <p>The tiers follow headcount, because the work grows with the number of people who own an agent and must sign for it.</p></details>
 <details><summary>Who it is wrong for</summary>
 <p>Organizations under 100 people and under $1M revenue: open Tallyward is free for you and runs the same scan, without the sign-off sheets and the leaver check.</p>
@@ -256,12 +250,12 @@
 </main>
 
 <footer><div class="wrap"><img src="invictra-icon.svg" width="60" height="60" alt="">
-<ul><li><a href="#report">Readiness report</a></li><li><a href="#build">Products</a></li><li><a href="security/">Security</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul>
+<ul><li><a href="#report">Readiness report</a></li><li><a href="#build">Products</a></li><li><a href="guides/">Guides</a></li><li><a href="docs/">Docs</a></li><li><a href="security/">Security</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul>
 <span>© 2026 Invictra™</span>
 <p class="privacy" id="privacy"><b>What this page counts.</b> Nothing. No cookies and no counters.</p>
 <p class="key"><span><i class="p"></i>Solid ink: you can check it today.</span></p>
 </div></footer>
 <div id="claim-panel" class="cpanel" role="dialog" aria-modal="true" aria-label="Source for this claim" tabindex="-1" hidden></div>
 <script src="js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
-<script type="module" src="js/page.js" integrity="sha384-LZQU9M1Is0SFqzEmkxwn7CC/t8GDkHX0jKFzEsihsyH9I3yTAaHDZLrUdF7oocfE"></script>
+<script type="module" src="js/page.js" integrity="sha384-HEtfxNX+SPdj4dz0RHgsHhMbHxtsASR4hqMiWC20ojO/tqA9JPow7f+efsLktdoh"></script>
 </body></html>
