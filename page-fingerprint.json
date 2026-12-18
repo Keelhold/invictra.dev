@@ -13,8 +13,48 @@
     },
     {
       "date": "2026-12-18",
-      "note": "The page as published on December 18, 2026. It was first published on December 13, 2026 and changed many times before this record began; every earlier version is in this site's public source history.",
+      "note": "Published.",
       "sha256": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "63def5f1b532e64a5851dddabf3891fb8d05ef67f486e26edb43fe702ca424d5"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "8e4c233595df22b375dcadcef42822915db6742b28e9667fcf9989b67361f425"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "d30f0caae2e43347fd54a2489f353d4833b26990b8ac852155b8146e8b9b71b7"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "3ef6c036a692b67a5fd517ac4902562cbcca61778ee4c3413dd6781a33994e45"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "494a6b76cfedd33a643a381af8ca8fe9b4b4870c68ea544012eb99d701676a21"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "d5198ac6ed1e9f4a6542a17daa2be15160f64c1a18a9767e9a96b021595a4258"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "b511ed5d3caca02cea85a91157917b8c14ea6922443b22ac7072a87d4997e563"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "First version with a published fingerprint. The site was first published on December 13, 2026, without one.",
+      "sha256": "c53cdc34547c9f293f6aabed2c70039e85d360816903396a29e06494cb18132a"
     }
   ]
 }
