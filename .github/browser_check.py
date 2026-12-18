@@ -23,7 +23,8 @@ DEVICES = {
 }
 SIZE = {"390": (390, 844), "820": (820, 1180), "1280": (1280, 900)}
 WATCH = """addEventListener('securitypolicyviolation', e => (window.__csp = window.__csp || []).push(e.violatedDirective + ' ' + e.blockedURI));"""
-SETTLE = "async()=>{for(let y=0;y<document.body.scrollHeight;y+=400){scrollTo(0,y);await new Promise(r=>setTimeout(r,50))}scrollTo(0,0);await new Promise(r=>setTimeout(r,900))}"
+# a reader-paced scroll: at 50 ms a step WebKit skipped scroll reveals and left half the page at opacity 0
+SETTLE = "async()=>{for(let y=0;y<document.body.scrollHeight;y+=300){scrollTo(0,y);await new Promise(r=>setTimeout(r,110))}scrollTo(0,0);await new Promise(r=>setTimeout(r,1500))}"
 LINKS = "()=>[...new Set([...document.querySelectorAll('a[href]')].map(a=>new URL(a.href,location.href)).filter(u=>u.origin===location.origin).map(u=>u.pathname))]"
 
 
@@ -90,6 +91,7 @@ def main():
                         status = ctx.request.head(base + link).status
                         if status > 399:
                             errs.append(f"dead link {status} {link}")
+                pg.evaluate("document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} })")   # axe reads end states, not a fade caught halfway
                 pg.evaluate(axe)   # through the driver, so the page's CSP does not apply to it
                 for v in pg.evaluate("()=>axe.run(document,{rules:{'target-size':{enabled:true}}})")["violations"]:
                     errs.append(f"axe {v['id']} x{len(v['nodes'])}: {v['nodes'][0]['target']}")
@@ -98,7 +100,12 @@ def main():
                     os.makedirs(shots, exist_ok=True)
                     stem = os.path.join(shots, f"{name}-{engine}-{label.split('-')[1]}")
                     pg.screenshot(path=stem + "-hero.png")
-                    pg.screenshot(path=stem + "-full.png", full_page=True)
+                    # a viewport as tall as the page: WebKit's full_page capture under phone emulation repeats tiles and drops the rest
+                    size = pg.viewport_size
+                    pg.set_viewport_size({"width": size["width"], "height": pg.evaluate("document.documentElement.scrollHeight")})
+                    pg.wait_for_timeout(1200)
+                    pg.screenshot(path=stem + "-full.png")
+                    pg.set_viewport_size(size)
                 pg.close()
             ctx.close()
         browser.close()

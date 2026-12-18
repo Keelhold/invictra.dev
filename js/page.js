@@ -1,0 +1,313 @@
+// The page is evidence. Page check, verify, sourced claims, receipt, figure trails, copy.
+// Everything runs in this browser. Nothing you drop, paste or verify is sent anywhere.
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const enc = new TextEncoder();
+const sha = async data => new Uint8Array(await crypto.subtle.digest('SHA-256', typeof data === 'string' ? enc.encode(data) : data));
+const hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+const short = h => h.slice(0, 4) + '…' + h.slice(-4);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const getJSON = url => fetch(url, {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
+const here = location.pathname.replace(/index\.html$/, ''), dir = new URL('.', location.href).href;
+
+// ---- the mark: its cut stays pale until the check has run, light when all 64 characters agree,
+// and turn red when any differ. The words follow the light.
+const seal = $('#seal'), crest = $('.crest'), verdict = $('#verdict');
+let seen = false, pending = null; let inkDone = null;
+new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { seen = true; io.disconnect(); pending && pending(); } }, {threshold: .25}).observe(crest);
+function ink(bad, all) {        // bad: Set of differing character positions; all=false leaves the cut pale
+  const run = () => {
+    crest.classList.toggle('on', all && !bad.size); crest.classList.toggle('bad', bad.size > 0);
+    inkDone && setTimeout(inkDone, still.matches ? 0 : 1300);
+  };
+  seen ? run() : pending = run;
+}
+
+// ---- 1. page check: SHA-256 of the exact HTML this address serves, against the record published at build time
+// Cloudflare, which serves this site, adds its bot-check script before </body> with a fresh ID each time.
+// Only that exact script is removed before hashing: every character must match except the three IDs, and
+// those must look like IDs. Anything else added still changes the fingerprint. The CSP stops it running.
+const CF = ["<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'", "',t:'", "'};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=", "',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>"];
+const CF_ID = [/^[0-9a-f]{16}$/, /^[A-Za-z0-9+/]{1,64}={0,2}$/, /^[0-9a-f]{16}$/];
+function unwrapCDN(buf) {
+  const t = new TextDecoder().decode(buf), end = '</body></html>\n', i = t.lastIndexOf('<script>', t.length - end.length);
+  if (i < 0 || !t.endsWith(end)) return buf;
+  const s = t.slice(i, t.length - end.length), ids = []; let k = 0;
+  for (let p = 0; p < CF.length; p++) {
+    if (!s.startsWith(CF[p], k)) return buf;
+    k += CF[p].length; if (p === CF.length - 1) break;
+    const stop = s.indexOf(CF[p + 1].slice(0, 2), k); if (stop < 0) return buf;
+    ids.push(s.slice(k, stop)); k = stop;
+  }
+  if (k !== s.length || ids.some((v, n) => !CF_ID[n].test(v)) || ids[0] !== ids[2]) return buf;
+  return enc.encode(t.slice(0, i) + end);
+}
+const line = $('#proof-line'), strip = $('#strip');
+let self = {hash: '', status: 'pending', record: null};
+const groups = (h, want, n) => h.match(new RegExp(`.{${n}}`, 'g')).map((g, k) => `<span>${[...g].map((c, j) => want && want[k * n + j] !== c ? `<b class="x">${c}</b>` : c).join('')}</span>`).join('');
+async function selfProof() {
+  try {
+    const [buf, rec] = await Promise.all([
+      fetch(location.href.split('#')[0], {cache: 'no-store'}).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)),
+      getJSON(dir + 'page-fingerprint.json')]);
+    self.hash = hex(await sha(unwrapCDN(buf))); self.record = rec;
+    const want = rec && rec.pages && (rec.pages[here] || rec.pages['/']);
+    self.want = want || '';
+    self.status = !want ? 'none' : want === self.hash ? 'match' : 'mismatch';
+  } catch (e) { self.status = 'error'; }
+  showSelf();
+}
+function showSelf() {
+  const {hash, want, status} = self;
+  const bad = new Set(want && hash && want !== hash ? [...hash].map((c, i) => c !== want[i] ? i : -1).filter(i => i >= 0) : []);
+  seal.dataset.state = status; strip.dataset.state = status;
+  const text = {
+    match: ['<b>Seal intact.</b> The page you received is, byte for byte, the page we published.', 'The two fingerprints agree in all 64 characters. Watching for changes while the page is open.'],
+    mismatch: [`<b>Seal broken.</b> ${bad.size} of 64 characters differ from the published record. Reload once. If it still differs, do not rely on this copy: run the command under Check this page, or write to security at invictra dot dev.`, `<b>The two fingerprints differ</b> in ${bad.size} of 64 characters, marked in red.`],
+    changed: [`<b>Arrived intact, then changed in this browser.</b> What we sent matched its record. Since then: ${esc(changed.what)}. Extensions and page translators do this, so the cut is pale again.`, `The page arrived intact. <b>It then changed in this browser</b>: ${esc(changed.what)}. Extensions and page translators do this.`],
+    none: ['<b>Not checked.</b> This copy has no published record to compare with, so the cut stays pale.', 'There is no published record to compare with.'],
+    error: ['<b>Not checked.</b> The fingerprint could not be computed here, so the cut stays pale.', 'This page’s fingerprint could not be computed here.'],
+  }[status];
+  const put = () => { inkDone = null; verdict.innerHTML = text[0]; };
+  if (status === 'match' && !still.matches) inkDone = put; else put();
+  line.innerHTML = text[1];
+  if (hash) { strip.hidden = false; $('#fp').innerHTML = groups(hash, want, 4); $('#fp-got').innerHTML = groups(hash, want, 8); }
+  $('#fp-pub').innerHTML = want ? groups(want, null, 8) : 'No record published for this copy.';
+  ink(bad, status === 'match' || status === 'mismatch');
+  if (status === 'match') listVersions();
+  if (!watching && hash) { watching = true; watch.observe(document.documentElement, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['src', 'href', 'action', 'formaction', 'srcdoc']}); }
+}
+// ---- the watch: once the fingerprint is taken, anything that alters the page in the browser (an injected script or
+// frame, a rewritten link, changed text) breaks the seal live. Only this page's own moving parts are ignored.
+const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #impact, #quiz, #book, #run, #worth, [data-copy]';
+let watching = false; const changed = {n: 0, what: ''};
+const ours = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest(OWN); };
+const kindOf = n => n.nodeType === 3 ? 'new text' : n.nodeType === 1 ? `a new ${n.tagName.toLowerCase()} element` : '';
+const watch = new MutationObserver(list => {
+  let first = '';
+  for (const m of list) {
+    if (m.type === 'childList') {
+      for (const n of [...m.addedNodes, ...m.removedNodes]) {
+        if (ours(n) || (n.nodeType === 3 && !n.textContent.trim()) || n.nodeType === 8) continue;
+        if (n.tagName === 'A' && /^blob:/.test(n.getAttribute('href') || '')) continue;      // our own receipt download
+        if (!ours(m.target)) { changed.n++; first = first || (m.addedNodes.length ? kindOf(n) : 'removed content'); }
+      }
+    } else if (!ours(m.target)) {
+      if (m.type === 'attributes' && /^(mailto|blob):/.test(m.target.getAttribute(m.attributeName) || '')) continue;
+      changed.n++; first = first || (m.type === 'attributes' ? `a rewritten ${m.attributeName} on a ${m.target.tagName.toLowerCase()}` : 'changed text');
+    }
+  }
+  if (!first || (self.status !== 'match' && self.status !== 'changed')) return;   // only a page that arrived intact can be said to have changed since
+  changed.what = changed.n > 1 ? `${first} and ${changed.n - 1} more change${changed.n > 2 ? 's' : ''}` : first;
+  self.status = 'changed'; showSelf();
+});
+// ---- the record: every published version of this page, from the published record. Nothing is kept on this device.
+let listed = false;
+function listVersions() {
+  if (listed) return; listed = true;
+  const hist = (self.record && self.record.history) || [];
+  if (!hist.length) return;
+  const day = t => new Date(t).toLocaleDateString('en-US', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+  $('#history').innerHTML = hist.map(v => `<li><b>${esc(day(v.date))}.</b> ${esc(v.note)}<code>${esc(v.sha256)}</code></li>`).join('');
+  $('#record').hidden = false;
+}
+// a command that computes the same value without this page's code
+$('#proof-cmd').textContent = `curl -s ${location.origin}${location.pathname} | perl -0pe 's#<script>\\(function\\(\\)\\{function c\\(\\).*?</script>(?=</body></html>\\n\\z)##s' | sha256sum`;
+
+// ---- 2. copy as command
+$$('[data-copy]').forEach(b => { const label = b.textContent; b.addEventListener('click', async () => {
+  const t = $(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Select it'; }
+  setTimeout(() => b.textContent = label, 1800);
+}); });
+
+// ---- 3. verify a file or text: hash locally, look it up in the registry if one is published
+const out = $('#verify-out');
+let registry;
+const canonical = t => t.replace(/\r\n?/g, '\n').normalize('NFC').split('\n').map(l => l.replace(/[ \t ]+$/, '')).join('\n').replace(/^\n+|\n+$/g, '');
+const emailPart = t => { const ls = canonical(t).split('\n'), i = ls.findIndex(l => l.startsWith('This email is verifiable:')); if (i >= 0) ls.splice(i, 1); return canonical(ls.join('\n')); };
+async function lookup(h) {    // same format as /v/registry.json: k finds it, c confirms it, d is the date under the code
+  const code = h.slice(0, 12), k = hex(await sha('invictra-verify:key:' + code));
+  const hit = (registry || []).find(e => e.k === k);
+  if (!hit || hit.c !== hex(await sha('invictra-verify:check:' + h))) return null;
+  const pad = await sha('invictra-verify:date:' + code);
+  const d = String.fromCharCode(...(hit.d.match(/../g) || []).map((x, i) => parseInt(x, 16) ^ pad[i]));
+  return /^\d{4}-\d\d-\d\d$/.test(d) ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}) : 'an unrecorded date';
+}
+async function verify(data, what) {
+  const h = hex(await sha(data));
+  const reg = self.record && self.record.registry;
+  if (reg && registry === undefined) registry = await getJSON(reg) || [];
+  let date = null;
+  if (reg) {   // raw bytes first, then the text in the canonical email form
+    date = await lookup(h);
+    if (!date) date = await lookup(hex(await sha(emailPart(typeof data === 'string' ? data : new TextDecoder().decode(data)))));
+  }
+  const want = $('#verify-want').value.toLowerCase().replace(/[^0-9a-f]/g, '');
+  const cmp = !want ? '' : want === h ? '<p><b>The two fingerprints are the same.</b></p>' : `<p><b class="x">The two fingerprints differ.</b>${want.length !== 64 ? ' The one you gave is not 64 characters long.' : ''}</p>`;
+  const verdict = !reg ? '' : date ? `<p><b>Matches an Invictra record from ${esc(date)}.</b></p>` : '<p><b>Not in our record.</b></p>';
+  out.innerHTML = `<p><b>${esc(what)}</b></p><p class="mono">${esc(h.match(/.{8}/g).join(' '))}</p>${cmp}${verdict}<p class="quiet">Computed on this device.</p>`;
+  out.scrollIntoView({block: 'nearest', behavior: still.matches ? 'auto' : 'smooth'});
+}
+const fromFile = f => f.arrayBuffer().then(b => verify(b, f.name || 'File'));
+$('#verify-file').addEventListener('change', e => e.target.files[0] && fromFile(e.target.files[0]));
+$('#verify-form').addEventListener('submit', e => { e.preventDefault(); const t = $('#verify-text').value; t ? verify(t, 'Pasted text') : out.textContent = 'Paste some text or choose a file first.'; });
+document.addEventListener('paste', e => {      // paste anywhere outside a field
+  const t = e.clipboardData && e.clipboardData.getData('text/plain');
+  if (t && !e.target.closest('input, textarea')) verify(t, 'Pasted text');
+});
+['dragenter', 'dragover'].forEach(t => crest.addEventListener(t, e => { e.preventDefault(); crest.classList.add('drop'); }));
+['dragleave', 'drop'].forEach(t => crest.addEventListener(t, () => crest.classList.remove('drop')));
+crest.addEventListener('drop', e => {
+  e.preventDefault();
+  const f = e.dataTransfer.files[0], t = e.dataTransfer.getData('text/plain');
+  if (f) fromFile(f); else if (t) verify(t, 'Dropped text');
+});
+
+// ---- 4. sourced claims: each Source button opens the exact source and its fingerprint as fetched at build time
+let claims;
+const panel = $('#claim-panel');
+let opener = null;
+async function openClaim(btn) {
+  claims = claims || await getJSON(dir + 'claims.json') || {claims: {}};
+  const c = claims.claims[btn.dataset.claim];
+  if (!c) return;
+  closeClaim();
+  opener = btn; btn.setAttribute('aria-expanded', 'true');
+  panel.innerHTML = `<p><b>${esc(c.claim)}</b></p>
+    <blockquote>${esc(c.quote)}</blockquote>
+    <dl><div><dt>Source</dt><dd><a href="${esc(c.view || c.url)}">${esc(c.view || c.url)}</a></dd></div>
+    <div><dt>SHA-256 as fetched</dt><dd class="mono">${esc(c.sha256)}</dd></div>
+    <div><dt>Fetched</dt><dd>${esc(c.fetched)}</dd></div></dl>
+    ${c.note ? `<p class="quiet">${esc(c.note)}</p>` : ''}
+    <p style="margin-top:1rem"><button type="button" class="lnk x">Close</button></p>`;
+  panel.hidden = false;
+  const r = btn.getBoundingClientRect(), w = Math.min(440, innerWidth - 24);
+  panel.style.width = w + 'px';
+  panel.style.left = Math.max(12, Math.min(r.left + scrollX - 20, scrollX + innerWidth - w - 12)) + 'px';
+  panel.style.top = r.bottom + scrollY + 10 + 'px';
+  panel.querySelector('.x').addEventListener('click', () => closeClaim(true));
+  panel.focus();
+}
+function closeClaim(back) {
+  if (panel.hidden) return;
+  panel.hidden = true;
+  if (opener) { opener.setAttribute('aria-expanded', 'false'); back && opener.focus(); opener = null; }
+}
+$$('[data-claim]').forEach(b => b.addEventListener('click', () => b.getAttribute('aria-expanded') === 'true' ? closeClaim(true) : openClaim(b)));
+document.addEventListener('click', e => !panel.hidden && !panel.contains(e.target) && !e.target.closest('[data-claim]') && closeClaim());
+
+// ---- 5. receipt: an HTML copy of what this page promised, with its fingerprint. A record, not a signature.
+$('#receipt').addEventListener('click', async () => {
+  claims = claims || await getJSON(dir + 'claims.json') || {claims: {}};
+  const now = new Date(), when = now.toISOString().replace(/\.\d+Z$/, 'Z');
+  const promises = $$('[data-promise]').map(el => [el.dataset.promise, el.innerText.replace(/\s+/g, ' ').trim()]);
+  const rows = rs => rs.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+  const sourced = Object.values(claims.claims).map(c => [c.claim, c.url, c.sha256, c.fetched]);
+  const status = {match: 'matches the published record', mismatch: 'DOES NOT match the published record', changed: 'the page changed in the browser after it arrived', none: 'no published record was available', error: 'could not be computed'}[self.status] || 'not yet computed';
+  const html = `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Invictra page receipt ${when}</title>
+<style>body{font:15px/1.6 Georgia,'Times New Roman',serif;max-width:760px;margin:56px auto;padding:0 24px;color:#000}h1{font:400 34px/1.1 Didot,'Bodoni 72',Georgia,serif;margin:0 0 24px;padding-bottom:20px;border-bottom:2px solid #000}h2{font:700 15px/1.4 Georgia,serif;margin:36px 0 8px}td{border-top:1px solid #c5ccc7;padding:8px 10px 8px 0;vertical-align:top;word-break:break-word}tr:last-child td{border-bottom:1px solid #c5ccc7}table{border-collapse:collapse;width:100%}p.n{color:#474c49;font-size:13px;margin-top:40px;padding-top:16px;border-top:2px solid #000}.m{font:12px ui-monospace,monospace;word-break:break-all}</style>
+<h1>Receipt: what invictra.dev promised</h1>
+<p>Page <b>${esc(location.href.split('#')[0])}</b><br>Saved ${esc(when)} (by this browser’s clock)<br>
+Page fingerprint (SHA-256 of the page’s HTML): <span class="m">${esc(self.hash || 'not computed')}</span><br>Record check: ${status}${self.record ? ` (record built ${esc(self.record.built)})` : ''}</p>
+<h2>What the page said</h2><table>${rows(promises)}</table>
+<h2>Claims with a source</h2><table><tr><td>Claim</td><td>Source</td><td>SHA-256 of the source when the page was built</td><td>Fetched</td></tr>${rows(sourced)}</table>
+<p class="n">This receipt was made by your browser from the page in front of you. It is a record you keep, not a cryptographic signature: it does not prove who made it, and anyone can edit a file. What makes it checkable is the page fingerprint: if the page at that address, or a copy of it, hashes to the same SHA-256, it said exactly what is recorded here.</p></html>`;
+  const blob = new Blob([html], {type: 'text/html'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `invictra-receipt-${when.slice(0, 16).replace(/[:T]/g, '')}.html`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  $('#receipt-out').textContent = `Receipt saved. Its own fingerprint: ${short(hex(await sha(html)))}`;
+});
+
+// ---- 6. figure trails: press a figure on the sample page, see what it was counted from
+const trail = $('#trail'), arts = $$('#trail article'), figs = $$('[data-trail]');
+const closer = Object.assign(document.createElement('button'), {type: 'button', className: 'lnk x', textContent: 'Close'});
+let figOpen = null;
+function showTrail(id, btn) {
+  figs.forEach(f => f.setAttribute('aria-expanded', String(f === btn)));
+  arts.forEach(a => a.hidden = a.id !== id);
+  trail.classList.toggle('open', !!btn); figOpen = btn || null;
+  if (btn) {
+    const a = $('#' + id); a.append(closer); a.tabIndex = -1; a.focus({preventScroll: true});
+    if (matchMedia('(max-width:820px)').matches) btn.scrollIntoView({block: 'start'});   // the sheet rises from below, so lift the figure clear of it
+  }
+}
+figs.forEach(f => { f.setAttribute('aria-controls', 'trail'); f.addEventListener('click', () => f === figOpen ? showTrail('t-intro') : showTrail(f.dataset.trail, f)); });
+closer.addEventListener('click', () => { const b = figOpen; showTrail('t-intro'); b && b.focus(); });
+showTrail('t-intro');
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; closeClaim(true); if (figOpen) closer.click(); });
+
+// ---- 7. the figure that changes: published, sourced figures, one at a time, no controls in the way.
+// It holds while the pointer or focus is on it, and a tap on the figure holds it until the next tap (WCAG 2.2.2).
+{
+  const lines = $$('#impact .line'), box = $('#impact');
+  let k = 0, timer = 0, held = false, hover = false;
+  const show = i => { k = (i + lines.length) % lines.length; lines.forEach((l, j) => l.classList.toggle('cur', j === k));
+    box.classList.remove('run'); void box.offsetWidth; box.classList.add('run'); };
+  const tick = () => { clearInterval(timer); box.classList.toggle('held', held || hover);
+    if (!held && !hover && !still.matches) timer = setInterval(() => show(k + 1), 7000); };
+  show(Math.floor(Math.random() * lines.length));   // a random first figure keeps the headline test fair
+  box.addEventListener('click', e => { if (e.target.closest('a')) return; held = !held; tick(); });
+  ['mouseenter', 'focusin'].forEach(t => box.addEventListener(t, () => { hover = true; tick(); }));
+  ['mouseleave', 'focusout'].forEach(t => box.addEventListener(t, () => { hover = false; tick(); }));
+  tick();
+}
+
+// ---- 8. the readiness check: eight questions, answered on this page. Saved only if the person asks for it.
+{
+  const quiz = $('#quiz'), qout = $('#quiz-out'), sets = $$('#quiz fieldset'), KEY = 'invictra-readiness';
+  const answers = () => sets.map(f => (f.querySelector('input:checked') || {}).value || '');
+  const word = {y: 'Yes', n: 'No', u: 'Not sure', '': 'Not answered'};
+  const asText = a => 'Invictra readiness check, ' + new Date().toISOString().slice(0, 10) + '\n\n' +
+    sets.map((f, i) => `${i + 1}. ${f.querySelector('legend').textContent}\n   ${word[a[i]]}`).join('\n') + '\n';
+  let savedNote = '';
+  function render() {
+    const a = answers(), done = a.filter(Boolean).length;
+    if (!done) { qout.innerHTML = ''; return; }
+    const yes = a.filter(v => v === 'y').length;
+    const gaps = sets.filter((f, i) => a[i] === 'n' || a[i] === 'u').map(f => f.dataset.fix);
+    const head = done < sets.length ? `${done} of ${sets.length} answered.` : `You can answer ${yes} of ${sets.length} with confidence today.`;
+    qout.innerHTML = `<p class="score">${esc(head)}</p>
+      <div class="meter" role="img" aria-label="${yes} yes, ${a.filter(v => v === 'n').length} no, ${a.filter(v => v === 'u').length} not sure">${a.map(v => `<i class="${v}"></i>`).join('')}</div>
+      ${gaps.length ? `<p><b>Where a reviewer will push.</b> If you are not sure, they will assume the answer is no.</p><ol>${gaps.map(g => `<li>${esc(g)}</li>`).join('')}</ol>` : done === sets.length ? '<p>Every answer is yes. The next question a reviewer asks is how you know: that is what the evidence pack shows.</p>' : ''}
+      ${done === sets.length ? `<p class="acts"><button type="button" class="btn" id="quiz-send">Send my answers</button><button type="button" class="lnk" id="quiz-file">Save as a file</button><button type="button" class="lnk" id="quiz-keep">${savedNote ? 'Forget my answers on this device' : 'Keep my answers on this device'}</button></p><p class="small quiet" id="quiz-note">${esc(savedNote || 'Nothing is kept unless you ask. Sending opens your own email, with your answers written in.')}</p>` : ''}`;
+  }
+  quiz.addEventListener('change', render);
+  quiz.addEventListener('submit', e => e.preventDefault());
+  qout.addEventListener('click', e => {
+    const id = e.target.id, a = answers();
+    if (id === 'quiz-send') {
+      const to = ($('#mail-contact').getAttribute('href') || '').replace(/^mailto:/, '').split('?')[0];
+      location.href = `mailto:${to}?subject=${encodeURIComponent('Readiness check')}&body=${encodeURIComponent(asText(a))}`;
+    } else if (id === 'quiz-file') {
+      const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([asText(a)], {type: 'text/plain'}));
+      l.download = 'invictra-readiness-check.txt'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4000);
+    } else if (id === 'quiz-keep') {
+      try {
+        if (savedNote) { localStorage.removeItem(KEY); savedNote = ''; }
+        else { localStorage.setItem(KEY, JSON.stringify({a, when: Date.now()})); savedNote = 'Kept on this device only. When you come back, your answers will be here.'; }
+      } catch (_) { savedNote = ''; }
+      render();
+    }
+  });
+  try {   // only present if the person asked for it with "Keep my answers on this device"
+    const kept = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (kept && Array.isArray(kept.a)) {
+      kept.a.forEach((v, i) => { const r = sets[i] && sets[i].querySelector(`input[value="${v}"]`); if (r) r.checked = true; });
+      savedNote = `Your answers from ${new Date(kept.when).toLocaleDateString('en-US', {day: 'numeric', month: 'long', year: 'numeric'})}, kept on this device because you asked.`;
+      render();
+    }
+  } catch (_) {}
+}
+
+// ---- the price against the visitor's own figure: plain arithmetic on what they type, to the cent. Never sent, never kept.
+{ const inp = $('#worth-in'), out = $('#worth-out'), price = Number(($('#price .fig') || {textContent: ''}).textContent.replace(/[^\d.]/g, ''));
+  const money = n => n.toLocaleString('en-US', {style: 'currency', currency: 'USD'});
+  if (inp && price) inp.addEventListener('input', () => {
+    const v = Number(inp.value.replace(/[^\d.]/g, ''));
+    if (!(v > 0) || v > 1e12) { out.textContent = ''; return; }
+    const all = v * 3, per = price / all * 100;   // three years is the buyer's "if", said in the sentence; the rest is their own figure
+    out.textContent = `If it runs three years, that contract is ${money(all)}. The report costs ${per < 0.01 ? 'less than one cent' : per < 1 ? Math.round(per * 100) + ' cents' : money(per)} for every $100 of it.`;
+  }); }
+
+selfProof();
