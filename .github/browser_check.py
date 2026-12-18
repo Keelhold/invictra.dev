@@ -65,7 +65,7 @@ if (W < 600) {
   }
   out.push(...few(`sticks out past the ${W}px screen`, edge.map(e => { const r = e.getBoundingClientRect(); return `${name(e)} ${Math.round(r.left)}..${Math.round(r.right)}`; })));
 }
-// 3. no slashed or dotted zero in figures outside code: the zero is drawn and its strokes and counters counted (a plain 0 is 1 and 1)
+// 3. no slashed or dotted zero outside code, kbd, samp and .mono (D-0082: the mono face keeps its slashed zero for code, fingerprints and ids; nothing else is exempt): the zero is drawn and its strokes and counters counted (a plain 0 is 1 and 1)
 const shape = {};
 const zero = async f => { if (f in shape) return shape[f];
   await document.fonts.load(f, '0');
@@ -85,7 +85,7 @@ const zero = async f => { if (f in shape) return shape[f];
   return shape[f] = strokes === 1 && counters === 1 ? '' : `${strokes} stroke(s), ${counters} counter(s)`; };
 const runs = {}, walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 while (walk.nextNode()) { const t = walk.currentNode, e = t.parentElement;
-  if (!/0/.test(t.data) || !e || e.closest('code,pre,kbd,samp,script,style,template') || !vis(e)) continue;
+  if (!/0/.test(t.data) || !e || e.closest('code,kbd,samp,.mono,script,style,template') || !vis(e)) continue;
   const s = getComputedStyle(e), on = /"zero"(?! 0| off)/.test(s.fontFeatureSettings) || s.fontVariantNumeric.includes('slashed-zero');
   const f = `${s.fontStyle} ${s.fontWeight} 200px ${s.fontFamily}` + (on ? ' (zero feature on)' : '');
   (runs[f] = runs[f] || []).push(t.data.trim().replace(/\s+/g, ' ').slice(0, 24)); }
