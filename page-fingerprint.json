@@ -1,15 +1,19 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-18T05:52:05Z",
+  "built": "2026-12-18T14:53:36Z",
   "pages": {
-    "/": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
+    "/": "ceff5de995a7114e857377a7d2da93cc5a112eedd6c331ad714d6a49a3ecce14",
+    "/docs/flight-recorder/": "974dbbb5f98ae11e86cd4a7873355a9e8b955bb01804392a35e3b44d31026275",
+    "/docs/mcp/": "a7a521ce4f7f664b4ce5a31023954cb208723d7dae7b6473c06f3301134cc0ec",
+    "/security/": "ed023f742855ea6a93b78a37788ca8260cf4c03704dc3a89ade47bedb05c7c86",
+    "/security/report/": "5525cfdc967b7766e41d67753fa5b4fc4738b298927ab929c97f204d083b71d2"
   },
   "registry": null,
   "history": [
     {
       "date": "2026-12-18",
       "note": "First publication of this page.",
-      "sha256": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
+      "sha256": "ceff5de995a7114e857377a7d2da93cc5a112eedd6c331ad714d6a49a3ecce14"
     }
   ]
 }

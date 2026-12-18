@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security policy · Invictra</title>
+<meta name="description" content="How to report a security problem in Tallyward or on invictra.dev, what we promise in return, and what counts as a vulnerability.">
+<link rel="canonical" href="https://invictra.dev/security/">
+<meta property="og:title" content="Security policy"><meta property="og:description" content="How to report a security problem in Tallyward or on invictra.dev, what we promise in return, and what counts as a vulnerability."><meta property="og:url" content="https://invictra.dev/security/">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1620">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-MbgE+c72PGqxJmUDlX0BdkfDLvwkPxq+a2OK6SfMxKnEZRAsIhDKw9yZ7CuTxotx">
+</head><body class="docpage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
+<nav aria-label="Main"><ul><li><a href="/docs/flight-recorder/">Flight recorder</a></li><li><a href="/docs/mcp/">MCP server</a></li><li><a href="/security/" aria-current="page">Security</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
+
+<main id="main" class="doc"><div class="wrap"><article>
+<p class="kicker">Security</p>
+<h1 id="security-policy">Security policy</h1>
+<p>This covers Tallyward, its flight recorder and MCP server, the published schemas, and this website. To report a
+problem, write to <a href="mailto:security@invictra.dev">security@invictra.dev</a>. <a href="/security/report/">How to write a report</a>
+lists what helps us most. Please do not open a public issue for a security problem.</p>
+<h2 id="what-we-promise">What we promise</h2>
+<ul>
+<li><strong>Acknowledgement</strong> within 7 days, and a first assessment (confirmed or not, and how severe) within 14 days.</li>
+<li><strong>A fix or mitigation</strong> for a confirmed issue, aimed at within 90 days.</li>
+<li><strong>A disclosure date agreed with you</strong>, normally when the fix ships or 90 days after the report, whichever comes
+first. If an issue is being exploited we may publish sooner, and we will tell you first.</li>
+<li><strong>Credit</strong> in the advisory and the changelog, unless you ask us not to name you. Confirmed issues get a CVE where
+one applies.</li>
+</ul>
+<p>There is no paid bug bounty.</p>
+<h2 id="safe-harbor">Safe harbor</h2>
+<p>We will not pursue or support legal action against research done in good faith under this policy. Good faith
+means you test only your own installation, or systems you are authorized to test; you avoid privacy violations and
+service disruption; you do not keep or share data you did not need; and you give us a reasonable time to fix the
+issue before you disclose it. If you are unsure, write first and ask.</p>
+<h2 id="what-counts">What counts</h2>
+<p>Tallyward makes specific safety promises. Any way to break one is in scope, for example:</p>
+<ul>
+<li>a collector executing, importing or launching anything it reads, or following a symbolic link out of the scan
+root;</li>
+<li>a secret value from a scanned config ending up in any output file;</li>
+<li><code>prove</code> sending a request without a valid, signed-off, in-window, in-budget engagement, or to an address the
+engagement does not name;</li>
+<li>a crafted input file that causes code execution, path traversal on write, or unbounded resource use;</li>
+<li>a KEL bundle, key file, trust file or auditor package that the verifier accepts although it was forged, changed,
+replayed, rolled back, downgraded, signed with a revoked or expired key, or taken out of its hash chain, or any
+input that makes the verifier crash instead of returning a verdict;</li>
+<li>the export recipes, the scanner or the MCP server making a network call or running a command.</li>
+</ul>
+<p>On this website, a way to make a page pass its own fingerprint check while showing something we did not publish
+is in scope.</p>
+<p>A control you think is mapped wrongly is not a vulnerability. Write to us about it all the same.</p>
+<h2 id="supported-versions">Supported versions</h2>
+<p>Only the latest Tallyward release gets fixes while the project is before 1.0. KEL bundles of every format version
+the current verifier lists as supported (0.1 and 0.2) stay in scope. Their schemas are published at
+<a href="/schemas/kel/kel-0.1.schema.json">/schemas/kel/kel-0.1.schema.json</a> and
+<a href="/schemas/kel/kel-0.2.schema.json">/schemas/kel/kel-0.2.schema.json</a>.</p>
+<h2 id="signing-keys">Signing keys</h2>
+<p>Invictra has not yet published production KEL signing-key fingerprints. Until it does, treat any bundle that claims
+to come from Tallyward as unverified unless you got the public keys directly from whoever ran the scan. If a signing
+key is compromised, its producer adds the key id to the <code>revoked</code> list in its public key file, and verifiers then
+refuse every bundle signed with that key, whatever the bundle's date.</p>
+<h2 id="machine-readable-contact">Machine-readable contact</h2>
+<p><a href="/.well-known/security.txt">security.txt</a> follows RFC 9116 and points back to this page.</p>
+</article><nav class="toc" aria-label="On this page"><p>On this page</p><a href="#what-we-promise">What we promise</a><a href="#safe-harbor">Safe harbor</a><a href="#what-counts">What counts</a><a href="#supported-versions">Supported versions</a><a href="#signing-keys">Signing keys</a><a href="#machine-readable-contact">Machine-readable contact</a></nav></div></main>
+
+<footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">
+<ul><li><a href="/">Invictra</a></li><li><a href="/security/">Security</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<span>© 2026 Invictra™</span>
+<p class="privacy"><b>What this page counts.</b> Nothing. No cookies, no counters and no scripts.</p>
+</div></footer>
+</body></html>
