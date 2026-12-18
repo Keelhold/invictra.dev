@@ -100,6 +100,8 @@ for (const d of document.querySelectorAll('details')) { const s = d.querySelecto
   d.open = was; (looks[k] = looks[k] || []).push(name(s)); }
 if (Object.keys(looks).length > 1) out.push(`${Object.keys(looks).length} disclosure styles: ` + Object.entries(looks).map(([k, xs]) => `${xs[0]} (${k})`).join(' vs '));
 return out; }"""
+# Published byte for byte with its SHA-256 in claims.json, so it cannot be restyled here; its faults go to Tallyward's report template.
+NOT_OURS = {"/tallyward-sample-report.html"}
 # 5. at 1440, no column of a side-by-side layout stands empty beside its neighbor for more than DEAD px (a sticky rail is exempt)
 DEAD = 200
 DEADSPACE = "() => {" + COMMON + r"""
@@ -183,12 +185,14 @@ def main():
                 errs += ["CSP refused: " + c for c in pg.evaluate("window.__csp || []")]
                 if pg.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth + 1"):
                     errs.append(f"scrolls sideways: {pg.evaluate('document.documentElement.scrollWidth')} px in a {pg.viewport_size['width']} px screen")
-                errs += pg.evaluate(MECH)
-                if label.startswith("desktop"):
+                if path not in NOT_OURS:
+                    errs += pg.evaluate(MECH)
+                if label.startswith("desktop") and path not in NOT_OURS:
                     size = pg.viewport_size
                     pg.set_viewport_size({"width": 1440, "height": 900}); pg.wait_for_timeout(400)
                     errs += pg.evaluate(DEADSPACE)
                     pg.set_viewport_size(size); pg.wait_for_timeout(400)
+                if label.startswith("desktop"):
                     for link in pg.evaluate(LINKS):   # asked outside the page, so the page's own connect-src cannot hide a dead link
                         status = ctx.request.head(base + link).status
                         if status > 399:
