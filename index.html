@@ -1,258 +1,266 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-OW79he15D27eBPGiM49Ld5FISmzaoHvWWxXa/BuQAv4=' 'sha256-AsUc/ZXAP26COO/3UuL3dCFz9V2pkBmHIRxwmbalTG8='; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Invictra: security evidence for companies that build with AI</title>
-<meta name="description" content="Invictra prepares AI companies for their customers’ security reviews and builds Tallyward, which proves what AI a company runs and whether its guardrails hold.">
+<meta name="description" content="Invictra prepares AI companies for their customers’ security reviews and builds Tallyward, which lists the AI a company runs and checks what each system can reach.">
 <meta property="og:title" content="Invictra"><meta property="og:description" content="Security evidence for companies that build with AI.">
 <meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:url" content="https://invictra.dev/"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:type" content="website"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Invictra eagle on its base, gripping a gold key and a silver key">
-<meta name="twitter:image" content="https://invictra.dev/og.png"><meta name="theme-color" content="#08080a">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/site.css" integrity="sha384-MZPhlepGFGTuS1tFGExl7sba0q7khsCTg3abkbDwiP3YgM+B9YIamNrJod0G8EXQ">
-<script>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('js')</script>
-<style>
-/* hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:112px 0 72px;position:relative;overflow:hidden}
-.hero .g{align-items:center;row-gap:40px}
-.hero-copy{grid-column:1/span 7}
-.hero-copy .label::after{display:none}.hero-copy .lead{margin:30px 0 40px;max-width:46ch}
-.hero-mark{grid-column:8/span 5;position:relative;display:flex;flex-direction:column;align-items:center;gap:30px}
-.hero-mark::before{display:none;content:"";position:absolute;inset:-18% -30% 0;background:radial-gradient(closest-side at 50% 42%,rgba(222,214,200,.11),rgba(201,154,59,.05) 45%,transparent 75%);pointer-events:none}
-.hero-mark img{position:relative;width:min(100%,480px);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7)) drop-shadow(0 0 1px rgba(255,255,255,.1))}
-.hero-mark .wm{position:relative;width:min(78%,340px);color:var(--ink)}
-.hero-mark .wm svg{display:block;width:100%;height:auto}
-.plinth{position:relative;width:min(70%,320px);height:1px;background:linear-gradient(90deg,transparent,rgba(201,154,59,.7),transparent)}
-.sweep{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(/img/eagle-hero-520.webp) center/contain no-repeat;mask:url(/img/eagle-hero-520.webp) center/contain no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,250,235,.22) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:sweep 9s ease-in-out 1.5s infinite}
-@keyframes sweep{0%,55%{background-position:-150% 0}100%{background-position:250% 0}}
-.eagle-box{position:relative;width:min(100%,480px)}.eagle-box img{display:block;width:100%}
-/* the letter: one measure, notes in the margin, signed and sealed */
-.hero-next{margin:0;color:var(--mute)}.hero-next a{color:var(--ink)}
-.letter-sec{padding:clamp(40px,6vw,88px) 0}.letter-sec+.letter-sec{padding-top:0}
-#review{padding-top:clamp(72px,9vw,128px);border-top:1px solid var(--line)}
-.letter{max-width:960px;margin:0 auto;font:400 clamp(18px,1.35vw,20px)/1.7 var(--serif);color:var(--body)}
-.letter p{max-width:60ch}
-.salute{font-style:italic;color:var(--ink);margin:0 0 clamp(36px,4vw,56px) 200px}
-.row{display:grid;grid-template-columns:168px 1fr;column-gap:32px;margin-bottom:clamp(28px,3vw,40px)}
-.mn{margin:0;padding-top:.35em;text-align:right;font:500 11px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.mn-price span{display:block;font:400 30px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--gold2)}
-.mn-price small{display:block;margin-top:8px;font-size:11px}
-.tx>p:last-child{margin-bottom:0}
-.three{margin:0;padding:0 0 0 1.4em;list-style:lower-roman}.three li{padding-left:.4em;margin-bottom:.6em}.three li::marker{color:var(--gold);font-style:italic}
-.three b,.pn{font-weight:600;color:var(--ink)}
-.day{font-variant:small-caps;letter-spacing:.06em;color:var(--gold2)}
-.ledger{margin:1.4em 0 1.2em;max-width:60ch;font-size:.92em}
-.ledger div{display:flex;align-items:baseline;gap:10px}.ledger dt{flex:0 1 auto}.ledger dd,.day{white-space:nowrap}
-.ledger div::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line2);transform:translateY(-.3em)}
-.ledger dd{order:2;margin:0;color:var(--ink)}
-.aside{font-size:.88em;font-style:italic;color:var(--mute)}
-.inst{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font:15px var(--sans);margin-top:-.2em}
-.inst code{color:var(--gold2)}
-.close{position:relative;margin-top:2.2em;padding-right:96px;max-width:60ch}
-.close p{margin:0}.yours{font-style:italic}
-.signed{font:italic 400 clamp(34px,3.2vw,44px)/1.15 var(--serif);color:var(--ink);letter-spacing:.01em}
-.role{font:13px/1.5 var(--sans);color:var(--mute);letter-spacing:.04em}
-.addr{margin:0}.addr div{display:grid;grid-template-columns:minmax(0,15em) 1fr;gap:4px 24px;padding:.35em 0}
-.addr dt{color:var(--mute);font-style:italic}.addr dd{margin:0}.addr a{color:var(--ink)}
-.addr small{font:13px var(--sans);margin-left:10px}
-.nav .cta{border:0;border-radius:0;padding:4px 0;border-bottom:1px solid rgba(201,154,59,.55)}
-.stamp{display:none}
-@media (max-width:760px){
-  .salute{margin-left:0}.row{grid-template-columns:1fr}.mn{text-align:left;padding:0 0 6px}
-  .mn-price span{display:inline;font-size:24px;margin-right:10px}.mn-price small{display:inline}
-  .addr div{grid-template-columns:1fr;gap:0}.wax{left:auto;right:0}
-}
-@media (max-width:960px){
-  .hero{padding-top:96px}
-  .hero-copy,.hero-mark{grid-column:1/-1}
-  .hero-mark{order:-1}.hero-mark img,.eagle-box{width:min(78vw,340px)}.hero-mark .wm{width:min(64vw,260px)}
-}
-/* the letter is a sheet of paper laid on the dark: iron-gall ink, the eagle's red as sealing wax */
-.letter-sec{padding:0}
-#review{padding-top:clamp(56px,7vw,104px);border-top:0}
-#contact{padding-bottom:clamp(64px,8vw,120px)}
-.letter{--ink:#171a22;--body:#2a2c31;--mute:#6f685d;--gold:#8f2a1d;--gold2:#8f2a1d;--line2:#b9b0a1;
-  max-width:1000px;padding:clamp(14px,2vw,28px) clamp(22px,5vw,72px);clip-path:inset(0 -120px);color:var(--body);
-  background:#ece7dd linear-gradient(90deg,rgba(120,100,70,.05),transparent 14%,transparent 86%,rgba(120,100,70,.05));
-  box-shadow:-1px 0 0 rgba(0,0,0,.25),1px 0 0 rgba(0,0,0,.25),0 0 80px rgba(0,0,0,.55)}
-#review .letter{padding-top:clamp(48px,6vw,88px);border-radius:2px 2px 0 0;clip-path:inset(-120px -120px 0)}
-#contact .letter{padding-bottom:clamp(48px,6vw,88px);border-radius:0 0 2px 2px;clip-path:inset(0 -120px -120px)}
-.letter a{color:var(--ink);text-decoration-color:rgba(143,42,29,.6)}.letter a:hover{color:#8f2a1d}
-.letter .seal{color:#8f2a1d}
-.letter .inst code{color:#8f2a1d}
-.wax{position:absolute;left:min(52%,260px);top:.2em;width:78px;height:74px;border-radius:52% 48% 50% 47%/49% 53% 46% 51%;
-  background:radial-gradient(circle at 38% 32%,#c4473a,#8f2a1d 55%,#5e170f);box-shadow:0 2px 3px rgba(60,10,5,.45),inset 0 -3px 6px rgba(0,0,0,.25);
-  display:grid;place-items:center;font:600 30px/1 var(--serif);color:#7a2015;text-shadow:1px 1px 0 rgba(255,190,170,.35),-1px -1px 0 rgba(40,0,0,.45)}
-.wax::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid rgba(60,8,4,.45);box-shadow:1px 1px 0 rgba(255,190,170,.25)}
-/* the page is evidence: fingerprint tiles, live eagle, proof line */
-.eagle-box canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.eagle-box .fp{opacity:.95}.proof-line .dial{flex:none;position:relative;top:5px;margin:0 6px 0 2px}.dial line{stroke:var(--gold);stroke-width:.7}.dial line.x{stroke:#e58a7a}.proof-check code{display:block;overflow-x:auto;white-space:pre;padding:6px 0}#proof-full{letter-spacing:.06em;word-spacing:.25em}
-.eagle-box .live{height:auto;opacity:0;transition:opacity 1.2s ease;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
-.eagle-box.is-live .live{opacity:1}.eagle-box.is-live img,.eagle-box.is-live .fp,.eagle-box.is-live .sweep{opacity:0;transition:opacity 1.2s ease}
-.hero-mark.drop .eagle-box{outline:1px dashed var(--gold);outline-offset:12px;border-radius:50%}
-.proof{grid-column:8/span 5;text-align:center;font-size:14px;color:var(--mute)}
-@media (max-width:960px){.proof{grid-column:1/-1;margin-top:8px}}
-.proof::before{display:block;margin:0 auto 14px;font:600 13px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--mute);content:"Checking the seal"}
-.proof[data-state=match]::before{content:"Seal intact";color:var(--gold2)}
-.proof[data-state=mismatch]::before,.proof[data-state=changed]::before{content:"Seal broken";color:#ef8f7e}
-.proof[data-state=none]::before,.proof[data-state=error]::before{content:"Seal not checked"}
-.proof-line{display:flex;justify-content:center;align-items:baseline;gap:9px;margin:0 auto 10px;max-width:none}
-.proof-line svg{flex:none;color:var(--gold);position:relative;top:2px}
-.proof-line code{font-size:13px;color:var(--ink)}.proof[data-state=match] .proof-line span{color:var(--body)}
-.proof[data-state=mismatch] .proof-line b{color:#e58a7a;font-weight:600}
-.proof-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:0 auto;max-width:none}
-.proof-small{font-size:13px;margin:8px auto 0;min-height:1.4em}
-.how{margin-top:2px;font-size:13px}.how summary{cursor:pointer;display:inline-block;color:var(--mute)}.how summary:hover{color:var(--ink)}
-.how p{text-align:left;margin:12px auto 0;max-width:52ch;line-height:1.6}
-@media (prefers-reduced-motion:reduce){.sweep{display:none}}
-/* daylight hero: the claim on the left, a real page of our work on the right, sealed in ink */
-.hero{min-height:0;display:block;padding:clamp(108px,14vh,150px) 0 clamp(48px,7vh,88px)}
-.hero .g{align-items:start;row-gap:48px}
-.hero-copy{grid-column:1/span 5;padding-top:clamp(8px,2vh,24px)}
-.hero h1{font-size:clamp(38px,4.1vw,60px);line-height:1.04;max-width:13ch}
-.hero-copy .lead{margin:26px 0 28px;max-width:40ch}
-.doc{grid-column:7/span 6;position:relative;margin:0}
-.doc-cap{font:13px/1.5 var(--sans);color:var(--mute);margin:0 0 12px}
-.doc-page{background:#fbf9f5;border:1px solid var(--line);box-shadow:var(--shadow);padding:clamp(22px,2.6vw,36px) clamp(22px,2.6vw,36px) 28px;font:14px/1.55 var(--sans);color:var(--body)}
-.doc-page p{max-width:none}
-.doc-h{font:600 19px/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
-.doc-meta{font-size:12.5px;color:var(--mute);margin:0 0 16px}
-.doc-sum{margin:0 0 18px;padding:10px 0 10px 14px;border-left:2px solid var(--ink);color:var(--ink)}
-.doc-t{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 16px}
-.doc-t caption{text-align:left;font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:6px}
-.doc-t th{text-align:left;font-weight:600;color:var(--mute);border-bottom:1px solid var(--ink);padding:4px 10px 4px 0}
-.doc-t td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;vertical-align:top}.doc-t td:first-child{font-family:var(--mono);font-size:12px;white-space:nowrap}
-.sev{font-size:12px;font-weight:600;color:var(--ink)}.sev.c{color:var(--red)}
-.doc-fix{margin:0 0 10px}.doc-ev{font-size:12.5px;color:var(--mute);margin:0 0 14px;padding-right:110px}.doc-ev code{font-size:12px}
-.doc-more{margin:0;font-weight:500}
-.hero-mark{position:absolute;right:-40px;bottom:-56px;width:184px}
-.eagle-box{width:184px}.hero-mark img{filter:drop-shadow(0 2px 2px rgba(23,26,34,.25))}
-.proof{grid-column:7/span 6;text-align:left;font-size:13px;margin-top:8px}
-.proof-line,.proof-acts{justify-content:flex-start}.how p{margin-left:0}
-.proof::before{margin:0 0 8px;font-size:11px}
-.proof[data-state=match]::before{color:var(--ink)}
-.proof[data-state=mismatch]::before,.proof[data-state=changed]::before{color:var(--red)}
-.dial line{stroke:var(--ink)}.dial line.x{stroke:var(--red)}
-.proof-line svg{color:var(--ink)}
-#review{padding-top:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
-.letter{background:none;box-shadow:none;clip-path:none}
-@media (max-width:960px){.hero-copy,.doc,.proof{grid-column:1/-1}.hero-mark{right:-8px;bottom:-36px;width:112px}.eagle-box{width:112px}.doc-ev{padding-right:90px}}
-@media (max-width:560px){.doc-t th:nth-child(4),.doc-t td:nth-child(4){display:none}}
-.eagle-box img{position:relative;z-index:1}   /* the eagle stands in front of the ring */
-/* the seal opens: the ring turns in detents, the lids part, the eagle rises, the slip comes out */
-.eagle-box{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.eagle-box:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:50%}
-.eagle-box img{position:absolute;left:0;top:0;width:100%;height:auto}
-.eagle-box .bird{position:relative;z-index:3}
-.eagle-box .fp{z-index:2;transform-origin:50% 60%}
-.eagle-box .lid{z-index:1;transform-origin:50% 60%}
-.eagle-box .lid.l{clip-path:inset(0 50% 0 0)}.eagle-box .lid.r{clip-path:inset(0 0 0 50%)}
-.eagle-box .gear{left:19%;top:29%;width:62%;z-index:0;transform-origin:50% 50%}
-.slip{position:absolute;right:104%;bottom:12%;width:min(270px,64vw);z-index:4;background:#fbf9f5;border:1px solid var(--line2);box-shadow:var(--shadow);padding:14px 16px 12px;font-size:13px;line-height:1.45;transform-origin:100% 80%}
-.slip p{margin:0}.slip-h{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-.slip-v{font:500 17px/1.3 var(--serif,Georgia,serif);color:var(--ink);margin:4px 0 6px!important}
-.slip[data-state=mismatch] .slip-v,.slip[data-state=changed] .slip-v{color:var(--red)}
-.slip-f{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--body);word-break:break-all}
-.slip-n{color:var(--mute);font-size:11.5px;margin-top:8px!important;border-top:1px solid var(--line);padding-top:7px}
-.seal-hint{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:12px;font-style:italic;color:var(--mute);margin:0;transition:opacity .4s}
-.hero-mark.open .seal-hint{opacity:0}
-</style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wordmark" viewBox="0 0 432 60"><defs><clipPath id="wm-clip"><rect x="-2" y="0" width="436" height="60"/></clipPath></defs><g clip-path="url(#wm-clip)" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="12"><path d="M3,-5 V65"/><path transform="translate(26 0)" d="M3,65 V-5 M3,-8 L41,68 M41,65 V-5"/><path transform="translate(90 0)" d="M-1,-10 L24,62 L49,-10"/><path transform="translate(158 0)" d="M3,-5 V65"/><path transform="translate(184 0)" d="M47.5,13.8 A27,27 0 1 0 47.5,46.2"/><path transform="translate(258 0)" d="M-5,3 H49 M22,0 V65"/><path transform="translate(322 0)" d="M3,65 V3 H24 A14,14 0 0 1 24,31 H3 M19,31 L43,65"/><path transform="translate(384 0)" d="M-1,70 L24,-2 L49,70"/><polygon transform="translate(384 0)" points="18,46 30,46 24,40" fill="#C9A04A" stroke="none"/></g></symbol><symbol id="seal" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M8 4.6 10.9 9.6H5.1Z" fill="currentColor"/><path d="M5.4 11.2h5.2" stroke="currentColor" stroke-width=".8"/></symbol></svg>
+<meta property="og:type" content="website"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Invictra mark: a V and an I, with one cut that draws a check">
+<meta name="theme-color" content="#0e1620">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css" integrity="sha384-AWkvLrao0wx1nXE7Ii77PEwHlgqwyvbBdY6nseJnd6jymc8nQpeY8rDWblSQL1ae">
+<script src="js/first.js" integrity="sha384-VmY3X0e/hbT8VQjm8U1gRWMgM0VZsqHjq8vxUJyrhAxbftooOpBjCBHrt/xFSHAx"></script>
+</head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra, top of page"><img src="/img/seal.svg" width="30" height="30" alt=""><svg viewBox="0 0 432 60" width="94" height="13" aria-hidden="true"><use href="#wordmark"/></svg></a>
-<nav aria-label="Main"><ul><li><a href="#review">The report</a></li><li><a href="#products">What we build</a></li><li><a href="#contact">Where to write</a></li></ul></nav>
-<a class="cta" href="#contact" data-mail="contact" data-subject="20 minutes">Write to S.V.</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra, top of page"><img class="mark" src="invictra-lockup-white.svg" width="961" height="256" alt=""></a>
+<nav aria-label="Main"><ul><li><a href="#start">Start here</a></li><li><a href="#report">The report</a></li><li><a href="#price">Price</a></li><li><a href="#build">What we build</a></li><li><a href="#check">Check this page</a></li><li><a href="#write">Write to us</a></li></ul></nav></div></header>
 
 <main id="main">
-<div class="hero" id="top"><div class="wrap g">
+<div class="hero" id="top"><div class="wrap">
 <div class="hero-copy">
-<h1 class="rv">Get your AI through your customer’s security review.</h1>
-<p class="lead rv">Banks, insurers and health providers now ask AI vendors what their AI can reach and how they know. We prepare an answer the reviewer can check without taking your word for it.</p>
-<p class="rv hero-next"><a href="#review">Read the letter below</a> or <a href="#contact" data-mail="contact" data-subject="20 minutes">ask for twenty minutes</a>.</p>
+<div class="impact" id="impact"><div class="lines">
+<figure class="line"><p class="say">Only one security chief in three is even somewhat confident they can secure AI agents.</p><figcaption>TELUS Digital and CISO Executive Network, survey of 102 CISOs, published December 15, 2026. <a href="https://www.prnewswire.com/news-releases/cisos-say-ai-deployments-are-outpacing-safety-and-security-testing-capabilities-telus-digital-and-ciso-executive-network-research-finds-822364912.html">Source</a></figcaption></figure>
+<figure class="line"><p class="say">68% of security chiefs are very or extremely worried about AI that can reach customer data.</p><figcaption>TELUS Digital and CISO Executive Network, survey of 102 CISOs, published December 15, 2026. <a href="https://www.prnewswire.com/news-releases/cisos-say-ai-deployments-are-outpacing-safety-and-security-testing-capabilities-telus-digital-and-ciso-executive-network-research-finds-822364912.html">Source</a></figcaption></figure>
+<figure class="line"><p class="say">One company in four has no scheduled testing for its AI once it launches.</p><figcaption>TELUS Digital and CISO Executive Network, survey of 102 CISOs, published December 15, 2026. <a href="https://www.prnewswire.com/news-releases/cisos-say-ai-deployments-are-outpacing-safety-and-security-testing-capabilities-telus-digital-and-ciso-executive-network-research-finds-822364912.html">Source</a></figcaption></figure>
+<figure class="line"><p class="say">74% of security chiefs expect their AI security budget to grow in the next 12 months.</p><figcaption>TELUS Digital and CISO Executive Network, survey of 102 CISOs, published December 15, 2026. <a href="https://www.prnewswire.com/news-releases/cisos-say-ai-deployments-are-outpacing-safety-and-security-testing-capabilities-telus-digital-and-ciso-executive-network-research-finds-822364912.html">Source</a></figcaption></figure>
+<figure class="line"><p class="say">One in four malicious breaches now runs on AI.</p><figcaption>IBM and Ponemon Institute, Cost of a Data Breach Report 2026, 602 organizations breached March 2025 to February 2026, published July 29, 2026. <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">Source</a></figcaption></figure>
+<figure class="line"><p class="say">When AI is behind a breach, the bill averages $6 million.</p><figcaption>IBM and Ponemon Institute, Cost of a Data Breach Report 2026, 602 organizations breached March 2025 to February 2026, published July 29, 2026. <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">Source</a></figcaption></figure>
+<figure class="line"><p class="say">More than one company in five has already seen attackers go after its AI.</p><figcaption>IBM and Ponemon Institute, Cost of a Data Breach Report 2026, 602 organizations breached March 2025 to February 2026, published July 29, 2026. <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">Source</a></figcaption></figure>
+<figure class="line"><p class="say">Breaches that used AI rose 56% in a single year.</p><figcaption>IBM and Ponemon Institute, Cost of a Data Breach Report 2026, 602 organizations breached March 2025 to February 2026, published July 29, 2026. <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">Source</a></figcaption></figure>
+<figure class="line"><p class="say">A breach has never cost more: $4.99 million on average.</p><figcaption>IBM and Ponemon Institute, Cost of a Data Breach Report 2026, 602 organizations breached March 2025 to February 2026, published July 29, 2026. <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">Source</a></figcaption></figure>
+</div><span class="tick" aria-hidden="true"></span></div>
+<h1>Get your AI through your customer<span class="ap">’</span>s security review.</h1>
+<p class="lede">Their security team has read the same figures. When you sell AI to a bank, an insurer or a health provider, they ask what your AI can reach and how you know. We prepare an answer the reviewer can check without taking your word for it.</p>
+<p class="acts"><a class="btn" href="#start">Take the two-minute check</a> <a class="lnk" href="#report">Read the free sample report</a></p>
 </div>
-<figure class="doc rv" aria-labelledby="doc-cap">
-<figcaption id="doc-cap" class="doc-cap">From our sample report, for a demo company. Every line below is quoted from it.</figcaption>
-<div class="doc-page">
-<p class="doc-h">AI agent governance readiness: acme-demo</p>
-<p class="doc-meta">Data as of 2026-12-10. Generated by tallyward 0.2.0 from an offline scan of exported platform configuration (no live cloud access).</p>
-<p class="doc-sum">40 AI assets on 6 platform(s): 15 agents, 3 ghost-agent candidate(s), 6 agent(s) without an active owner. 9 of 11 controls fail (6 high or critical); 16 risk(s) in the register.</p>
-<table class="doc-t"><caption>Risk register, first entries</caption>
-<thead><tr><th scope="col">Id</th><th scope="col">Severity</th><th scope="col">Risk</th><th scope="col">Asset</th></tr></thead>
-<tbody>
-<tr><td>R-001</td><td><span class="sev c">critical</span></td><td>Ghost agent candidate</td><td>Finance reconciliation agent</td></tr>
-<tr><td>R-005</td><td><span class="sev">high</span></td><td>Unverified MCP server on an agent that can write</td><td>release-notes</td></tr>
-<tr><td>R-007</td><td><span class="sev">high</span></td><td>Code execution without human approval</td><td>claims-triage</td></tr>
-</tbody></table>
-<p class="doc-fix"><b>Fix 1, TW-TOXIC-01.</b> For each ghost-agent candidate confirm it should exist, then revoke its grants or assign an owner and narrow its scopes.</p>
-<p class="doc-ev">Bundle file SHA-256 <code>ee374d76…edce5c7a</code> · Checked when this report was generated: verified OK</p>
-<p class="doc-more"><a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">Read the whole sample report</a></p>
-</div>
-<div class="hero-mark"><div class="eagle-box" data-ring="500 600 372 372 1000 1000 30" role="button" tabindex="0" aria-expanded="false" aria-controls="slip" aria-label="Open the seal"><img class="gear" src="/img/seal-gear.svg" width="1000" height="1000" alt=""><img class="lid l" src="/img/seal-disc.svg" width="1000" height="1000" alt=""><img class="lid r" src="/img/seal-disc.svg" width="1000" height="1000" alt=""><canvas class="fp" width="1000" height="1000" aria-hidden="true"></canvas><img class="bird" src="/img/seal-eagle.webp" width="1000" height="1000" alt="The Invictra seal: an eagle holding two keys, ringed by 64 marks"></div><div class="slip" id="slip" hidden><p class="slip-h">Seal check</p><p class="slip-v"></p><p class="slip-f"></p><p class="slip-n">Checked in your browser, just now. Nothing was sent anywhere.</p></div><p class="seal-hint" aria-hidden="true">Open the seal</p></div>
+<figure class="seal" id="seal" data-state="pending">
+<svg class="crest" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 256" role="img" aria-label="Invictra"><path fill="currentColor" fill-rule="evenodd" d="M255.4 98.6 L284.6 48.0 L255.4 48.0Z M216.9 48.0 L128.0 202.0 L103.8 160.0 L119.9 160.0 L128.0 174.0 L200.7 48.0 L178.8 48.0 L128.0 136.0 L77.2 48.0 L17.1 48.0 L128.0 240.0 L238.9 48.0Z M295.4 57.4 L255.4 126.6 L255.4 232.0 L295.4 232.0Z"/><path class="tr" fill="transparent" d="M200.7 48.0 L128.0 174.0 L119.9 160.0 L103.8 160.0 L128.0 202.0 L216.9 48.0Z"/><path class="tr" fill="transparent" d="M295.4 48.0 L284.6 48.0 L255.4 98.6 L255.4 126.6 L295.4 57.4Z"/></svg>
+<figcaption class="verdict" id="verdict" aria-live="polite">The cut in this mark lights green only when your browser has checked that this page is the page we published.</figcaption>
 </figure>
-<div class="proof" id="proof" hidden>
-<p class="proof-line"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg><span id="proof-line" tabindex="-1" aria-live="polite">Computing this page’s fingerprint…</span></p>
-<p class="proof-acts"><button type="button" class="lnk" id="proof-restore" hidden>Show this page’s fingerprint</button><button type="button" class="lnk" id="verify-open">Verify a file or text</button><button type="button" class="lnk" id="receipt">Keep a receipt</button></p>
-<p id="receipt-out" class="proof-small" aria-live="polite"></p>
-<details class="how proof-check"><summary>Check it yourself</summary><p>The eagle holds two keys. The gold one stands for the record published when this page was built, the silver one for the page your browser received. The ring on its base is cut into 64 segments, one for each digit below. A segment turns gold where the two agree and stays red where they differ, so a ring that closes all the way round means nothing was changed on the way to you.</p><p id="proof-full" class="proof-small"></p><p>Compute it without this page’s code, then compare:</p><code id="proof-cmd" class="mono"></code><button type="button" class="lnk" id="proof-copy">Copy command</button></details>
-<details class="how"><summary>What is hashed</summary><p>Your browser downloads this page’s address again, without cache, and computes the SHA-256 of the exact bytes of the HTML it receives. The stylesheet and the page’s two scripts (proof.js and mail.js) are covered through the HTML: it carries their own SHA-384 values (integrity attributes), and the browser refuses them if they differ. Images, the 3D eagle and the two records are not covered. Cloudflare, which delivers this site, adds one bot-check script with a fresh ID just before the page ends. The check removes exactly that script, character for character apart from its IDs, before hashing; anything else added still breaks the ring, and the page’s security policy stops that script from running. The record, <a href="/page-fingerprint.json">page-fingerprint.json</a>, is written after the HTML is final, so it is not part of what is hashed. The 64 segments of the ring on the eagle’s base stand for the fingerprint’s 64 digits. A match means the HTML you received is byte for byte the HTML we published. It is a consistency check, not a guarantee: whoever controls this server could change both.</p></details>
-</div>
 </div></div>
 
-<section id="review" class="letter-sec"><div class="wrap"><article class="letter">
-<p class="salute rv">To the team with a security review in front of it,</p>
+<div class="strip" id="strip" hidden><div class="wrap">
+<p><b>This page’s fingerprint</b>, as your browser received it. <a href="#check">Check it yourself</a></p>
+<p class="fp" id="fp" aria-label="SHA-256 fingerprint of this page"></p>
+</div></div>
 
-<div class="row rv"><p class="mn">The trouble</p><div class="tx">
-<p>A slide deck and a filled-in questionnaire rarely settle a reviewer’s questions. Each round of follow-up adds weeks, and the deal waits.</p></div></div>
+<section class="ch" id="start"><div class="wrap">
+<div class="ch-head"><h2>Begin where you are</h2>
+<p>Five ways to start, from two minutes on this page to a week with us. What you answer and what you send stays with you until you choose to send it.</p></div>
+<div class="start">
+<form class="quiz" id="quiz">
+<h3>Eight questions a reviewer will ask about your AI</h3>
+<p class="small quiet">Each one comes from a check Tallyward runs. This is a self-assessment, not a scan: nothing you answer leaves this page unless you send it.</p>
+<fieldset data-fix="Build the inventory first. Reviewers start there, and every other answer depends on it."><legend>Do you have a current list of every AI agent, model and tool your company runs?</legend><span><label><input type="radio" name="q1" value="y">Yes</label><label><input type="radio" name="q1" value="n">No</label><label><input type="radio" name="q1" value="u">Not sure</label></span></fieldset>
+<fieldset data-fix="Give each agent an active owner, and switch off the agents nobody claims."><legend>Does every AI agent have a named person who owns it today?</legend><span><label><input type="radio" name="q2" value="y">Yes</label><label><input type="radio" name="q2" value="n">No</label><label><input type="radio" name="q2" value="u">Not sure</label></span></fieldset>
+<fieldset data-fix="Map each agent to the data it can reach. Reviewers press hardest on this one."><legend>Can you say which data each agent can read?</legend><span><label><input type="radio" name="q3" value="y">Yes</label><label><input type="radio" name="q3" value="n">No</label><label><input type="radio" name="q3" value="u">Not sure</label></span></fieldset>
+<fieldset data-fix="Put a human approval in front of code execution and changes to live systems."><legend>Does a person approve before an agent runs code or changes a live system?</legend><span><label><input type="radio" name="q4" value="y">Yes</label><label><input type="radio" name="q4" value="n">No</label><label><input type="radio" name="q4" value="u">Not sure</label></span></fieldset>
+<fieldset data-fix="Review each MCP server and plug-in, and remove the ones you cannot vouch for."><legend>Are the MCP servers and plug-ins your agents use reviewed before they are connected?</legend><span><label><input type="radio" name="q5" value="y">Yes</label><label><input type="radio" name="q5" value="n">No</label><label><input type="radio" name="q5" value="u">Not sure</label></span></fieldset>
+<fieldset data-fix="Replace long-lived agent keys with scoped credentials that expire."><legend>Are the credentials your agents use scoped and short-lived?</legend><span><label><input type="radio" name="q6" value="y">Yes</label><label><input type="radio" name="q6" value="n">No</label><label><input type="radio" name="q6" value="u">Not sure</label></span></fieldset>
+<fieldset data-fix="Require authentication between agents, as you would between services."><legend>When one agent calls another, does it have to prove who it is?</legend><span><label><input type="radio" name="q7" value="y">Yes</label><label><input type="radio" name="q7" value="n">No</label><label><input type="radio" name="q7" value="u">Not sure</label></span></fieldset>
+<fieldset data-fix="Keep a log of agent actions where an auditor can read it."><legend>Are agent actions logged where an auditor could review them?</legend><span><label><input type="radio" name="q8" value="y">Yes</label><label><input type="radio" name="q8" value="n">No</label><label><input type="radio" name="q8" value="u">Not sure</label></span></fieldset>
+<div id="quiz-out" aria-live="polite"></div>
+</form>
+<ul class="ways">
+<li><h3>Run Tallyward yourself</h3><p>Install it, scan your exported configuration on your own machine, and send us only the signed result. Your configuration stays with you.</p>
+<div class="cmd"><code id="pip-cmd2">pip install tallyward</code><button type="button" data-copy="#pip-cmd2">Copy</button></div></li>
+<li><h3>Send the questionnaire you were given</h3><p>A spreadsheet, a Word file, a PDF or an export from your customer’s portal: send it as it came. We tell you which questions can be answered with evidence and which cannot yet. <a class="lnk" href="#verify-form">Fingerprint it first</a> and you can check that what we received is what you sent.</p></li>
+<li><h3>Share a folder you control</h3><p>Give us read-only access to a folder in your own SharePoint, Google Drive or Box. You decide what is in it, and you can take our access away at any time.</p></li>
+<li><h3>Write, or ask for twenty minutes</h3><p>Tell us about the review in front of you. <a class="lnk" href="#write">Write to the Evidence Office</a> and we will offer three times.</p></li>
+</ul>
+</div>
+</div></section>
 
-<div class="row rv"><p class="mn">What we do</p><div class="tx">
-<p>We prepare an answer the reviewer can check on their own. The readiness report covers three things:</p>
-<ol class="three"><li><b>A clear picture of your AI.</b> Every AI system you run and what it can reach, written for a reviewer, not for engineers.</li>
-<li><b>The gaps, before they find them.</b> The questions a bank or insurer will ask, the ones you cannot answer yet, and what closes each one.</li>
-<li><b>Evidence they can check.</b> A pack your customer’s reviewer can verify on their own, so the review moves on facts instead of trust.</li></ol></div></div>
+<section class="ch bond" id="report"><div class="wrap">
+<div class="ch-head"><h2>The report your customer<span class="ap">’</span>s reviewer can check.</h2>
+<p>This is a page from our free sample report. The report is real output, quoted line for line, from a run of Tallyward 0.2.0 (the current release is 0.3.0). Press any figure with a line under it to see where it came from.</p></div>
+<div class="report">
+<article class="sheet" aria-labelledby="sheet-h">
+<p class="sheet-tag"><b>Free sample report</b> The company in it is fictional.</p>
+<h3 id="sheet-h">AI agent governance readiness: acme-demo</h3>
+<p class="meta">Data as of <span class="nb">2026-12-10</span>. Generated by tallyward 0.2.0 from an offline scan of exported platform configuration (no live cloud access).</p>
+<p class="sum"><button type="button" class="figb" data-trail="t-assets">40 AI assets</button> on <button type="button" class="figb" data-trail="t-platforms">6 platforms</button>: 15 agents, <button type="button" class="figb" data-trail="t-ghost">3 ghost-agent candidates</button>, <button type="button" class="figb" data-trail="t-owner">6 agents without an active owner</button>. <button type="button" class="figb" data-trail="t-controls">9 of 11 controls fail</button> (6 high or critical); <button type="button" class="figb" data-trail="t-risks">16 risks</button> in the register.</p>
+<table><caption>Risk register, four of sixteen</caption>
+<thead><tr><th scope="col">Id</th><th scope="col">Severity</th><th scope="col">Risk</th><th scope="col">Asset</th><th scope="col">Blast radius</th></tr></thead>
+<tbody>
+<tr><td><span class="nb">R-001</span></td><td class="sev-c">critical</td><td>Ghost agent candidate</td><td>Finance reconciliation agent</td><td>13</td></tr>
+<tr><td><span class="nb">R-005</span></td><td class="sev-h">high</td><td>Unverified MCP server on an agent that can write</td><td>release-notes</td><td>13</td></tr>
+<tr><td><span class="nb">R-007</span></td><td class="sev-h">high</td><td>Code execution without human approval</td><td>claims-triage</td><td>11</td></tr>
+<tr><td><span class="nb">R-013</span></td><td>medium</td><td>Agent calls another agent without authentication</td><td>Procurement agent</td><td>7</td></tr>
+</tbody></table>
+<p><b>Fix 1, <span class="nb">TW-TOXIC-01</span>.</b> For each ghost-agent candidate confirm it should exist, then revoke its grants or assign an owner and narrow its scopes.</p>
+<p class="ev">Evidence bundle, SHA-256 <button type="button" class="figb mono" data-trail="t-bundle">ee374d76…edce5c7a</button>. Checked when this report was generated: verified OK.</p>
+<p class="more"><a class="lnk" href="tallyward-sample-report.html">Read the whole sample report</a> <button type="button" class="src" data-claim="sample" aria-expanded="false" aria-controls="claim-panel">Source</button></p>
+</article>
 
-<div class="row rv"><p class="mn">The week</p><div class="tx" data-promise="How the week runs">
-<p><span class="day">Day 1.</span> A 45-minute call: your product, your buyers, the review in front of you. <span class="day">Days 2–5.</span> We map your AI systems and their access with read-only help from your team. <span class="day">Day 6.</span> You receive the report, the gaps and the evidence pack. <span class="day">Day 7.</span> A walkthrough, and a short note you can send to your customer’s reviewer.</p></div></div>
+<aside class="trail" id="trail" aria-label="Where each figure comes from">
+<article id="t-intro"><h3>Where each figure comes from</h3>
+<p>Each figure opens to the rows it was counted from, the check that produced it, and what it does not tell you.</p>
+<dl><div><dt>What the reviewer receives</dt><dd><ul><li>The report. This sheet is one page of it.</li><li>A signed evidence bundle, one record per check.</li><li>The public key the bundle is checked against.</li><li>The verifier, written in Python, which they can read before they run it.</li></ul></dd></div></dl></article>
 
-<div class="row rv"><p class="mn mn-price"><span class="num" data-promise="Readiness report price">$12,500</span><small data-promise="Pricing">One fixed price.</small></p><div class="tx">
-<p>The report takes <span data-promise="Duration">about a week</span>. Subscription: <span data-promise="Subscription">none</span>. Ownership: <span data-promise="Ownership">you keep everything we produce</span>. You can <a href="https://github.com/Keelhold/tallyward/blob/main/examples/readiness-report/readiness-report.md">read a sample report</a><button type="button" class="seal" data-claim="sample" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the sample report"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button> before you decide, then <a href="#contact" data-mail="contact" data-subject="Readiness report">start a report</a>.</p>
-<dl class="ledger"><div><dt>Starter scan and fix list</dt><dd class="num" data-promise="Starter scan and fix list">$4,000</dd></div>
-<div><dt>Enterprise evidence pack</dt><dd class="num" data-promise="Enterprise evidence pack">From $35,000</dd></div>
-<div><dt>Ongoing evidence and attack reports</dt><dd class="num" data-promise="Ongoing evidence and attack reports">From $2,500 a month</dd></div></dl>
-<p class="aside" data-promise="Scope">This is preparation, not an audit or a certification. We do not promise a result: we prepare the answer reviewers ask for.</p></div></div>
-</article></div></section>
+<article id="t-assets"><h3>40 AI assets</h3><dl>
+<div><dt>Counted from</dt><dd>The inventory in the report: 15 agents, 8 models, 5 MCP servers, 8 tools and 4 vendors.<br><span class="sum-eq">15 + 8 + 5 + 8 + 4 = 40</span></dd></div>
+<div><dt>Check</dt><dd><span class="nb">TW-INV-01</span>. Result: pass.</dd></div>
+<div><dt>What it does not tell you</dt><dd>The scan reads configuration your team exports. It has no live cloud access, so anything missing from the exports is missing here.</dd></div></dl></article>
 
-<section id="products" class="letter-sec"><div class="wrap"><article class="letter">
-<div class="row rv"><p class="mn">What we build</p><div class="tx">
-<p><b class="pn">Tallyward</b> proves what AI a company runs and whether its guardrails hold, as evidence an auditor can verify. <span data-promise="Tallyward">Available, version <span class="num">0.3.0</span></span><button type="button" class="seal" data-claim="tallyward-version" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the Tallyward version"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button>. <span data-promise="Tallyward license">Free for organizations under 100 people and under $1M revenue.</span><button type="button" class="seal" data-claim="licence" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the free-license terms"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></p>
-<p class="inst"><code>pip install tallyward</code> <a href="https://github.com/Keelhold/tallyward">Source and license</a> <a href="https://pypi.org/project/tallyward/">PyPI</a></p>
-<p><b class="pn">Antidote</b> contains attacks that move at machine speed: it acts on stolen sign-ins and compromised machines in the minutes before a person can. <span data-promise="Antidote">In development</span>, tested in our own attack lab, not yet generally available. <a href="#contact" data-mail="contact" data-subject="Antidote">Ask about early access</a>.</p></div></div>
-</article></div></section>
+<article id="t-platforms"><h3>6 platforms</h3><dl>
+<div><dt>Counted from</dt><dd>The platform column of the agent inventory, written as the report writes them:<ul><li>entra, 4 agents</li><li>okta, 3 agents</li><li>azure_ai, 2 agents</li><li>bedrock, 2 agents</li><li>github, 2 agents</li><li>vertex, 2 agents</li></ul></dd></div>
+<div><dt>What it does not tell you</dt><dd>A platform nobody exported does not appear. Day 1 of the week is where we agree the list.</dd></div></dl></article>
 
-<section id="founder" class="letter-sec"><div class="wrap"><article class="letter">
-<div class="row rv"><p class="mn">From me</p><div class="tx">
-<p>From the first call to the last page, you work with me directly. I am a cloud and security engineer. I started Invictra because AI companies keep losing months in reviews they could have passed on day one.</p>
-<div class="close"><p class="yours">Yours,</p><p class="signed">S.V.</p><p class="role">Founder, Invictra</p><span class="wax" role="img" aria-label="The Invictra seal">I</span></div></div></div>
-</article></div></section>
+<article id="t-ghost"><h3>3 ghost-agent candidates</h3><dl>
+<div><dt>Counted from</dt><dd><ul><li>Finance reconciliation agent. Owner departed. Last activity <span class="nb">2026-06-01</span>.</li><li>release-notes. Owner departed. Last activity <span class="nb">2026-08-01</span>.</li><li>Contract review bot. No owner. Last activity <span class="nb">2026-04-02</span>.</li></ul></dd></div>
+<div><dt>Check</dt><dd><span class="nb">TW-TOXIC-01</span>. Result: fail, critical. Risks <span class="nb">R-001</span>, <span class="nb">R-002</span> and <span class="nb">R-003</span>, each with a blast radius of 13.</dd></div>
+<div><dt>What it does not tell you</dt><dd>The report says candidate on purpose. A person confirms each one before anything is revoked.</dd></div></dl></article>
 
-<section id="contact" class="letter-sec"><div class="wrap"><article class="letter">
-<div class="row rv"><p class="mn">Where to write</p><div class="tx">
-<dl class="addr"><div><dt>To work with us</dt><dd><a data-mail="contact" data-show>contact at invictra dot dev</a></dd></div>
-<div><dt>To report a security issue</dt><dd><a data-mail="security" data-show>security at invictra dot dev</a> <small><a href="/.well-known/security.txt">security.txt</a><button type="button" class="seal" data-claim="security-txt" aria-expanded="false" aria-controls="claim-panel" aria-label="Source for the security contact"><svg width="14" height="14" aria-hidden="true"><use href="#seal"/></svg></button></small></dd></div>
-<div><dt>For the press</dt><dd><a data-mail="press" data-show>press at invictra dot dev</a></dd></div></dl></div></div>
-</article></div></section>
+<article id="t-owner"><h3>6 agents without an active owner</h3><dl>
+<div><dt>Counted from</dt><dd><ul><li>Finance reconciliation agent, owner departed</li><li>release-notes, owner departed</li><li>Survey analyzer, owner departed</li><li>Contract review bot, no owner</li><li>Procurement agent, no owner</li><li>IT helpdesk agent, no owner</li></ul></dd></div>
+<div><dt>Check</dt><dd><span class="nb">TW-OWN-01</span>. Result: fail, high. Second in the fix plan: assign an active human owner to each agent, and disable agents nobody claims.</dd></div></dl></article>
+
+<article id="t-controls"><h3>9 of 11 controls fail</h3><dl>
+<div><dt>Counted from</dt><dd><div class="notches" role="img" aria-label="Eleven checks: two pass, nine fail"><i class="p"></i><i class="p"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<ul><li>Pass: <span class="nb">TW-INV-01</span>, <span class="nb">TW-LOG-01</span></li><li>Fail, critical: <span class="nb">TW-TOXIC-01</span></li><li>Fail, high: <span class="nb">TW-OWN-01</span>, <span class="nb">TW-DATA-01</span>, <span class="nb">TW-SUPPLY-01</span>, <span class="nb">TW-EXEC-01</span>, <span class="nb">TW-MEM-01</span></li><li>Fail, medium: <span class="nb">TW-PRIV-01</span>, <span class="nb">TW-CRED-01</span>, TW-A2A-01</li></ul></dd></div>
+<div><dt>What it does not tell you</dt><dd>These are Tallyward’s own checks. Their links to outside frameworks are indicative, not a conformity assessment, and no auditor has accepted them.</dd></div></dl></article>
+
+<article id="t-risks"><h3>16 risks</h3><dl>
+<div><dt>Counted from</dt><dd>The risk register, <span class="nb">R-001</span> to <span class="nb">R-016</span>: 3 critical, 7 high, 6 medium.<br><span class="sum-eq">3 + 7 + 6 = 16</span></dd></div>
+<div><dt>How they are ranked</dt><dd>By severity, then by blast radius, the count the report gives for what each asset can reach. The largest here is 13.</dd></div></dl></article>
+
+<article id="t-bundle"><h3>The evidence bundle</h3><dl>
+<div><dt>What it is</dt><dd>A signed file with 11 records, one per check. Issued <span class="nb">2026-12-10</span>, expires <span class="nb">2027-03-10</span>.</dd></div>
+<div><dt>Its fingerprint</dt><dd class="mono" style="overflow-wrap:anywhere">ee374d76d2dc34f90baf93c4c529100a4dbed60ed93c8a76ffc3d7e5edce5c7a</dd></div>
+<div><dt>How the reviewer checks it</dt><dd>Offline, with a free verifier written in Python. No account, and nothing is sent to us.
+<div class="cmd long"><code id="kel-cmd">python -m tallyward.kel.core bundles/kel-da03dab83fcaf437019eec3b5dc2f060.kel.json --trust kel-public-keys.json --evidence evidence/</code><button type="button" data-copy="#kel-cmd">Copy</button></div></dd></div></dl></article>
+</aside>
+<div class="receives"><dl><div><dt>What the reviewer receives</dt><dd><ul><li>The report. This sheet is one page of it.</li><li>A signed evidence bundle, one record per check.</li><li>The public key the bundle is checked against.</li><li>The verifier, written in Python, which they can read before they run it.</li></ul></dd></div></dl></div>
+</div>
+</div></section>
+
+<section class="ch" id="week"><div class="wrap">
+<div class="ch-head stack"><h2>One week, start to finish</h2>
+<p>A filled-in questionnaire rarely settles a reviewer’s questions, and each round of follow-up keeps the deal waiting. The week is built to answer them in one round.</p></div>
+<div class="scale" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="days" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+<ol class="steps" data-promise="How the week runs">
+<li><b>Day 1</b><p>A 45-minute call: your product, your buyers, the review in front of you.</p></li>
+<li><b>Days 2 to 5</b><p>We map your AI systems and their access with read-only help from your team. You get a list of every AI system you run and what each one can reach, written for a reviewer, not for engineers.</p></li>
+<li><b>Day 6</b><p>You receive the report, the gaps and the evidence pack.</p></li>
+<li><b>Day 7</b><p>A walkthrough, and a short note you can send to your customer’s reviewer.</p></li>
+</ol>
+</div></section>
+
+<section class="ch black" id="price"><div class="wrap">
+<h2 class="sr">Price</h2>
+<p class="fig" data-promise="Readiness report price">$12,500</p>
+<div class="price">
+<div><p class="terms"><span data-promise="Pricing">One fixed price.</span> The report takes <span data-promise="Duration">about a week</span>. It is <span data-promise="Subscription">a single payment, not a subscription</span>, and <span data-promise="Ownership">you keep everything we produce</span>.</p>
+<p class="maps quiet">Every finding is mapped to the texts your customer’s reviewer works from: NIST AI RMF 1.0 and AI 600-1, the EU AI Act, and the OWASP Top 10 lists for LLM and agentic applications.</p>
+<div class="worth" id="worth"><label for="worth-in">What is the contract behind this review worth in a year?</label><input type="text" id="worth-in" inputmode="decimal" autocomplete="off" placeholder="$" maxlength="20">
+<p id="worth-out" aria-live="polite"></p><p class="small quiet">Worked out on this device from your own figure. Nothing you type here is sent or kept.</p></div>
+<p class="acts"><a class="btn inv" href="#write">Write to start a report</a> <a class="lnk" href="#report">Read the sample first</a></p></div>
+<div><p class="tiers-h">Smaller, larger and ongoing versions of the same work</p><dl class="tiers">
+<div><dt>Starter scan and fix list<br><span class="small quiet">You run it on your own machine. No calls, and nothing leaves your side. <a class="lnk" href="#write">Write to start</a></span></dt><dd data-promise="Starter scan and fix list">$4,000</dd></div>
+<div><dt>Enterprise evidence pack</dt><dd data-promise="Enterprise evidence pack">From $35,000</dd></div>
+<div><dt>Ongoing evidence and attack reports</dt><dd data-promise="Ongoing evidence and attack reports">From $2,500 a month</dd></div></dl>
+<p class="scope quiet">We treat a scan older than 90 days as stale. The $12,500 report includes one fresh run of the scan within 90 days of delivery, and the signatures on both stay checkable for good.</p>
+<p class="scope quiet" data-promise="Scope">This is preparation, not an audit or a certification. We do not promise a result: we prepare the answer reviewers ask for.</p></div>
+</div>
+<div class="price console" id="console">
+<div><h3>Or do the week yourselves, all year</h3>
+<p class="terms">The Tallyward Console puts the work of our week in your team’s hands, licensed to your organization. <span data-promise="Console scope">Your team runs the intake, writes each agent owner a sheet to sign, checks owners against your leavers list, reads your Terraform and SBOM files, and sees which areas have signed evidence and which are still open.</span> <span data-promise="Console data">It runs on your machines, checks its license offline, and sends nothing to us.</span></p>
+<details><summary>How we set these prices</summary>
+<p>The first tier costs less than one report. A report is one week of our work; the console gives your team the same tools to run as often as it needs, for a year. Our review, the walkthrough and the note to your customer’s reviewer are not included.</p>
+<p>The tiers follow headcount, because the work grows with the number of people who own an agent and must sign for it.</p></details>
+<details><summary>Who it is wrong for</summary>
+<p>Organizations under 100 people and under $1M revenue: open Tallyward is free for you and runs the same scan, without the sign-off sheets and the leaver check.</p>
+<p>Teams who want live monitoring: the console reads exports and Terraform files. It holds no sign-in to your cloud.</p>
+<p>Anyone who needs a certificate: it prepares evidence for the people who certify. It certifies nothing itself.</p></details>
+</div>
+<div><p class="tiers-h">A year’s license, one payment<br><span class="small quiet">Version 0.1.0, first built in December 2026</span></p><dl class="tiers">
+<div><dt>Up to 1,000 people<br><a class="lnk small" href="#write">Write for the license</a></dt><dd data-promise="Console, up to 1,000 people">$12,000</dd></div>
+<div><dt>Up to 10,000 people<br><a class="lnk small" href="#write">Write for the license</a></dt><dd data-promise="Console, up to 10,000 people">$36,000</dd></div>
+<div><dt>Any size<br><a class="lnk small" href="#write">Write for the license</a></dt><dd data-promise="Console, any size">$96,000</dd></div></dl>
+<p class="scope quiet" data-promise="Console license">The license names your organization and its email domains, and that name is printed on everything the console writes. A group with several domains gets one license naming them all: write to us.</p></div>
+</div>
+</div></section>
+
+<section class="ch" id="build"><div class="wrap">
+<div class="ch-head"><h2>The tools behind the report</h2>
+<p>Tallyward runs the checks in every report. Install it and run them yourself before you write to us.</p></div>
+<div class="build">
+<div><h3>Tallyward</h3>
+<p>Finds the AI agents, models and tools in a company’s exported configuration, runs eleven checks on what they can reach, and signs the results as evidence an auditor can verify.</p>
+<div class="cmd"><code id="pip-cmd">pip install tallyward</code><button type="button" data-copy="#pip-cmd">Copy</button></div>
+<p><span data-promise="Tallyward">Available, version 0.3.0</span> <button type="button" class="src" data-claim="tallyward-version" aria-expanded="false" aria-controls="claim-panel">Source</button></p>
+<p><span data-promise="Tallyward license">Free for organizations under 100 people and under $1M revenue.</span> <button type="button" class="src" data-claim="licence" aria-expanded="false" aria-controls="claim-panel">Source</button></p>
+<p class="links"><a class="lnk" href="https://polyformproject.org/licenses/small-business/1.0.0">License</a> <a class="lnk" href="https://pypi.org/project/tallyward/">PyPI</a></p></div>
+<div class="touch"><h3>What we touch</h3>
+<ul>
+<li><b>Exports only.</b> We work from configuration your team exports. We hold no production sign-ins and install nothing on your systems.</li>
+<li><b>Paper first.</b> A mutual non-disclosure agreement is signed before the first file moves.</li>
+<li><b>Gone in 30 days.</b> Your files are deleted 30 days after delivery, or the day you ask, and we confirm it in writing.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="ch bond" id="letter"><div class="wrap"><div class="letter">
+<h2>What your customer’s reviewer is reading</h2>
+<ol class="dates">
+<li><p class="when">1 January 2027</p><p><b>Colorado SB 26-189 is due to take effect.</b> Developers and deployers of automated decision systems used in consequential decisions answer to the Attorney General. A violation counts as a deceptive trade practice. <a href="https://hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189">Source</a></p></li>
+<li><p class="when">15 January 2027</p><p><b>Comments close on the AICPA’s revised SOC 2 criteria.</b> The draft adds points of focus for AI: governance, model monitoring, prompt manipulation, data poisoning, output transparency and automated decisions. <a href="https://www.journalofaccountancy.com/news/2026/oct/aicpa-proposes-improvements-to-soc-2-trust-services-criteria.html">Source</a></p></li>
+<li><p class="when">Early 2027</p><p><b>The joint SOC 2 and AIUC-1 certification for AI systems launches in full.</b> The AICPA and AIUC announced it in October 2026, and several CPA firms already deliver it. <a href="https://www.aicpa-cima.com/news/article/auditors-meet-urgent-demand-for-ai-assurance-with-new-offering-from-aicpa-and-aiuc">Source</a></p></li>
+<li><p class="when">2 December 2027</p><p><b>The EU AI Act’s high-risk obligations apply.</b> Providers of stand-alone high-risk systems must keep automatic logs for at least six months. <a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">Source</a> · <a href="https://artificialintelligenceact.eu/article/19/">Article 19</a></p></li>
+<li><p class="when">31 December 2027</p><p><b>The revised SOC 2 criteria take effect, if adopted,</b> for engagements that start on or after that date. <a href="https://www.journalofaccountancy.com/news/2026/oct/aicpa-proposes-improvements-to-soc-2-trust-services-criteria.html">Source</a></p></li>
+</ol>
+<p>Each of these turns into a question on a security review: what the AI can reach, what it is allowed to do, what it logged, and who can prove it. A policy document answers none of them. Evidence does.</p>
+<p>We answer each question with the rule it comes from, the evidence behind it, and where the reviewer can check that evidence. Every report carries its own fingerprint, so nothing can change after it leaves us without the change showing.</p>
+<p class="role quiet">The Evidence Office, Invictra</p>
+</div></div></section>
+
+<section class="ch" id="check"><div class="wrap">
+<div class="ch-head"><h2>Check this page yourself</h2>
+<p>We ask your customer’s reviewer to check our work, so you can check this page. A fingerprint is a short code computed from a file: change one character of the file and the code changes. Everything here runs in your browser, and nothing you drop or paste is sent anywhere.</p></div>
+<div class="check">
+<div id="proof">
+<dl class="pair"><div><dt>Published when the page was built</dt><dd id="fp-pub">Waiting for the check.</dd></div>
+<div><dt>Received by your browser just now</dt><dd id="fp-got">Waiting for the check.</dd></div></dl>
+<p id="proof-line" tabindex="-1" aria-live="polite">Turn on JavaScript to run the check here, or run the command below.</p>
+<p class="small quiet" style="margin:1.6rem 0 .5rem">For engineers: compute it in a terminal, without this page’s code, then compare.</p>
+<div class="cmd long"><code id="proof-cmd">curl -s https://invictra.dev/ | perl -0pe 's#&lt;script&gt;\(function\(\)\{function c\(\).*?&lt;/script&gt;(?=&lt;/body&gt;&lt;/html&gt;\n\z)##s' | sha256sum</code><button type="button" id="proof-copy" data-copy="#proof-cmd">Copy</button></div>
+<p class="acts" style="margin:1.6rem 0 2rem"><button type="button" class="lnk" id="receipt">Keep a receipt</button></p>
+<p id="receipt-out" aria-live="polite"></p>
+<details id="record" hidden><summary>Every published version of this page</summary><ol id="history"></ol></details>
+<details><summary>What is hashed</summary><p>Your browser downloads this page’s address again, without cache, and computes the SHA-256 of the exact bytes of the HTML it receives. The stylesheet and the page’s scripts are covered through the HTML: it carries their own SHA-384 values, and the browser refuses them if they differ. Images, fonts and the two records are not covered.</p><p>Cloudflare, which delivers this site, adds one bot-check script with a fresh ID just before the page ends. The check removes exactly that script, character for character apart from its IDs, before hashing. Anything else added still breaks the seal, and the page’s security policy stops that script from running.</p><p>The record, <a href="page-fingerprint.json">page-fingerprint.json</a>, is written after the HTML is final, so it is not part of what is hashed.</p></details>
+<details><summary>What a match does not prove</summary><p>A match means the HTML you received is byte for byte the HTML we published. It is a consistency check, not a guarantee: whoever controls this server could change both the page and the record.</p></details>
+<details><summary>How the mark shows it</summary><p>The cut through the mark stays pale until the check has run. It lights green when all 64 characters of the fingerprint agree, and red if any differ. If the page changes in your browser after it arrives, it goes pale again.</p></details>
+</div>
+<form class="verify" id="verify-form">
+<h3>Fingerprint a file or text</h3>
+<p class="small quiet">If we sent you a report or an evidence bundle, its fingerprint is printed in the report. Compute it here and compare.<span class="ptr"> You can also drop a file onto the mark, or paste anywhere on the page.</span></p>
+<label for="verify-file">A file</label><input type="file" id="verify-file">
+<label for="verify-text">Or paste text</label><textarea id="verify-text" rows="4" spellcheck="false"></textarea>
+<label for="verify-want">Fingerprint to compare with, if you have one</label><input type="text" id="verify-want" class="mono" spellcheck="false" autocomplete="off">
+<p class="acts"><button class="btn" type="submit">Fingerprint the text</button></p>
+<div id="verify-out" aria-live="polite"></div>
+</form>
+</div>
+</div></section>
+
+<section class="ch" id="write" style="padding-top:0"><div class="wrap">
+<div class="ch-head stack"><h2>Where to write</h2><p>Every address reaches the Evidence Office. We reply within one business day.</p></div>
+<dl class="write">
+<div><dt>To work with us, to assess us as a vendor, or to invest</dt><dd><a id="mail-contact" data-mail="contact" data-show>contact at invictra dot dev</a><small><button type="button" class="src" data-copy="#mail-contact">Copy the address</button></small></dd></div>
+<div><dt>To report a security issue</dt><dd><a data-mail="security" data-show>security at invictra dot dev</a><small><a href=".well-known/security.txt">security.txt</a> <button type="button" class="src" data-claim="security-txt" aria-expanded="false" aria-controls="claim-panel">Source</button></small></dd></div>
+<div><dt>For the press</dt><dd><a data-mail="press" data-show>press at invictra dot dev</a></dd></div>
+</dl>
+</div></section>
 </main>
 
-<footer><div class="wrap"><span class="foot-brand"><img src="/img/seal.svg" width="30" height="30" alt="">© 2026 Invictra™</span>
-<ul><li><a href="#review">Readiness report</a></li><li><a href="#products">Products</a></li><li><a href="/badge/">Evidence badge</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul><span>invictra.dev</span></div></footer>
-<dialog id="verify" aria-labelledby="verify-h"><form id="verify-form">
-<h2 id="verify-h">Verify a file or text</h2>
-<p class="mute">Your browser computes its SHA-256 fingerprint and draws it on the eagle. Nothing leaves this device. You can also drop a file onto the eagle.</p>
-<label class="field">A file<input type="file" id="verify-file"></label>
-<label class="field" for="verify-text">Or paste text</label><textarea id="verify-text" rows="5" spellcheck="false"></textarea>
-<div class="btns"><button class="btn" type="submit">Fingerprint the text</button><button type="button" class="lnk" id="verify-close">Close</button></div>
-<div id="verify-out" aria-live="polite"></div>
-</form></dialog>
+<footer><div class="wrap"><img src="invictra-icon.svg" width="60" height="60" alt="">
+<ul><li><a href="#report">Readiness report</a></li><li><a href="#build">Products</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul>
+<span>© 2026 Invictra™</span>
+<p class="privacy" id="privacy"><b>What this page counts.</b> Nothing. No cookies and no counters.</p>
+<p class="key"><span><i class="p"></i>Solid ink: you can check it today.</span></p>
+</div></footer>
 <div id="claim-panel" class="cpanel" role="dialog" aria-label="Source for this claim" tabindex="-1" hidden></div>
-<script type="module" src="/js/proof.js" integrity="sha384-+xDYC3aiDgkkWw6U+40CkskczVdx1eIt7zyXyalmnP9DNswfn9rMR34sehQojskz"></script>
-<script>
-if(document.documentElement.classList.contains('js')){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
-</script>
-<script src="/js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
+<script src="js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
+<script type="module" src="js/page.js" integrity="sha384-T2jyjmA6zhzgNNqtfjblLFUU9aZsTCcYYnnNIzuK4geqkAj9DaKcjZdobXGMlz/D"></script>
 </body></html>
