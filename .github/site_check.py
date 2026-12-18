@@ -8,6 +8,8 @@ Fails when a page:
   - loads a script or stylesheet whose integrity hash no longer matches the file;
   - has an inline script whose hash is missing from the page's CSP;
   - no longer matches page-fingerprint.json, when the site publishes one;
+  - has a schema.org (JSON-LD) block that does not parse, or that offers a price not on the list;
+  - is listed in sitemap.xml but missing, or names a different canonical URL, or has a canonical URL the sitemap leaves out;
   - shows a price ($ amount within 80 characters of report, licence/license, month or year) that is not on the
     owner's price list, PRICES below. Amounts with a scale word ("$4.99 million") are statistics, not prices.
 """
@@ -150,6 +152,43 @@ def check(path):
             bad(f"inline script {h} is not allowed by the CSP, so it will not run")
     for fig in wrong_prices(live):
         bad(f"price {fig} is not on the owner's price list (D-0066)")
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', live, flags=re.S):
+        try:
+            data = json.loads(block)
+        except ValueError as e:
+            bad(f"schema.org block does not parse: {e}")
+            continue
+        for fig in ld_prices(data):
+            if fig != "0" and f"{int(float(fig)):,}" not in PRICES:
+                bad(f"schema.org price {fig} is not on the owner's price list (D-0066)")
+    if m := re.search(r'<link rel="canonical" href="([^"]+)"', live):
+        CANON[m.group(1)] = path
+
+
+def ld_prices(x):
+    if isinstance(x, dict):
+        yield from ([str(x["price"])] if "price" in x else [])
+        for v in x.values():
+            yield from ld_prices(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from ld_prices(v)
+
+
+def sitemap():
+    f = os.path.join(ROOT, "sitemap.xml")
+    if not os.path.exists(f):
+        return
+    locs = re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
+    for loc in locs:
+        p = os.path.join(ROOT, urllib.parse.urlsplit(loc).path.lstrip("/"), "index.html")
+        if not os.path.isfile(p):
+            problems.append(f"sitemap.xml: {loc} is listed but the page is gone")
+        elif os.path.realpath(CANON.get(loc, "")) != os.path.realpath(p):
+            problems.append(f"sitemap.xml: {loc} does not name itself as canonical")
+    for loc, path in CANON.items():
+        if loc not in locs:
+            problems.append(f"{os.path.relpath(path, ROOT).replace(chr(92), '/')}: canonical {loc} is missing from sitemap.xml")
 
 
 def fingerprint():
@@ -164,8 +203,10 @@ def fingerprint():
             problems.append(f"page-fingerprint.json: {page} no longer matches the page; rebuild the record")
 
 
+CANON = {}
 for p in pages():
     check(p)
 fingerprint()
+sitemap()
 print("\n".join(problems) or f"site check: every page passed (own domain: {HOST or 'none'})")
 sys.exit(1 if problems else 0)

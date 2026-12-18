@@ -1,20 +1,20 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-18T17:48:00Z",
+  "built": "2026-12-18T19:21:56Z",
   "pages": {
-    "/": "b04375644f4c220a3fa2d0479812a4600cd95c8d555d22b7cf5234358422a73d",
-    "/docs/flight-recorder/": "0301011c1daae9b3a46143e293e55a8c671ceeb602b1ecf1d32875875e0c750e",
+    "/": "34282d3633a13cf148e8410191f52cb396d87dd32e15f82232334c0c5c69ac9c",
+    "/docs/flight-recorder/": "5330ec94f99588cd514c951b2432c6cb02cc1f0144dd10c367e83cf2e68f50a5",
     "/docs/": "e4fbe48fe94d67a3628e8d9201642259778422d9fa391ce8c58a4ea952ad9c0e",
-    "/docs/mcp/": "06987a95236b8d4be962fccba7e500046ef9e89d1bbe08c1f2dd406a94b2ca90",
-    "/guides/ai-security-review-questions/": "a74d8fce94dc28f4a82f40efb9ad89f097e9aa5edbff525a418570b504aacdd0",
-    "/guides/aiuc-1/": "4902aa706a9b8558f5cd09440333944f8f8ee848bf4e59ddf0303abea51ed8a2",
-    "/guides/cost-of-a-stalled-review/": "736117eabcfe9a241be845f688ed02b56d2171c5c88059836c62c92a942866ee",
-    "/guides/eu-ai-act-high-risk/": "18265764a06570321e162f0f367599862ce83ce3d1aa0b095fe4e1460c824efb",
+    "/docs/mcp/": "5174ebf50c96d29f5eab8d894a75193dbe40c799bdcfccf82139684b9e45bace",
+    "/guides/ai-security-review-questions/": "a40db447d4270c9e3a708a5f5a739f64710434b725699df4f932630f296bfad0",
+    "/guides/aiuc-1/": "e706750b98e1907d3c773fb4075300778648c4ddf67c2d61eeb9e58bea94d677",
+    "/guides/cost-of-a-stalled-review/": "c4fdc1cd89fc74388654bfda097810663f2f5aa364e9e62325f6b82ea30fb929",
+    "/guides/eu-ai-act-high-risk/": "9be6fded5619d1dc4b52145dc70ea1ae19f5272f5fdf9c238e44d62d5885c2ac",
     "/guides/": "3278d34de649656a315b506c09cb3ed0045561c7631f052c12ef366e668f733d",
-    "/guides/soc2-2027/": "f8b99cfb1920ae354c246e1ba805f1cd77b0c119d7407ab01fd88af0640b022a",
+    "/guides/soc2-2027/": "46cee0eec3d1ab40e64e16beb245e93f13e6544aea59af2941bec32864fb6914",
     "/security/": "a255b41562e80380ef8eb33a32acc342fe9d853018bfe200510669a8b892cb3f",
     "/security/report/": "90eda0ba5193aa200d18bbc57d5f0ed96c8bf5c384af720410816051171bfbb5",
-    "/tallyward/": "674fd6401eb67aa2a7460f19943c0d1a92dd91c993edd654e08cce47619570ac"
+    "/tallyward/": "5a460171034b6f33dbba79911ff3c396972a417562b47e6a82eda4f3a03da657"
   },
   "files": {
     "/schemas/kel/kel-0.1.schema.json": "99197292c145bf199466b733c9a7c0dee839c287745df6e060e42ca9cf1398b9",
@@ -25,8 +25,8 @@
   "history": [
     {
       "date": "2026-12-18",
-      "note": "Adds the documentation, schema, security and guide pages, and the fixes from the first court hearings.",
-      "sha256": "b04375644f4c220a3fa2d0479812a4600cd95c8d555d22b7cf5234358422a73d"
+      "note": "Adds sitemap.xml, robots.txt, llms.txt and schema.org data for search engines and AI search.",
+      "sha256": "34282d3633a13cf148e8410191f52cb396d87dd32e15f82232334c0c5c69ac9c"
     },
     {
       "date": "2026-12-18",
