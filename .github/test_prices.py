@@ -4,7 +4,7 @@ import pathlib, sys, tomllib
 here = pathlib.Path(__file__).with_name("prices.toml")
 assert tomllib.loads(here.read_text())["usd"], "prices.toml holds no prices"
 import hashlib   # pinned: a price edit must change this line too, in the same reviewed commit
-assert hashlib.sha256(here.read_bytes()).hexdigest() == "1ec67d1f43768ad3581ee61619bf21d704d087bc8352aa23c643c409f8c12927", "prices.toml changed without updating its pin"   # D-0124: the smooth pilot
+assert hashlib.sha256(here.read_bytes()).hexdigest() == "2565e20a694f9c7047d63e4636d099694534c174d26f993381157988d18beeca", "prices.toml changed without updating its pin"   # D-0139: the trial and pilot credit days
 assert '"prices.toml"' in here.with_name("site_check.py").read_text(), "site_check.py must read prices.toml, not its own list"
 if len(sys.argv) > 1:
     src = pathlib.Path(sys.argv[1], "standards", "PRICES.toml")

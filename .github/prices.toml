@@ -15,3 +15,8 @@ console_ceiling   = 400000  # a year, at any size
           # whatever the year's license costs above its price at 2,000 people ($89,500): no jump at 2,001
 from_people = 2000
 above_share = 0.25
+
+[terms]   # D-0138 and D-0139 (owner, 2026-12-19): a paid report carries a console trial, and counts in full toward a pilot started
+          # within pilot_credit_days of buying it. The site's copy and the booking worker's TRIAL_DAYS are held to these.
+trial_days = 14
+pilot_credit_days = 45
