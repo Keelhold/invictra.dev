@@ -15,7 +15,8 @@ Fails when a page:
     a year, month or seat, or named as the console, license or plan price;
   - shows a marked list price (data-promise, KEYED below) that is not its own figure, or leaves one out, or a worked
     total (data-total="<people>") that the bands do not make;
-  - says the $4,000 counts toward a license without naming the founding customers (D-0101).
+  - says the $4,000 counts toward a license without naming the founding customers (D-0101), unless it is the credit
+    toward a pilot started within 45 days (D-0138).
 """
 import base64, hashlib, html as htmllib, json, os, re, sys, tomllib, urllib.parse
 
@@ -73,7 +74,12 @@ def wrong_terms(live):
     """D-0101: the $4,000 counts toward a Console year only for up to ten founding customers, so every such line names them."""
     text = htmllib.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<(script|style)\b.*?</\1>", " ", live, flags=re.S | re.I)))
     return [m.group(0) for m in re.finditer(r"counts? (?:in full )?toward|credit(?:ed)? (?:toward|against)|credited to", text, flags=re.I)
-            if "founding" not in text[max(0, m.start() - 200):m.end() + 80].lower()]
+            if "founding" not in (w := text[max(0, m.start() - 200):m.end() + 80].lower())
+            and not ("pilot" in w and "45 days" in w)]   # D-0138: the report counts in full toward a pilot started within 45 days
+
+
+assert wrong_terms("<p>Start a pilot within 45 days and all of it counts toward the pilot.</p>") == []
+assert wrong_terms("<p>The $4,000 counts toward the first year of a license.</p>") == ["counts toward"]
 
 
 def wrong_keyed(live):
