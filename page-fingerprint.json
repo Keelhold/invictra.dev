@@ -1,8 +1,8 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-19T20:10:26Z",
+  "built": "2026-12-19T23:02:38Z",
   "pages": {
-    "/": "e2b168c15aab65424897883e8cfd296139837d894517b840e0a0d4c0c4afee15",
+    "/": "4e344096626c7626c7e620338d7fef9508d7443f10881f1df7e9c0e99b0a8d15",
     "/404.html": "c5259a1966a0b447908566c1091c37df2f313e05645b216f9ad9151e6e38ca85",
     "/about/": "364a7f68df976359f8be1a757fa0081904365546c481353ad0b675b02e176481",
     "/agent-evidence-bundle/": "f3d7631642dcf1287e18bc9e5a3c24a6910e6e25d93ded599457dc9acf45ee6c",
@@ -34,7 +34,7 @@
     {
       "date": "2026-12-19",
       "note": "The price list works out a year's license for your headcount, and names who the founding terms are for.",
-      "sha256": "e2b168c15aab65424897883e8cfd296139837d894517b840e0a0d4c0c4afee15"
+      "sha256": "4e344096626c7626c7e620338d7fef9508d7443f10881f1df7e9c0e99b0a8d15"
     },
     {
       "date": "2026-12-18",
