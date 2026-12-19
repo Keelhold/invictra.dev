@@ -31,7 +31,7 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t.getAttribute("datetime"));
     if (!m) continue;
     const days = Math.round((new Date(+m[1], m[2] - 1, +m[3]) - today) / 864e5);
-    const on = new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    const on = new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
     t.textContent = `${t.dataset.short}: ` + (days > 1 ? `${days} days.` : days === 1 ? "tomorrow." : days === 0 ? "today." : `${t.dataset.after} ${on}.`);
   }
 
