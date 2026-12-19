@@ -28,7 +28,7 @@ def stray_en_dash(line):
                for m in re.finditer("\u2013", line))
 
 
-# owner decision D-0066: the one list lives in keelhold-drafts standards/PRICES.toml; ship.py copies it here, test_prices.py checks the copy
+# owner decision D-0100: the one list lives in keelhold-drafts standards/PRICES.toml; ship.py copies it here, test_prices.py checks the copy
 PRICES = {f"{v:,}" for v in tomllib.load(open(os.path.join(os.path.dirname(__file__), "prices.toml"), "rb"))["usd"].values()}
 PRICE_WORD = re.compile(r"report|licen[cs]e|month|\bmo\b|year|\byr\b|annual|seat|price|tier|console|person|people", re.I)
 
