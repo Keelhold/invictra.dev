@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css" integrity="sha384-zFs4Wak16pojjbrVHlRQyo9Cu0d5UdXZiE//+ftHwK4rvr6flobmOTwCmBalCF7I">
+<link rel="stylesheet" href="site.css" integrity="sha384-cg3TZK/IUgcdzf6C09B6Ex9eg7w6BWNTv7pG6taBjIt3mSygbNcqlW4HRK8dZ2sQ">
 <script src="js/first.js" integrity="sha384-VmY3X0e/hbT8VQjm8U1gRWMgM0VZsqHjq8vxUJyrhAxbftooOpBjCBHrt/xFSHAx"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -185,14 +185,14 @@
 <p>Teams who want live monitoring: the console reads exports and Terraform files. It holds no sign-in to your cloud.</p>
 <p>Anyone who needs a certificate: it prepares evidence for the people who certify. It certifies nothing itself.</p></details>
 </div>
-<div><p class="tiers-h">A year’s license, priced by the people in your identity provider</p><dl class="tiers">
+<div><p class="tiers-h">A year’s license, priced by the people who signed in</p><dl class="tiers">
 <div><dt>The first 100 people</dt><dd data-promise="Console floor">$12,000</dd></div>
 <div><dt>Each person from 101 to 300</dt><dd data-promise="Console, 101 to 300">$90</dd></div>
 <div><dt>Each person from 301 to 2,000</dt><dd data-promise="Console, 301 to 2,000">$35</dd></div>
 <div><dt>Each person from 2,001 to 10,000</dt><dd data-promise="Console, 2,001 to 10,000">$8</dd></div>
 <div><dt>Each person above 10,000</dt><dd data-promise="Console, above 10,000">$6</dd></div>
 <div><dt>Never more than, at any size</dt><dd data-promise="Console ceiling">$400,000</dd></div></dl>
-<div class="count"><label for="q-n" hidden>Your count of people</label><input id="q-n" type="number" min="1" step="1" inputmode="numeric" autocomplete="off" value="1000" hidden><p id="q-y" aria-live="polite">At 1,000 people, a year costs <span data-total="1000">$54,500</span>.</p></div>
+<div class="count"><label for="q-n" hidden>Signed in, last 90 days</label><input id="q-n" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="1,000" hidden><p id="q-y" aria-live="polite">At 1,000 people, a year costs <span data-total="1000">$54,500</span>.</p><p id="q-f" class="q-f"></p></div>
 <p class="acts"><a class="lnk small" href="#write">Write with your count to buy</a></p>
 <p class="scope quiet" data-promise="Console license">The license names your organization and its email domains, and that name is printed on everything the console writes. A group with several domains gets one license naming them all: write to us.</p></div>
 </div>
@@ -278,5 +278,5 @@
 </div></footer>
 <div id="claim-panel" class="cpanel" role="dialog" aria-modal="true" aria-label="Source for this claim" tabindex="-1" hidden></div>
 <script src="js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
-<script type="module" src="js/page.js" integrity="sha384-M1kAysYg3K7sIbAUvn8miXi1fU9Rinb8XqVxACiRijd0Zw7UdIDYcFKmuXsej0HC"></script>
+<script type="module" src="js/page.js" integrity="sha384-EwX/HL1ITdnpnV57SrhklQovpzysmkpUUNBvdxqHtf9Yf6rljc57dVpQjXjeo0zh"></script>
 </body></html>

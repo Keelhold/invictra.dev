@@ -425,8 +425,8 @@ a[href^="mailto:"]{padding-block:.25rem}
 .doc summary{min-height:44px;padding-block:.55rem;box-sizing:border-box}
 @media (min-width:901px){.start>.ways{position:sticky;top:1.5rem;align-self:start}}@media (min-width:821px){.check>.verify{position:sticky;top:1.5rem;align-self:start}}
 .count{display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:.4rem 1.5rem;align-items:end;margin-top:1rem}
-.count input{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:1.3rem;font-variant-numeric:tabular-nums;padding:.3rem 0;border:0;border-bottom:1.5px solid currentColor;background:transparent;color:inherit;border-radius:0}
+.count input{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:1.3rem;font-variant-numeric:tabular-nums;padding:.3rem 0;text-align:right;border:0;border-bottom:1.5px solid currentColor;background:transparent;color:inherit;border-radius:0}
 .count input:focus-visible{outline:0;border-bottom-color:var(--mint);box-shadow:0 1.5px 0 var(--mint)}
-.count p{grid-column:1/-1;margin:0;min-height:1.2em;font:500 1.35rem/1.2 var(--display)}
-.count input{appearance:textfield;-moz-appearance:textfield}
-.count input::-webkit-inner-spin-button,.count input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.count label{align-self:end;padding-bottom:.45rem}
+.count .q-f{font:inherit;font-size:.95rem;min-height:0;margin-top:.25rem}
+.count p{grid-column:1/-1;margin:0;text-wrap:pretty;min-height:1.2em;font:500 1.35rem/1.2 var(--display)}

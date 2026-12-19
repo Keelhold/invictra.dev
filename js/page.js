@@ -368,14 +368,19 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; clos
 const qn = document.getElementById('q-n');
 if (qn) {
   const at = k => +document.querySelector(`[data-promise="${k}"]`).textContent.replace(/\D/g, '');
-  const floor = at('Console floor'), top = at('Console ceiling'), out = document.getElementById('q-y');
+  const floor = at('Console floor'), top = at('Console ceiling'), out = document.getElementById('q-y'), fo = document.getElementById('q-f');
   const bands = [[100, 300, at('Console, 101 to 300')], [300, 2000, at('Console, 301 to 2,000')], [2000, 10000, at('Console, 2,001 to 10,000')], [10000, Infinity, at('Console, above 10,000')]];
   qn.hidden = qn.labels[0].hidden = false;
+  qn.addEventListener('change', () => { const n = Math.floor(+qn.value.replace(/[,\s]/g, '')); if (n >= 1) qn.value = n.toLocaleString('en-US'); });   // on leaving the field, print the count with its comma
   qn.addEventListener('input', () => {
-    const n = Math.floor(+qn.value);
-    if (!(n >= 1)) { out.textContent = 'Type how many people your identity provider counts.'; return; }
+    const n = Math.floor(+qn.value.replace(/[,\s]/g, ''));   // the count is typed as the page prints it: 1,000
+    if (!(n >= 1)) { out.textContent = 'Type how many staff and contractors signed in during the last 90 days.'; fo.textContent = ''; return; }
     const y = Math.min(top, bands.reduce((s, [lo, hi, r]) => s + r * Math.max(0, Math.min(n, hi) - lo), floor));
     out.textContent = `At ${n.toLocaleString('en-US')} ${n === 1 ? 'person' : 'people'}, a year costs $${y.toLocaleString('en-US')}${y === top ? ', the ceiling' : ''}.`;
+    // D-0101: the founding half year and the $4,000 credit go to 2,001 people or more, a three-year prepay, or an invitation; the half is whole above 2,000 (every band there is even)
+    fo.textContent = n > 2000 ? `As one of up to ten founding customers, year one is half, $${(y / 2).toLocaleString('en-US')}, and the $4,000 pilot counts toward it: $${(y / 2 - 4000).toLocaleString('en-US')} to pay.`
+      : 'At this size the founding terms (half of year one, the pilot credited) come only with a three-year prepaid term or an invitation.';
   });
+  qn.dispatchEvent(new Event('input'));   // the founding line for the default count
 }
 selfProof();
