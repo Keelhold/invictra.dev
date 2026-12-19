@@ -68,7 +68,7 @@ if (W < 600) {
 // 3. no slashed or dotted zero outside code, kbd, samp and .mono (D-0082: the mono face keeps its slashed zero for code, fingerprints and ids; nothing else is exempt): the zero is drawn and its strokes and counters counted (a plain 0 is 1 and 1)
 const shape = {};
 const zero = async f => { if (f in shape) return shape[f];
-  await document.fonts.load(f, '0');
+  await document.fonts.load(f, '0').catch(() => {});   // a local() face the runner lacks (Georgia on Linux) rejects; draw with what loaded
   const c = document.createElement('canvas'), N = 320; c.width = c.height = N;   // big, and outlined, so a Bodoni hairline stays one stroke
   const x = c.getContext('2d', {willReadFrequently: true});
   x.fillStyle = '#fff'; x.fillRect(0, 0, N, N); x.fillStyle = x.strokeStyle = '#000'; x.lineWidth = 3; x.font = f; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('0', N / 2, N / 2); x.strokeText('0', N / 2, N / 2);

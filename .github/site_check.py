@@ -10,8 +10,12 @@ Fails when a page:
   - no longer matches page-fingerprint.json, when the site publishes one;
   - has a schema.org (JSON-LD) block that does not parse, or that offers a price not on the list;
   - is listed in sitemap.xml but missing, or names a different canonical URL, or has a canonical URL the sitemap leaves out;
-  - shows a price ($ amount within 80 characters of report, licence/license, month or year) that is not on the
-    owner's price list, PRICES below. Amounts with a scale word ("$4.99 million") are statistics, not prices.
+  - shows a price ($ amount within 80 characters of a price word, in text or in content/aria-label/title/alt) that is not
+    on the owner's price list, prices.toml. Amounts with a scale word ("cost $4.99 million") are statistics, unless sold
+    a year, month or seat, or named as the console, license or plan price;
+  - shows a marked list price (data-promise, KEYED below) that is not its own figure, or leaves one out, or a worked
+    total (data-total="<people>") that the bands do not make;
+  - says the $4,000 counts toward a license without naming the founding customers (D-0101).
 """
 import base64, hashlib, html as htmllib, json, os, re, sys, tomllib, urllib.parse
 
@@ -29,19 +33,79 @@ def stray_en_dash(line):
 
 
 # owner decision D-0100: the one list lives in keelhold-drafts standards/PRICES.toml; ship.py copies it here, test_prices.py checks the copy
-PRICES = {f"{v:,}" for v in tomllib.load(open(os.path.join(os.path.dirname(__file__), "prices.toml"), "rb"))["usd"].values()}
+USD = tomllib.load(open(os.path.join(os.path.dirname(__file__), "prices.toml"), "rb"))["usd"]
+PRICES = {f"{v:,}" for v in USD.values()}
+# each figure on the price list shows in one marked place, so a band swapped for another (or a $90 report) is caught
+KEYED = {"Readiness report price": "readiness_report", "Console floor": "console_floor", "Console, 101 to 300": "console_101_300",
+         "Console, 301 to 2,000": "console_301_2000", "Console, 2,001 to 10,000": "console_2001_10k", "Console, above 10,000": "console_over_10k",
+         "Console ceiling": "console_ceiling"}
+SEEN = set()
+TOTAL = re.compile(r'<span data-total="(\d+)">(.*?)</span>')
+
+
+def band_total(n):
+    """A year's license for n people: each rate covers only the people inside its band, never above the ceiling."""
+    y = USD["console_floor"] + sum(USD[k] * max(0, min(n, hi) - lo) for k, lo, hi in (
+        ("console_101_300", 100, 300), ("console_301_2000", 300, 2000), ("console_2001_10k", 2000, 10000), ("console_over_10k", 10000, float("inf"))))
+    return min(USD["console_ceiling"], y)
+# a scale word marks a statistic ("cost $4.99 million"), unless the amount is sold by a period or a seat, or named as the product's price
+SCALE_SOLD = re.compile(r"^\s*(?:a|an|per|/|each)\s*(?:year|yr|month|mo|seat|person|user)", re.I)
+SCALE_NAMED = re.compile(r"(?:console|licen[cs]e|subscription|plan|pric(?:e|ed|ing))\W+(?:\w+\W+){0,3}$", re.I)
 PRICE_WORD = re.compile(r"report|licen[cs]e|month|\bmo\b|year|\byr\b|annual|seat|price|tier|console|person|people", re.I)
 
 
 def wrong_prices(live):
     """Every $ amount near a price word that is not on the list, as written on the page."""
-    text = re.sub(r"<(script|style)\b.*?</\1>", " ", live, flags=re.S | re.I)
-    text = htmllib.unescape(re.sub(r"<[^>]+>", "", text))   # "" not " ": the figure is split by a <span> for the comma
+    text = TOTAL.sub(" ", re.sub(r"<(script|style)\b.*?</\1>", " ", live, flags=re.S | re.I))   # worked totals: wrong_keyed checks them
+    attrs = " . ".join(re.findall(r'(?<![\w-])(?:content|aria-label|title|alt)="([^"]*)"', text))   # search and share snippets
+    text = htmllib.unescape(re.sub(r"<[^>]+>", "", text) + " . " + attrs)   # "" not " ": the figure is split by a <span> for the comma
     out = []
-    for m in re.finditer(r"\$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|\.\d|\s*(?:million|billion|trillion|[MB]\b))", text, flags=re.I):
-        if m.group(1).rstrip(",.") not in PRICES and PRICE_WORD.search(text[max(0, m.start() - 80):m.end() + 80]):
+    for m in re.finditer(r"\$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|\.\d)(\s*(?:million|billion|trillion|[MB]\b))?", text, flags=re.I):
+        if m.group(2):
+            if SCALE_SOLD.search(text[m.end():m.end() + 25]) or SCALE_NAMED.search(text[max(0, m.start() - 60):m.start()]):
+                out.append(m.group(0))
+        elif m.group(1).rstrip(",.") not in PRICES and PRICE_WORD.search(text[max(0, m.start() - 80):m.end() + 80]):
             out.append(m.group(0))
     return out
+
+
+def wrong_terms(live):
+    """D-0101: the $4,000 counts toward a Console year only for up to ten founding customers, so every such line names them."""
+    text = htmllib.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<(script|style)\b.*?</\1>", " ", live, flags=re.S | re.I)))
+    return [m.group(0) for m in re.finditer(r"counts? (?:in full )?toward|credit(?:ed)? (?:toward|against)|credited to", text, flags=re.I)
+            if "founding" not in text[max(0, m.start() - 200):m.end() + 80].lower()]
+
+
+def wrong_keyed(live):
+    """Each marked price shows exactly its own figure from the list."""
+    out = []
+    for _, name, inner in re.findall(r'<(\w+)\b[^>]*\bdata-promise="([^"]+)"[^>]*>(.*?)</\1>', live, flags=re.S):
+        if name in KEYED:
+            SEEN.add(name)
+            want, got = f"${USD[KEYED[name]]:,}", re.sub(r"<[^>]+>|\s", "", htmllib.unescape(inner))
+            if got != want:
+                out.append(f"{name} shows {got}, the list says {want}")
+    for n, got in TOTAL.findall(live):
+        want = f"${band_total(int(n)):,}"
+        if htmllib.unescape(re.sub(r"<[^>]+>|\s", "", got)) != want:
+            out.append(f"the worked total for {int(n):,} people shows {got}, the bands make {want}")
+    return out
+
+
+def ld_prices(x):
+    if isinstance(x, dict):
+        yield from ((k, str(x[k])) for k in ("price", "minPrice", "maxPrice") if k in x)
+        for v in x.values():
+            yield from ld_prices(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from ld_prices(v)
+
+
+def ld_wrong(data):
+    """schema.org prices: the report or a free item, and the Console's floor and ceiling, each its exact figure."""
+    want = {"price": (0, USD["readiness_report"]), "minPrice": (USD["console_floor"],), "maxPrice": (USD["console_ceiling"],)}
+    return [f"{k} {fig}" for k, fig in ld_prices(data) if not re.fullmatch(r"\d+(?:\.\d+)?", fig) or float(fig) not in want[k]]
 
 
 DATA_SCRIPTS = ("application/ld+json", "application/json", "importmap", "text/plain")
@@ -159,27 +223,20 @@ def check(path):
             bad(f"inline script {h} is not allowed by the CSP, so it will not run")
     for fig in wrong_prices(live):
         bad(f"price {fig} is not on the owner's price list (D-0100)")
+    for t in wrong_terms(live):
+        bad(f'"{t}": the $4,000 counts toward a license only for up to ten founding customers (D-0101); say so within the sentence')
+    for k in wrong_keyed(live):
+        bad(f"{k} (D-0100)")
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', live, flags=re.S):
         try:
             data = json.loads(block)
         except ValueError as e:
             bad(f"schema.org block does not parse: {e}")
             continue
-        for fig in ld_prices(data):
-            if fig != "0" and f"{int(float(fig)):,}" not in PRICES:
-                bad(f"schema.org price {fig} is not on the owner's price list (D-0100)")
+        for fig in ld_wrong(data):
+            bad(f"schema.org {fig} is not its figure on the owner's price list (D-0100)")
     if m := re.search(r'<link rel="canonical" href="([^"]+)"', live):
         CANON[m.group(1)] = path
-
-
-def ld_prices(x):
-    if isinstance(x, dict):
-        yield from (str(x[k]) for k in ("price", "minPrice", "maxPrice") if k in x)
-        for v in x.values():
-            yield from ld_prices(v)
-    elif isinstance(x, list):
-        for v in x:
-            yield from ld_prices(v)
 
 
 def sitemap():
@@ -215,5 +272,6 @@ for p in pages():
     check(p)
 fingerprint()
 sitemap()
+problems += [f"no page shows the {k} price (D-0100)" for k in KEYED if k not in SEEN]
 print("\n".join(problems) or f"site check: every page passed (own domain: {HOST or 'none'})")
 sys.exit(1 if problems else 0)

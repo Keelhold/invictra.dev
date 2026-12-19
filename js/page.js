@@ -364,4 +364,18 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; clos
   } catch (_) {}
   render();
 }
+// the license for your count: the rates are read from the table above, so the page holds one copy of each price
+const qn = document.getElementById('q-n');
+if (qn) {
+  const at = k => +document.querySelector(`[data-promise="${k}"]`).textContent.replace(/\D/g, '');
+  const floor = at('Console floor'), top = at('Console ceiling'), out = document.getElementById('q-y');
+  const bands = [[100, 300, at('Console, 101 to 300')], [300, 2000, at('Console, 301 to 2,000')], [2000, 10000, at('Console, 2,001 to 10,000')], [10000, Infinity, at('Console, above 10,000')]];
+  qn.hidden = qn.labels[0].hidden = false;
+  qn.addEventListener('input', () => {
+    const n = Math.floor(+qn.value);
+    if (!(n >= 1)) { out.textContent = 'Type how many people your identity provider counts.'; return; }
+    const y = Math.min(top, bands.reduce((s, [lo, hi, r]) => s + r * Math.max(0, Math.min(n, hi) - lo), floor));
+    out.textContent = `At ${n.toLocaleString('en-US')} ${n === 1 ? 'person' : 'people'}, a year costs $${y.toLocaleString('en-US')}${y === top ? ', the ceiling' : ''}.`;
+  });
+}
 selfProof();

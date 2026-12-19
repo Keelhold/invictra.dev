@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css" integrity="sha384-d6DPfjrC0suT6rQSOwtVvtdeuDaU56iSOGOQExuuocQEE3Sv7KWe9w4dsd8BrwHe">
+<link rel="stylesheet" href="site.css" integrity="sha384-zFs4Wak16pojjbrVHlRQyo9Cu0d5UdXZiE//+ftHwK4rvr6flobmOTwCmBalCF7I">
 <script src="js/first.js" integrity="sha384-VmY3X0e/hbT8VQjm8U1gRWMgM0VZsqHjq8vxUJyrhAxbftooOpBjCBHrt/xFSHAx"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -160,7 +160,7 @@
 <h2 class="sr">Price</h2>
 <p class="fig" data-promise="Readiness report price">$4<span class="cm">,</span>000</p>
 <div class="price">
-<div><p class="terms"><span data-promise="Pricing">One fixed price.</span> The report takes <span data-promise="Duration">about a week</span>. It is <span data-promise="Subscription">a single payment, not a subscription</span>, and <span data-promise="Ownership">you keep everything we produce</span>. For up to ten founding customers, the whole $4,000 counts toward the first year of a <a class="lnk" href="#console">Tallyward Console license</a>.</p>
+<div><p class="terms"><span data-promise="Pricing">One fixed price.</span> The report takes <span data-promise="Duration">about a week</span>. It is <span data-promise="Subscription">a single payment, not a subscription</span>, and <span data-promise="Ownership">you keep everything we produce</span>. For up to ten founding customers (those who prepay three years, have 2,001 people or more, or are invited), the whole $4,000 counts toward the first year of a <a class="lnk" href="#console">Tallyward Console license</a>.</p>
 <p class="maps quiet">Every finding is mapped to the texts your customer’s reviewer works from: NIST AI RMF 1.0 and AI 600-1, the EU AI Act, and the OWASP Top 10 lists for LLM and agentic applications.</p>
 <p class="acts"><a class="btn inv" href="#write">Write to start a report</a> <a class="lnk" href="#report">Read the sample first</a></p></div>
 <div><p class="scope quiet">We treat a scan older than 90 days as stale. The $4,000 report includes one fresh run of the scan within 90 days of delivery, and the signatures on both stay checkable for good.</p>
@@ -185,14 +185,15 @@
 <p>Teams who want live monitoring: the console reads exports and Terraform files. It holds no sign-in to your cloud.</p>
 <p>Anyone who needs a certificate: it prepares evidence for the people who certify. It certifies nothing itself.</p></details>
 </div>
-<div><p class="tiers-h">A year’s license, priced by the people who use it</p><dl class="tiers">
+<div><p class="tiers-h">A year’s license, priced by the people in your identity provider</p><dl class="tiers">
 <div><dt>The first 100 people</dt><dd data-promise="Console floor">$12,000</dd></div>
 <div><dt>Each person from 101 to 300</dt><dd data-promise="Console, 101 to 300">$90</dd></div>
 <div><dt>Each person from 301 to 2,000</dt><dd data-promise="Console, 301 to 2,000">$35</dd></div>
 <div><dt>Each person from 2,001 to 10,000</dt><dd data-promise="Console, 2,001 to 10,000">$8</dd></div>
 <div><dt>Each person above 10,000</dt><dd data-promise="Console, above 10,000">$6</dd></div>
 <div><dt>Never more than, at any size</dt><dd data-promise="Console ceiling">$400,000</dd></div></dl>
-<p class="acts"><a class="lnk small" href="#write">Write with your count for a quote</a></p>
+<div class="count"><label for="q-n" hidden>Your count of people</label><input id="q-n" type="number" min="1" step="1" inputmode="numeric" autocomplete="off" value="1000" hidden><p id="q-y" aria-live="polite">At 1,000 people, a year costs <span data-total="1000">$54,500</span>.</p></div>
+<p class="acts"><a class="lnk small" href="#write">Write with your count to buy</a></p>
 <p class="scope quiet" data-promise="Console license">The license names your organization and its email domains, and that name is printed on everything the console writes. A group with several domains gets one license naming them all: write to us.</p></div>
 </div>
 </div></section>
@@ -277,5 +278,5 @@
 </div></footer>
 <div id="claim-panel" class="cpanel" role="dialog" aria-modal="true" aria-label="Source for this claim" tabindex="-1" hidden></div>
 <script src="js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
-<script type="module" src="js/page.js" integrity="sha384-hYj9uG/Wa1GAIUVvLdTvzcS4Tt9tr2cfEjK6LUGmw2+AfiGDqnBck+1OwjoIDExv"></script>
+<script type="module" src="js/page.js" integrity="sha384-M1kAysYg3K7sIbAUvn8miXi1fU9Rinb8XqVxACiRijd0Zw7UdIDYcFKmuXsej0HC"></script>
 </body></html>
