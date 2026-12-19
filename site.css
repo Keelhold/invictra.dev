@@ -480,6 +480,10 @@ a[href^="mailto:"]{padding-block:.25rem}
 /* the moment (owner brief 2026-12-19): a lived hour, the work in real output, the proof. Inks keep their jobs:
    red = at risk, green = checked, sepia = specimen. It prints one step at a time; with reduced motion, all at once. */
 .moment{margin:clamp(1.4rem,3vh,2.2rem) 0 clamp(1.6rem,3vh,2.4rem);max-width:34rem;padding:1.1rem 0 1rem;border-block:1px solid var(--rule)}
+/* D-0121 top layer: the figure from the signed record, the first thing to fix, where it came from; the story follows */
+.m-top{margin:0 0 .7rem;max-width:34em;font-size:.95rem;line-height:1.5;color:var(--graphite)}
+.m-top b{font-weight:600;color:var(--ink)}
+.m-top a{white-space:nowrap}
 .m-when{font-size:clamp(1.15rem,1.05rem + .4vw,1.4rem);line-height:1.35;text-wrap:balance}
 .m-when time{font:italic 500 1.08em/1 var(--display)}
 .m-run{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:1.2rem;row-gap:.45rem;margin:1rem 0 .9rem;line-height:1.35}
