@@ -3,7 +3,7 @@
  "built": "2026-12-14T18:02:00Z",
  "claims": {
   "tallyward-version": {
-   "claim": "Tallyward is available, version 0.3.0 (pip install tallyward).",
+   "claim": "Tallyward is available, version 0.3.0 (pip install \"tallyward[kel]\").",
    "url": "https://pypi.org/pypi/tallyward/json",
    "view": "https://pypi.org/project/tallyward/0.3.0/",
    "sha256": "68e97963da43e6768844bc6fb7cc1379e8cd7d70bdf612122a4e3ee0f087ded4",
