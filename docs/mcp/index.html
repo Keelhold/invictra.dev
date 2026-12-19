@@ -2,13 +2,13 @@
 <title>MCP server · Invictra</title>
 <meta name="description" content="Tallyward&#x27;s local, read-only Model Context Protocol server: four tools, no network calls, file access confined to the folders you name.">
 <link rel="canonical" href="https://invictra.dev/docs/mcp/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MCP server","description":"Tallyward's local, read-only Model Context Protocol server: four tools, no network calls, file access confined to the folders you name.","url":"https://invictra.dev/docs/mcp/","dateModified":"2026-12-18","author":{"@type":"Organization","name":"The Evidence Office, Invictra","parentOrganization":{"@id":"https://invictra.dev/#org"}},"publisher":{"@id":"https://invictra.dev/#org"},"inLanguage":"en"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MCP server","description":"Tallyward's local, read-only Model Context Protocol server: four tools, no network calls, file access confined to the folders you name.","url":"https://invictra.dev/docs/mcp/","dateModified":"2026-12-19","author":{"@type":"Organization","name":"The Evidence Office, Invictra","parentOrganization":{"@id":"https://invictra.dev/#org"}},"publisher":{"@id":"https://invictra.dev/#org"},"inLanguage":"en"}]}</script>
 <meta property="og:title" content="MCP server"><meta property="og:description" content="Tallyward&#x27;s local, read-only Model Context Protocol server: four tools, no network calls, file access confined to the folders you name."><meta property="og:url" content="https://invictra.dev/docs/mcp/">
 <meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-F/vvvzQYBZ/YIKxSIqK5sWE3NI3m/g92uYxe0cVSiSW5wNw692eONoBKEGw4+UWc">
+<link rel="stylesheet" href="/site.css" integrity="sha384-d6DPfjrC0suT6rQSOwtVvtdeuDaU56iSOGOQExuuocQEE3Sv7KWe9w4dsd8BrwHe">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
@@ -17,7 +17,7 @@
 <main id="main" class="doc"><div class="wrap"><article>
 <p class="kicker">Tallyward documentation</p>
 <h1 id="mcp-server-local-read-only">MCP server (local, read-only)</h1>
-<p>Install with <code>pip install tallyward</code>, then add the server to your MCP client with the settings shown below.</p>
+<p>Install with <code>pip install &quot;tallyward[kel]&quot;</code>, then add the server to your MCP client with the settings shown below.</p>
 <p><code class="nb">tallyward-mcp</code> (also <code>tallyward mcp</code> and <code>python -m tallyward.openmcp</code>) is a local Model Context Protocol
 server over stdio. It is part of Tallyward’s open code (<code class="nb">tallyward/openmcp/</code>, Apache-2.0) and imports only the open
 scan and the KEL library.</p>

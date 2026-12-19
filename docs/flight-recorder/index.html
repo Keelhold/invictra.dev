@@ -2,13 +2,13 @@
 <title>Flight recorder · Invictra</title>
 <meta name="description" content="Signed, tamper-evident receipts for what any AI agent, bot, script or service account did, checkable offline with public keys only.">
 <link rel="canonical" href="https://invictra.dev/docs/flight-recorder/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Flight recorder","description":"Signed, tamper-evident receipts for what any AI agent, bot, script or service account did, checkable offline with public keys only.","url":"https://invictra.dev/docs/flight-recorder/","dateModified":"2026-12-18","author":{"@type":"Organization","name":"The Evidence Office, Invictra","parentOrganization":{"@id":"https://invictra.dev/#org"}},"publisher":{"@id":"https://invictra.dev/#org"},"inLanguage":"en"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Flight recorder","description":"Signed, tamper-evident receipts for what any AI agent, bot, script or service account did, checkable offline with public keys only.","url":"https://invictra.dev/docs/flight-recorder/","dateModified":"2026-12-19","author":{"@type":"Organization","name":"The Evidence Office, Invictra","parentOrganization":{"@id":"https://invictra.dev/#org"}},"publisher":{"@id":"https://invictra.dev/#org"},"inLanguage":"en"}]}</script>
 <meta property="og:title" content="Flight recorder"><meta property="og:description" content="Signed, tamper-evident receipts for what any AI agent, bot, script or service account did, checkable offline with public keys only."><meta property="og:url" content="https://invictra.dev/docs/flight-recorder/">
 <meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-F/vvvzQYBZ/YIKxSIqK5sWE3NI3m/g92uYxe0cVSiSW5wNw692eONoBKEGw4+UWc">
+<link rel="stylesheet" href="/site.css" integrity="sha384-d6DPfjrC0suT6rQSOwtVvtdeuDaU56iSOGOQExuuocQEE3Sv7KWe9w4dsd8BrwHe">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
@@ -17,7 +17,7 @@
 <main id="main" class="doc"><div class="wrap"><article>
 <p class="kicker">Tallyward documentation</p>
 <h1 id="flight-recorder-v0-1">Flight recorder (v0.1)</h1>
-<p>Install with <code>pip install tallyward</code>. This page follows Tallyward’s main line. The automatic outside anchor (step 5
+<p>Install with <code>pip install &quot;tallyward[kel]&quot;</code>. This page follows Tallyward’s main line. The automatic outside anchor (step 5
 below, <code class="nb">--no-anchor</code> and <code class="nb">--tsa-ca</code>) is not in release 0.3.0, the latest one published. In 0.3.0 only
 <code>tallyward-recorder serve --tsa-url &lt;authority&gt;</code> time-stamps checkpoints, and only when asked; by default nothing
 outside the producer dates the log, so a key holder could rewrite history without the report showing it.</p>
@@ -28,7 +28,7 @@ recorder needs an AI framework, a network service or Tallyward’s own infrastru
 <p>The recorder is <code class="nb">tallyward/recorder/</code> in the Tallyward source (Apache-2.0), with a demo in <code>examples/flight-recorder/</code>.
 Incident replay and the chain-of-custody package are <code class="nb">tallyward/flightops/</code> (PolyForm Small Business). A hosted
 retention, verification and replay service is a separate paid offering and is not part of the open code.</p>
-<nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#quickstarts">Quickstarts</a></li><li><a href="#evidence-classes">Evidence classes</a></li><li><a href="#verification">Verification</a></li><li><a href="#outside-anchor">Outside anchor</a></li><li><a href="#performance">Performance</a></li><li><a href="#threat-model">Threat model</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#limits-v0-1">Limits (v0.1)</a></li><li><a href="#shell-checkpoint">Shell checkpoint</a></li></ol></nav><h2 id="how-it-works">How it works</h2>
+<nav class="toc" aria-label="Contents"><p>Contents</p><ol role="list"><li><a href="#how-it-works">How it works</a></li><li><a href="#quickstarts">Quickstarts</a></li><li><a href="#evidence-classes">Evidence classes</a></li><li><a href="#verification">Verification</a></li><li><a href="#outside-anchor">Outside anchor</a></li><li><a href="#performance">Performance</a></li><li><a href="#threat-model">Threat model</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#limits-v0-1">Limits (v0.1)</a></li><li><a href="#shell-checkpoint">Shell checkpoint</a></li></ol></nav><h2 id="how-it-works">How it works</h2>
 <ol>
 <li>A front-end (proxy, hook, decorator, command wrapper, event ingest) builds a receipt.</li>
 <li>The recorder numbers it, chains it to the previous entry (<code class="nb">prev</code> = leaf hash), signs it with <strong>Ed25519</strong>,
@@ -43,7 +43,8 @@ sent to a public RFC 3161 time-stamp authority (see <a href="#outside-anchor">Ou
 <li><code class="nb">export</code> writes an offline bundle: the signed entries, checkpoints, RFC 3161 tokens, the same receipts as
 standard KEL bundles, and a hybrid-signed manifest.</li>
 </ol>
-<p>Receipts carry the seven audit items of draft-ietf-wimse-aims section 11 (an Internet-Draft; the mapping is
+<p>Receipts carry the seven audit items of <a href="https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/">draft-ietf-wimse-aims</a>
+section 11, read December 18, 2026 (an Internet-Draft; the mapping is
 this format’s reading of it):</p>
 <div class="tbl" tabindex="0" role="region" aria-label="How it works, table"><table role="table">
 <thead role="rowgroup">
@@ -241,7 +242,8 @@ signing-certificate attribute are not checked.</li>
 check offline, with <code class="nb">openssl</code> or this code, using the <code class="nb">cryptography</code> package the recorder already needs; only a
 hash leaves the machine; nothing is published. Sigstore Rekor would also defend against split views because
 everything is public, but every checkpoint would be in a public log forever, offline checking needs Rekor’s key
-and log checkpoints as well, and its API is moving to Rekor v2; it is a candidate for a later opt-in.
+and log checkpoints as well, and Sigstore keeps Rekor v1 as the public default while Rekor v2 runs beside it
+(<a href="https://blog.sigstore.dev/rekor-evolution/">Sigstore, June 28, 2026</a>); it is a candidate for a later opt-in.
 OpenTimestamps needs no trusted party, but a proof takes hours to complete and needs Bitcoin block headers to
 check.</p>
 <h2 id="performance">Performance</h2>
@@ -336,7 +338,8 @@ Internet-Draft that may change.</li>
 <li>Time-stamp tokens are checked for imprint, CMS signature, time-stamping usage and chain to a trusted root.
 Revocation of the TSA certificate and the ESS signing-certificate attribute are not checked, and RSASSA-PSS
 signed tokens are not supported (DigiCert and Sectigo use PKCS#1 v1.5).</li>
-<li>The OpenTelemetry GenAI conventions are in Development status and may change; <code class="nb">observed</code> receipts depend on
+<li>The OpenTelemetry GenAI conventions are in Development status and may change
+(<a href="https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai">their repository</a>, read December 18, 2026); <code class="nb">observed</code> receipts depend on
 spans actually reaching the processor.</li>
 <li>The MCP proxy covers the stdio transport; a Streamable HTTP reverse proxy is not included yet.</li>
 <li>In-process hooks (<code>claude-hook --store</code>) reopen and re-verify the store on every call, which grows with

@@ -6,7 +6,7 @@ Prices and how to start a report: https://invictra.dev/#price
 
 ## Tallyward
 
-- [Tallyward flight recorder](https://invictra.dev/tallyward/): A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, record, export and verify in four commands.
+- [Tallyward flight recorder](https://invictra.dev/tallyward/): A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, make keys, record, export and verify in five commands.
 
 ## Guides
 

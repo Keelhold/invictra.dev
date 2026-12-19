@@ -363,7 +363,7 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 /* documents: docs, security and guides (doc.src.html). One reading column; tables and code scroll inside it. */
 .doc{padding:clamp(2rem,6vh,4.5rem) 0 var(--gap)}
 .doc article{max-width:46rem}
-.doc article>:is(p,ul,ol),.doc article :is(dd,details p){max-width:29em}   /* court C5: prose at most 75 characters (check.py measures it); tables and code keep the full column */
+.doc article>:is(p,ul,ol),.doc article :is(dd,details p),.doc .calc p{max-width:29em}   /* court C5: prose at most 75 characters (check.py measures it); tables and code keep the full column */
 .doc .toc{margin:2.4rem 0 1rem;padding:1.2rem 0 0;border-top:1px solid var(--rule);counter-reset:sec}
 .doc .toc p{color:var(--graphite);font-weight:600;margin-bottom:.4rem}
 .doc .toc ol{list-style:none;padding:0;margin:0;columns:2 15rem;column-gap:2.5rem}

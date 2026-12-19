@@ -1,14 +1,14 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tallyward flight recorder · Invictra</title>
-<meta name="description" content="A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, record, export and verify in four commands.">
+<meta name="description" content="A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, make keys, record, export and verify in five commands.">
 <link rel="canonical" href="https://invictra.dev/tallyward/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Tallyward flight recorder","url":"https://invictra.dev/tallyward/","description":"A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, record, export and verify in four commands.","applicationCategory":"SecurityApplication","softwareVersion":"0.3.0","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://invictra.dev/#org"}}]}</script>
-<meta property="og:title" content="Tallyward flight recorder"><meta property="og:description" content="A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, record, export and verify in four commands."><meta property="og:url" content="https://invictra.dev/tallyward/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Tallyward flight recorder","url":"https://invictra.dev/tallyward/","description":"A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, make keys, record, export and verify in five commands.","applicationCategory":"SecurityApplication","softwareVersion":"0.3.0","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://invictra.dev/#org"}}]}</script>
+<meta property="og:title" content="Tallyward flight recorder"><meta property="og:description" content="A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, make keys, record, export and verify in five commands."><meta property="og:url" content="https://invictra.dev/tallyward/">
 <meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-F/vvvzQYBZ/YIKxSIqK5sWE3NI3m/g92uYxe0cVSiSW5wNw692eONoBKEGw4+UWc">
+<link rel="stylesheet" href="/site.css" integrity="sha384-d6DPfjrC0suT6rQSOwtVvtdeuDaU56iSOGOQExuuocQEE3Sv7KWe9w4dsd8BrwHe">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
@@ -21,7 +21,7 @@
 each entry as it is written. Anyone with your public keys can check the record on their own machine, with no
 server and no account. Change one line, or take one out, and the check fails and says where.</p>
 <p>It runs on a laptop, in CI or on a server. Nothing it records is sent to us.</p>
-<nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#four-commands-from-install-to-a-checked-record">Four commands, from install to a checked record</a></li><li><a href="#what-the-record-proves-and-what-it-does-not">What the record proves, and what it does not</a></li><li><a href="#what-it-records">What it records</a></li><li><a href="#the-terms">The terms</a></li></ol></nav><h2 id="four-commands-from-install-to-a-checked-record">Four commands, from install to a checked record</h2>
+<nav class="toc" aria-label="Contents"><p>Contents</p><ol role="list"><li><a href="#five-commands-from-install-to-a-checked-record">Five commands, from install to a checked record</a></li><li><a href="#what-the-record-proves-and-what-it-does-not">What the record proves, and what it does not</a></li><li><a href="#what-it-records">What it records</a></li><li><a href="#the-terms">The terms</a></li></ol></nav><h2 id="five-commands-from-install-to-a-checked-record">Five commands, from install to a checked record</h2>
 <p>These are run against release 0.3.0, the latest one published, on December 18, 2026. <code class="nb">my_agent.py</code> stands for
 whatever you run.</p>
 <pre tabindex="0"><code>pip install &quot;tallyward[kel]&quot;

@@ -1,8 +1,12 @@
-# The one price list (D-0066, 2026-12-18). Every checker reads this file; nothing else may hold prices.
+# The one price list (D-0100, 2026-12-18, supersedes D-0066). Every checker reads this file; nothing else may hold prices.
 # Change only with a new owner decision recorded by company/decide.py.
-decision = "D-0066"
+# The Console is priced by people with access in bands, like tax brackets: each rate applies only to the people inside its band.
+decision = "D-0100"
 [usd]
-readiness_report = 4000   # one-time, credited in full toward the first Console year
-console_small    = 12000  # a year
-console_mid      = 36000
-console_large    = 96000
+readiness_report  = 4000    # one-time; credited to a first Console year only as D-0101 allows
+console_floor     = 12000   # a year, covers the first 100 people
+console_101_300   = 90      # a person a year
+console_301_2000  = 35
+console_2001_10k  = 8
+console_over_10k  = 6
+console_ceiling   = 400000  # a year, at any size

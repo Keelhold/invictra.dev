@@ -2,13 +2,13 @@
 <title>How to prove what your AI agent did · Invictra</title>
 <meta name="description" content="What a reviewer accepts as a record of an AI agent&#x27;s actions, why ordinary logs fall short, what the EU AI Act asks for, and how to make a record anyone can check.">
 <link rel="canonical" href="https://invictra.dev/guides/prove-what-your-ai-agent-did/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to prove what your AI agent did","description":"What a reviewer accepts as a record of an AI agent's actions, why ordinary logs fall short, what the EU AI Act asks for, and how to make a record anyone can check.","url":"https://invictra.dev/guides/prove-what-your-ai-agent-did/","dateModified":"2026-12-18","author":{"@type":"Organization","name":"The Evidence Office, Invictra","parentOrganization":{"@id":"https://invictra.dev/#org"}},"publisher":{"@id":"https://invictra.dev/#org"},"inLanguage":"en"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to prove what your AI agent did","description":"What a reviewer accepts as a record of an AI agent's actions, why ordinary logs fall short, what the EU AI Act asks for, and how to make a record anyone can check.","url":"https://invictra.dev/guides/prove-what-your-ai-agent-did/","dateModified":"2026-12-19","author":{"@type":"Organization","name":"The Evidence Office, Invictra","parentOrganization":{"@id":"https://invictra.dev/#org"}},"publisher":{"@id":"https://invictra.dev/#org"},"inLanguage":"en"}]}</script>
 <meta property="og:title" content="How to prove what your AI agent did"><meta property="og:description" content="What a reviewer accepts as a record of an AI agent&#x27;s actions, why ordinary logs fall short, what the EU AI Act asks for, and how to make a record anyone can check."><meta property="og:url" content="https://invictra.dev/guides/prove-what-your-ai-agent-did/">
 <meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-F/vvvzQYBZ/YIKxSIqK5sWE3NI3m/g92uYxe0cVSiSW5wNw692eONoBKEGw4+UWc">
+<link rel="stylesheet" href="/site.css" integrity="sha384-d6DPfjrC0suT6rQSOwtVvtdeuDaU56iSOGOQExuuocQEE3Sv7KWe9w4dsd8BrwHe">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
@@ -18,7 +18,7 @@
 <p class="kicker">Guide · Agent records</p>
 <h1 id="how-to-prove-what-your-ai-agent-did">How to prove what your AI agent did</h1>
 <p>A log you keep is your word. A record is proof when someone who does not trust you can check it on their own.</p>
-<nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#what-a-reviewer-is-really-asking">What a reviewer is really asking</a></li><li><a href="#why-ordinary-logs-fall-short">Why ordinary logs fall short</a></li><li><a href="#what-the-eu-ai-act-asks-for">What the EU AI Act asks for</a></li><li><a href="#how-to-build-a-record-anyone-can-check">How to build a record anyone can check</a></li><li><a href="#what-a-record-still-cannot-prove">What a record still cannot prove</a></li><li><a href="#sources">Sources</a></li><li><a href="#facing-a-review-like-this">Facing a review like this?</a></li></ol></nav><h2 id="what-a-reviewer-is-really-asking">What a reviewer is really asking</h2>
+<nav class="toc" aria-label="Contents"><p>Contents</p><ol role="list"><li><a href="#what-a-reviewer-is-really-asking">What a reviewer is really asking</a></li><li><a href="#why-ordinary-logs-fall-short">Why ordinary logs fall short</a></li><li><a href="#what-the-eu-ai-act-asks-for">What the EU AI Act asks for</a></li><li><a href="#how-to-build-a-record-anyone-can-check">How to build a record anyone can check</a></li><li><a href="#what-a-record-still-cannot-prove">What a record still cannot prove</a></li><li><a href="#sources">Sources</a></li><li><a href="#facing-a-review-like-this">Facing a review like this?</a></li></ol></nav><h2 id="what-a-reviewer-is-really-asking">What a reviewer is really asking</h2>
 <p>When a customer asks “can you show what your AI actually did?”, a list of events is not the answer. They want to
 know that the list is the one written at the time, with nothing changed or taken out since. A record answers that
 when it has four things:</p>
@@ -53,7 +53,7 @@ checkpoints. One changed byte breaks the chain from that point.</li>
 call to you.</li>
 </ul>
 <p>Tallyward’s <a href="/tallyward/">flight recorder</a> does each of these for Claude Code, MCP servers, browsers, Python and
-LangChain, shell commands and webhooks, in four commands. Its page shows a real check, and the failure when one entry
+LangChain, shell commands and webhooks, in five commands. Its page shows a real check, and the failure when one entry
 is changed. In release 0.3.0 the outside time-stamp runs only when you ask for it.</p>
 <h2 id="what-a-record-still-cannot-prove">What a record still cannot prove</h2>
 <p>A signed record shows the history was not edited after it was written. It does not show the history is complete

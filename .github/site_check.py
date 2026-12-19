@@ -30,7 +30,7 @@ def stray_en_dash(line):
 
 # owner decision D-0066: the one list lives in keelhold-drafts standards/PRICES.toml; ship.py copies it here, test_prices.py checks the copy
 PRICES = {f"{v:,}" for v in tomllib.load(open(os.path.join(os.path.dirname(__file__), "prices.toml"), "rb"))["usd"].values()}
-PRICE_WORD = re.compile(r"report|licen[cs]e|month|year", re.I)
+PRICE_WORD = re.compile(r"report|licen[cs]e|month|\bmo\b|year|\byr\b|annual|seat|price|tier|console|person|people", re.I)
 
 
 def wrong_prices(live):
@@ -38,7 +38,7 @@ def wrong_prices(live):
     text = re.sub(r"<(script|style)\b.*?</\1>", " ", live, flags=re.S | re.I)
     text = htmllib.unescape(re.sub(r"<[^>]+>", "", text))   # "" not " ": the figure is split by a <span> for the comma
     out = []
-    for m in re.finditer(r"\$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|\.\d|\s*(?:million|billion|thousand|trillion|[MBK]\b))", text, flags=re.I):
+    for m in re.finditer(r"\$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|\.\d|\s*(?:million|billion|trillion|[MB]\b))", text, flags=re.I):
         if m.group(1).rstrip(",.") not in PRICES and PRICE_WORD.search(text[max(0, m.start() - 80):m.end() + 80]):
             out.append(m.group(0))
     return out
@@ -123,6 +123,13 @@ def check(path):
         p = urllib.parse.unquote(urllib.parse.urlparse(url).path)
         if p and not resolve(p, path):
             bad(f"links to missing file {url}")
+    for _, u in re.findall(r'(?<![\w-])href=(["\'])([^"\']*#[^"\']+)\1', code_free):   # a link to a section must find it
+        u = htmllib.unescape(u); base, frag = u.split("#", 1)
+        if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//)", base, flags=re.I):
+            continue
+        f = resolve(urllib.parse.unquote(urllib.parse.urlparse(base).path), path) if base else path
+        if f and f.endswith(".html") and not re.search(r'\bid=["\']' + re.escape(urllib.parse.unquote(frag)) + r'["\']', open(f, encoding="utf-8").read()):
+            bad(f"links to {u}, but that page has no id {frag}")
     if HOST:   # links to our own domain, also inside code samples, must name a file this site publishes
         for p in re.findall(r"https?://(?:www\.)?" + re.escape(HOST) + r"(/[^\"'\s<>?#]*)", live, flags=re.I):
             if not resolve(urllib.parse.unquote(p), os.path.join(ROOT, "index.html")):
@@ -151,7 +158,7 @@ def check(path):
         if src is not None and "'unsafe-inline'" not in src and h not in src:
             bad(f"inline script {h} is not allowed by the CSP, so it will not run")
     for fig in wrong_prices(live):
-        bad(f"price {fig} is not on the owner's price list (D-0066)")
+        bad(f"price {fig} is not on the owner's price list (D-0100)")
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', live, flags=re.S):
         try:
             data = json.loads(block)
@@ -160,14 +167,14 @@ def check(path):
             continue
         for fig in ld_prices(data):
             if fig != "0" and f"{int(float(fig)):,}" not in PRICES:
-                bad(f"schema.org price {fig} is not on the owner's price list (D-0066)")
+                bad(f"schema.org price {fig} is not on the owner's price list (D-0100)")
     if m := re.search(r'<link rel="canonical" href="([^"]+)"', live):
         CANON[m.group(1)] = path
 
 
 def ld_prices(x):
     if isinstance(x, dict):
-        yield from ([str(x["price"])] if "price" in x else [])
+        yield from (str(x[k]) for k in ("price", "minPrice", "maxPrice") if k in x)
         for v in x.values():
             yield from ld_prices(v)
     elif isinstance(x, list):
