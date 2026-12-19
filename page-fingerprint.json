@@ -1,11 +1,11 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-19T10:43:31Z",
+  "built": "2026-12-19T16:19:18Z",
   "pages": {
-    "/": "5bf28533793896531985978f6a8c9f96484dc66c66d514fc307edfe623df61fe",
+    "/": "0d734cf729f302ad78ca51d9d9b33d8ad3f81680d1773704f284b01e58463f2b",
     "/404.html": "005ec1504d177215545d8afda827882a79a8197d20a11f769cfa6afecfad402e",
-    "/about/": "c957926bccc903961375c19ced80cbd99a466b4640bc0e72e6a5ad5df922f8e2",
-    "/agent-evidence-bundle/": "dfa0c6734823cb8d75d78b8d1b7d9658025950da7454ed867e18cd12d0440070",
+    "/about/": "4b63f85283ffd5e928eb76efcaf703c8269278a2a9d3ac6e3cc38248648ee674",
+    "/agent-evidence-bundle/": "b02be41898931b06335f997764909512faea18e3d16df10e525809a54dbc2c0f",
     "/docs/flight-recorder/": "b8bfb12c87c5c8665076e797f6ddd2c55ac4e98c85bf77b169ec30f70a1be2e1",
     "/docs/": "09a9f6d3859c08246793e7e4fe74dc0a3e94ee2566753528e4d62a807ec14e7e",
     "/docs/mcp/": "bad272941fe7d50af09b8e172c0d5c767c63a0b2a58f00c2359eae9247311d58",
@@ -33,7 +33,7 @@
     {
       "date": "2026-12-19",
       "note": "The price list works out a year's license for your headcount, and names who the founding terms are for.",
-      "sha256": "5bf28533793896531985978f6a8c9f96484dc66c66d514fc307edfe623df61fe"
+      "sha256": "0d734cf729f302ad78ca51d9d9b33d8ad3f81680d1773704f284b01e58463f2b"
     },
     {
       "date": "2026-12-18",
