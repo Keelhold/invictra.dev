@@ -26,8 +26,12 @@ assert not t("<p>For up to ten founding customers, the whole $4,000 counts towar
 k = lambda name, shown: g["wrong_keyed"](f'<dd data-promise="{name}">{shown}</dd>')
 assert not k("Console floor", "$12,000") and not g["wrong_keyed"]('<p data-promise="Readiness report price">$4<span class="cm">,</span>000</p>')
 assert k("Console floor", "$6") and k("Readiness report price", "$90") and k("Console ceiling", "$4,000") and k("Console, 301 to 2,000", "$8"), "a band swapped for another"
-assert not g["wrong_keyed"]('<span data-total="1000">$54,500</span><span data-total="60000">$400,000</span><span data-total="50">$12,000</span>')
-assert g["wrong_keyed"]('<span data-total="1000">$54,000</span>'), "a worked total the bands do not make"
+tot = lambda n, said, shown: g["wrong_keyed"](f'<p>At {said} people, a year costs <span data-total="{n}">{shown}</span>.</p>')
+assert not tot(1000, "1,000", "$54,500") and not tot(60000, "60,000", "$400,000") and not tot(50, "50", "$12,000")
+assert tot(1000, "1,000", "$54,000"), "a worked total the bands do not make"
+assert tot(1000, "5,000", "$54,500") and g["wrong_keyed"]('<span data-total="1000">$54,500</span>'), "the sentence names another count, or none"
+assert w("<p>$90K a year</p>") and w("<p>$6k per seat</p>") and w("<p>the license is $90 thousand</p>"), "a K amount sold by the year or seat"
+assert not w("<p>A $4,000.00 readiness report</p>") and w("<p>A $4,000.50 readiness report</p>")
 ld = lambda **kw: g["ld_wrong"]({"makesOffer": [kw]})
 assert not ld(price="4000") and not ld(price="0") and not ld(priceSpecification={"minPrice": 12000, "maxPrice": 400000})
 for bad in (dict(price="12000"), dict(price="4000.99"), dict(price="4,000"), dict(priceSpecification={"maxPrice": 4000}), dict(priceSpecification={"minPrice": 400000})):

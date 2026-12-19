@@ -17,9 +17,10 @@ PLANTS = {   # page: (css, body, text the check must print)
                  "2 disclosure styles"),
     "dead": (".g{display:grid;grid-template-columns:1fr 1fr;gap:2rem}", f'<div class="g"><div>{WORDS * 3}</div><div><p>Short.</p></div></div>',
              "dead space at 1440"),
-    "clean": (".g{display:grid;grid-template-columns:1fr 1fr;gap:2rem}", f'<div class="g"><div>{WORDS}</div><div>{WORDS}</div></div>'
+    "font404": ("@font-face{font-family:Gone;src:url(/gone.woff2) format('woff2')}", '<p style="font-family:Gone">Text</p>', ("font failed to load", "404")),
+    "clean": ('@font-face{font-family:"Lost fallback";src:local("No Such Face 9")}.g{display:grid;grid-template-columns:1fr 1fr;gap:2rem}', f'<div class="g"><div>{WORDS}</div><div>{WORDS}</div></div>'
               '<details><summary>Only style</summary><p>Due 2027 in Georgia, whose zero is plain.</p></details>'
-              '<p style="font-family:B;font-size:96px">$40,000</p>'
+              '<p style="font-family:B;font-size:96px">$40,000</p><p style="font-family:\'Lost fallback\',Georgia">A missing local() stand-in is allowed.</p>'
               '<p><code style="font-family:M">0x10</code> <kbd style="font-family:M">F10</kbd> <samp style="font-family:M">200 OK</samp> '
               '<span class="mono" style="font-family:M">sha256 0f0e</span></p>', None),   # the mono face may keep its slashed zero where D-0082 allows it   # Bodoni hairlines must still read as one plain zero
 }

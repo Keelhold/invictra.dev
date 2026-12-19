@@ -65,6 +65,9 @@ if (W < 600) {
   }
   out.push(...few(`sticks out past the ${W}px screen`, edge.map(e => { const r = e.getBoundingClientRect(); return `${name(e)} ${Math.round(r.left)}..${Math.round(r.right)}`; })));
 }
+// a self-hosted face that failed (404, CSP) would let the zero check draw the fallback; only the local() Georgia stand-in may fail
+await document.fonts.ready;
+out.push(...few('font failed to load', [...document.fonts].filter(f => f.status === 'error' && !/fallback/i.test(f.family)).map(f => `${f.family} ${f.style} ${f.weight}`)));
 // 3. no slashed or dotted zero outside code, kbd, samp and .mono (D-0082: the mono face keeps its slashed zero for code, fingerprints and ids; nothing else is exempt): the zero is drawn and its strokes and counters counted (a plain 0 is 1 and 1)
 const shape = {};
 const zero = async f => { if (f in shape) return shape[f];

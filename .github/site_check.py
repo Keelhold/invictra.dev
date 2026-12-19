@@ -60,11 +60,11 @@ def wrong_prices(live):
     attrs = " . ".join(re.findall(r'(?<![\w-])(?:content|aria-label|title|alt)="([^"]*)"', text))   # search and share snippets
     text = htmllib.unescape(re.sub(r"<[^>]+>", "", text) + " . " + attrs)   # "" not " ": the figure is split by a <span> for the comma
     out = []
-    for m in re.finditer(r"\$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|\.\d)(\s*(?:million|billion|trillion|[MB]\b))?", text, flags=re.I):
+    for m in re.finditer(r"\$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|\.\d)(\s*(?:thousand|million|billion|trillion|[KMB]\b))?", text, flags=re.I):
         if m.group(2):
             if SCALE_SOLD.search(text[m.end():m.end() + 25]) or SCALE_NAMED.search(text[max(0, m.start() - 60):m.start()]):
                 out.append(m.group(0))
-        elif m.group(1).rstrip(",.") not in PRICES and PRICE_WORD.search(text[max(0, m.start() - 80):m.end() + 80]):
+        elif re.sub(r"\.0+$", "", m.group(1).rstrip(",.")) not in PRICES and PRICE_WORD.search(text[max(0, m.start() - 80):m.end() + 80]):
             out.append(m.group(0))
     return out
 
@@ -85,7 +85,11 @@ def wrong_keyed(live):
             want, got = f"${USD[KEYED[name]]:,}", re.sub(r"<[^>]+>|\s", "", htmllib.unescape(inner))
             if got != want:
                 out.append(f"{name} shows {got}, the list says {want}")
-    for n, got in TOTAL.findall(live):
+    for t in TOTAL.finditer(live):
+        n, got = t.groups()
+        said = re.search(r"([\d,]+) people\D{0,40}$", htmllib.unescape(re.sub(r"<[^>]+>", "", live[max(0, t.start() - 200):t.start()])))
+        if not said or said.group(1).replace(",", "") != n:
+            out.append(f"the worked total for {int(n):,} people sits in a sentence that names {said.group(1) if said else 'no count'}")
         want = f"${band_total(int(n)):,}"
         if htmllib.unescape(re.sub(r"<[^>]+>|\s", "", got)) != want:
             out.append(f"the worked total for {int(n):,} people shows {got}, the bands make {want}")
