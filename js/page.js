@@ -62,7 +62,7 @@ function showSelf() {
   const bad = new Set(want && hash && want !== hash ? [...hash].map((c, i) => c !== want[i] ? i : -1).filter(i => i >= 0) : []);
   seal.dataset.state = status; strip.dataset.state = status;
   const text = {
-    match: ['<b>Seal intact.</b> The page you received is, byte for byte, the page we published.', 'The two fingerprints agree in all 64 characters. Watching for changes while the page is open.'],
+    match: ['<b>Seal intact.</b> The page you received matches, byte for byte, the fingerprint this server publishes for it.', 'The two fingerprints agree in all 64 characters. Watching for changes while the page is open.'],
     mismatch: [`<b>Seal broken.</b> ${bad.size} of 64 characters differ from the published record. Reload once. If it still differs, do not rely on this copy: run the command under Check this page, or write to security at invictra dot dev.`, `<b>The two fingerprints differ</b> in ${bad.size} of 64 characters, marked in red.`],
     changed: [`<b>Arrived intact, then changed in this browser.</b> What we sent matched its record. Since then: ${esc(changed.what)}. Extensions and page translators do this, so the cut is pale again.`, `The page arrived intact. <b>It then changed in this browser</b>: ${esc(changed.what)}. Extensions and page translators do this.`],
     none: ['<b>Not checked.</b> This copy has no published record to compare with, so the cut stays pale.', 'There is no published record to compare with.'],

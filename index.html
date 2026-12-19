@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css" integrity="sha384-oM0U3PNN8jTZqOq7Iwo+TfxaFLRxvqTGOe9rOL+gBvUsHkhmrW8EAAfwfIX8y+C4">
+<link rel="stylesheet" href="site.css" integrity="sha384-GI8c9PbpMjCXXWV1YlveJiycnWQKoFms27FEX03Pez3BYs2NNoKP82YNfIohlc/Q">
 <script src="js/first.js" integrity="sha384-VmY3X0e/hbT8VQjm8U1gRWMgM0VZsqHjq8vxUJyrhAxbftooOpBjCBHrt/xFSHAx"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -845,7 +845,7 @@
 <h2 class="sr">Price</h2>
 <p class="fig" data-promise="Readiness report price">$4<span class="cm">,</span>000</p>
 <div class="price">
-<div><p class="terms"><span data-promise="Pricing">One fixed price.</span> The report takes <span data-promise="Duration">about a week</span>. It is <span data-promise="Subscription">a single payment, not a subscription</span>, and <span data-promise="Ownership">you keep everything we produce</span>. For up to ten founding customers (those who prepay three years, have 2,001 people or more, or are invited), the whole price of the report or the pilot counts toward the first year of a <a class="lnk" href="#console">Tallyward Console license</a>.</p>
+<div><p class="terms"><span data-promise="Pricing">One fixed price.</span> The report takes <span data-promise="Duration">about a week</span>. It is <span data-promise="Subscription">a single payment, not a subscription</span>, and <span data-promise="Ownership">you keep everything we produce</span>. <span data-promise="First step">It is also the first step toward the <a class="lnk" href="#console">Tallyward Console</a>: you get 14 days of the console to try free, and if you start a pilot within 45 days, all $4,000 counts toward it.</span></p>
 <p class="maps quiet">Every finding is mapped to the texts your customer’s reviewer works from: NIST AI RMF 1.0 and AI 600-1, the EU AI Act, and the OWASP Top 10 lists for LLM and agentic applications.</p>
 <p class="acts"><a class="btn inv" href="#write">Write to start a report</a> <a class="lnk" href="#report">Read the sample first</a></p></div>
 <div><p class="scope quiet">We treat a scan older than 90 days as stale. The $4,000 report includes one fresh run of the scan within 90 days of delivery, and the signatures on both stay checkable for good.</p>
@@ -862,7 +862,7 @@
 <p data-promise="Console renewal">The license renews each year at the same rates. We count again at renewal, never during the year, so growth mid-term costs nothing, and if your count falls, so does the price. Rates rise by at most 5% a year, and we announce any rise 60 days before your renewal. Pay three years ahead and the rates are fixed for all three.</p>
 <p data-promise="Console exit">We write acceptance tests with you when you sign. If one fails in the first year, we refund the unused months. We invoice against your purchase order.</p></details>
 <details open><summary>Pilots and founding terms</summary>
-<p data-promise="Pilot">Start with a 90-day pilot: the report and 90 days of the console at your size. It costs $4,000 for up to 2,000 people. Above that it rises by a quarter of what each extra person adds to the year’s license, so there is no jump at 2,001. We write the acceptance tests down first, and one of them is always that your customer’s reviewer accepts the evidence pack. Unless founding terms apply, the license then runs at the rates above from its first year.</p>
+<p data-promise="Pilot">Start with a 90-day pilot: the report and 90 days of the console at your size. It costs $4,000 for up to 2,000 people. Above that it rises by a quarter of what each extra person adds to the year’s license, so there is no jump at 2,001. Start it within 45 days of buying a report and all $4,000 of the report counts toward the pilot: up to 2,000 people, you pay nothing more. We write the acceptance tests down first, and one of them is always that your customer’s reviewer accepts the evidence pack. Unless founding terms apply, the license then runs at the rates above from its first year.</p>
 <p data-promise="Founding terms">Founding terms go to up to ten customers: those who prepay three years, organizations of 2,001 people or more, and a few we invite. For them, the pilot’s price counts toward year one, and the license is half price in year one, three quarters in year two and the full rate in year three, all set out in the order form.</p>
 <p data-promise="Partner share">If a readiness or advisory firm sells or runs the console for you, we pay that firm 20% of the first year’s license payments and 10% of the next two renewals, and we tell you so in writing. The auditor who attests your evidence is paid nothing by us.</p></details>
 <details><summary>Who it is wrong for</summary>
@@ -932,7 +932,7 @@
 <p id="receipt-out" aria-live="polite"></p>
 <details id="record" hidden><summary>Every published version of this page</summary><ol id="history"></ol></details>
 <details><summary>What is hashed</summary><p>Your browser downloads this page’s address again, without cache, and computes the SHA-256 of the exact bytes of the HTML it receives. The stylesheet and the page’s scripts are covered through the HTML: it carries their own SHA-384 values, and the browser refuses them if they differ. Images, fonts and the two records are not covered.</p><p>Cloudflare, which delivers this site, adds one bot-check script with a fresh ID just before the page ends. The check removes exactly that script, character for character apart from its IDs, before hashing. Anything else added still breaks the seal, and the page’s security policy stops that script from running.</p><p>The record, <a href="page-fingerprint.json">page-fingerprint.json</a>, is written after the HTML is final, so it is not part of what is hashed.</p><p>Its history lists each version our host actually served, taken from the host’s own deployment record. A version that was built but never served is left out, because no reader ever received it.</p></details>
-<details><summary>What a match does not prove</summary><p>A match means the HTML you received is byte for byte the HTML we published. It is a consistency check, not a guarantee: whoever controls this server could change both the page and the record.</p></details>
+<details><summary>What a match does not prove</summary><p>A match means the HTML you received is byte for byte the HTML this server’s fingerprint describes. It is a consistency check, not a guarantee: whoever controls this server could change both the page and the record.</p></details>
 <details><summary>How the mark shows it</summary><p>The cut through the mark stays pale until the check has run. It lights green when all 64 characters of the fingerprint agree, and red if any differ. If the page changes in your browser after it arrives, it goes pale again.</p></details>
 </div>
 <form class="verify" id="verify-form">
@@ -966,5 +966,5 @@
 <div id="claim-panel" class="cpanel" role="dialog" aria-modal="true" aria-label="Source for this claim" tabindex="-1" hidden></div>
 <script src="js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
 <script src="js/moment.js" integrity="sha384-hKMM4v6BzhMKxNzlomqOddn5wYjCGiBdXluN1JAkMsLnozc3K7ShC8gi1DR3r9mc" defer></script>
-<script type="module" src="js/page.js" integrity="sha384-ze/PY9oYkhYVd0Tyur7uB26h/LUuhJJsvp01pjqd6x/E+qqi3EU+G2VPRsIKFcnn"></script>
+<script type="module" src="js/page.js" integrity="sha384-BR2inAuOW7E4bhwZEU0EEZLNQ5PO/cFyQ/Qd5J8yyusMZNtuIaq7IyOAaNuzFrPI"></script>
 </body></html>
