@@ -1,27 +1,27 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-19T16:29:54Z",
+  "built": "2026-12-19T17:11:27Z",
   "pages": {
-    "/": "25adf61f7604f1881d4e117da1bc290f74129324df09292b0b67218c96dfc14c",
+    "/": "1a7f8d218757c7e49c2e14879f1a0d42d00bcc694f697de105244590658713f8",
     "/404.html": "757bc0a4e4f1e468d80853f07bd661b47796277befe3fe6211a6c2a5e3f4ab28",
-    "/about/": "1300ac9bc1113a7ff28c5ac5be1be373a53217f008183315734b1aaef7b59c9f",
-    "/agent-evidence-bundle/": "f30d6846f5e3815e7829b7736ab6be38333ca1346253b1ed827cfd1fd064811c",
+    "/about/": "2668580b51f3ea763e72f43bafe0df895799ad96538c48b13ff4954a65eadcdf",
+    "/agent-evidence-bundle/": "8aa325a17445f058f63ccb1c50486b022fbe02811861c14f24797a90c8a922aa",
     "/docs/flight-recorder/": "bd79ca0051cbbec0e3747836a64770b3da1ade80bcd8b6f91de724e1cc0ed610",
     "/docs/": "39bc4331df68a1e988321fd728f162068d47ec3438b3acf926c9a3137ee28d50",
     "/docs/mcp/": "97dc4390983412a59749c5bfe82b1bc33de6c59f2ee538b16f344fc460c52308",
-    "/guides/ai-agent-permissions/": "6b943766c73bf1fefcba0aea8747836e2356d01c761f87d18632666ece7fa904",
+    "/guides/ai-agent-permissions/": "3a29b70ef3b9b302eee3568fb32580c2d0add7dc7fbd886a847e6d20c3f4122a",
     "/guides/ai-security-review-questions/": "84284fd691109a2007327d1901d21e2893eba7666eb729c6ba72c9f9535f0fda",
-    "/guides/aiuc-1/": "30e54d9b60eddd445801ce4423d832301ff120fc27a377dc8dbe2a8aa0036e48",
-    "/guides/cost-of-a-stalled-review/": "d9b00f8e3588b80caf3212e1ef08526f08001e37d9e3ee5d518c949b0db33afe",
-    "/guides/eu-ai-act-high-risk/": "4a1e5dab6a7cddb574064ff2a655531b75f04b2d626ad45b5d778e5f1381132b",
+    "/guides/aiuc-1/": "0d881add8e20f15549a1907759b5c2af030620d2e473e7f978930cf6119f3470",
+    "/guides/cost-of-a-stalled-review/": "2566229c7da2f0579f411545161c1d6d84c641ab5a10129c5102870a9bbb9dd2",
+    "/guides/eu-ai-act-high-risk/": "ab8e714f10e56042132e91ff2e436076238a1086931b32c4642d55e3781c43c0",
     "/guides/": "f8cfe47d36bfa99a43100d2a8f2f3a7e5ead2f82208c5e1b5690f6c62df76170",
-    "/guides/prove-what-your-ai-agent-did/": "5ef7511856a681f341ca5a927f3d16ad70535f6de51eb3ee0fd2ff86ef5a3121",
-    "/guides/soc2-2027/": "6a4110ad6b713bb7bf191a44e4577ae18bf2e5b996af547bcc6cd3ae9db30032",
+    "/guides/prove-what-your-ai-agent-did/": "2a242ee185dcc8ab23dfb628cac41f076a50e4d16497a3df8c56ca2b4fd3a4ca",
+    "/guides/soc2-2027/": "647b5b69393663a624eadb55f6b242c11d3813342b2727c1c0724b3afd0ef6e2",
     "/privacy/": "0de0eadf753e9123957480191a0935f9e9d12f51456501885410c9aa9997684f",
     "/schemas/": "df34b3896e1c48b7a767b3a808a62e554c8030ea01afcf0a92e7577db9b25089",
     "/security/": "2ddac18662da90d82651738cba488e6c2138e1ca3d4940e4bd73b5240d043f1e",
     "/security/report/": "619ef85e6174e4d63e3a9ab4045ac2a988f82ca562a0d779764080050b93a1ab",
-    "/tallyward/": "d0ead45c3eee00f74f5423e9a4979f57211d383e6b57f8f94970aa001944b93f",
+    "/tallyward/": "b6e829d83ad24debaff4b7ba5354297a9a6b0647dd87055e44f31f96161ee218",
     "/tallyward-sample-report.html": "b83be9ae2f90dd82d531a3785e310b191a5de9062f86c5bd6feca825e80fdbb0"
   },
   "files": {
@@ -34,7 +34,7 @@
     {
       "date": "2026-12-19",
       "note": "The price list works out a year's license for your headcount, and names who the founding terms are for.",
-      "sha256": "25adf61f7604f1881d4e117da1bc290f74129324df09292b0b67218c96dfc14c"
+      "sha256": "1a7f8d218757c7e49c2e14879f1a0d42d00bcc694f697de105244590658713f8"
     },
     {
       "date": "2026-12-18",

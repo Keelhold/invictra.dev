@@ -16,9 +16,9 @@
 
 <main id="main" class="doc"><div class="wrap"><article>
 <h1 id="ai-agent-permissions-what-a-security-reviewer-will-ask-and-good-answers">AI agent permissions: what a security reviewer will ask, and good answers</h1>
-<p class="m-top"><b data-pyramid="number">A003, A008, B006 and D003: the AIUC-1 permission controls, all marked mandatory.</b> <span data-pyramid="action">Map each one to where it is enforced, outside the model.</span> <a data-pyramid="source" href="https://standard.aiuc-1.com/evidence/index">AIUC-1 control list</a></p>
+<p class="m-top"><b data-layer="number">A003, A008, B006 and D003: the AIUC-1 permission controls, all marked mandatory.</b> <span data-layer="action">Map each one to where it is enforced, outside the model.</span> <a data-layer="source" href="https://standard.aiuc-1.com/evidence/index">AIUC-1 control list</a></p>
 
-<p>A security reviewer will not accept “the model knows its limits” as an answer. <span data-pyramid="question">So what will?</span> These are the eight questions they
+<p>A security reviewer will not accept “the model knows its limits” as an answer. <span data-layer="question">So what will?</span> These are the eight questions they
 ask instead about what your AI agent may do, and what to show for each.</p>
 
 <nav class="toc" aria-label="Contents"><p>Contents</p><ol role="list"><li><a href="#what-standards-exist-for-ai-agent-permissions">What standards exist for AI agent permissions?</a></li><li><a href="#how-do-you-authorize-each-ai-agent-tool-call-at-runtime">How do you authorize each AI agent tool call at runtime?</a></li><li><a href="#how-do-you-give-an-ai-agent-least-privilege-access">How do you give an AI agent least-privilege access?</a></li><li><a href="#how-should-an-ai-agent-hold-credentials-and-secrets">How should an AI agent hold credentials and secrets?</a></li><li><a href="#how-do-you-stop-an-ai-agent-acting-as-a-confused-deputy">How do you stop an AI agent acting as a confused deputy?</a></li><li><a href="#when-should-an-ai-agent-need-human-approval-before-it-acts">When should an AI agent need human approval before it acts?</a></li><li><a href="#can-written-rules-in-a-prompt-actually-constrain-an-ai-agent">Can written rules in a prompt actually constrain an AI agent?</a></li><li><a href="#how-do-you-cap-what-an-ai-agent-can-spend">How do you cap what an AI agent can spend?</a></li><li><a href="#limits">Limits</a></li><li><a href="#sources">Sources</a></li><li><a href="#facing-a-review-like-this">Facing a review like this?</a></li></ol></nav><h2 id="what-standards-exist-for-ai-agent-permissions">What standards exist for AI agent permissions?</h2>
@@ -32,7 +32,7 @@ controls, all marked mandatory.</li>
 functionality, excessive permissions and excessive autonomy.</li>
 <li><strong>The MCP specification’s security best practices</strong>, for anyone exposing tools over MCP: confused deputy, token
 passthrough and scope minimization.</li>
-<li><span data-pyramid="stake" data-source="https://eur-lex.europa.eu/eli/reg/2026/1744/oj"><b>EU AI Act Article 14</b>, human oversight, for high-risk AI systems. It applies from <time datetime="2027-12-02">December 2, 2027</time> for
+<li><span data-layer="stake" data-source="https://eur-lex.europa.eu/eli/reg/2026/1744/oj"><b>EU AI Act Article 14</b>, human oversight, for high-risk AI systems. It applies from <time datetime="2027-12-02">December 2, 2027</time> for
 stand-alone systems and August 2, 2028 for AI in regulated products</span>; our
 <a href="/guides/eu-ai-act-high-risk/">guide to those deadlines</a> has who it reaches.</li>
 </ul>
@@ -108,7 +108,7 @@ lists). OWASP calls the same idea complete mediation.</p>
 <p>Weak answers sound like “the system prompt lists the allowed tools” or “we review logs weekly.” Both describe
 something that happens after the fact, or not at all.</p>
 <p>Evidence: the policy file under version control, a test that shows a denied call does not execute, and a record of
-real denials with the policy version that made them. <span data-pyramid="proof">Tallyward’s <a href="/docs/flight-recorder/">flight recorder</a> does this
+real denials with the policy version that made them. <span data-layer="proof">Tallyward’s <a href="/docs/flight-recorder/">flight recorder</a> does this
 for MCP servers and Claude Code through a JSON policy file: a deny is written as a signed receipt and the call does
 not run.</span> Its docs note that an in-process hook can be skipped by a compromised process, so prefer a proxy or a
 command hook where completeness matters. The proxy fails open by default: if the recorder itself fails, the call
@@ -238,7 +238,7 @@ user report, September 26, 2026.</li>
 </ul>
 <p>Checked against these sources on December 18, 2026.</p>
 <h2 id="facing-a-review-like-this">Facing a review like this?</h2>
-<p data-pyramid="hook"><a href="/#write">Write to the Evidence Office</a>. We reply within one business day.</p>
+<p data-layer="hook"><a href="/#write">Write to the Evidence Office</a>. We reply within one business day.</p>
 
 <p>Not sure where you stand? Take the <a href="/#quiz">free readiness check</a>.</p>
 </article></div></main>

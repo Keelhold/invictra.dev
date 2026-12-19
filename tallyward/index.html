@@ -16,9 +16,9 @@
 
 <main id="main" class="doc"><div class="wrap"><article>
 <h1 id="a-record-of-what-your-agents-did-that-nobody-can-quietly-edit">A record of what your agents did, that nobody can quietly edit</h1>
-<p class="m-top"><b data-pyramid="number">4 entries, 4 under 2 signed checkpoints: our run, checked with public keys only.</b> <span data-pyramid="action">Try it first on one script of your own.</span> <a data-pyramid="source" href="#five-commands-from-install-to-a-checked-record">The run, in five commands</a></p>
+<p class="m-top"><b data-layer="number">4 entries, 4 under 2 signed checkpoints: our run, checked with public keys only.</b> <span data-layer="action">Try it first on one script of your own.</span> <a data-layer="source" href="#five-commands-from-install-to-a-checked-record">The run, in five commands</a></p>
 
-<p data-pyramid="stake" data-source="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP published its Top 10 for Agentic Applications on <time datetime="2025-12-09">December 9, 2025</time>. <span data-pyramid="question">When a reviewer asks what your agents did, can you show them?</span></p>
+<p data-layer="stake" data-source="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP published its Top 10 for Agentic Applications on <time datetime="2025-12-09">December 9, 2025</time>. <span data-layer="question">When a reviewer asks what your agents did, can you show them?</span></p>
 
 <p>Tallyward’s flight recorder writes down each action an AI agent, bot, script or service account takes, and signs
 each entry as it is written. Anyone with your public keys can check the record on their own machine, with no
@@ -45,7 +45,7 @@ tallyward-recorder verify --trust keys/kel-public-keys.json proof
 <p>The last command printed, on our run:</p>
 <pre tabindex="0"><code>OK   proof: run fr-a86f9fed68fc1e38212317f7c8bab0cb from me: 4 entries, 4 under 2 hybrid-signed checkpoint(s), sealed=True, KEL bundles 1, time-stamps 0
 </code></pre>
-<p data-pyramid="proof">We then changed one entry and checked again. It refused the record (<a href="/docs/flight-recorder/">every step</a>):</p>
+<p data-layer="proof">We then changed one entry and checked again. It refused the record (<a href="/docs/flight-recorder/">every step</a>):</p>
 
 <pre tabindex="0"><code>- entry 2: hash chain broken (an earlier entry was changed or removed)
 - checkpoint 1: entries do not hash to its signed root (history rewritten)
@@ -73,7 +73,7 @@ default; the <a href="/docs/flight-recorder/">flight recorder documentation</a> 
 <a href="/docs/#schemas">published schemas</a>. Incident replay and the chain-of-custody package are under PolyForm
 Small Business 1.0.0: free for organizations under 100 people and under $1M revenue, licensed for everyone else.
 The <a href="/#console">Tallyward Console</a> is a separate, paid product.</p>
-<p data-pyramid="hook">Read the <a href="/docs/flight-recorder/">full documentation</a>, or report a problem through the <a href="/security/">security policy</a>.</p>
+<p data-layer="hook">Read the <a href="/docs/flight-recorder/">full documentation</a>, or report a problem through the <a href="/security/">security policy</a>.</p>
 </article></div></main>
 
 <footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">

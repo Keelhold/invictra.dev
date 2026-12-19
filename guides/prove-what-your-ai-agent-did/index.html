@@ -16,11 +16,11 @@
 
 <main id="main" class="doc"><div class="wrap"><article>
 <h1 id="how-to-prove-what-your-ai-agent-did">How to prove what your AI agent did</h1>
-<p class="m-top"><b data-pyramid="number">At least 6 months of logs, kept by the provider: Article 19(1) of the AI Act.</b> <span data-pyramid="action">First step: record each action where it happens, and sign it.</span> <a data-pyramid="source" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Regulation (EU) 2024/1689</a></p>
+<p class="m-top"><b data-layer="number">At least 6 months of logs, kept by the provider: Article 19(1) of the AI Act.</b> <span data-layer="action">First step: record each action where it happens, and sign it.</span> <a data-layer="source" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Regulation (EU) 2024/1689</a></p>
 
 <p>A log you keep is your word. A record is proof when someone who does not trust you can check it on their own.</p>
 <nav class="toc" aria-label="Contents"><p>Contents</p><ol role="list"><li><a href="#what-a-reviewer-is-really-asking">What a reviewer is really asking</a></li><li><a href="#why-ordinary-logs-fall-short">Why ordinary logs fall short</a></li><li><a href="#what-the-eu-ai-act-asks-for">What the EU AI Act asks for</a></li><li><a href="#how-to-build-a-record-anyone-can-check">How to build a record anyone can check</a></li><li><a href="#what-a-record-still-cannot-prove">What a record still cannot prove</a></li><li><a href="#sources">Sources</a></li><li><a href="#facing-a-review-like-this">Facing a review like this?</a></li></ol></nav><h2 id="what-a-reviewer-is-really-asking">What a reviewer is really asking</h2>
-<p>When a customer asks <span data-pyramid="question">“can you show what your AI actually did?”</span>, a list of events is not the answer. They want to
+<p>When a customer asks <span data-layer="question">“can you show what your AI actually did?”</span>, a list of events is not the answer. They want to
 know that the list is the one written at the time, with nothing changed or taken out since. A record answers that
 when it has four things:</p>
 <ol>
@@ -38,7 +38,7 @@ quiet day from a tidied one. Exporting the logs to a second system helps only if
 (logs) over the lifetime of the system”. Article 19(1) has providers keep the logs under their control for at least six months, and
 Article 26(6) has deployers keep the logs under their control “for a period appropriate to the intended purpose of
 the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law”.
-<span data-pyramid="stake" data-source="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">These duties apply from <time datetime="2027-12-02">December 2, 2027</time> for stand-alone high-risk systems and from August 2, 2028 for AI in
+<span data-layer="stake" data-source="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">These duties apply from <time datetime="2027-12-02">December 2, 2027</time> for stand-alone high-risk systems and from August 2, 2028 for AI in
 regulated products</span>; our <a href="/guides/eu-ai-act-high-risk/">guide to the new dates</a> covers who they reach.</p>
 <p>The Act asks for logs. It does not say how to make them trustworthy. That part is left to you, and it is the part a
 reviewer tests.</p>
@@ -53,7 +53,7 @@ checkpoints. One changed byte breaks the chain from that point.</li>
 <li><strong>Hand over the public keys and the record together.</strong> The reviewer checks them offline, with no account and no
 call to you.</li>
 </ul>
-<p data-pyramid="proof">Tallyward’s <a href="/tallyward/">flight recorder</a> does each of these for Claude Code, MCP servers, browsers, Python and
+<p data-layer="proof">Tallyward’s <a href="/tallyward/">flight recorder</a> does each of these for Claude Code, MCP servers, browsers, Python and
 LangChain, shell commands and webhooks, in five commands. Its page shows a real check, and the failure when one entry
 is changed. In release 0.3.0 the outside time-stamp runs only when you ask for it.</p>
 
@@ -72,7 +72,7 @@ Journal, July 24, 2026.</li>
 </ul>
 <p>Checked against these sources on December 18, 2026.</p>
 <h2 id="facing-a-review-like-this">Facing a review like this?</h2>
-<p data-pyramid="hook"><a href="/#write">Write to the Evidence Office</a> with the questionnaire you have been sent. We reply within one business day.</p>
+<p data-layer="hook"><a href="/#write">Write to the Evidence Office</a> with the questionnaire you have been sent. We reply within one business day.</p>
 </article></div></main>
 
 <footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">
