@@ -26,8 +26,7 @@ scripts, CI and scheduled jobs. Every action or decision becomes a signed, tampe
 framework and none of Tallyward’s infrastructure. On the main line it sends one hash at most once a minute to a public
 time-stamp authority unless you pass <code class="nb">--no-anchor</code> (see Outside anchor); with it, the recorder makes no outbound call.</p>
 <p>The recorder is <code class="nb">tallyward/recorder/</code> in the Tallyward source (Apache-2.0), with a demo in <code>examples/flight-recorder/</code>.
-Incident replay and the chain-of-custody package are <code class="nb">tallyward/flightops/</code> (PolyForm Small Business). A hosted
-retention, verification and replay service is a separate paid offering and is not part of the open code.</p>
+Incident replay and the chain-of-custody package are <code class="nb">tallyward/flightops/</code> (PolyForm Small Business).</p>
 <nav class="toc" aria-label="Contents"><p>Contents</p><ol role="list"><li><a href="#how-it-works">How it works</a></li><li><a href="#quickstarts">Quickstarts</a></li><li><a href="#evidence-classes">Evidence classes</a></li><li><a href="#verification">Verification</a></li><li><a href="#outside-anchor">Outside anchor</a></li><li><a href="#performance">Performance</a></li><li><a href="#shell-checkpoint">Shell checkpoint</a></li><li><a href="#threat-model">Threat model</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#limits-v0-1">Limits (v0.1)</a></li></ol></nav><h2 id="how-it-works">How it works</h2>
 <ol>
 <li>A front-end (proxy, hook, decorator, command wrapper, event ingest) builds a receipt.</li>
@@ -377,7 +376,7 @@ and against mocks of LangChain and OpenTelemetry; check them against your framew
 </article></div></main>
 
 <footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">
-<ul><li><a href="/">Invictra</a></li><li><a href="/tallyward/">Tallyward</a></li><li><a href="/about/">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<ul><li><a href="/">Invictra</a></li><li><a href="/tallyward/">Tallyward</a></li><li><a href="/about/">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
 <span>© 2026 Invictra™</span>
 <p class="privacy"><b>What this page counts.</b> Nothing. No cookies, no counters and no scripts.</p>
 </div></footer>

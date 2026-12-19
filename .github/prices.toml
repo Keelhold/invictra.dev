@@ -11,6 +11,7 @@ console_2001_10k  = 8
 console_over_10k  = 6
 console_ceiling   = 400000  # a year, at any size
 
-[pilot]   # D-0118 (owner, 2026-12-19): the 90-day pilot is the report's $4,000 up to 2,000 people; above that, a quarter of the year's license
-cap_people = 2000
-above_cap_share = 0.25
+[pilot]   # D-0124 (owner, 2026-12-19, replaces D-0118 point 4): the 90-day pilot is the report's $4,000, plus a quarter of
+          # whatever the year's license costs above its price at 2,000 people ($89,500): no jump at 2,001
+from_people = 2000
+above_share = 0.25

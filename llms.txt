@@ -41,3 +41,7 @@ Prices and how to start a report: https://invictra.dev/#price
 
 - [Security policy](https://invictra.dev/security/): How to report a security problem in Tallyward or on invictra.dev, what we promise in return, and what counts as a vulnerability.
 - [How to write a security report](https://invictra.dev/security/report/): What to put in a security report to Invictra, where to send it, and what happens after you send it.
+
+## Privacy
+
+- [Privacy notice](https://invictra.dev/privacy/): What Invictra keeps about you, from this website, your mail and the files you send for a report, and when it is deleted.

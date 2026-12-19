@@ -396,11 +396,11 @@ if (qn) {
     out.innerHTML = `<span class="k">A year at ${people}${y === top ? ', the ceiling' : ''}</span> <span class="tot">${usd(y).replace(/,/g, '<span class="cm">,</span>')}</span>`;   // Bodoni's comma reads as a full stop at this size
     // D-0101: the founding ramp and the $4,000 credit go to 2,001 people or more, a three-year prepay, or an invitation; up to ten customers
     const big = n > 2000;
-    fo.textContent = big ? 'While one of the ten founding places is open, year one is half and the pilot, a quarter of the year at this size, counts toward it. After that, list price from year one.' : n < 100 ? 'Under 100 people, open Tallyward may be free for you: see who its license covers below. The Console runs at list price unless founding terms apply.' : 'At this size, list price runs from year one unless founding terms apply.';
+    fo.textContent = big ? 'While one of the ten founding places is open, year one is half and the pilot counts toward it. After that, list price from year one.' : n < 100 ? 'Under 100 people, open Tallyward may be free for you: see who its license covers below. The Console runs at list price unless founding terms apply.' : 'At this size, list price runs from year one unless founding terms apply.';
     yh.hidden = big;   // at 2,000 or fewer the whole grid sits under its condition
     // each year to the whole dollar, so the cards add up as printed; the lead figure is everything paid over three years, the pilot included
-    // D-0118: the pilot is $4,000 up to 2,000 people, a quarter of the year's license above that
-    const pilot = n > 2000 ? Math.round(y / 4) : 4000, ramp = [Math.round(y / 2) - pilot, Math.round(y * 3 / 4), y];
+    // D-0124: the report's price, plus a quarter of what the year costs above its price at 2,000 people: no jump at 2,001
+    const rep = at('Readiness report price'), pilot = Math.max(rep, Math.round(rep + (y - Math.min(top, bill(2000))) / 4)), ramp = [Math.round(y / 2) - pilot, Math.round(y * 3 / 4), y];
     yrs.innerHTML = [['Three years with the pilot', pilot + ramp[0] + ramp[1] + ramp[2]], [`Year one, after the ${usd(pilot)} pilot`, ramp[0]], ['Year two', ramp[1]], ['Year three', ramp[2]]]
       .map(([t, v]) => `<div><dt>${t}</dt><dd>${usd(v)}</dd></div>`).join('');
     yrs.hidden = false;
