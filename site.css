@@ -363,7 +363,7 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 /* documents: docs, security and guides (doc.src.html). One reading column; tables and code scroll inside it. */
 .doc{padding:clamp(2rem,6vh,4.5rem) 0 var(--gap)}
 .doc article{max-width:46rem}
-.doc article>:is(p,ul,ol){max-width:29em}   /* court C5: prose at most 75 characters (check.py measures it); tables and code keep the full column */
+.doc article>:is(p,ul,ol),.doc article :is(dd,details p){max-width:29em}   /* court C5: prose at most 75 characters (check.py measures it); tables and code keep the full column */
 .doc .toc{margin:2.4rem 0 1rem;padding:1.2rem 0 0;border-top:1px solid var(--rule);counter-reset:sec}
 .doc .toc p{color:var(--graphite);font-weight:600;margin-bottom:.4rem}
 .doc .toc ol{list-style:none;padding:0;margin:0;columns:2 15rem;column-gap:2.5rem}
@@ -388,7 +388,7 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 .doc td code{overflow-wrap:normal;white-space:nowrap}
 .doc th{white-space:nowrap}
 /* court C3: on a phone each row becomes a card; every cell after the first is labelled with its column (data-label, set in build.py) */
-@media (max-width:640px){.doc .tbl{overflow:visible}.doc table,.doc tbody,.doc tr,.doc td{display:block}.doc thead{display:none}
+@media (max-width:640px){.doc .tbl{overflow:visible}.doc table,.doc tbody,.doc tr,.doc td{display:block}.doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .doc tr{padding:.8rem 0;border-bottom:1px solid var(--rule)}.doc td{padding:0;border:0}.doc td+td{margin-top:.35rem}
   .doc td:first-child{font-weight:600}.doc td+td::before{content:attr(data-label);display:block;font-family:var(--text);font-size:.85rem;color:var(--graphite)}
   .doc td code{white-space:normal}}

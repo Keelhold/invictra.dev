@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-TqrC4ur6lykoE+HQtZcDU+7pbyTyRbDAp54PefwcbLMY/Dlye5ynNfHpDubSOZyc">
+<link rel="stylesheet" href="/site.css" integrity="sha384-F/vvvzQYBZ/YIKxSIqK5sWE3NI3m/g92uYxe0cVSiSW5wNw692eONoBKEGw4+UWc">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
@@ -45,41 +45,41 @@ standard KEL bundles, and a hybrid-signed manifest.</li>
 </ol>
 <p>Receipts carry the seven audit items of draft-ietf-wimse-aims section 11 (an Internet-Draft; the mapping is
 this format’s reading of it):</p>
-<div class="tbl" tabindex="0" role="region" aria-label="How it works, table"><table>
-<thead>
-<tr>
-  <th>AIMS item</th>
-  <th>Receipt field</th>
+<div class="tbl" tabindex="0" role="region" aria-label="How it works, table"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+  <th role="columnheader">AIMS item</th>
+  <th role="columnheader">Receipt field</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-  <td data-label="AIMS item">1 authenticated agent (actor) id</td>
-  <td data-label="Receipt field"><code class="nb">actor</code> (<code class="nb">data.actor_type</code> keeps the fine-grained kind)</td>
+<tbody role="rowgroup">
+<tr role="row">
+  <td role="cell" data-label="AIMS item">1 authenticated agent (actor) id</td>
+  <td role="cell" data-label="Receipt field"><code class="nb">actor</code> (<code class="nb">data.actor_type</code> keeps the fine-grained kind)</td>
 </tr>
-<tr>
-  <td data-label="AIMS item">2 delegated subject</td>
-  <td data-label="Receipt field"><code class="nb">on_behalf_of</code> (<code class="nb">null</code> for autonomous runs)</td>
+<tr role="row">
+  <td role="cell" data-label="AIMS item">2 delegated subject</td>
+  <td role="cell" data-label="Receipt field"><code class="nb">on_behalf_of</code> (<code class="nb">null</code> for autonomous runs)</td>
 </tr>
-<tr>
-  <td data-label="AIMS item">3 resource or tool</td>
-  <td data-label="Receipt field"><code class="nb">resource</code></td>
+<tr role="row">
+  <td role="cell" data-label="AIMS item">3 resource or tool</td>
+  <td role="cell" data-label="Receipt field"><code class="nb">resource</code></td>
 </tr>
-<tr>
-  <td data-label="AIMS item">4 requested action and authorization decision</td>
-  <td data-label="Receipt field"><code class="nb">action</code>, <code class="nb">decision</code>, <code class="nb">policy_ref</code>, <code class="nb">rule_version</code>, <code class="nb">data.reason</code></td>
+<tr role="row">
+  <td role="cell" data-label="AIMS item">4 requested action and authorization decision</td>
+  <td role="cell" data-label="Receipt field"><code class="nb">action</code>, <code class="nb">decision</code>, <code class="nb">policy_ref</code>, <code class="nb">rule_version</code>, <code class="nb">data.reason</code></td>
 </tr>
-<tr>
-  <td data-label="AIMS item">5 timestamp and correlation id</td>
-  <td data-label="Receipt field"><code class="nb">ran_at</code>, <code class="nb">correlation_id</code>, <code class="nb">parent_id</code>, <code class="nb">data.call_id</code></td>
+<tr role="row">
+  <td role="cell" data-label="AIMS item">5 timestamp and correlation id</td>
+  <td role="cell" data-label="Receipt field"><code class="nb">ran_at</code>, <code class="nb">correlation_id</code>, <code class="nb">parent_id</code>, <code class="nb">data.call_id</code></td>
 </tr>
-<tr>
-  <td data-label="AIMS item">6 posture or risk state</td>
-  <td data-label="Receipt field"><code class="nb">data.posture</code> (explicit <code class="nb">null</code> when unknown)</td>
+<tr role="row">
+  <td role="cell" data-label="AIMS item">6 posture or risk state</td>
+  <td role="cell" data-label="Receipt field"><code class="nb">data.posture</code> (explicit <code class="nb">null</code> when unknown)</td>
 </tr>
-<tr>
-  <td data-label="AIMS item">7 remediation or revocation event and cause</td>
-  <td data-label="Receipt field"><code class="nb">data.remediation</code> (explicit <code class="nb">null</code> otherwise); <code class="nb">Recorder.remediation()</code></td>
+<tr role="row">
+  <td role="cell" data-label="AIMS item">7 remediation or revocation event and cause</td>
+  <td role="cell" data-label="Receipt field"><code class="nb">data.remediation</code> (explicit <code class="nb">null</code> otherwise); <code class="nb">Recorder.remediation()</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -144,34 +144,34 @@ chrome --proxy-server=http://127.0.0.1:8899          # or Playwright: launch(pro
 HTTPS is tunneled, not decrypted, so for HTTPS the gateway controls the host, not the path. Private and local
 addresses are refused (an agent cannot reach the internal network through it). It fails closed.</p>
 <h2 id="evidence-classes">Evidence classes</h2>
-<div class="tbl" tabindex="0" role="region" aria-label="Evidence classes, table"><table>
-<thead>
-<tr>
-  <th>Class</th>
-  <th>Meaning</th>
-  <th>Front-ends</th>
+<div class="tbl" tabindex="0" role="region" aria-label="Evidence classes, table"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+  <th role="columnheader">Class</th>
+  <th role="columnheader">Meaning</th>
+  <th role="columnheader">Front-ends</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-  <td data-label="Class"><code class="nb">intercepted</code></td>
-  <td data-label="Meaning">Seen before it ran, by something in the call path that can block it</td>
-  <td data-label="Front-ends">MCP proxy, Claude Code / Agent SDK hooks, LangChain callback, command wrapper</td>
+<tbody role="rowgroup">
+<tr role="row">
+  <td role="cell" data-label="Class"><code class="nb">intercepted</code></td>
+  <td role="cell" data-label="Meaning">Seen before it ran, by something in the call path that can block it</td>
+  <td role="cell" data-label="Front-ends">MCP proxy, Claude Code / Agent SDK hooks, LangChain callback, command wrapper</td>
 </tr>
-<tr>
-  <td data-label="Class"><code class="nb">observed</code></td>
-  <td data-label="Meaning">Seen after the fact from telemetry; cannot block; spans can be sampled out or dropped</td>
-  <td data-label="Front-ends">OpenTelemetry span processor</td>
+<tr role="row">
+  <td role="cell" data-label="Class"><code class="nb">observed</code></td>
+  <td role="cell" data-label="Meaning">Seen after the fact from telemetry; cannot block; spans can be sampled out or dropped</td>
+  <td role="cell" data-label="Front-ends">OpenTelemetry span processor</td>
 </tr>
-<tr>
-  <td data-label="Class"><code class="nb">reported</code></td>
-  <td data-label="Meaning">The actor’s own code, or another system, says it happened</td>
-  <td data-label="Front-ends">Recorder API, decorator, event ingest</td>
+<tr role="row">
+  <td role="cell" data-label="Class"><code class="nb">reported</code></td>
+  <td role="cell" data-label="Meaning">The actor’s own code, or another system, says it happened</td>
+  <td role="cell" data-label="Front-ends">Recorder API, decorator, event ingest</td>
 </tr>
-<tr>
-  <td data-label="Class"><code class="nb">system</code></td>
-  <td data-label="Meaning">Written by the recorder itself (run start, run end, crash recovery)</td>
-  <td data-label="Front-ends"></td>
+<tr role="row">
+  <td role="cell" data-label="Class"><code class="nb">system</code></td>
+  <td role="cell" data-label="Meaning">Written by the recorder itself (run start, run end, crash recovery)</td>
+  <td role="cell" data-label="Front-ends"></td>
 </tr>
 </tbody>
 </table></div>
@@ -247,69 +247,69 @@ check.</p>
 <h2 id="performance">Performance</h2>
 <p><code>tallyward-recorder bench</code> measures <code class="nb">Recorder.record</code> per receipt (two salted digests, Ed25519 signature,
 flushed write, a checkpoint every 256 receipts). Measured on December 13, 2026, on a Windows 11 laptop, Python 3.13, 5000 receipts:</p>
-<div class="tbl" tabindex="0" role="region" aria-label="Performance, table"><table>
-<thead>
-<tr>
-  <th>Mode</th>
-  <th>p50</th>
-  <th>p95</th>
-  <th>p99</th>
+<div class="tbl" tabindex="0" role="region" aria-label="Performance, table"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+  <th role="columnheader">Mode</th>
+  <th role="columnheader">p50</th>
+  <th role="columnheader">p95</th>
+  <th role="columnheader">p99</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-  <td data-label="Mode">in-process, fsync at checkpoints (default)</td>
-  <td data-label="p50">0.21 ms</td>
-  <td data-label="p95">0.41 ms</td>
-  <td data-label="p99">0.56 ms</td>
+<tbody role="rowgroup">
+<tr role="row">
+  <td role="cell" data-label="Mode">in-process, fsync at checkpoints (default)</td>
+  <td role="cell" data-label="p50">0.21 ms</td>
+  <td role="cell" data-label="p95">0.41 ms</td>
+  <td role="cell" data-label="p99">0.56 ms</td>
 </tr>
-<tr>
-  <td data-label="Mode">separate signer over loopback TCP</td>
-  <td data-label="p50">0.62 ms</td>
-  <td data-label="p95">0.82 ms</td>
-  <td data-label="p99">1.03 ms</td>
+<tr role="row">
+  <td role="cell" data-label="Mode">separate signer over loopback TCP</td>
+  <td role="cell" data-label="p50">0.62 ms</td>
+  <td role="cell" data-label="p95">0.82 ms</td>
+  <td role="cell" data-label="p99">1.03 ms</td>
 </tr>
-<tr>
-  <td data-label="Mode">in-process, fsync every receipt</td>
-  <td data-label="p50">3.3 ms</td>
-  <td data-label="p95">4.2 ms</td>
-  <td data-label="p99">6.4 ms</td>
+<tr role="row">
+  <td role="cell" data-label="Mode">in-process, fsync every receipt</td>
+  <td role="cell" data-label="p50">3.3 ms</td>
+  <td role="cell" data-label="p95">4.2 ms</td>
+  <td role="cell" data-label="p99">6.4 ms</td>
 </tr>
 </tbody>
 </table></div>
 <p>Run the benchmark on your own hardware before relying on these numbers.</p>
 <h2 id="threat-model">Threat model</h2>
-<div class="tbl" tabindex="0" role="region" aria-label="Threat model, table"><table>
-<thead>
-<tr>
-  <th>Threat</th>
-  <th>What the recorder does</th>
+<div class="tbl" tabindex="0" role="region" aria-label="Threat model, table"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+  <th role="columnheader">Threat</th>
+  <th role="columnheader">What the recorder does</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-  <td data-label="Threat">Someone edits, deletes or reorders receipts after the fact</td>
-  <td data-label="What the recorder does">Entry signatures, the hash chain and hybrid-signed Merkle checkpoints make it visible to any verifier</td>
+<tbody role="rowgroup">
+<tr role="row">
+  <td role="cell" data-label="Threat">Someone edits, deletes or reorders receipts after the fact</td>
+  <td role="cell" data-label="What the recorder does">Entry signatures, the hash chain and hybrid-signed Merkle checkpoints make it visible to any verifier</td>
 </tr>
-<tr>
-  <td data-label="Threat">Someone removes the most recent receipts (tail truncation)</td>
-  <td data-label="What the recorder does">Checkpoints over a larger size and the sealed run-end receipt expose it</td>
+<tr role="row">
+  <td role="cell" data-label="Threat">Someone removes the most recent receipts (tail truncation)</td>
+  <td role="cell" data-label="What the recorder does">Checkpoints over a larger size and the sealed run-end receipt expose it</td>
 </tr>
-<tr>
-  <td data-label="Threat">The actor’s process is compromised and tries to forge or rewrite history</td>
-  <td data-label="What the recorder does">With the separate signer (<code class="nb">serve</code>), the process never holds the keys; it can only append new receipts, which are numbered and signed by the signer</td>
+<tr role="row">
+  <td role="cell" data-label="Threat">The actor’s process is compromised and tries to forge or rewrite history</td>
+  <td role="cell" data-label="What the recorder does">With the separate signer (<code class="nb">serve</code>), the process never holds the keys; it can only append new receipts, which are numbered and signed by the signer</td>
 </tr>
-<tr>
-  <td data-label="Threat">The producer (key holder) rewrites or back-dates a run later</td>
-  <td data-label="What the recorder does">Checkpoints are time-stamped by an outside RFC 3161 authority by default; a rewritten history cannot carry the original token times, and the verifier says “not anchored” when there are none</td>
+<tr role="row">
+  <td role="cell" data-label="Threat">The producer (key holder) rewrites or back-dates a run later</td>
+  <td role="cell" data-label="What the recorder does">Checkpoints are time-stamped by an outside RFC 3161 authority by default; a rewritten history cannot carry the original token times, and the verifier says “not anchored” when there are none</td>
 </tr>
-<tr>
-  <td data-label="Threat">A quantum adversary forges Ed25519 in future</td>
-  <td data-label="What the recorder does">Checkpoints are also signed with ML-DSA-65 (FIPS 204); per-entry signatures are Ed25519 only, so PQ protection is at checkpoint granularity</td>
+<tr role="row">
+  <td role="cell" data-label="Threat">A quantum adversary forges Ed25519 in future</td>
+  <td role="cell" data-label="What the recorder does">Checkpoints are also signed with ML-DSA-65 (FIPS 204); per-entry signatures are Ed25519 only, so PQ protection is at checkpoint granularity</td>
 </tr>
-<tr>
-  <td data-label="Threat">Low-entropy arguments are guessed from their hashes</td>
-  <td data-label="What the recorder does">Digests are HMAC-SHA256 under a random per-run salt kept in the store, never in the bundle unless <code class="nb">--include-salt</code></td>
+<tr role="row">
+  <td role="cell" data-label="Threat">Low-entropy arguments are guessed from their hashes</td>
+  <td role="cell" data-label="What the recorder does">Digests are HMAC-SHA256 under a random per-run salt kept in the store, never in the bundle unless <code class="nb">--include-salt</code></td>
 </tr>
 </tbody>
 </table></div>

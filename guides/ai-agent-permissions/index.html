@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-TqrC4ur6lykoE+HQtZcDU+7pbyTyRbDAp54PefwcbLMY/Dlye5ynNfHpDubSOZyc">
+<link rel="stylesheet" href="/site.css" integrity="sha384-F/vvvzQYBZ/YIKxSIqK5sWE3NI3m/g92uYxe0cVSiSW5wNw692eONoBKEGw4+UWc">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
@@ -37,57 +37,57 @@ stand-alone systems and August 2, 2028 for AI in regulated products; our
 <p>The reviewer is checking whether you know which of these applies to you and can point to where each control lives.
 A weak answer is “we follow industry best practices.” A strong one is a single page that maps each control to where
 it is enforced and how you test it. A good one looks like this, one row per question below:</p>
-<div class="tbl" tabindex="0" role="region" aria-label="What standards exist for AI agent permissions?, table"><table>
-<thead>
-<tr>
-  <th>Question</th>
-  <th>Control ids</th>
-  <th>Enforced by (not the model)</th>
-  <th>Evidence you hand over</th>
+<div class="tbl" tabindex="0" role="region" aria-label="What standards exist for AI agent permissions?, table"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+  <th role="columnheader">Question</th>
+  <th role="columnheader">Control ids</th>
+  <th role="columnheader">Enforced by (not the model)</th>
+  <th role="columnheader">Evidence you hand over</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-  <td data-label="Question">Runtime authorization</td>
-  <td data-label="Control ids">AIUC-1 <span class="mono">B006.3</span>, <span class="mono">D003.1</span></td>
-  <td data-label="Enforced by (not the model)">Proxy or pre-execution hook, deny by default</td>
-  <td data-label="Evidence you hand over">Policy file in version control; a denied call that did not run</td>
+<tbody role="rowgroup">
+<tr role="row">
+  <td role="cell" data-label="Question">Runtime authorization</td>
+  <td role="cell" data-label="Control ids">AIUC-1 <span class="mono">B006.3</span>, <span class="mono">D003.1</span></td>
+  <td role="cell" data-label="Enforced by (not the model)">Proxy or pre-execution hook, deny by default</td>
+  <td role="cell" data-label="Evidence you hand over">Policy file in version control; a denied call that did not run</td>
 </tr>
-<tr>
-  <td data-label="Question">Least privilege</td>
-  <td data-label="Control ids">AIUC-1 <span class="mono">A003.2</span>, <span class="mono">A003.3</span>, <span class="mono">B007.2</span></td>
-  <td data-label="Enforced by (not the model)">Per-agent identity; read-only roles at the source</td>
-  <td data-label="Evidence you hand over">Agent inventory with scopes; dated access review</td>
+<tr role="row">
+  <td role="cell" data-label="Question">Least privilege</td>
+  <td role="cell" data-label="Control ids">AIUC-1 <span class="mono">A003.2</span>, <span class="mono">A003.3</span>, <span class="mono">B007.2</span></td>
+  <td role="cell" data-label="Enforced by (not the model)">Per-agent identity; read-only roles at the source</td>
+  <td role="cell" data-label="Evidence you hand over">Agent inventory with scopes; dated access review</td>
 </tr>
-<tr>
-  <td data-label="Question">Credentials</td>
-  <td data-label="Control ids">AIUC-1 <span class="mono">A008.3</span>, <span class="mono">A008.5</span>; MCP token rules</td>
-  <td data-label="Enforced by (not the model)">Secret manager, fetched per call</td>
-  <td data-label="Evidence you hand over">Where each secret lives; a redaction test</td>
+<tr role="row">
+  <td role="cell" data-label="Question">Credentials</td>
+  <td role="cell" data-label="Control ids">AIUC-1 <span class="mono">A008.3</span>, <span class="mono">A008.5</span>; MCP token rules</td>
+  <td role="cell" data-label="Enforced by (not the model)">Secret manager, fetched per call</td>
+  <td role="cell" data-label="Evidence you hand over">Where each secret lives; a redaction test</td>
 </tr>
-<tr>
-  <td data-label="Question">Confused deputy</td>
-  <td data-label="Control ids">OWASP <span class="mono">LLM06</span>; MCP proxy rules</td>
-  <td data-label="Enforced by (not the model)">Downstream check of the end user’s rights</td>
-  <td data-label="Evidence you hand over">User A refused user B’s data through the agent</td>
+<tr role="row">
+  <td role="cell" data-label="Question">Confused deputy</td>
+  <td role="cell" data-label="Control ids">OWASP <span class="mono">LLM06</span>; MCP proxy rules</td>
+  <td role="cell" data-label="Enforced by (not the model)">Downstream check of the end user’s rights</td>
+  <td role="cell" data-label="Evidence you hand over">User A refused user B’s data through the agent</td>
 </tr>
-<tr>
-  <td data-label="Question">Human approval</td>
-  <td data-label="Control ids">AIUC-1 <span class="mono">D003.4</span>; EU AI Act Art. 14(4)</td>
-  <td data-label="Enforced by (not the model)">The tool runner waits; the agent cannot skip it</td>
-  <td data-label="Evidence you hand over">Approval list; who approved what, and when</td>
+<tr role="row">
+  <td role="cell" data-label="Question">Human approval</td>
+  <td role="cell" data-label="Control ids">AIUC-1 <span class="mono">D003.4</span>; EU AI Act Art. 14(4)</td>
+  <td role="cell" data-label="Enforced by (not the model)">The tool runner waits; the agent cannot skip it</td>
+  <td role="cell" data-label="Evidence you hand over">Approval list; who approved what, and when</td>
 </tr>
-<tr>
-  <td data-label="Question">Prompt rules</td>
-  <td data-label="Control ids">(none: a prompt is not a control)</td>
-  <td data-label="Enforced by (not the model)">Branch protection, hooks, token rights</td>
-  <td data-label="Evidence you hand over">The control behind each rule, tested by breaking the rule</td>
+<tr role="row">
+  <td role="cell" data-label="Question">Prompt rules</td>
+  <td role="cell" data-label="Control ids">(none: a prompt is not a control)</td>
+  <td role="cell" data-label="Enforced by (not the model)">Branch protection, hooks, token rights</td>
+  <td role="cell" data-label="Evidence you hand over">The control behind each rule, tested by breaking the rule</td>
 </tr>
-<tr>
-  <td data-label="Question">Spend</td>
-  <td data-label="Control ids">AIUC-1 <span class="mono">D003.2</span></td>
-  <td data-label="Enforced by (not the model)">Provider caps, per-run and per-tool limits</td>
-  <td data-label="Evidence you hand over">Configured caps; a run that hit one and stopped</td>
+<tr role="row">
+  <td role="cell" data-label="Question">Spend</td>
+  <td role="cell" data-label="Control ids">AIUC-1 <span class="mono">D003.2</span></td>
+  <td role="cell" data-label="Enforced by (not the model)">Provider caps, per-run and per-tool limits</td>
+  <td role="cell" data-label="Evidence you hand over">Configured caps; a run that hit one and stopped</td>
 </tr>
 </tbody>
 </table></div>

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-TqrC4ur6lykoE+HQtZcDU+7pbyTyRbDAp54PefwcbLMY/Dlye5ynNfHpDubSOZyc">
+<link rel="stylesheet" href="/site.css" integrity="sha384-F/vvvzQYBZ/YIKxSIqK5sWE3NI3m/g92uYxe0cVSiSW5wNw692eONoBKEGw4+UWc">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
@@ -21,29 +21,29 @@
 <p><code class="nb">tallyward-mcp</code> (also <code>tallyward mcp</code> and <code>python -m tallyward.openmcp</code>) is a local Model Context Protocol
 server over stdio. It is part of Tallyward’s open code (<code class="nb">tallyward/openmcp/</code>, Apache-2.0) and imports only the open
 scan and the KEL library.</p>
-<div class="tbl" tabindex="0" role="region" aria-label="MCP server (local, read-only), table"><table>
-<thead>
-<tr>
-  <th>Tool</th>
-  <th>What it does</th>
+<div class="tbl" tabindex="0" role="region" aria-label="MCP server (local, read-only), table"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+  <th role="columnheader">Tool</th>
+  <th role="columnheader">What it does</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-  <td data-label="Tool"><code class="nb">scan_exports</code></td>
-  <td data-label="What it does">runs the open offline scan on tallyward-export files; returns the inventory summary and base control results. Output goes to a temporary folder that is deleted; your files are only read</td>
+<tbody role="rowgroup">
+<tr role="row">
+  <td role="cell" data-label="Tool"><code class="nb">scan_exports</code></td>
+  <td role="cell" data-label="What it does">runs the open offline scan on tallyward-export files; returns the inventory summary and base control results. Output goes to a temporary folder that is deleted; your files are only read</td>
 </tr>
-<tr>
-  <td data-label="Tool"><code class="nb">kel_verify</code></td>
-  <td data-label="What it does">verifies KEL bundles offline against a trust file: hybrid signatures, expiry, optional evidence hashes and the previous-bundle chain</td>
+<tr role="row">
+  <td role="cell" data-label="Tool"><code class="nb">kel_verify</code></td>
+  <td role="cell" data-label="What it does">verifies KEL bundles offline against a trust file: hybrid signatures, expiry, optional evidence hashes and the previous-bundle chain</td>
 </tr>
-<tr>
-  <td data-label="Tool"><code class="nb">tlog_verify_inclusion</code></td>
-  <td data-label="What it does">verifies a KEL transparency-log inclusion proof (<code class="nb">TLOG.md</code>)</td>
+<tr role="row">
+  <td role="cell" data-label="Tool"><code class="nb">tlog_verify_inclusion</code></td>
+  <td role="cell" data-label="What it does">verifies a KEL transparency-log inclusion proof (<code class="nb">TLOG.md</code>)</td>
 </tr>
-<tr>
-  <td data-label="Tool"><code class="nb">explain_control</code></td>
-  <td data-label="What it does">explains a base control, its framework ids (maintainers’ judgment) and how to fix a failing asset</td>
+<tr role="row">
+  <td role="cell" data-label="Tool"><code class="nb">explain_control</code></td>
+  <td role="cell" data-label="What it does">explains a base control, its framework ids (maintainers’ judgment) and how to fix a failing asset</td>
 </tr>
 </tbody>
 </table></div>
