@@ -1,12 +1,20 @@
 # Invictra
 
-> Invictra prepares AI companies for their customers' security reviews and builds Tallyward, which lists the AI a company runs and checks what each system can reach.
+> Invictra is a security evidence company. It prepares AI companies for their customers' security reviews and builds Tallyward, which lists the AI a company runs and checks what each system can reach.
 
 Prices and how to start a report: https://invictra.dev/#price
+
+## About Invictra
+
+- [About Invictra](https://invictra.dev/about/): Invictra is a security evidence company. It prepares AI companies for their customers' security reviews and builds Tallyward. How to check who we are without taking our word for it.
 
 ## Tallyward
 
 - [Tallyward flight recorder](https://invictra.dev/tallyward/): A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, make keys, record, export and verify in five commands.
+
+## Agent Evidence Bundle
+
+- [Agent Evidence Bundle (.aeb)](https://invictra.dev/agent-evidence-bundle/): An open file format for evidence of what AI agents did, under whose authority, who approved it and who has held the record since. Any reader can check it without contacting whoever made it. Public draft 3 of version 1.0.
 
 ## Guides
 

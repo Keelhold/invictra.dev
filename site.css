@@ -201,9 +201,74 @@ html:not(.js) .line+.line{display:none}
 .price .terms{font-size:clamp(1.2rem,1.55vw,1.45rem);line-height:1.45;max-width:28em}
 .price .maps{margin-top:1.2rem;font-size:1rem;line-height:1.5;max-width:34em}
 .price .acts{margin-top:2rem}
-.tiers-h{font-weight:700;margin-bottom:.8rem}
 .tiers div{display:flex;justify-content:space-between;gap:1.5rem;padding:.9rem 0;border-top:1px solid #5b615d}
 .tiers div:last-child{border-bottom:1px solid #5b615d}
+/* the bill: with the script, each band is a line of the visitor's own bill (people x rate = subtotal), the bands it never reaches dim,
+   a five-step gauge fills to the count, and the year is the figure everything adds up to. Without it, the plain band list above is the price.
+   The bill is a container: at 26rem and up a band is one line (label, people x rate, subtotal); narrower, the subtotal rides the label line. */
+.bill{container:bill/inline-size}
+.tiers-h{font-weight:700;margin-bottom:.8rem;text-wrap:balance}
+.tiers .band{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t t s" "n r .";gap:.15rem .45rem;align-items:baseline;padding:.75rem 0}
+.tiers .band dt{grid-area:t;font-size:.95rem;line-height:1.3;color:#cfdcd4}
+.tiers .band .n{grid-area:n;font:400 .95rem/1.3 var(--text);font-variant-numeric:tabular-nums;color:#cfdcd4}
+.tiers .band dd[data-promise]{grid-area:r;font:400 .95rem/1.3 var(--text);font-variant-numeric:tabular-nums;color:#cfdcd4}
+.tiers .band .sub{grid-area:s;text-align:right;font:400 1.35rem/1.2 var(--display);font-variant-numeric:tabular-nums}
+.tiers .band.x .n::after{content:" \00d7";color:#a9bcb1}
+.tiers .band.eq :is(.n,dd[data-promise]){display:none}   /* the floor reads "The first 100 people  $12,000": its price is its subtotal */
+.tiers .band.off{grid-template-areas:"t t r"}
+.tiers .band.off :is(.n,.sub){display:none}
+.tiers .band.cap{grid-template-areas:"t t r" "n n s"}
+.tiers .band.cap :is(.n,dd[data-promise]){justify-self:end;text-align:right}
+.tiers .band.eq .n{color:#a9bcb1}
+.tiers .band dt,.tiers .band dd{transition:color .4s ease-out}
+.tiers .band.off:not(.cap) :is(dt,dd){color:#8ea398}
+@container bill (min-width:26rem){
+  .tiers .band{grid-template-columns:minmax(0,1fr) auto 2em 5.6em;grid-template-areas:"t n r s";column-gap:.5rem}
+  .tiers .band dd[data-promise]{text-align:right}
+  .tiers .band.off{grid-template-areas:"t t r ."}
+  .tiers .band.eq dd.n{display:block}
+  .tiers .band.cap{grid-template-columns:minmax(0,1fr) auto 5.6em;grid-template-areas:"t r ." "n n s"}
+}
+.js .bill .tiers div:last-child{border-bottom:0}
+.gauge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.4fr);gap:3px;margin:1.1rem 0 2.1rem}
+.gauge span{position:relative;height:3px;background:#2f5a4c}
+.gauge i{position:absolute;inset:0;background:var(--mint);transform-origin:0 50%;transform:scaleX(var(--f,0));transition:transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 90ms)}
+.gauge b{position:absolute;right:0;top:.55rem;transform:translateX(50%);font:400 .8rem/1 var(--text);font-variant-numeric:tabular-nums;color:#a9bcb1;white-space:nowrap}
+.gauge span:last-child b,.gauge b.lo{transform:none}.gauge b.lo{right:auto;left:0}
+.gauge span:last-child b{font-style:italic;color:#cfdcd4;padding-right:.2em}   /* the italic overhang stays inside the bill */
+.total{border-top:3px double #8fa79a;padding-top:.8rem}
+#q-y{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:last baseline;gap:.2rem 1rem;margin:0}
+#q-y .k{font:400 1rem/1.35 var(--text);color:#cfdcd4;text-wrap:pretty}
+#q-y .tot{margin-left:auto;font:400 clamp(2.6rem,9vw,3.6rem)/1 var(--display);letter-spacing:-.02em;color:var(--mint);font-variant-numeric:tabular-nums}
+.tot .cm{font-family:var(--text);font-weight:300;letter-spacing:0}
+.found{margin-top:1.3rem}html:not(.js) .found,.found .q-f:empty{display:none}   /* the live region stays in the tree to speak */
+.found .q-f{margin:0;font-size:.95rem;line-height:1.45;color:#cfdcd4;text-wrap:pretty}
+.found .q-yh{margin:1.1rem 0 0;font:italic 400 1.05rem/1.3 var(--text);color:#fff;text-wrap:balance}
+/* the years: the three-year figure leads, the years it is made of sit under it as a short ledger (one column at every width, so nothing crams) */
+#q-yrs{margin-top:.7rem}
+#q-yrs div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.4rem 0;border-top:1px solid #3f5a4f}
+#q-yrs dt{font-size:.9rem;line-height:1.3;color:#cfdcd4}
+#q-yrs dd{font:400 1.15rem/1.2 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+#q-yrs div:first-child{padding:.55rem 0 .7rem;border-top:1px solid #8fa79a}
+#q-yrs div:first-child dt{font-size:1rem;color:#fff}
+#q-yrs div:first-child dd{font-size:clamp(1.9rem,6.5vw,2.3rem);line-height:1;letter-spacing:-.01em;color:var(--mint)}
+.bill .scope{margin-top:1.6rem}
+.price .buy{display:block;margin-top:1.6rem}
+.buy a{position:relative;isolation:isolate;display:block;padding:.8rem 3.8rem .85rem 1.2rem;color:var(--plate);text-decoration:none;font:400 clamp(1.3rem,4.6vw,1.6rem)/1.15 var(--display);letter-spacing:-.005em;font-variant-numeric:lining-nums}
+.buy a span{white-space:nowrap}   /* the count stays whole: "Ask for a quote / at 1,000 people" */
+.buy a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mint);clip-path:polygon(13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 13px)}
+.buy a::after{content:"";position:absolute;right:1.3rem;top:calc(50% - .35rem);width:1.6rem;height:.7rem;background:currentColor;clip-path:polygon(0 45%,82% 45%,62% 0,70% 0,100% 50%,70% 100%,62% 100%,82% 55%,0 55%);transition:transform .25s ease-out}
+.buy a:hover::before{background:#fff}.buy a:hover::after{transform:translateX(4px)}
+.buy a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.buy small{display:block;margin-top:.6rem;font-size:.9rem;line-height:1.4;color:#cfdcd4}
+@media (prefers-reduced-motion:reduce){.gauge i,.tiers .band dt,.tiers .band dd{transition:none}}
+@media print{.gauge,.price .buy{display:none}.bill .tiers .band :is(dt,dd){transition:none}
+  .bill .tiers .band :is(dt,dd,.n,.sub),.bill .k,.bill .q-f,.bill .q-yh,.bill .q-note,#q-y .k,#q-y .tot,#q-yrs :is(dt,dd),#q-yrs div:first-child dt,.bill .tiers .band.x .n::after{color:#000}
+  .bill .tiers .band.eq .n,.bill .scope.quiet{color:#555}
+  .bill .tiers .band.off:not(.cap) :is(dt,dd){color:#555}
+  .total{border-top-color:#000}.tiers div,#q-yrs div{border-color:#999}
+  .bill .printed{display:block;margin-top:1rem;font-size:.8rem;color:#555}}
+.printed{display:none}
 .tiers dd{white-space:nowrap;font:500 1.35rem/1.2 var(--display)}@media (max-width:360px){.tiers dd{white-space:normal}}
 .scope{margin-top:1.4rem;font-size:1rem}
 .console{border-top:1px solid #5b615d;padding-top:clamp(2.5rem,5vw,4rem)}
@@ -424,9 +489,9 @@ a[href^="mailto:"]{padding-block:.25rem}
 .doc li a,.doc p>a:first-child{padding-block:calc(22.5px - .5em)}   /* Newsreader's inline box is 1em tall, so this is 45px at any size */
 .doc summary{min-height:44px;padding-block:.55rem;box-sizing:border-box}
 @media (min-width:901px){.start>.ways{position:sticky;top:1.5rem;align-self:start}}@media (min-width:821px){.check>.verify{position:sticky;top:1.5rem;align-self:start}}
-.count{display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:.4rem 1.5rem;align-items:end;margin-top:1rem}
-.count input{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:1.3rem;font-variant-numeric:tabular-nums;padding:.3rem 0;text-align:right;border:0;border-bottom:1.5px solid currentColor;background:transparent;color:inherit;border-radius:0}
-.count input:focus-visible{outline:0;border-bottom-color:var(--mint);box-shadow:0 1.5px 0 var(--mint)}
-.count label{align-self:end;padding-bottom:.45rem}
-.count .q-f{font:inherit;font-size:.95rem;min-height:0;margin-top:.25rem}
-.count p{grid-column:1/-1;margin:0;text-wrap:pretty;min-height:1.2em;font:500 1.35rem/1.2 var(--display)}
+.count-in{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;column-gap:1rem;align-items:last baseline;margin:0}
+.count-in label{font-size:1rem;line-height:1.3;padding-bottom:.55rem}
+.count-in input{width:100%;min-height:48px;box-sizing:border-box;font:400 1.6rem/1.2 var(--display);font-variant-numeric:tabular-nums;padding:.35rem 0;text-align:right;border:0;border-bottom:1.5px solid currentColor;background:transparent;color:inherit;border-radius:0}
+.count-in input:focus-visible{outline:0;border-bottom-color:var(--mint);box-shadow:0 1.5px 0 var(--mint)}
+.count-in input[aria-invalid=true]{border-bottom-color:#e9a066}
+.q-note{grid-column:1/-1;margin:.45rem 0 0;font-size:.95rem;line-height:1.4;color:#e9a066;text-align:right;text-wrap:pretty}.q-note:empty{display:none}

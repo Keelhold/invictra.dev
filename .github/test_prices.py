@@ -29,6 +29,9 @@ assert k("Console floor", "$6") and k("Readiness report price", "$90") and k("Co
 tot = lambda n, said, shown: g["wrong_keyed"](f'<p>At {said} people, a year costs <span data-total="{n}">{shown}</span>.</p>')
 assert not tot(1000, "1,000", "$54,500") and not tot(60000, "60,000", "$400,000") and not tot(50, "50", "$12,000")
 assert tot(1000, "1,000", "$54,000"), "a worked total the bands do not make"
+bill = lambda said, shown: g["wrong_keyed"](f'<p id="q-y"><span class="k">A year at {said} people</span> <span class="tot" data-total="1000">{shown}</span></p>')
+assert not bill("1,000", '$54<span class="cm">,</span>500') and bill("1,000", '$54<span class="cm">,</span>000') and bill("5,000", "$54,500"), "the bill's total: class first, comma in its own span"
+assert not w('<p><span class="tot" data-total="1000">$54<span class="cm">,</span>500</span> a year</p>'), "the bill's total is left to wrong_keyed"
 assert tot(1000, "5,000", "$54,500") and g["wrong_keyed"]('<span data-total="1000">$54,500</span>'), "the sentence names another count, or none"
 assert w("<p>$90K a year</p>") and w("<p>$6k per seat</p>") and w("<p>the license is $90 thousand</p>"), "a K amount sold by the year or seat"
 assert not w("<p>A $4,000.00 readiness report</p>") and w("<p>A $4,000.50 readiness report</p>")

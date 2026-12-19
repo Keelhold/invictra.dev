@@ -79,7 +79,7 @@ function showSelf() {
 }
 // ---- the watch: once the fingerprint is taken, anything that alters the page in the browser (an injected script or
 // frame, a rewritten link, changed text) breaks the seal live. Only this page's own moving parts are ignored.
-const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #impact, #quiz, #worth, [data-copy]';
+const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #impact, #quiz, #worth, [data-copy], .bill .count, .bill .gauge, .tiers .n, .tiers .sub, .total, .found, #q-buy';
 let watching = false; const changed = {n: 0, what: ''};
 const ours = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest(OWN); };
 const kindOf = n => n.nodeType === 3 ? 'new text' : n.nodeType === 1 ? `a new ${n.tagName.toLowerCase()} element` : '';
@@ -364,23 +364,82 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; clos
   } catch (_) {}
   render();
 }
-// the license for your count: the rates are read from the table above, so the page holds one copy of each price
+// the license for your count, worked as a bill: the rates are read from the table above, so the page holds one copy of each price
 const qn = document.getElementById('q-n');
 if (qn) {
   const at = k => +document.querySelector(`[data-promise="${k}"]`).textContent.replace(/\D/g, '');
   const floor = at('Console floor'), top = at('Console ceiling'), out = document.getElementById('q-y'), fo = document.getElementById('q-f');
+  const note = document.getElementById('q-note'), yrs = document.getElementById('q-yrs'), yh = document.getElementById('q-yh'), live = document.getElementById('q-live'), gauge = $('.bill .gauge'), buy = document.getElementById('q-buy');
   const bands = [[100, 300, at('Console, 101 to 300')], [300, 2000, at('Console, 301 to 2,000')], [2000, 10000, at('Console, 2,001 to 10,000')], [10000, Infinity, at('Console, above 10,000')]];
-  qn.hidden = qn.labels[0].hidden = false;
-  qn.addEventListener('change', () => { const n = Math.floor(+qn.value.replace(/[,\s]/g, '')); if (n >= 1) qn.value = n.toLocaleString('en-US'); });   // on leaving the field, print the count with its comma
-  qn.addEventListener('input', () => {
-    const n = Math.floor(+qn.value.replace(/[,\s]/g, ''));   // the count is typed as the page prints it: 1,000
-    if (!(n >= 1)) { out.textContent = 'Type how many staff and contractors signed in during the last 90 days.'; fo.textContent = ''; return; }
-    const y = Math.min(top, bands.reduce((s, [lo, hi, r]) => s + r * Math.max(0, Math.min(n, hi) - lo), floor));
-    out.textContent = `At ${n.toLocaleString('en-US')} ${n === 1 ? 'person' : 'people'}, a year costs $${y.toLocaleString('en-US')}${y === top ? ', the ceiling' : ''}.`;
-    // D-0101: the founding half year and the $4,000 credit go to 2,001 people or more, a three-year prepay, or an invitation; the half is whole above 2,000 (every band there is even)
-    fo.textContent = n > 2000 ? `As one of up to ten founding customers, year one is half, $${(y / 2).toLocaleString('en-US')}, and the $4,000 pilot counts toward it: $${(y / 2 - 4000).toLocaleString('en-US')} to pay.`
-      : 'At this size the founding terms (half of year one, the pilot credited) come only with a three-year prepaid term or an invitation.';
+  const bill = n => bands.reduce((s, [lo, hi, r]) => s + r * Math.max(0, Math.min(n, hi) - lo), floor);
+  const capN = 10000 + Math.floor((top - bill(10000)) / bands[3][2]) + 1;   // the first count the ceiling holds down
+  const usd = v => '$' + Math.round(v).toLocaleString('en-US'), num = v => v.toLocaleString('en-US');
+  const cell = (row, cls) => row.appendChild(Object.assign(document.createElement('dd'), {className: cls}));
+  const rows = [...document.querySelectorAll('.tiers > div')].map((row, i, all) => { row.classList.add('band'); row.classList.toggle('cap', i === all.length - 1); const n = cell(row, 'n'); row.insertBefore(n, row.querySelector('dd')); return {row, n, sub: cell(row, 'sub')}; });
+  const segs = [[0, 100], ...bands.slice(0, 3).map(([lo, hi]) => [lo, hi]), [10000, capN]];
+  gauge.innerHTML = segs.map(([, hi], i) => `<span>${i ? '' : '<b class="lo">1</b>'}<i></i><b${hi === capN ? ` title="${num(capN)} people: where the ${usd(top)} ceiling takes over"` : ''}>${hi === capN ? 'ceiling' : num(hi)}</b></span>`).join('');
+  gauge.querySelectorAll('span').forEach((s, i) => s.style.setProperty('--i', i));   // each band fills after the one below it
+  const fill = [...gauge.querySelectorAll('i')];
+  qn.hidden = qn.labels[0].hidden = gauge.hidden = false;
+  // strict whole counts: digits and commas only; 2.7 and 1e4 are refused with a reason, never rounded or expanded
+  const read = v => {
+    const s = v.trim();
+    if (!s) return {why: ''};
+    if (/^[\d,\s]+$/.test(s)) { const n = +s.replace(/[,\s]/g, ''); return n >= 1 && Number.isSafeInteger(n) ? {n} : {why: n ? 'That count is too long to read. Type it in digits, such as 25,000.' : 'The count starts at 1 person.'}; }
+    if (/^[\d,]*\.\d*$/.test(s) && /\d/.test(s)) { const d = +s.replace(/,/g, ''); return {why: `People are counted whole: type ${num(Math.floor(d) || 1)} or ${num(Math.floor(d) + 1)}, not ${s}.`}; }
+    if (/^\d*\.?\d*e/i.test(s)) return {why: `Type the count in digits, such as 10,000. A short form like ${s} is not read.`};
+    if (/^-/.test(s)) return {why: 'The count starts at 1 person.'};
+    return {why: 'Type digits only, with commas if you like, such as 1,250.'};
+  };
+  let hush;
+  const say = t => { clearTimeout(hush); hush = setTimeout(() => { live.textContent = t; }, 900); };   // the screen reader hears the result once typing pauses, not every key
+  const clear = why => {
+    note.textContent = why; qn.setAttribute('aria-invalid', String(!!why));
+    out.innerHTML = '<span class="k">Type how many staff and contractors signed in during the last 90 days.</span>'; fo.textContent = ''; yrs.hidden = yh.hidden = true; buy.textContent = 'Ask for a quote'; buy.removeAttribute('data-n');
+    rows.forEach(r => { r.row.classList.add('off'); r.row.classList.remove('x', 'eq'); r.n.textContent = r.sub.textContent = ''; }); fill.forEach(f => f.style.setProperty('--f', 0));
+    say(why || '');
+  };
+  const show = n => {
+    note.textContent = ''; qn.removeAttribute('aria-invalid');
+    const raw = bill(n), y = Math.min(top, raw), people = `${num(n)} ${n === 1 ? 'person' : 'people'}`;
+    rows.forEach((r, i) => {
+      const [lo, hi, rate] = i === 0 ? [0, 100, 0] : bands[i - 1] || [], k = Math.max(0, Math.min(n, hi) - lo), cap = i > bands.length;
+      const lit = cap ? raw > top : i === 0 || k > 0;
+      r.row.classList.toggle('off', !lit);
+      // a band the count never reaches shows its rate only: no count, no $0
+      r.n.textContent = !lit ? '' : cap ? `the bands make ${usd(raw)}` : i === 0 ? 'flat' : num(k);
+      r.row.classList.toggle('x', !cap && i > 0 && k > 0); r.row.classList.toggle('eq', i === 0);   // people × rate = subtotal; the floor is flat
+      r.sub.textContent = !lit ? '' : cap ? '−' + usd(raw - top) : usd(i === 0 ? floor : k * rate);
+    });
+    fill.forEach((f, i) => { const [lo, hi] = segs[i]; f.style.setProperty('--f', Math.min(1, Math.max(0, (n - lo) / (hi - lo)))); });
+    out.innerHTML = `<span class="k">A year at ${people}${y === top ? ', the ceiling' : ''}</span> <span class="tot">${usd(y).replace(/,/g, '<span class="cm">,</span>')}</span>`;   // Bodoni's comma reads as a full stop at this size
+    // D-0101: the founding ramp and the $4,000 credit go to 2,001 people or more, a three-year prepay, or an invitation; up to ten customers
+    const big = n > 2000;
+    fo.textContent = big ? 'As one of up to ten founding customers, year one is half and the $4,000 pilot counts toward it.' : 'At this size, list price runs from year one unless founding terms apply.';
+    yh.hidden = big;   // at 2,000 or fewer the whole grid sits under its condition
+    // each year to the whole dollar, so the cards add up as printed; the lead figure is everything paid over three years, the $4,000 pilot included
+    const pilot = 4000, ramp = [Math.round(y / 2) - pilot, Math.round(y * 3 / 4), y];
+    yrs.innerHTML = [['Three years with the pilot', pilot + ramp[0] + ramp[1] + ramp[2]], [`Year one, after the ${usd(pilot)} pilot`, ramp[0]], ['Year two', ramp[1]], ['Year three', ramp[2]]]
+      .map(([t, v]) => `<div><dt>${t}</dt><dd>${usd(v)}</dd></div>`).join('');
+    yrs.hidden = false;
+    buy.innerHTML = `${big ? 'Hold a founding place' : 'Ask for a quote'} <span>at ${people}</span>`; buy.dataset.n = n; buy.dataset.y = y;
+    say(`A year at ${people} costs ${usd(y)}${y === top ? ', the ceiling' : ''}. ${fo.textContent}`);
+  };
+  // the buy step opens the visitor's own mail with the count and the year written in, as the readiness check does; with no address on the page it goes to #write
+  buy.addEventListener('click', () => {
+    const to = ($('#mail-contact').getAttribute('href') || '').replace(/^mailto:/, '').split('?')[0], n = +buy.dataset.n, y = +buy.dataset.y;
+    if (!to || !n) return buy.setAttribute('href', '#write');
+    const what = n > 2000 ? 'founding place' : 'quote', people = `${num(n)} ${n === 1 ? 'person' : 'people'}`;
+    buy.href = `mailto:${to}?subject=${encodeURIComponent(`Tallyward Console: ${what} at ${people}`)}&body=${encodeURIComponent(`Staff and contractors signed in, last 90 days: ${num(n)}\nA year at that count, from the price on invictra.dev: ${usd(y)}\n\nOrganization:\nEmail domains:\n`)}`;
   });
-  qn.dispatchEvent(new Event('input'));   // the founding line for the default count
+  qn.addEventListener('input', () => {
+    const v = qn.value, {n, why} = read(v);
+    if (!n) return clear(why);
+    const f = num(n);   // the count is printed as the page prints it, 1,000, while it is typed; the caret keeps its place among the digits
+    if (f !== v) { const d = v.slice(0, qn.selectionStart).replace(/\D/g, '').replace(/^0+/, '').length; let i = 0; for (let seen = 0; i < f.length && seen < d; i++) if (f[i] !== ',') seen++; qn.value = f; qn.setSelectionRange(i, i); }
+    show(n);
+  });
+  show(read(qn.value).n || 1000);   // the default count, or one the browser kept on going back; the live line stays quiet until someone types
+  clearTimeout(hush);
 }
 selfProof();

@@ -40,7 +40,7 @@ KEYED = {"Readiness report price": "readiness_report", "Console floor": "console
          "Console, 301 to 2,000": "console_301_2000", "Console, 2,001 to 10,000": "console_2001_10k", "Console, above 10,000": "console_over_10k",
          "Console ceiling": "console_ceiling"}
 SEEN = set()
-TOTAL = re.compile(r'<span data-total="(\d+)">(.*?)</span>')
+TOTAL = re.compile(r'<span\b[^>]*\bdata-total="(\d+)"[^>]*>((?:[^<]|<span\b[^>]*>[^<]*</span>)*)</span>')   # any attribute order; a comma styled in its own span stays inside
 
 
 def band_total(n):
