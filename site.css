@@ -18,7 +18,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:430 clamp(1.1875rem,1.1rem + .25vw,1.3125rem)/1.55 var(--text);font-optical-sizing:auto;font-variant-numeric:lining-nums proportional-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 table{font-variant-numeric:lining-nums tabular-nums}
 /* the font shorthand resets figures; Newsreader's default is tabular, so prose set with it asks again */
-h3,.write dd small,.doc .kicker,.doc .until{font-variant-numeric:lining-nums proportional-nums}
+h3,.write dd small,.doc .until{font-variant-numeric:lining-nums proportional-nums}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
 ul,ol{padding:0;list-style:none}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
@@ -60,7 +60,7 @@ h3{font:600 1.125rem/1.35 var(--text)}
 @media (max-width:980px){.top .wrap{flex-wrap:wrap;row-gap:.6rem}.top nav{width:100%}.top nav ul{flex-wrap:wrap;gap:0 1.5rem;font-size:.95rem}.top nav a{display:inline-block;padding:.55rem 0}}
 
 /* opening */
-.hero{padding:clamp(1.5rem,5vh,4rem) 0 clamp(2.5rem,6vh,5rem);overflow:hidden}
+.hero{padding:clamp(1.5rem,5vh,4rem) 0 clamp(2.5rem,6vh,5rem);overflow:hidden;overflow:clip}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(2rem,5vw,5rem);align-items:start}
 .hero-copy{padding-top:clamp(.5rem,3vh,2.5rem)}
 .hero .lede{margin:clamp(1.6rem,3vh,2.4rem) 0 clamp(1.8rem,3.5vh,2.6rem)}
@@ -76,40 +76,21 @@ h3{font:600 1.125rem/1.35 var(--text)}
 .verdict{margin-top:1.1rem;max-width:26em;font-size:1rem;padding-right:var(--pad)}
 .verdict b{font-weight:700}
 [data-state=mismatch] .verdict b{color:var(--red)}[data-state=match] .verdict b{color:var(--green)}
-/* the figure that changes: every line sits in one cell, so the page never jumps when it turns */
-.impact{margin-bottom:clamp(1.4rem,3vh,2.2rem);max-width:36rem}
-.lines{display:grid}
-.line{grid-area:1/1}
-.js .line{opacity:0;visibility:hidden;transition:opacity .6s linear,visibility 0s .6s}
-.js .line.cur{opacity:1;visibility:visible;transition-delay:0s}
-html:not(.js) .line+.line{display:none}
-.say{font:500 clamp(1.35rem,2vw,1.8rem)/1.2 var(--display);color:var(--green);text-wrap:balance}
-.line figcaption{margin-top:.5rem;font-size:.9rem;color:var(--graphite)}
-.line figcaption a{display:inline-block;padding:.75rem 0;margin:-.75rem 0}
-/* a hairline that fills while a figure is on; it stops when the figure is held */
-.impact .tick{display:none;height:1px;margin-top:.6rem;background:var(--rule);position:relative;overflow:hidden;max-width:10rem}
-.js .impact .tick{display:block}
-.impact .tick::after{content:"";position:absolute;inset:0;background:var(--green);transform-origin:left;transform:scaleX(0)}
-.impact.run .tick::after{animation:fill 7s linear forwards}
-.impact.held .tick::after{animation-play-state:paused}
-@keyframes fill{to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.js .impact .tick{display:none}}
 @media (max-width:700px){
   .hero .wrap{grid-template-columns:1fr;row-gap:2.5rem}.hero{padding-top:.5rem}.hero-copy{padding-top:0}
   .seal{margin:0 auto;max-width:20rem}.verdict{padding:0}
   /* phone: one-row nav, figures sit on their controls, crest beside its verdict above the fold */
   .top{padding:1rem 0 .4rem}.top nav li:nth-child(4),.top nav li:nth-child(5){display:none}.top nav ul{flex-wrap:nowrap;white-space:nowrap;gap:0 1.3rem;font-size:.95rem;padding-right:2.5rem}.top nav a{padding:.65rem 0}
   .hero .wrap{row-gap:0}.hero-copy{display:contents}
-  .impact{order:1;margin-bottom:1rem}.lines{align-items:end}.say{font-size:1.3rem}
-  .hero h1{order:2;font-size:2.6rem}
+  .hero h1{order:1;font-size:2.6rem}.moments{order:2}
   .seal{order:3;max-width:none;margin:1.4rem 0;display:grid;grid-template-columns:8.5rem 1fr;column-gap:1rem;align-items:center}
   .seal .verdict{margin:0;font-size:.9rem}
-  .hero .lede{order:4;margin-top:.4rem}.hero .acts{order:5}
+  .hero .acts{order:4}
 }
 
 /* the page's fingerprint, set across the full width */
 .strip{background:var(--bond);padding:1.5rem 0;border-top:3px solid var(--pale)}
-.strip[data-state=match]{border-image:linear-gradient(90deg,#43c48f,#5b9ad6,#a582d4,#43c48f) 1}
+.strip[data-state=match]{border-image:linear-gradient(90deg,var(--green),var(--green)) 1}
 .strip[data-state=mismatch]{border-top-color:var(--red)}
 .strip .wrap{display:grid;gap:.5rem}
 .strip p{font-size:.95rem}
@@ -437,7 +418,6 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 .doc .toc a::before{content:counter(sec);font:400 1.15rem/1 var(--display);color:var(--copper);min-width:1.4rem}
 .doc article:has(.toc){counter-reset:h2n}.doc article:has(.toc) h2{counter-increment:h2n}
 .doc article:has(.toc) h2::before{content:counter(h2n);display:block;font-size:.5em;color:var(--copper);margin-bottom:.3rem}
-.doc .kicker{font:600 .95rem/1.3 var(--text);color:var(--copper);margin-bottom:1.1rem}
 .doc h1{font-size:clamp(2.5rem,4.6vw,4.2rem);line-height:1;margin-bottom:2rem}
 .doc h2{font-size:clamp(1.75rem,2.8vw,2.5rem);max-width:none;margin:3.6rem 0 1.1rem;padding-top:1.4rem;border-top:1px solid var(--rule)}
 .doc h3{margin:2.2rem 0 .7rem}
@@ -462,11 +442,8 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 /* panel 2026-12-18. Standalone links and controls get a 44px target; links inside a sentence keep the inline exception (WCAG 2.5.8). */
 .acts .lnk,.strip a,.tiers .lnk,.console .lnk,footer ul a,.top nav a,#receipt{display:inline-flex;align-items:center;min-height:44px}
 .fig .cm{font-family:var(--text);font-weight:300;letter-spacing:0}   /* Bodoni's comma reads as a full stop at this size */
-.impact .ctl{display:flex;gap:1.4rem;margin-top:.2rem;font-size:.9rem}
-.impact .ctl button{min-height:44px;color:var(--graphite);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.2em}
-.impact .ctl button:hover{color:var(--ink)}
-html:not(.js) .impact .ctl{display:none}
-@media (min-width:701px){.hero .seal{align-self:center}}
+/* the moment made the copy column tall: the seal rides beside it instead of floating in the middle of a gap */
+@media (min-width:701px){.hero .seal{align-self:start;position:sticky;top:clamp(2rem,18vh,9rem)}}
 a[href^="mailto:"]{padding-block:.25rem}
 @media (max-width:340px){.top nav ul{gap:0 .9rem}}
 /* guides: dated deadlines with a day count, sourced figures, and the cost calculator (guide.src.js) */
@@ -483,7 +460,7 @@ a[href^="mailto:"]{padding-block:.25rem}
 .doc .outputs dd{font:400 clamp(1.7rem,3vw,2.3rem)/1.2 var(--display);margin:.2rem 0 0}
 @media (max-width:520px){.doc .calc .inputs{grid-template-columns:1fr;gap:.3rem}.doc .calc input{margin-bottom:.8rem}}
 /* Measured faults (browser_check): every lone target reaches 44px; a short column rides beside a long one instead of leaving a dead block */
-.top nav a,footer ul a,.impact .ctl button,.links .lnk{min-width:44px;justify-content:center}.src{min-height:44px}
+.top nav a,footer ul a,.links .lnk{min-width:44px;justify-content:center}.src{min-height:44px}
 .links .lnk,.more .lnk{display:inline-flex;align-items:center;min-height:44px}
 .qfile input{min-height:44px}.qfile input::file-selector-button{min-height:44px;font:inherit;font-weight:600;color:var(--on-ink);background:var(--ink);border:0;padding:0 1.1rem;margin-right:1rem;cursor:pointer}
 .doc li a,.doc p>a:first-child{padding-block:calc(22.5px - .5em)}   /* Newsreader's inline box is 1em tall, so this is 45px at any size */
@@ -495,3 +472,57 @@ a[href^="mailto:"]{padding-block:.25rem}
 .count-in input:focus-visible{outline:0;border-bottom-color:var(--mint);box-shadow:0 1.5px 0 var(--mint)}
 .count-in input[aria-invalid=true]{border-bottom-color:#e9a066}
 .q-note{grid-column:1/-1;margin:.45rem 0 0;font-size:.95rem;line-height:1.4;color:#e9a066;text-align:right;text-wrap:pretty}.q-note:empty{display:none}
+.wrapany{overflow-wrap:anywhere}
+.gap-a{margin:1.6rem 0 .5rem}
+.gap-b{margin:1.6rem 0 2rem}
+.ch.flush{padding-top:0}
+.gap-t{margin-top:1rem}
+/* the moment (owner brief 2026-12-19): a lived hour, the work in real output, the proof. Inks keep their jobs:
+   red = at risk, green = checked, sepia = specimen. It prints one step at a time; with reduced motion, all at once. */
+.moment{margin:clamp(1.4rem,3vh,2.2rem) 0 clamp(1.6rem,3vh,2.4rem);max-width:34rem;padding:1.1rem 0 1rem;border-block:1px solid var(--rule)}
+.m-when{font-size:clamp(1.15rem,1.05rem + .4vw,1.4rem);line-height:1.35;text-wrap:balance}
+.m-when time{font:italic 500 1.08em/1 var(--display)}
+.m-run{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:1.2rem;row-gap:.45rem;margin:1rem 0 .9rem;line-height:1.35}
+.m-run li{display:contents}
+.m-run code{color:var(--graphite);font-size:.78rem;padding-top:.28em;white-space:nowrap}
+.m-run span{font-size:1rem}
+.m-run .bad span{color:var(--red)}
+.m-run .ok span{color:var(--green)}
+.m-proof{font-size:1rem;max-width:31em}
+.m-spec{margin-top:.55rem;max-width:30em;font:italic .86rem/1.45 var(--text);color:var(--sepia)}
+.m-mark{display:inline-block;width:1.45em;height:1.2em;margin-left:.45em;vertical-align:-.22em}
+.m-mark .b{fill:var(--ink)}
+.m-mark .c{fill:none;stroke:var(--green);stroke-width:15;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260;stroke-dashoffset:0}
+@media (max-width:520px){.m-run{grid-template-columns:1fr;row-gap:0}.m-run span{margin-bottom:.5rem}}
+/* the engine's parts: the role the visitor picks, a line that opens its signed record, and what the browser checked */
+.m-roles{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.1rem;margin:clamp(1.4rem,3vh,2.2rem) 0 0;font:.78rem/1.6 var(--mono);color:var(--sepia)}
+.m-roles button{font:inherit;color:var(--graphite);background:none;border:0;padding:.35rem 0;min-height:44px;min-width:44px;cursor:pointer;border-bottom:1px solid transparent}
+.m-roles button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--copper)}
+.m-roles button:hover{color:var(--ink)}
+.m-roles:not([hidden]) ~ .moment{margin-top:.4rem}
+.m-line{display:block;width:100%;min-height:44px;font:inherit;color:inherit;background:none;border:0;padding:.55rem 0;text-align:left;cursor:pointer;text-decoration:underline dotted 1px;text-underline-offset:.22em}
+.m-line:hover,.m-line[aria-expanded=true]{text-decoration-style:solid}
+/* rows that open are a full tap target (44px), so the grid drops its gap and each cell carries the padding */
+.m-run:has(.m-line){row-gap:0}.m-run:has(.m-line) code{padding-top:calc(.55rem + .28em)}.m-run:has(.m-line) .m-verify span{padding:.55rem 0}
+@media (max-width:520px){.m-run:has(.m-line) code{padding-top:.5rem}.m-run:has(.m-line) span{margin-bottom:0}.m-run:has(.m-line) .m-line{padding-top:.1rem}}
+.m-depth{margin:.2rem 0 1rem;padding:.2rem 0 .2rem 1rem;border-left:2px solid var(--copper);font-size:.92rem}
+.m-depth pre{max-height:13rem;overflow:auto;margin:.6rem 0;padding:.7rem .8rem;background:var(--card);font:.72rem/1.5 var(--mono);color:var(--graphite)}
+.m-depth code{font-family:var(--mono);font-size:.82em;overflow-wrap:anywhere}
+.m-checks{margin:.6rem 0;padding:0;list-style:none}
+.m-checks li{padding-left:1.3em;text-indent:-1.3em;margin:.2rem 0}
+.m-checks li::before{content:"·";display:inline-block;width:1.3em;text-indent:0;color:var(--sepia)}
+.m-checks li.ok::before{content:"✓";color:var(--green)}
+.m-checks li.bad{color:var(--red)}.m-checks li.bad::before{content:"✗";color:var(--red)}
+.m-cmd{color:var(--graphite)}
+.m-spec a{color:inherit}
+@media (prefers-reduced-motion:no-preference){
+  .m-when,.m-run code,.m-run span,.m-proof,.m-spec{animation:m-in .45s cubic-bezier(.2,.7,.2,1) both}
+  .m-run li:nth-child(1) code{animation-delay:.5s}.m-run li:nth-child(1) span{animation-delay:.75s}
+  .m-run li:nth-child(2) code{animation-delay:1.05s}.m-run li:nth-child(2) span{animation-delay:1.3s}
+  .m-run li:nth-child(3) code{animation-delay:1.6s}.m-run li:nth-child(3) span{animation-delay:1.85s}
+  .m-run li:nth-child(4) code{animation-delay:2.15s}.m-run li:nth-child(4) span{animation-delay:2.4s}
+  .m-mark .c{animation:m-cut .7s cubic-bezier(.3,1.4,.5,1) 2.9s both}
+  .m-proof{animation-delay:2.7s}.m-spec{animation-delay:2.9s}
+}
+@keyframes m-in{from{opacity:0;transform:translateY(.35rem)}}
+@keyframes m-cut{from{stroke-dashoffset:260}}

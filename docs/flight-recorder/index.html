@@ -8,14 +8,13 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-FfUIC/gOZMHBpAPYOMNsAecWu+vQxhbVOzB6nhYvyEIKma+NLjXu+01yn9GeUqQB">
+<link rel="stylesheet" href="/site.css" integrity="sha384-sssBhzeWPufB0rD1f6kzuzw/XwXQ9e+opLrUk33eHV8QvJqQUBw3/JAK5TNlCJQ3">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
 <nav aria-label="Main"><ul><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
 
 <main id="main" class="doc"><div class="wrap"><article>
-<p class="kicker">Tallyward documentation</p>
 <h1 id="flight-recorder-v0-1">Flight recorder (v0.1)</h1>
 <p>Install with <code>pip install &quot;tallyward[kel]&quot;</code>. This page follows Tallyward’s main line. The automatic outside anchor (step 5
 below, <code class="nb">--no-anchor</code> and <code class="nb">--tsa-ca</code>) is not in release 0.3.0, the latest one published. In 0.3.0 only
@@ -88,19 +87,19 @@ this format’s reading of it):</p>
 <code class="nb">scheduled_job</code>, <code class="nb">integration</code>, <code class="nb">script</code>, <code class="nb">tool</code>, <code class="nb">human_delegated</code>, <code class="nb">unknown</code>. Each maps onto a KEL actor type
 (<code class="nb">agent</code>, <code class="nb">service</code>, <code class="nb">tool</code>, <code class="nb">human</code>), so existing KEL readers understand the receipts unchanged.</p>
 <h2 id="quickstarts">Quickstarts</h2>
-<p>Keys (once): <code>tallyward-recorder keygen --keys keys --producer acme-ops</code></p>
+<p>Keys (once): <code>tallyward-recorder keygen --keys keys --producer payroll-ops</code></p>
 <h3 id="python-any-actor-decorator">Python, any actor (decorator)</h3>
 <pre tabindex="0"><code class="language-python">from tallyward.recorder import Recorder
 from tallyward.recorder.integrations.generic import recorded
-rec = Recorder.in_process(&quot;runs/payroll&quot;, keys=&quot;keys&quot;, producer=&quot;acme-ops&quot;, actor=&quot;svc-payroll&quot;, actor_type=&quot;service_account&quot;)
+rec = Recorder.in_process(&quot;runs/payroll&quot;, keys=&quot;keys&quot;, producer=&quot;payroll-ops&quot;, actor=&quot;svc-payroll&quot;, actor_type=&quot;service_account&quot;)
 @recorded(rec)
 def run_payroll(month): ...
 </code></pre>
 <h3 id="any-command-ci-job-cron-script">Any command (CI job, cron script)</h3>
-<pre tabindex="0"><code class="language-sh">tallyward-record --store runs/backup --keys keys --producer acme-ops --actor nightly-backup --actor-type scheduled_job -- ./backup.sh
+<pre tabindex="0"><code class="language-sh">tallyward-record --store runs/backup --keys keys --producer payroll-ops --actor nightly-backup --actor-type scheduled_job -- ./backup.sh
 </code></pre>
 <h3 id="events-from-any-system-json-lines-or-webhook">Events from any system (JSON lines or webhook)</h3>
-<pre tabindex="0"><code class="language-sh">tallyward-recorder ingest events.jsonl --store runs/rpa --keys keys --producer acme-ops
+<pre tabindex="0"><code class="language-sh">tallyward-recorder ingest events.jsonl --store runs/rpa --keys keys --producer payroll-ops
 tallyward-recorder ingest-server --connect tcp:127.0.0.1:7341 --token-file signer.token --ingest-token-file ingest.token
 </code></pre>
 <h3 id="mcp-proxy-prefix-the-server-command-in-the-client-s-mcp-config">MCP proxy (prefix the server command in the client’s MCP config)</h3>
@@ -123,13 +122,13 @@ agent.invoke(inputs, config={&quot;callbacks&quot;: [FlightRecorderCallbackHandl
 tracer_provider.add_span_processor(FlightRecorderSpanProcessor(rec))
 </code></pre>
 <h3 id="signer-process-export-verify">Signer process, export, verify</h3>
-<pre tabindex="0"><code class="language-sh">tallyward-recorder serve --store runs/prod --keys keys --producer acme-ops --listen tcp:127.0.0.1:7341 --token-file signer.token
-tallyward-recorder export --store runs/prod --keys keys --org &quot;Acme&quot; --out bundle
-tallyward kel verify --trust acme-ops-public-keys.json bundle
+<pre tabindex="0"><code class="language-sh">tallyward-recorder serve --store runs/prod --keys keys --producer payroll-ops --listen tcp:127.0.0.1:7341 --token-file signer.token
+tallyward-recorder export --store runs/prod --keys keys --org &quot;&lt;your org&gt;&quot; --out bundle
+tallyward kel verify --trust keys/kel-public-keys.json bundle
 </code></pre>
 <h3 id="replay-and-chain-of-custody-polyform-small-business">Replay and chain of custody (PolyForm Small Business)</h3>
 <pre tabindex="0"><code class="language-sh">tallyward replay bundle --trust trust.json --actor svc-payroll --from 2026-12-10T09:00:00Z --out replay
-tallyward custody-export bundle --trust trust.json --keys custodian-keys --exporter acme-ir --actor svc-payroll --case-id INC-42 --out pkg
+tallyward custody-export bundle --trust trust.json --keys custodian-keys --exporter ir-desk --actor svc-payroll --case-id INC-42 --out pkg
 tallyward custody-verify pkg --trust trust.json
 </code></pre>
 <p>The policy file is JSON: <code>{&quot;format&quot;: &quot;tallyward-recorder-policy&quot;, &quot;version&quot;: 1, &quot;default&quot;: &quot;allow&quot;, &quot;rules&quot;: [{&quot;id&quot;: &quot;no-deletes&quot;, &quot;tool&quot;: &quot;delete_*&quot;, &quot;decision&quot;: &quot;deny&quot;, &quot;reason&quot;: &quot;deletes need a human&quot;}]}</code>. First match
@@ -137,7 +136,7 @@ wins; a deny is a signed receipt with <code>decision: deny</code>, <code>outcome
 <h3 id="any-browser-or-web-agent-browser-gateway">Any browser or web agent (browser gateway)</h3>
 <p>A local proxy: whatever drives the browser (Chrome, Playwright, Selenium, a cloud browser that accepts a custom
 proxy, curl), every request gets a signed receipt and the policy can block it.</p>
-<pre tabindex="0"><code class="language-bash">tallyward-recorder browser-gateway --store runs/browser-1 --keys keys --producer acme-ops --policy web-policy.json
+<pre tabindex="0"><code class="language-bash">tallyward-recorder browser-gateway --store runs/browser-1 --keys keys --producer payroll-ops --policy web-policy.json
 chrome --proxy-server=http://127.0.0.1:8899          # or Playwright: launch(proxy={&quot;server&quot;: &quot;http://127.0.0.1:8899&quot;})
 </code></pre>
 <p>Rules match <code class="nb">tool</code> against <code>&quot;GET host/path&quot;</code> or <code>&quot;CONNECT host:port&quot;</code> and <code class="nb">server</code> against the host, e.g.

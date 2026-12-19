@@ -1,24 +1,25 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-19T07:01:14Z",
+  "built": "2026-12-19T08:54:47Z",
   "pages": {
-    "/": "e21aab4ec8977abcaddce211be1a35f587ff629776baef4269fcbdd241459cdb",
-    "/about/": "8e8e8c95ae167145ac1a4ffa55244c8341fb84581ae47137f7bbf699c2c4cdda",
-    "/agent-evidence-bundle/": "d35b568cbb7b421e0dad5682c48e74e66ce98bf1c77eba6d4721862723780cb4",
-    "/docs/flight-recorder/": "556897f38a98f0e3e749c55773b3e81a059011551e53f7c9424e58f896a6ddea",
-    "/docs/": "2a0094f96d4d50d9b59482667b4ac7695bbc7c924eb1c1d4dbcecf4428fb052c",
-    "/docs/mcp/": "84aed6e24594fc9c54160cf350e4cf691e0a1616e1ffdf6e4711e310c17f32e2",
-    "/guides/ai-agent-permissions/": "e791f00e6517768dd7f2b40ac769d3fd7947f6666ce0c2f7602a184662986d3f",
-    "/guides/ai-security-review-questions/": "de92986b6625b2017775cf3b94b130eada29ce9bf239ffa03fe8fe90078337ce",
-    "/guides/aiuc-1/": "dd5b8d9e1498e84f715ebb97b07842a04537dd46dc057b8618d2b6da15d570d6",
-    "/guides/cost-of-a-stalled-review/": "f7b8e53053bf1459135eea94f4d89bbff509d66ba4259ebc32c876e4779f4ba7",
-    "/guides/eu-ai-act-high-risk/": "9a292b0d604ed083a01e1fe66d46a2ffddaa0d810850ed9f652321a86d2b58c7",
-    "/guides/": "a7e144269b3552327abbf04a3ab4487560a77a7084ae0f54cf56c16a789e2075",
-    "/guides/prove-what-your-ai-agent-did/": "baf78ca7c6f94512cb3163f1bc480198e8cb58028717b21fdda7e8564a89253b",
-    "/guides/soc2-2027/": "519cdd6c80edf65594aec937c6fb1f33b69ce8b24cd4d13bcd7b177f6fcd45ff",
-    "/security/": "6a9d94e3894fadd6e16dec412c8f16c6e9c3edaca278ebbe35227399ca65a209",
-    "/security/report/": "d202f67756133c83cb58056df3d481c5e0b1db0afad70f47bee4ec28474ff2f1",
-    "/tallyward/": "9be3c164353e69c2b7cf86a40899c7c96d642cf05417d47e3c7a0e7a2c842c6f"
+    "/": "6329453b2fd7e02c62d690c2272e8fa109d7cca54bfbc30201238d5fa6ae1c7d",
+    "/about/": "01057c0e135530490fdf990f4be8fba0d26c634f26e5140e0cf9a1b6fb6088be",
+    "/agent-evidence-bundle/": "d74daa0c50f0d4e4dba0535f696b74452cb07fe68f8376667b1928360d2c424a",
+    "/docs/flight-recorder/": "a172a54d55f926ac34e410ae169c8cc77ce045ddd74cd62c1dd91838df5e7fce",
+    "/docs/": "a2aa1b051ef9e6099170922bed822ef9aae0496a846cc994f919302af63dcd75",
+    "/docs/mcp/": "c0e0debb9d75f840d9c79efdf8297161fabf553c31f074b9ffe0d13082e14ce3",
+    "/guides/ai-agent-permissions/": "c8ac85d4f86dc423532f89f64e33ba07327991354df0bbee5ca787382d8e29d7",
+    "/guides/ai-security-review-questions/": "bb3a972d45eb6e3a01bc949fdb0067e5fc656f368df653f726155395b929e29c",
+    "/guides/aiuc-1/": "eb4eb56ef3fa36ecadbb894e3222e86cbbca668a81212a2b720cbbf8ee953c28",
+    "/guides/cost-of-a-stalled-review/": "f5ccb0fa074730c9b276744b20e997df3bb7917eb722c66ccee94394cda2ce11",
+    "/guides/eu-ai-act-high-risk/": "9c91b8c7fcabcdf87219f34344fc08258c6839b98fc3df7bbea77833c4e93a56",
+    "/guides/": "95c5335d5fec704856dd640ef1cb6d81b99e936e8dfb4ba73d4fe6af8a69bf32",
+    "/guides/prove-what-your-ai-agent-did/": "30f5402094410b9e61df2de596d99414d6927ee720ad58cb8211fb3b997fc25d",
+    "/guides/soc2-2027/": "4cfd18a5150e2ba14144f9540f805d2d4d8e85c470db568b5391034434636c2b",
+    "/security/": "5c95ef294e505e2f5cdda2c549068269642cf8c7d29d1508f9bd8d5d6c5cec96",
+    "/security/report/": "1734a21caa8326e9125570a073180782ef4fd04a0e2b4368d01fb4f229508a71",
+    "/tallyward/": "cda25226624ef590d6a2ee29f50b297082491fc4a79ce21e0a61070189cabe4d",
+    "/tallyward-sample-report.html": "b83be9ae2f90dd82d531a3785e310b191a5de9062f86c5bd6feca825e80fdbb0"
   },
   "files": {
     "/schemas/kel/kel-0.1.schema.json": "99197292c145bf199466b733c9a7c0dee839c287745df6e060e42ca9cf1398b9",
@@ -30,7 +31,7 @@
     {
       "date": "2026-12-19",
       "note": "The price list works out a year's license for your headcount, and names who the founding terms are for.",
-      "sha256": "e21aab4ec8977abcaddce211be1a35f587ff629776baef4269fcbdd241459cdb"
+      "sha256": "6329453b2fd7e02c62d690c2272e8fa109d7cca54bfbc30201238d5fa6ae1c7d"
     },
     {
       "date": "2026-12-18",

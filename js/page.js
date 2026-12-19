@@ -79,7 +79,7 @@ function showSelf() {
 }
 // ---- the watch: once the fingerprint is taken, anything that alters the page in the browser (an injected script or
 // frame, a rewritten link, changed text) breaks the seal live. Only this page's own moving parts are ignored.
-const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #impact, #quiz, #worth, [data-copy], .bill .count, .bill .gauge, .tiers .n, .tiers .sub, .total, .found, #q-buy';
+const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #quiz, #worth, [data-copy], .bill .count, .bill .gauge, .tiers .n, .tiers .sub, .total, .found, #q-buy';
 let watching = false; const changed = {n: 0, what: ''};
 const ours = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest(OWN); };
 const kindOf = n => n.nodeType === 3 ? 'new text' : n.nodeType === 1 ? `a new ${n.tagName.toLowerCase()} element` : '';
@@ -180,7 +180,7 @@ async function openClaim(btn) {
     <div><dt>SHA-256 as fetched</dt><dd class="mono">${esc(c.sha256)}</dd></div>
     <div><dt>Fetched</dt><dd>${esc(c.fetched)}</dd></div></dl>
     ${c.note ? `<p class="quiet">${esc(c.note)}</p>` : ''}
-    <p style="margin-top:1rem"><button type="button" class="lnk x">Close</button></p>`;
+    <p class="gap-t"><button type="button" class="lnk x">Close</button></p>`;
   panel.hidden = false;
   const r = btn.getBoundingClientRect(), w = Math.min(440, innerWidth - 24);
   panel.style.width = w + 'px';
@@ -240,25 +240,6 @@ figs.forEach(f => { f.setAttribute('aria-controls', 'trail'); f.addEventListener
 closer.addEventListener('click', () => { const b = figOpen; showTrail('t-intro'); b && b.focus(); });
 showTrail('t-intro');
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; closeClaim(true); if (figOpen) closer.click(); });
-
-// ---- 7. the figure that changes: published, sourced figures, one at a time, with pause and next (D-0003, WCAG 2.2.2).
-// It also holds while the pointer or focus is on it. With reduced motion it never turns by itself.
-{
-  const lines = $$('#impact .line'), box = $('#impact');
-  let k = 0, timer = 0, held = false, hover = false;
-  const show = i => { k = (i + lines.length) % lines.length; lines.forEach((l, j) => l.classList.toggle('cur', j === k));
-    box.classList.remove('run'); void box.offsetWidth; box.classList.add('run'); };
-  const tick = () => { clearInterval(timer); box.classList.toggle('held', held || hover);
-    if (!held && !hover && !still.matches) timer = setInterval(() => show(k + 1), 7000); };
-  show(Math.floor(Math.random() * lines.length));   // a random first figure keeps the headline test fair
-  const pause = $('#impact-pause');
-  pause.hidden = still.matches;
-  pause.addEventListener('click', () => { held = !held; pause.setAttribute('aria-pressed', held); pause.textContent = held ? 'Play' : 'Pause'; tick(); });
-  $('#impact-next').addEventListener('click', () => { show(k + 1); tick(); });
-  ['mouseenter', 'focusin'].forEach(t => box.addEventListener(t, () => { hover = true; tick(); }));
-  ['mouseleave', 'focusout'].forEach(t => box.addEventListener(t, () => { hover = false; tick(); }));
-  tick();
-}
 
 // ---- 8. the readiness instrument: eight answers fill an evidence map on this page. Nothing leaves it unless the person sends it.
 {
@@ -395,7 +376,7 @@ if (qn) {
   const say = t => { clearTimeout(hush); hush = setTimeout(() => { live.textContent = t; }, 900); };   // the screen reader hears the result once typing pauses, not every key
   const clear = why => {
     note.textContent = why; qn.setAttribute('aria-invalid', String(!!why));
-    out.innerHTML = '<span class="k">Type how many staff and contractors signed in during the last 90 days.</span>'; fo.textContent = ''; yrs.hidden = yh.hidden = true; buy.textContent = 'Ask for a quote'; buy.removeAttribute('data-n');
+    out.innerHTML = '<span class="k">Type how many staff and contractors signed in during the last 90 days.</span>'; fo.textContent = ''; yrs.hidden = yh.hidden = true; buy.textContent = 'Write with your count to buy'; buy.removeAttribute('data-n');
     rows.forEach(r => { r.row.classList.add('off'); r.row.classList.remove('x', 'eq'); r.n.textContent = r.sub.textContent = ''; }); fill.forEach(f => f.style.setProperty('--f', 0));
     say(why || '');
   };
@@ -415,21 +396,22 @@ if (qn) {
     out.innerHTML = `<span class="k">A year at ${people}${y === top ? ', the ceiling' : ''}</span> <span class="tot">${usd(y).replace(/,/g, '<span class="cm">,</span>')}</span>`;   // Bodoni's comma reads as a full stop at this size
     // D-0101: the founding ramp and the $4,000 credit go to 2,001 people or more, a three-year prepay, or an invitation; up to ten customers
     const big = n > 2000;
-    fo.textContent = big ? 'As one of up to ten founding customers, year one is half and the $4,000 pilot counts toward it.' : 'At this size, list price runs from year one unless founding terms apply.';
+    fo.textContent = big ? 'While one of the ten founding places is open, year one is half and the pilot, a quarter of the year at this size, counts toward it. After that, list price from year one.' : n < 100 ? 'Under 100 people, open Tallyward may be free for you: see who its license covers below. The Console runs at list price unless founding terms apply.' : 'At this size, list price runs from year one unless founding terms apply.';
     yh.hidden = big;   // at 2,000 or fewer the whole grid sits under its condition
-    // each year to the whole dollar, so the cards add up as printed; the lead figure is everything paid over three years, the $4,000 pilot included
-    const pilot = 4000, ramp = [Math.round(y / 2) - pilot, Math.round(y * 3 / 4), y];
+    // each year to the whole dollar, so the cards add up as printed; the lead figure is everything paid over three years, the pilot included
+    // D-0118: the pilot is $4,000 up to 2,000 people, a quarter of the year's license above that
+    const pilot = n > 2000 ? Math.round(y / 4) : 4000, ramp = [Math.round(y / 2) - pilot, Math.round(y * 3 / 4), y];
     yrs.innerHTML = [['Three years with the pilot', pilot + ramp[0] + ramp[1] + ramp[2]], [`Year one, after the ${usd(pilot)} pilot`, ramp[0]], ['Year two', ramp[1]], ['Year three', ramp[2]]]
       .map(([t, v]) => `<div><dt>${t}</dt><dd>${usd(v)}</dd></div>`).join('');
     yrs.hidden = false;
-    buy.innerHTML = `${big ? 'Hold a founding place' : 'Ask for a quote'} <span>at ${people}</span>`; buy.dataset.n = n; buy.dataset.y = y;
+    buy.innerHTML = `${big ? 'Hold a founding place' : 'Write with your count to buy'} <span>at ${people}</span>`; buy.dataset.n = n; buy.dataset.y = y;
     say(`A year at ${people} costs ${usd(y)}${y === top ? ', the ceiling' : ''}. ${fo.textContent}`);
   };
   // the buy step opens the visitor's own mail with the count and the year written in, as the readiness check does; with no address on the page it goes to #write
   buy.addEventListener('click', () => {
     const to = ($('#mail-contact').getAttribute('href') || '').replace(/^mailto:/, '').split('?')[0], n = +buy.dataset.n, y = +buy.dataset.y;
     if (!to || !n) return buy.setAttribute('href', '#write');
-    const what = n > 2000 ? 'founding place' : 'quote', people = `${num(n)} ${n === 1 ? 'person' : 'people'}`;
+    const what = n > 2000 ? 'founding place' : 'order', people = `${num(n)} ${n === 1 ? 'person' : 'people'}`;
     buy.href = `mailto:${to}?subject=${encodeURIComponent(`Tallyward Console: ${what} at ${people}`)}&body=${encodeURIComponent(`Staff and contractors signed in, last 90 days: ${num(n)}\nA year at that count, from the price on invictra.dev: ${usd(y)}\n\nOrganization:\nEmail domains:\n`)}`;
   });
   qn.addEventListener('input', () => {
