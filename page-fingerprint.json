@@ -1,22 +1,22 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-19T00:35:47Z",
+  "built": "2026-12-19T01:04:52Z",
   "pages": {
-    "/": "cbf40f8042c07d906c3a928b6375df43e0794b25be94b37955add93f9fbaf571",
-    "/docs/flight-recorder/": "7d2ed9203d060185568519b5f76ba6c0492dc27d1ae58a3b04c4451acafcf1fe",
-    "/docs/": "449ce25529e259ab0c1076713142506d02983b268f3f0f7df901e82b901070f6",
-    "/docs/mcp/": "ed113fe4fedc2340dfd0d995d399fb9d473ddbb8d2a61c55dab6ffdfd360a244",
-    "/guides/ai-agent-permissions/": "38d2b19ab36ca7d1330717196df3d187d5a398bcfb48028b740cc6083ac93e31",
-    "/guides/ai-security-review-questions/": "aa691c0d9d8b31599b89b90155061a3434f9792dfc1b9bd1a0be7c97f6dcedaf",
-    "/guides/aiuc-1/": "fb36aa63901ff8d89e218a1708a16013226832cb4d39aa43889c85d719b1d670",
-    "/guides/cost-of-a-stalled-review/": "918b9f65a16ab6e2e89094f49c8bd866335cb481e878662d6c898ba717580545",
-    "/guides/eu-ai-act-high-risk/": "eca1ccc2608e3e9249c1122b8fb14442bb18feae0a32e7992fed294a82c5911b",
-    "/guides/": "1b9f047c05534af12d8207906c685a01a6c333611087b2202d27f4c8edbd46f6",
-    "/guides/prove-what-your-ai-agent-did/": "2d1357908e93ae23912fc9b02b44bdfd2080539a5e45a78fc35f6e392a9f30a1",
-    "/guides/soc2-2027/": "2a3c3534f4f4c7348d62723d695818c7730a7b91bfc113e623658bdca273a46f",
-    "/security/": "d97430faea5303f881e014cce88766ada51b5b2283a033c826b95daccfd907f2",
-    "/security/report/": "a1d98d36bccd3808fc408a5d653fa0a7656845a6c6f9eaa24b96fdf40219712f",
-    "/tallyward/": "204c6542b5bcae4429cbdc0ac2fe55bbadcc681ed99def53f984916c3c637263"
+    "/": "a737c2d767585ba275e17e68e42eaab957bc9f6311a122952f43cb0726ab32b1",
+    "/docs/flight-recorder/": "52c493746ea7207bb4b2033420f13cc809e50e5f13f294f53637e78c95f71797",
+    "/docs/": "40d42e21199f2ebe02e8c724604cbeda61a86d20a8bbe2b971e395d8a7988ea1",
+    "/docs/mcp/": "d6694e493bfcb9045476fc5b45f3184d6a2068226ee2b2a6d94cbd86f9055b69",
+    "/guides/ai-agent-permissions/": "3dcecddee238a99d317c9caf425767bb1c1c51909c653a11727e364c773ce0fc",
+    "/guides/ai-security-review-questions/": "d90d4463b8d9caddadfd8cfa73d283521dfe83f48f20c3351286635f98a98bd6",
+    "/guides/aiuc-1/": "1eb6432636db90ddbfad909d62a87c4dd9d0da9e2fabe50f9dc48d5b90b7e9cb",
+    "/guides/cost-of-a-stalled-review/": "602ed8fd66ab2247da4b19cf2351e3f673d06ac19e78f80094e7e28613c0c0f6",
+    "/guides/eu-ai-act-high-risk/": "84993105ac7fabfa683991f6d5d42402b2b2e524fdfd1eb445c4cb9b78a90517",
+    "/guides/": "c0661593bb1c3dbaa234bf21fb87afd3392c4905cc5d773dc7d922310e9eb72c",
+    "/guides/prove-what-your-ai-agent-did/": "ad283e1bd223b49451985418450b08546856943e186ca2bda80ed0a5f7ec1f20",
+    "/guides/soc2-2027/": "975fa0982c5898167d74056a6cb3228d9e2c6ca24bf05e30add17e70ecaf5648",
+    "/security/": "4ecef215e0719e18375ff99498b407f5c6766987d8f8d57e233c0b32214f2d5d",
+    "/security/report/": "7df2cc402671664510702baf9bdd0a4cea693cd425affb9be382020f94408037",
+    "/tallyward/": "465c7679ab8c0436c9030b883f11d3fd5c4ff2274500fa20ca367314ae7d54a0"
   },
   "files": {
     "/schemas/kel/kel-0.1.schema.json": "99197292c145bf199466b733c9a7c0dee839c287745df6e060e42ca9cf1398b9",
@@ -28,7 +28,7 @@
     {
       "date": "2026-12-18",
       "note": "A new guide answers the eight questions reviewers ask about what an AI agent may do, with a control table and the evidence for each.",
-      "sha256": "cbf40f8042c07d906c3a928b6375df43e0794b25be94b37955add93f9fbaf571"
+      "sha256": "a737c2d767585ba275e17e68e42eaab957bc9f6311a122952f43cb0726ab32b1"
     },
     {
       "date": "2026-12-18",

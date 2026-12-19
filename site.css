@@ -237,13 +237,13 @@ footer ul a{display:inline-block;padding:.55rem 0}
 /* the letter */
 .letter{font-size:clamp(1.2rem,1.55vw,1.4rem);line-height:1.55}
 .letter p+p{margin-top:1.2em}
-.letter>p{max-width:34em}   /* court C1: about 70 characters a line, not 134 */
+.letter>p{max-width:28em}   /* court C1: at most 75 characters a line, measured by check.py */
 .sig{font-size:clamp(3.5rem,7vw,6rem);line-height:1;margin-top:2.2rem}
 .letter h2{margin-bottom:clamp(2.5rem,5vw,4.5rem)}
 .dates{list-style:none;margin:0 0 2rem;padding:0;border-top:1px solid var(--rule,#c9d1ca)}
 .dates li{display:grid;grid-template-columns:11rem 1fr;gap:1.2rem;padding:1.1rem 0;border-bottom:1px solid var(--rule,#c9d1ca);font-size:1.05rem;line-height:1.5}
 .dates .when{font-variant-numeric:tabular-nums;font-weight:600}
-.dates li>p+p{max-width:44em}.dates a{white-space:nowrap;padding-block:calc(22.5px - .5em)}   /* a 44px target that stays on the text line (court C2) */
+.dates li>p+p{max-width:31em}.dates a{white-space:nowrap;padding-block:calc(22.5px - .5em)}   /* a 44px target that stays on the text line (court C2) */
 .dates p+p{margin-top:0}
 @media (max-width:640px){.dates li{grid-template-columns:1fr;gap:.3rem}}
 .letter .role{font:500 clamp(1.5rem,2.2vw,1.9rem)/1.2 var(--display);letter-spacing:-.01em;margin-top:2.2rem}
@@ -363,7 +363,7 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 /* documents: docs, security and guides (doc.src.html). One reading column; tables and code scroll inside it. */
 .doc{padding:clamp(2rem,6vh,4.5rem) 0 var(--gap)}
 .doc article{max-width:46rem}
-.doc article>:is(p,ul,ol){max-width:31em}   /* court C5: prose about 70 characters; tables and code keep the full column */
+.doc article>:is(p,ul,ol){max-width:29em}   /* court C5: prose at most 75 characters (check.py measures it); tables and code keep the full column */
 .doc .toc{margin:2.4rem 0 1rem;padding:1.2rem 0 0;border-top:1px solid var(--rule);counter-reset:sec}
 .doc .toc p{color:var(--graphite);font-weight:600;margin-bottom:.4rem}
 .doc .toc ol{list-style:none;padding:0;margin:0;columns:2 15rem;column-gap:2.5rem}
@@ -390,7 +390,7 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 /* court C3: on a phone each row becomes a card; every cell after the first is labelled with its column (data-label, set in build.py) */
 @media (max-width:640px){.doc .tbl{overflow:visible}.doc table,.doc tbody,.doc tr,.doc td{display:block}.doc thead{display:none}
   .doc tr{padding:.8rem 0;border-bottom:1px solid var(--rule)}.doc td{padding:0;border:0}.doc td+td{margin-top:.35rem}
-  .doc td:first-child{font-weight:600}.doc td+td::before{content:attr(data-label);display:block;font-size:.85rem;color:var(--graphite)}
+  .doc td:first-child{font-weight:600}.doc td+td::before{content:attr(data-label);display:block;font-family:var(--text);font-size:.85rem;color:var(--graphite)}
   .doc td code{white-space:normal}}
 @media (max-width:700px){.docpage .top nav li:nth-child(4){display:list-item}.docpage .top nav ul{flex-wrap:wrap;padding-right:0;gap:0 .85rem;font-size:.94rem}}
 
