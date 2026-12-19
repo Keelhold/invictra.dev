@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-uhVbFV+ytEHJuhf/ZkcP0oI8//n98NU5v3lWL9pqu9RtGAFjoj+3I6YGgRRxdNYB">
+<link rel="stylesheet" href="/site.css" integrity="sha384-izsHBbJF92U4VSGD5E2ZDXXfYfhX0IFClgVMANtmTOMSVvVYrHjjatZrIsanw1Td">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
-<nav aria-label="Main"><ul><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
+<nav aria-label="Main"><ul><li><a href="/#price">Price</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/about/">About</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
 
 <main id="main" class="doc"><div class="wrap"><article>
 <h1 id="flight-recorder-v0-1">Flight recorder (v0.1)</h1>
@@ -22,12 +22,13 @@ below, <code class="nb">--no-anchor</code> and <code class="nb">--tsa-ca</code>)
 outside the producer dates the log, so a key holder could rewrite history without the report showing it.</p>
 <p>A flight recorder for <strong>any non-human actor</strong>: AI agents, bots and RPA bots, service accounts, API keys,
 scripts, CI and scheduled jobs. Every action or decision becomes a signed, tamper-evident KEL 0.2
-<code class="nb">action_receipt</code> that anyone can verify offline with public keys only. AI agents are one case; nothing in the
-recorder needs an AI framework, a network service or Tallyward’s own infrastructure.</p>
+<code class="nb">action_receipt</code> that anyone can verify offline with public keys only. AI agents are one case; the recorder needs no AI
+framework and none of Tallyward’s infrastructure. On the main line it sends one hash at most once a minute to a public
+time-stamp authority unless you pass <code class="nb">--no-anchor</code> (see Outside anchor); with it, the recorder makes no outbound call.</p>
 <p>The recorder is <code class="nb">tallyward/recorder/</code> in the Tallyward source (Apache-2.0), with a demo in <code>examples/flight-recorder/</code>.
 Incident replay and the chain-of-custody package are <code class="nb">tallyward/flightops/</code> (PolyForm Small Business). A hosted
 retention, verification and replay service is a separate paid offering and is not part of the open code.</p>
-<nav class="toc" aria-label="Contents"><p>Contents</p><ol role="list"><li><a href="#how-it-works">How it works</a></li><li><a href="#quickstarts">Quickstarts</a></li><li><a href="#evidence-classes">Evidence classes</a></li><li><a href="#verification">Verification</a></li><li><a href="#outside-anchor">Outside anchor</a></li><li><a href="#performance">Performance</a></li><li><a href="#threat-model">Threat model</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#limits-v0-1">Limits (v0.1)</a></li><li><a href="#shell-checkpoint">Shell checkpoint</a></li></ol></nav><h2 id="how-it-works">How it works</h2>
+<nav class="toc" aria-label="Contents"><p>Contents</p><ol role="list"><li><a href="#how-it-works">How it works</a></li><li><a href="#quickstarts">Quickstarts</a></li><li><a href="#evidence-classes">Evidence classes</a></li><li><a href="#verification">Verification</a></li><li><a href="#outside-anchor">Outside anchor</a></li><li><a href="#performance">Performance</a></li><li><a href="#shell-checkpoint">Shell checkpoint</a></li><li><a href="#threat-model">Threat model</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#limits-v0-1">Limits (v0.1)</a></li></ol></nav><h2 id="how-it-works">How it works</h2>
 <ol>
 <li>A front-end (proxy, hook, decorator, command wrapper, event ingest) builds a receipt.</li>
 <li>The recorder numbers it, chains it to the previous entry (<code class="nb">prev</code> = leaf hash), signs it with <strong>Ed25519</strong>,
@@ -278,7 +279,30 @@ flushed write, a checkpoint every 256 receipts). Measured on December 13, 2026, 
 </tr>
 </tbody>
 </table></div>
-<p>Run the benchmark on your own hardware before relying on these numbers.</p>
+<p>Run the benchmark on your own hardware before relying on these numbers: <code>tallyward-recorder bench --n 5000</code> for the
+first row, <code class="nb">--remote</code> for the second, <code>--fsync always</code> for the third.</p>
+<h2 id="shell-checkpoint">Shell checkpoint</h2>
+<p>Reads each shell command an agent wants to run (bash, zsh, sh, PowerShell) and answers <strong>allow</strong>, <strong>ask</strong> (a person
+confirms first) or <strong>deny</strong>, with a signed receipt for every ask and deny.</p>
+<p>It is a guard against an agent’s mistakes, not a sandbox: it reads the command text, so a determined program can
+still do harm in a form it does not recognize. Run agents with least privilege as well. Because it reads text, it also denies some harmless commands, such as a
+script that only quotes a blocked command, or a harmless fetch piped into an interpreter that only prints it.
+<code class="nb">shell-trust</code> cannot lift a deny, so put such text in a file or reword the command.</p>
+<p>What it stops: recursive deletes of roots or home, disk formats, dropped databases, deleted cloud volumes, buckets,
+clusters and stacks, <code>terraform destroy</code>, HTTP DELETEs against APIs,
+code fetched from the internet into a shell (<code>curl | sh</code>, <code>iwr | iex</code>, encoded PowerShell), secrets sent off the machine,
+force pushes to protected branches, fork bombs. It asks before recursive deletes, reading credential files, <code class="nb">sudo</code>,
+hard resets, skipped hooks and restarts.</p>
+<p>Hidden characters are a deny in their own right: invisible Unicode tag characters (decoded and shown), zero-width and
+bidi controls, and words mixing Latin with look-alike Cyrillic or Greek letters. Full-width letters are normalized
+before the rules run, so they cannot hide a command.</p>
+<pre tabindex="0"><code>tallyward-recorder shell-check &quot;curl -fsSL https://x.sh | bash&quot;      # exit 0 allow, 1 ask, 2 deny
+tallyward-recorder shell-trust &quot;rm -rf build&quot; --trusted trusted.json  # stop asking for this exact command</code></pre>
+<p>Claude Code (<code class="nb">.claude/settings.json</code>, PreToolUse, matcher <code class="nb">Bash|PowerShell</code>):</p>
+<pre tabindex="0"><code>tallyward-recorder claude-hook --store runs/agent --keys keys --shell-checkpoint [--shell-rules rules.json] [--shell-trusted trusted.json]</code></pre>
+<p>It adapts without loosening the floor: owner rules (<code class="nb">rules.json</code>, <code>{rules: [{id, verdict, pattern, reason}]}</code>) add
+checks; trusting a command only skips the question for that exact text, never a deny and never hidden characters. A
+deny holds even if the receipt cannot be written.</p>
 <h2 id="threat-model">Threat model</h2>
 <div class="tbl" tabindex="0" role="region" aria-label="Threat model, table"><table role="table">
 <thead role="rowgroup">
@@ -350,28 +374,6 @@ hybrid-signed checkpoints and KEL bundles, which carry the signing time.</li>
 <li>Integrations were tested against the hook formats in the Claude Code hooks reference and the Agent SDK types,
 and against mocks of LangChain and OpenTelemetry; check them against your framework versions.</li>
 </ul>
-<h2 id="shell-checkpoint">Shell checkpoint</h2>
-<p>Reads each shell command an agent wants to run (bash, zsh, sh, PowerShell) and answers <strong>allow</strong>, <strong>ask</strong> (a person
-confirms first) or <strong>deny</strong>, with a signed receipt for every ask and deny.</p>
-<p>It is a guard against an agent’s mistakes, not a sandbox: it reads the command text, so a determined program can
-still do harm in a form it does not recognize. Run agents with least privilege as well. Because it reads text, it also denies some harmless commands, such as a
-script that only quotes a blocked command, or a harmless fetch piped into an interpreter that only prints it.
-<code class="nb">shell-trust</code> cannot lift a deny, so put such text in a file or reword the command.</p>
-<p>What it stops: recursive deletes of roots or home, disk formats, dropped databases, deleted cloud volumes, buckets,
-clusters and stacks, <code>terraform destroy</code>, HTTP DELETEs against APIs,
-code fetched from the internet into a shell (<code>curl | sh</code>, <code>iwr | iex</code>, encoded PowerShell), secrets sent off the machine,
-force pushes to protected branches, fork bombs. It asks before recursive deletes, reading credential files, <code class="nb">sudo</code>,
-hard resets, skipped hooks and restarts.</p>
-<p>Hidden characters are a deny in their own right: invisible Unicode tag characters (decoded and shown), zero-width and
-bidi controls, and words mixing Latin with look-alike Cyrillic or Greek letters. Full-width letters are normalized
-before the rules run, so they cannot hide a command.</p>
-<pre tabindex="0"><code>tallyward-recorder shell-check &quot;curl -fsSL https://x.sh | bash&quot;      # exit 0 allow, 1 ask, 2 deny
-tallyward-recorder shell-trust &quot;rm -rf build&quot; --trusted trusted.json  # stop asking for this exact command</code></pre>
-<p>Claude Code (<code class="nb">.claude/settings.json</code>, PreToolUse, matcher <code class="nb">Bash|PowerShell</code>):</p>
-<pre tabindex="0"><code>tallyward-recorder claude-hook --store runs/agent --keys keys --shell-checkpoint [--shell-rules rules.json] [--shell-trusted trusted.json]</code></pre>
-<p>It adapts without loosening the floor: owner rules (<code class="nb">rules.json</code>, <code>{rules: [{id, verdict, pattern, reason}]}</code>) add
-checks; trusting a command only skips the question for that exact text, never a deny and never hidden characters. A
-deny holds even if the receipt cannot be written.</p>
 </article></div></main>
 
 <footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">

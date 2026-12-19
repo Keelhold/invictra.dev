@@ -33,6 +33,10 @@ Prices and how to start a report: https://invictra.dev/#price
 - [Flight recorder](https://invictra.dev/docs/flight-recorder/): Signed, tamper-evident receipts for what any AI agent, bot, script or service account did, checkable offline with public keys only.
 - [MCP server](https://invictra.dev/docs/mcp/): Tallyward's local, read-only Model Context Protocol server: four tools, no network calls, file access confined to the folders you name.
 
+## Schemas
+
+- [Evidence file schemas](https://invictra.dev/schemas/): The JSON schemas Tallyward's evidence bundles and scan exports follow, each served at the address in its own $id.
+
 ## Security
 
 - [Security policy](https://invictra.dev/security/): How to report a security problem in Tallyward or on invictra.dev, what we promise in return, and what counts as a vulnerability.

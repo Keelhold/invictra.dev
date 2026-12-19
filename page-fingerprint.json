@@ -1,24 +1,26 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-19T09:43:42Z",
+  "built": "2026-12-19T10:43:31Z",
   "pages": {
-    "/": "bd50b51ce0ce6d4b80aa2c0ec763b9eb79ca567c1f079fb6e48651792a0dd869",
-    "/about/": "0f6982cd688a2eaeef028609a1a7e789f189dcf0ccd8719b878b62279779bfda",
-    "/agent-evidence-bundle/": "1ec744edfc7de2384f8bb1975710e5c22fdfbf09a2dd7bcd08814ce97994e5b9",
-    "/docs/flight-recorder/": "53d8cea61a5d3019edb73f34f73f409aee732eb378a1052cb47eaf4106c1da2c",
-    "/docs/": "8ded6f825bdb3905d05842874fdc6dda7e577fe625d98605db63a8358a576665",
-    "/docs/mcp/": "79694921446dc98ff219415080cd4d7f1f62b173d93054d0f897bae4e94d6d69",
-    "/guides/ai-agent-permissions/": "a821b381dbdfec83b1d1c4abd7802b3588037330b920f375e070e4df3cf9dd7a",
-    "/guides/ai-security-review-questions/": "95d8a5bf9a2010d91524bab96cfd41905f6617947c623b9a8040314d2941a571",
-    "/guides/aiuc-1/": "e9807077eef76b8dc4ea4c9db452b36f0eb2b8602ac19d1e3c3048062f0e5c80",
-    "/guides/cost-of-a-stalled-review/": "8d1176dad49f48308c907e83eafccdcfec975fb655aee7589ab3323ec049306a",
-    "/guides/eu-ai-act-high-risk/": "ac9a3255c9c4624e6fc500c10a8d9e3193417a2034608e4523e658f5ceca414d",
-    "/guides/": "fbd98798551dcec5e2cb618c6dc63f4fbbdb0c91c9c20700d993ff9595a3ba03",
-    "/guides/prove-what-your-ai-agent-did/": "9a25f2148b8d837258fe91795570f3a2981308c6de9152af5f1a7742bdaf26cb",
-    "/guides/soc2-2027/": "4ebdd3aa6125da8a1d6cf356ef3db89ef0ec0f16eb8646a5d83d475bee725848",
-    "/security/": "22f8d52ede73896da91ade113451a73216f4206f5341c3d4674fe89d3628fa60",
-    "/security/report/": "7a898efcead54c38fcfdc25c4f1d112e9ff30b5a9bee6690fb2c773b368d49d0",
-    "/tallyward/": "f7111db30fff706f0332102bc5b9dbf770fea2339fd831172dd393d1b1e67e03",
+    "/": "5bf28533793896531985978f6a8c9f96484dc66c66d514fc307edfe623df61fe",
+    "/404.html": "005ec1504d177215545d8afda827882a79a8197d20a11f769cfa6afecfad402e",
+    "/about/": "c957926bccc903961375c19ced80cbd99a466b4640bc0e72e6a5ad5df922f8e2",
+    "/agent-evidence-bundle/": "dfa0c6734823cb8d75d78b8d1b7d9658025950da7454ed867e18cd12d0440070",
+    "/docs/flight-recorder/": "b8bfb12c87c5c8665076e797f6ddd2c55ac4e98c85bf77b169ec30f70a1be2e1",
+    "/docs/": "09a9f6d3859c08246793e7e4fe74dc0a3e94ee2566753528e4d62a807ec14e7e",
+    "/docs/mcp/": "bad272941fe7d50af09b8e172c0d5c767c63a0b2a58f00c2359eae9247311d58",
+    "/guides/ai-agent-permissions/": "82637d48645a30024dbcd2c815c93dbc6a0dc1cbca706113c81b8b0fa4135da7",
+    "/guides/ai-security-review-questions/": "ad63a76bd97a11c8a183200fb96bcc983e01a3531c4be1536e631597b898ae0f",
+    "/guides/aiuc-1/": "5495d9c714ea6ab47fd7070a07c173bd8a8332517701558438558ac277c5995a",
+    "/guides/cost-of-a-stalled-review/": "30677581d4ba5896763aef5a5b585a14165b25433ed6e64838018cc4501e4644",
+    "/guides/eu-ai-act-high-risk/": "ab42b34b746c3597eb0e11fd6cd09f6551dc9b84489ebad292a621d322200f90",
+    "/guides/": "6fe3ff77f686a9ce164e257fb2f8959ad1e49caf1a3535595a6e125010d97389",
+    "/guides/prove-what-your-ai-agent-did/": "d2fe066730a4257beb20c4cf34faf8ed15195399f394fa51686c54f0348c0c67",
+    "/guides/soc2-2027/": "d911bf144839f93926251f8c1fc8ff7d1707abb9e38417b212a48c63d80584be",
+    "/schemas/": "28fc95181be1808d2ce3aebcebcddc8cf35b2a6122ea08479fd2fd4dc42ce93f",
+    "/security/": "a21ea55d09668f837839e8a7c4069d55bf754b720c71d16ad3e59164263b7bb9",
+    "/security/report/": "a3909029405062a1ca7552b6f5488205c144ebf6f0009ce19ea39fd9ddf7317e",
+    "/tallyward/": "f72687b824ab4fb77811011f78171424479b1ac690d50e101776d44ed3ddbdeb",
     "/tallyward-sample-report.html": "b83be9ae2f90dd82d531a3785e310b191a5de9062f86c5bd6feca825e80fdbb0"
   },
   "files": {
@@ -31,7 +33,7 @@
     {
       "date": "2026-12-19",
       "note": "The price list works out a year's license for your headcount, and names who the founding terms are for.",
-      "sha256": "bd50b51ce0ce6d4b80aa2c0ec763b9eb79ca567c1f079fb6e48651792a0dd869"
+      "sha256": "5bf28533793896531985978f6a8c9f96484dc66c66d514fc307edfe623df61fe"
     },
     {
       "date": "2026-12-18",
