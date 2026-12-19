@@ -3,32 +3,38 @@
    pale = not checked yet; plate = the deep ground for the price. The iris (green to blue to violet) only prints on a verified seal.
    Solid = you can check it today. Outline = not yet. */
 @font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+/* Georgia scaled to Newsreader 430 at opsz 20 (advance, ascent, descent), so the swap does not move lines */
+@font-face{font-family:"Newsreader fallback";src:local("Georgia");size-adjust:94.88%;ascent-override:77.47%;descent-override:27.93%;line-gap-override:0%}
 @font-face{font-family:"Atkinson Mono";src:url(fonts/atkinson-mono.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{--copper:#d2843f;--ink:#ece7da;--paper:#0e1620;--bond:#16212d;--graphite:#9aa5b1;--rule:#2b3947;--red:#ff6b7a;--green:#43c48f;--sepia:#d1a273;--pale:#334252;--plate:#10352c;--card:#141f2b;--on-ink:#0e1620;--ink-hover:#fff;color-scheme:dark;--mint:#8fd6b0;
   --display:"Bodoni Moda","Bodoni 72",Didot,"Times New Roman",serif;
-  --text:"Atkinson Next","Atkinson Hyperlegible",Verdana,sans-serif;
+  --text:"Newsreader","Newsreader fallback",Georgia,serif;
   --mono:"Atkinson Mono",ui-monospace,Consolas,monospace;
   --pad:clamp(1.25rem,4vw,3.5rem);--gap:clamp(4.5rem,10vw,9rem)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.55 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--paper);color:var(--ink);font:430 clamp(1.1875rem,1.1rem + .25vw,1.3125rem)/1.55 var(--text);font-optical-sizing:auto;font-variant-numeric:lining-nums proportional-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+table{font-variant-numeric:lining-nums tabular-nums}
+/* the font shorthand resets figures; Newsreader's default is tabular, so prose set with it asks again */
+h3,.write dd small,.doc .until{font-variant-numeric:lining-nums proportional-nums}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
 ul,ol{padding:0;list-style:none}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-code,.mono{font-family:var(--mono);font-size:.92em}
+code,.mono{font-family:var(--mono);font-size:.85em}
 [hidden]{display:none!important}
 .wrap{max-width:82rem;margin:0 auto;padding:0 var(--pad)}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.5rem 1rem;z-index:9}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.5rem 1rem;min-height:44px;display:inline-flex;align-items:center;z-index:9}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* display type */
 h1,h2,.fig,.sig{font-family:var(--display);font-weight:500;font-optical-sizing:auto;letter-spacing:-.018em}
 h1{font-size:clamp(2.9rem,5.5vw,5.75rem);line-height:.96;text-wrap:balance}
-.ap{margin:0 -.07em 0 -.03em}
+.ap{margin:0 0 0 -.03em}
 h2{font-size:clamp(2.2rem,4.6vw,4.4rem);line-height:1;text-wrap:balance;max-width:16ch}
 h3{font:600 1.125rem/1.35 var(--text)}
 .lede{font-size:clamp(1.2rem,1.55vw,1.45rem);line-height:1.45;max-width:34em}
@@ -47,14 +53,14 @@ h3{font:600 1.125rem/1.35 var(--text)}
 /* header */
 .top{padding:1.6rem 0}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
-.top .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
+.top .brand{display:flex;align-items:center;min-height:44px;gap:.7rem;text-decoration:none;color:var(--ink)}
 .top .brand .mark{display:block;width:auto;height:2rem;color:var(--ink)}
 .top nav ul{display:flex;gap:2.2rem;font-size:1rem}
 .top nav a{text-decoration:none;display:inline-block;padding:.55rem 0}.top nav a:hover{text-decoration:underline}
 @media (max-width:980px){.top .wrap{flex-wrap:wrap;row-gap:.6rem}.top nav{width:100%}.top nav ul{flex-wrap:wrap;gap:0 1.5rem;font-size:.95rem}.top nav a{display:inline-block;padding:.55rem 0}}
 
 /* opening */
-.hero{padding:clamp(1.5rem,5vh,4rem) 0 clamp(2.5rem,6vh,5rem);overflow:hidden}
+.hero{padding:clamp(1.5rem,5vh,4rem) 0 clamp(2.5rem,6vh,5rem);overflow:hidden;overflow:clip}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(2rem,5vw,5rem);align-items:start}
 .hero-copy{padding-top:clamp(.5rem,3vh,2.5rem)}
 .hero .lede{margin:clamp(1.6rem,3vh,2.4rem) 0 clamp(1.8rem,3.5vh,2.6rem)}
@@ -70,40 +76,21 @@ h3{font:600 1.125rem/1.35 var(--text)}
 .verdict{margin-top:1.1rem;max-width:26em;font-size:1rem;padding-right:var(--pad)}
 .verdict b{font-weight:700}
 [data-state=mismatch] .verdict b{color:var(--red)}[data-state=match] .verdict b{color:var(--green)}
-/* the figure that changes: every line sits in one cell, so the page never jumps when it turns */
-.impact{margin-bottom:clamp(1.4rem,3vh,2.2rem);max-width:36rem}
-.lines{display:grid}
-.line{grid-area:1/1}
-.js .line{opacity:0;visibility:hidden;transition:opacity .6s linear,visibility 0s .6s}
-.js .line.cur{opacity:1;visibility:visible;transition-delay:0s}
-html:not(.js) .line+.line{display:none}
-.say{font:500 clamp(1.35rem,2vw,1.8rem)/1.2 var(--display);color:var(--green);text-wrap:balance}
-.line figcaption{margin-top:.5rem;font-size:.9rem;color:var(--graphite)}
-.line figcaption a{display:inline-block;padding:.5rem 0;margin:-.5rem 0}
-/* a hairline that fills while a figure is on; it stops when the figure is held */
-.impact .tick{display:none;height:1px;margin-top:.6rem;background:var(--rule);position:relative;overflow:hidden;max-width:10rem}
-.js .impact .tick{display:block}
-.impact .tick::after{content:"";position:absolute;inset:0;background:var(--green);transform-origin:left;transform:scaleX(0)}
-.impact.run .tick::after{animation:fill 7s linear forwards}
-.impact.held .tick::after{animation-play-state:paused}
-@keyframes fill{to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.js .impact .tick{display:none}}
 @media (max-width:700px){
   .hero .wrap{grid-template-columns:1fr;row-gap:2.5rem}.hero{padding-top:.5rem}.hero-copy{padding-top:0}
   .seal{margin:0 auto;max-width:20rem}.verdict{padding:0}
   /* phone: one-row nav, figures sit on their controls, crest beside its verdict above the fold */
   .top{padding:1rem 0 .4rem}.top nav li:nth-child(4),.top nav li:nth-child(5){display:none}.top nav ul{flex-wrap:nowrap;white-space:nowrap;gap:0 1.3rem;font-size:.95rem;padding-right:2.5rem}.top nav a{padding:.65rem 0}
   .hero .wrap{row-gap:0}.hero-copy{display:contents}
-  .impact{order:1;margin-bottom:1rem}.lines{align-items:end}.say{font-size:1.3rem}
-  .hero h1{order:2;font-size:2.6rem}
-  .seal{order:5;max-width:none;margin:1.4rem 0;display:grid;grid-template-columns:8.5rem 1fr;column-gap:1rem;align-items:center}
+  .hero h1{order:1;font-size:2.6rem}.moments{order:2}
+  .seal{order:3;max-width:none;margin:1.4rem 0;display:grid;grid-template-columns:8.5rem 1fr;column-gap:1rem;align-items:center}
   .seal .verdict{margin:0;font-size:.9rem}
-  .hero .lede{order:3;margin-top:1.4rem}.hero .acts{order:4}
+  .hero .acts{order:4}
 }
 
 /* the page's fingerprint, set across the full width */
 .strip{background:var(--bond);padding:1.5rem 0;border-top:3px solid var(--pale)}
-.strip[data-state=match]{border-image:linear-gradient(90deg,#43c48f,#5b9ad6,#a582d4,#43c48f) 1}
+.strip[data-state=match]{border-image:linear-gradient(90deg,var(--green),var(--green)) 1}
 .strip[data-state=mismatch]{border-top-color:var(--red)}
 .strip .wrap{display:grid;gap:.5rem}
 .strip p{font-size:.95rem}
@@ -141,7 +128,7 @@ html:not(.js) .line+.line{display:none}
 .sheet caption{text-align:left;font-weight:700;padding-bottom:.5rem;font-size:1rem}
 .sheet th{text-align:left;font-weight:600;color:var(--graphite);padding:.45rem .8rem .45rem 0;border-bottom:1.5px solid var(--ink)}
 .sheet td{padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
-.sheet td:first-child{font-family:var(--mono);white-space:nowrap}
+.sheet td:first-child{font-family:var(--mono);font-size:inherit;white-space:nowrap}
 .sev-c{color:var(--red);font-weight:700}.sev-h{color:var(--sepia);font-weight:700}
 .sheet .ev{margin-top:1.4rem;padding-top:1.2rem;border-top:1.5px solid var(--ink);font-size:.92rem}
 .sheet .more{margin-top:1.4rem}
@@ -195,17 +182,81 @@ html:not(.js) .line+.line{display:none}
 .price .terms{font-size:clamp(1.2rem,1.55vw,1.45rem);line-height:1.45;max-width:28em}
 .price .maps{margin-top:1.2rem;font-size:1rem;line-height:1.5;max-width:34em}
 .price .acts{margin-top:2rem}
-.tiers-h{font-weight:700;margin-bottom:.8rem}
 .tiers div{display:flex;justify-content:space-between;gap:1.5rem;padding:.9rem 0;border-top:1px solid #5b615d}
 .tiers div:last-child{border-bottom:1px solid #5b615d}
-.tiers dd{white-space:nowrap;font-weight:600}
+/* the bill: with the script, each band is a line of the visitor's own bill (people x rate = subtotal), the bands it never reaches dim,
+   a five-step gauge fills to the count, and the year is the figure everything adds up to. Without it, the plain band list above is the price.
+   The bill is a container: at 26rem and up a band is one line (label, people x rate, subtotal); narrower, the subtotal rides the label line. */
+.bill{container:bill/inline-size}
+.tiers-h{font-weight:700;margin-bottom:.8rem;text-wrap:balance}
+.tiers .band{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t t s" "n r .";gap:.15rem .45rem;align-items:baseline;padding:.75rem 0}
+.tiers .band dt{grid-area:t;font-size:.95rem;line-height:1.3;color:#cfdcd4}
+.tiers .band .n{grid-area:n;font:400 .95rem/1.3 var(--text);font-variant-numeric:tabular-nums;color:#cfdcd4}
+.tiers .band dd[data-promise]{grid-area:r;font:400 .95rem/1.3 var(--text);font-variant-numeric:tabular-nums;color:#cfdcd4}
+.tiers .band .sub{grid-area:s;text-align:right;font:400 1.35rem/1.2 var(--display);font-variant-numeric:tabular-nums}
+.tiers .band.x .n::after{content:" \00d7";color:#a9bcb1}
+.tiers .band.eq :is(.n,dd[data-promise]){display:none}   /* the floor reads "The first 100 people  $12,000": its price is its subtotal */
+.tiers .band.off{grid-template-areas:"t t r"}
+.tiers .band.off :is(.n,.sub){display:none}
+.tiers .band.cap{grid-template-areas:"t t r" "n n s"}
+.tiers .band.cap :is(.n,dd[data-promise]){justify-self:end;text-align:right}
+.tiers .band.eq .n{color:#a9bcb1}
+.tiers .band dt,.tiers .band dd{transition:color .4s ease-out}
+.tiers .band.off:not(.cap) :is(dt,dd){color:#8ea398}
+@container bill (min-width:26rem){
+  .tiers .band{grid-template-columns:minmax(0,1fr) auto 2em 5.6em;grid-template-areas:"t n r s";column-gap:.5rem}
+  .tiers .band dd[data-promise]{text-align:right}
+  .tiers .band.off{grid-template-areas:"t t r ."}
+  .tiers .band.eq dd.n{display:block}
+  .tiers .band.cap{grid-template-columns:minmax(0,1fr) auto 5.6em;grid-template-areas:"t r ." "n n s"}
+}
+.js .bill .tiers div:last-child{border-bottom:0}
+.gauge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.4fr);gap:3px;margin:1.1rem 0 2.1rem}
+.gauge span{position:relative;height:3px;background:#2f5a4c}
+.gauge i{position:absolute;inset:0;background:var(--mint);transform-origin:0 50%;transform:scaleX(var(--f,0));transition:transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 90ms)}
+.gauge b{position:absolute;right:0;top:.55rem;transform:translateX(50%);font:400 .8rem/1 var(--text);font-variant-numeric:tabular-nums;color:#a9bcb1;white-space:nowrap}
+.gauge span:last-child b,.gauge b.lo{transform:none}.gauge b.lo{right:auto;left:0}
+.gauge span:last-child b{font-style:italic;color:#cfdcd4;padding-right:.2em}   /* the italic overhang stays inside the bill */
+.total{border-top:3px double #8fa79a;padding-top:.8rem}
+#q-y{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:last baseline;gap:.2rem 1rem;margin:0}
+#q-y .k{font:400 1rem/1.35 var(--text);color:#cfdcd4;text-wrap:pretty}
+#q-y .tot{margin-left:auto;font:400 clamp(2.6rem,9vw,3.6rem)/1 var(--display);letter-spacing:-.02em;color:var(--mint);font-variant-numeric:tabular-nums}
+.tot .cm{font-family:var(--text);font-weight:300;letter-spacing:0}
+.found{margin-top:1.3rem}html:not(.js) .found,.found .q-f:empty{display:none}   /* the live region stays in the tree to speak */
+.found .q-f{margin:0;font-size:.95rem;line-height:1.45;color:#cfdcd4;text-wrap:pretty}
+.found .q-yh{margin:1.1rem 0 0;font:italic 400 1.05rem/1.3 var(--text);color:#fff;text-wrap:balance}
+/* the years: the three-year figure leads, the years it is made of sit under it as a short ledger (one column at every width, so nothing crams) */
+#q-yrs{margin-top:.7rem}
+#q-yrs div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.4rem 0;border-top:1px solid #3f5a4f}
+#q-yrs dt{font-size:.9rem;line-height:1.3;color:#cfdcd4}
+#q-yrs dd{font:400 1.15rem/1.2 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+#q-yrs div:first-child{padding:.55rem 0 .7rem;border-top:1px solid #8fa79a}
+#q-yrs div:first-child dt{font-size:1rem;color:#fff}
+#q-yrs div:first-child dd{font-size:clamp(1.9rem,6.5vw,2.3rem);line-height:1;letter-spacing:-.01em;color:var(--mint)}
+.bill .scope{margin-top:1.6rem}
+.price .buy{display:block;margin-top:1.6rem}
+.buy a{position:relative;isolation:isolate;display:block;padding:.8rem 3.8rem .85rem 1.2rem;color:var(--plate);text-decoration:none;font:400 clamp(1.3rem,4.6vw,1.6rem)/1.15 var(--display);letter-spacing:-.005em;font-variant-numeric:lining-nums}
+.buy a span{white-space:nowrap}   /* the count stays whole: "Ask for a quote / at 1,000 people" */
+.buy a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mint);clip-path:polygon(13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 13px)}
+.buy a::after{content:"";position:absolute;right:1.3rem;top:calc(50% - .35rem);width:1.6rem;height:.7rem;background:currentColor;clip-path:polygon(0 45%,82% 45%,62% 0,70% 0,100% 50%,70% 100%,62% 100%,82% 55%,0 55%);transition:transform .25s ease-out}
+.buy a:hover::before{background:#fff}.buy a:hover::after{transform:translateX(4px)}
+.buy a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.buy small{display:block;margin-top:.6rem;font-size:.9rem;line-height:1.4;color:#cfdcd4}
+@media (prefers-reduced-motion:reduce){.gauge i,.tiers .band dt,.tiers .band dd{transition:none}}
+@media print{.gauge,.price .buy{display:none}.bill .tiers .band :is(dt,dd){transition:none}
+  .bill .tiers .band :is(dt,dd,.n,.sub),.bill .k,.bill .q-f,.bill .q-yh,.bill .q-note,#q-y .k,#q-y .tot,#q-yrs :is(dt,dd),#q-yrs div:first-child dt,.bill .tiers .band.x .n::after{color:#000}
+  .bill .tiers .band.eq .n,.bill .scope.quiet{color:#555}
+  .bill .tiers .band.off:not(.cap) :is(dt,dd){color:#555}
+  .total{border-top-color:#000}.tiers div,#q-yrs div{border-color:#999}
+  .bill .printed{display:block;margin-top:1rem;font-size:.8rem;color:#555}}
+.printed{display:none}
+.tiers dd{white-space:nowrap;font:500 1.35rem/1.2 var(--display)}@media (max-width:360px){.tiers dd{white-space:normal}}
 .scope{margin-top:1.4rem;font-size:1rem}
 .console{border-top:1px solid #5b615d;padding-top:clamp(2.5rem,5vw,4rem)}
 .console h3{font:400 clamp(1.6rem,2.6vw,2.2rem)/1.15 var(--display);margin-bottom:1rem}
 .console details{border-top:1px solid #5b615d;padding:.9rem 0;max-width:34em}
 .console details:first-of-type{margin-top:1.6rem}
 .console details:last-of-type{border-bottom:1px solid #5b615d}
-.console summary{cursor:pointer;font-weight:700}
 .console details p{margin-top:.7rem;font-size:1rem;line-height:1.5}
 @media (max-width:820px){.price{grid-template-columns:1fr;row-gap:2.5rem}}
 
@@ -219,7 +270,7 @@ html:not(.js) .line+.line{display:none}
 .cmd{display:flex;align-items:stretch;margin:1.6rem 0 1.2rem;max-width:30em;border:1.5px solid var(--ink)}
 .cmd code{flex:1;padding:.9rem 1rem;font-size:1rem;overflow-x:auto;white-space:nowrap}
 .cmd button{padding:0 1.1rem;background:var(--ink);color:var(--on-ink);font-weight:600;font-size:1rem;min-width:5.6rem}
-.src{font-size:.9rem;font-weight:600;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.2em;padding:.75em .3em;margin:-.75em 0 -.75em .1em;white-space:nowrap}
+.src{font-size:.9rem;font-weight:600;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.2em;padding:.75em .3em;margin:-.75em 0 -.75em .1em;white-space:nowrap;min-width:44px;text-align:center}
 .src:hover{text-decoration-style:solid}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 2rem}
 @media (max-width:820px){.build{grid-template-columns:1fr}}
@@ -232,14 +283,16 @@ footer ul a{display:inline-block;padding:.55rem 0}
 /* the letter */
 .letter{font-size:clamp(1.2rem,1.55vw,1.4rem);line-height:1.55}
 .letter p+p{margin-top:1.2em}
+.letter>p{max-width:28em}   /* court C1: at most 75 characters a line, measured by check.py */
 .sig{font-size:clamp(3.5rem,7vw,6rem);line-height:1;margin-top:2.2rem}
 .letter h2{margin-bottom:clamp(2.5rem,5vw,4.5rem)}
 .dates{list-style:none;margin:0 0 2rem;padding:0;border-top:1px solid var(--rule,#c9d1ca)}
 .dates li{display:grid;grid-template-columns:11rem 1fr;gap:1.2rem;padding:1.1rem 0;border-bottom:1px solid var(--rule,#c9d1ca);font-size:1.05rem;line-height:1.5}
 .dates .when{font-variant-numeric:tabular-nums;font-weight:600}
-.dates li>p+p{max-width:44em}.dates a{white-space:nowrap}.dates p+p{margin-top:0}
+.dates li>p+p{max-width:31em}.dates a{white-space:nowrap;padding-block:calc(22.5px - .5em)}   /* a 44px target that stays on the text line (court C2) */
+.dates p+p{margin-top:0}
 @media (max-width:640px){.dates li{grid-template-columns:1fr;gap:.3rem}}
-.letter .role{font-size:1rem;margin-top:2rem}
+.letter .role{font:500 clamp(1.5rem,2.2vw,1.9rem)/1.2 var(--display);letter-spacing:-.01em;margin-top:2.2rem}
 
 /* check this page */
 .check{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(2rem,5vw,5rem);row-gap:3rem;align-items:start}
@@ -254,10 +307,11 @@ footer ul a{display:inline-block;padding:.55rem 0}
 .cmd.long code{font-size:.85rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
 .check details{border-top:1.5px solid var(--ink);padding:1rem 0}
 .check details:last-of-type{border-bottom:1.5px solid var(--ink)}
-.check summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
-.check summary::-webkit-details-marker{display:none}
-.check summary::after{content:"+";font:400 1.4rem/1 var(--display)}
-.check details[open] summary::after{content:"\2013"}
+/* one disclosure style on the page: a drawn plus that turns to a dash */
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.4rem/1 var(--display)}
+details[open]>summary::after{content:"\2013"}
 .check details p{margin-top:.9rem;font-size:1rem;max-width:40em}
 .verify label{display:block;font-weight:700;margin:1.2rem 0 .4rem}
 .verify textarea,.verify input:not([type=radio]){width:100%;font:inherit;font-size:1rem;padding:.7rem;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:0}
@@ -267,19 +321,15 @@ footer ul a{display:inline-block;padding:.55rem 0}
 .verify .acts{margin-top:1.2rem}
 #verify-out,#receipt-out{margin-top:1rem;font-size:1rem;overflow-wrap:anywhere}
 @media (max-width:820px){.check{grid-template-columns:1fr}}
-.worth{margin-top:2rem;max-width:34em}.worth label{display:block;font-weight:700;margin-bottom:.5rem}
-.worth input{width:100%;max-width:14em;font:inherit;font-size:1.45rem;font-variant-numeric:tabular-nums;padding:.3rem 0;border:0;border-bottom:1.5px solid #fff;background:transparent;color:#fff;border-radius:0}
-.worth input:focus-visible{outline:0;border-bottom-color:var(--mint);box-shadow:0 1.5px 0 var(--mint)}
-.worth input::placeholder{color:#cfdcd4}
-#worth-out{font-size:clamp(1.2rem,1.55vw,1.45rem);line-height:1.45;margin:.9rem 0 .5rem;min-height:1.45em;color:var(--mint)}
 
 /* where to write */
 .write div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(2rem,5vw,5rem);padding:1.5rem 0;border-top:1.5px solid var(--ink);align-items:baseline}
 .write div:last-child{border-bottom:1.5px solid var(--ink)}
 .write dd{font:500 clamp(1.5rem,3vw,2.6rem)/1.15 var(--display);overflow-wrap:anywhere}
 .write dd a{text-decoration:none}.write dd a:hover{text-decoration:underline;text-decoration-thickness:2px}
-.write dd small{display:block;font:400 .95rem/1.5 var(--text);margin-top:.4rem}
-.write dd small a{display:inline-block;line-height:24px}   /* a 24 px target (WCAG 2.5.8) */
+.write dd small{display:block;font:430 .95rem/1.5 var(--text);margin-top:.4rem}
+.write dd small a{display:inline-flex;align-items:center;min-height:44px}
+.write dd small .src{margin-left:0;padding-left:0}
 @media (max-width:820px){.write div{grid-template-columns:1fr;row-gap:.3rem}}
 
 /* source panel */
@@ -316,7 +366,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:.4rem 2rem}
 .quiz fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:1rem 0;min-width:0}
 .quiz legend{float:left;width:100%;font-weight:600;margin-bottom:.6rem;padding:0}
 .quiz fieldset>span{clear:both;display:flex;flex-wrap:wrap;gap:.5rem}
-.quiz label{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .9rem;border:1.5px solid var(--graphite);cursor:pointer;font-size:1rem}
+.quiz label{display:inline-flex;align-items:center;gap:.45rem;padding:.6rem .9rem;min-height:44px;border:1.5px solid var(--graphite);cursor:pointer;font-size:1rem}
 .quiz label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--on-ink)}
 .quiz label:has(input[value=n]:checked){background:var(--red);border-color:var(--red)}
 .quiz label:has(input[value=u]:checked){background:var(--sepia);border-color:var(--sepia)}
@@ -325,9 +375,24 @@ footer ul{display:flex;flex-wrap:wrap;gap:.4rem 2rem}
 .quiz label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
 #quiz-out:not(:empty){border-top:1.5px solid var(--ink);padding-top:1.4rem;margin-top:.4rem}
 .score{font:500 clamp(1.6rem,2.6vw,2.2rem)/1.15 var(--display)}
-.meter{display:flex;gap:4px;margin:1rem 0 1.2rem}
-.meter i{flex:1;height:12px;background:var(--pale)}
-.meter i.y{background:var(--green)}.meter i.n{background:var(--red)}.meter i.u{background:var(--sepia)}
+.keys kbd{font:600 .85em var(--mono,monospace);padding:.05em .4em;border:1px solid var(--graphite);border-radius:2px}
+.emap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 1rem;position:sticky;top:0;z-index:2;background:var(--card);padding:.5rem 0}
+.emap button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:.45rem .55rem .5rem;border-top:4px solid var(--pale);background:var(--bond);font-size:.85rem;line-height:1.2;color:var(--ink);transition:border-color .25s,background-color .25s}
+.emap button .n{font:600 .75rem var(--mono,monospace);color:var(--graphite);margin-right:.35rem}
+.emap button em{display:block;font-style:normal;font-size:.75rem;color:var(--graphite);margin-top:.2rem}
+.emap button.y{border-color:var(--green)}.emap button.n{border-color:var(--red)}.emap button.u{border-color:var(--sepia)}
+.emap button.n em,.emap button.u em{color:var(--ink)}
+.emap button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.quiz .gap{clear:both;margin-top:.9rem;padding:.9rem 1rem;border-left:3px solid var(--red);background:var(--bond);font-size:.95rem}
+.quiz .gap p+p,.quiz .gap ul,.quiz .gap ul+p{margin-top:.5rem}.quiz .gap ul{padding-left:1.1rem}.quiz .gap li+li{margin-top:.2rem}
+.quiz fieldset:has(input[value=u]:checked) .gap{border-left-color:var(--sepia)}
+.qfile{border:1.5px dashed var(--graphite);padding:1rem;margin:1rem 0}.qfile.drop{border-color:var(--ink);background:var(--bond)}
+.qfile input{margin-top:.6rem;max-width:100%}.qfile .mono{overflow-wrap:anywhere;margin-top:.6rem}
+#quiz-saved .mono{overflow-wrap:anywhere}#quiz-saved>*+*{margin-top:.5rem}
+.qsrc{margin-top:1.2rem;font-size:.9rem}.qsrc ul{padding-left:1.1rem;margin-top:.5rem}
+@media (max-width:560px){.emap{grid-template-columns:repeat(2,minmax(0,1fr));position:static}}
+@media (pointer:coarse){.keys{display:none}}
+@media (prefers-reduced-motion:reduce){.emap button{transition:none}}
 #quiz-out ol{list-style:decimal;padding-left:1.3rem;margin:.6rem 0 1.2rem}
 #quiz-out li{padding:.25rem 0}
 #quiz-out .acts{gap:.8rem 1.6rem;margin-top:1.2rem}
@@ -340,3 +405,128 @@ footer ul{display:flex;flex-wrap:wrap;gap:.4rem 2rem}
 /* dates and record ids never break at their hyphens */
 .nb{white-space:nowrap}
 footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--graphite)}
+
+/* documents: docs, security and guides (doc.src.html). One reading column; tables and code scroll inside it. */
+.doc{padding:clamp(2rem,6vh,4.5rem) 0 var(--gap)}
+.doc article{max-width:46rem}
+.doc article>:is(p,ul,ol),.doc article :is(dd,details p),.doc .calc p{max-width:29em}   /* court C5: prose at most 75 characters (check.py measures it); tables and code keep the full column */
+.doc .toc{margin:2.4rem 0 1rem;padding:1.2rem 0 0;border-top:1px solid var(--rule);counter-reset:sec}
+.doc .toc p{color:var(--graphite);font-weight:600;margin-bottom:.4rem}
+.doc .toc ol{list-style:none;padding:0;margin:0;columns:2 15rem;column-gap:2.5rem}
+.doc .toc li{break-inside:avoid;counter-increment:sec}
+.doc .toc a{display:flex;gap:.8rem;align-items:center;min-height:44px;text-decoration:none}.doc .toc a:hover{text-decoration:underline}
+.doc .toc a::before{content:counter(sec);font:400 1.15rem/1 var(--display);color:var(--copper);min-width:1.4rem}
+.doc article:has(.toc){counter-reset:h2n}.doc article:has(.toc) h2{counter-increment:h2n}
+.doc article:has(.toc) h2::before{content:counter(h2n);display:block;font-size:.5em;color:var(--copper);margin-bottom:.3rem}
+.doc h1{font-size:clamp(2.5rem,4.6vw,4.2rem);line-height:1;margin-bottom:2rem}
+.doc h2{font-size:clamp(1.75rem,2.8vw,2.5rem);max-width:none;margin:3.6rem 0 1.1rem;padding-top:1.4rem;border-top:1px solid var(--rule)}
+.doc h3{margin:2.2rem 0 .7rem}
+.doc p,.doc ul,.doc ol,.doc pre,.doc .tbl{margin-bottom:1.15rem}
+.doc ul{list-style:disc;padding-left:1.3rem}.doc ol{list-style:decimal;padding-left:1.5rem}
+.doc li{margin-bottom:.45rem}.doc li::marker{color:var(--graphite)}
+.doc pre{background:var(--card);border-left:2px solid var(--rule);padding:1rem 1.2rem;white-space:break-spaces;overflow-wrap:anywhere;font-size:.95rem;line-height:1.5}
+.doc code{overflow-wrap:anywhere}.doc :is(p,li,dd) code{font-size:.8em}.doc pre code{font-size:inherit;white-space:inherit}
+.doc .tbl{overflow-x:auto}
+.doc table{border-collapse:collapse;font-size:.85em;line-height:1.45;min-width:100%}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:.6rem 1rem .6rem 0;border-bottom:1px solid var(--rule)}
+.doc th{color:var(--graphite);font-weight:600}
+.doc td code{overflow-wrap:normal;white-space:nowrap}
+.doc th{white-space:nowrap}
+/* court C3: on a phone each row becomes a card; every cell after the first is labelled with its column (data-label, set in build.py) */
+@media (max-width:640px){.doc .tbl{overflow:visible}.doc table,.doc tbody,.doc tr,.doc td{display:block}.doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .doc tr{padding:.8rem 0;border-bottom:1px solid var(--rule)}.doc td{padding:0;border:0}.doc td+td{margin-top:.35rem}
+  .doc td:first-child{font-weight:600}.doc td+td::before{content:attr(data-label);display:block;font-family:var(--text);font-size:.88em;color:var(--graphite)}
+  .doc td code{white-space:normal}}
+@media (max-width:700px){.top nav li:nth-child(4),.top nav li:nth-child(5){display:list-item}.top nav ul{flex-wrap:wrap;padding-right:0;gap:0 .85rem;font-size:.94rem}}
+
+/* panel 2026-12-18. Standalone links and controls get a 44px target; links inside a sentence keep the inline exception (WCAG 2.5.8). */
+.acts .lnk,.strip a,.tiers .lnk,.console .lnk,footer ul a,.top nav a,#receipt{display:inline-flex;align-items:center;min-height:44px}
+.fig .cm{font-family:var(--text);font-weight:300;letter-spacing:0}   /* Bodoni's comma reads as a full stop at this size */
+/* the moment made the copy column tall: the seal rides beside it instead of floating in the middle of a gap */
+@media (min-width:701px){.hero .seal{align-self:start;position:sticky;top:clamp(2rem,18vh,9rem)}}
+a[href^="mailto:"]{padding-block:.25rem}
+@media (max-width:340px){.top nav ul{gap:0 .9rem}}
+/* guides: dated deadlines with a day count, sourced figures, and the cost calculator (guide.src.js) */
+.doc .dates-list,.doc .facts,.doc .outputs{margin:1.6rem 0;border-top:1px solid var(--rule)}
+.doc .dates-list dt,.doc .facts dt{font:400 clamp(1.5rem,2.4vw,1.9rem)/1.2 var(--display);margin-top:1.2rem;font-variant-numeric:lining-nums}
+.doc .dates-list dd,.doc .facts dd{margin:.35rem 0 1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--rule)}
+.doc .until{display:block;font:600 .95rem/1.4 var(--text);color:var(--mint);margin-top:.3rem}.doc .until:empty{display:none}
+.doc .calc{margin:1.6rem 0 2rem;padding:clamp(1.2rem,3vw,2rem);background:var(--card);border-left:2px solid var(--copper)}
+.doc .calc .inputs{display:grid;grid-template-columns:minmax(0,1fr) 9em;gap:1rem 1.5rem;align-items:end;margin:1.2rem 0}
+.doc .calc label{font-weight:600}
+.doc .calc input{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:1.3rem;font-variant-numeric:tabular-nums;padding:.3rem 0;border:0;border-bottom:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0}
+.doc .calc input:focus-visible{outline:0;border-bottom-color:var(--mint);box-shadow:0 1.5px 0 var(--mint)}
+.doc .outputs dt{margin-top:1rem;color:var(--graphite)}
+.doc .outputs dd{font:400 clamp(1.7rem,3vw,2.3rem)/1.2 var(--display);margin:.2rem 0 0}
+@media (max-width:520px){.doc .calc .inputs{grid-template-columns:1fr;gap:.3rem}.doc .calc input{margin-bottom:.8rem}}
+/* Measured faults (browser_check): every lone target reaches 44px; a short column rides beside a long one instead of leaving a dead block */
+.top nav a,footer ul a,.links .lnk{min-width:44px;justify-content:center}.src{min-height:44px}
+.links .lnk,.more .lnk{display:inline-flex;align-items:center;min-height:44px}
+.qfile input{min-height:44px}.qfile input::file-selector-button{min-height:44px;font:inherit;font-weight:600;color:var(--on-ink);background:var(--ink);border:0;padding:0 1.1rem;margin-right:1rem;cursor:pointer}
+.doc li a,.doc p>a:first-child{padding-block:calc(22.5px - .5em)}   /* Newsreader's inline box is 1em tall, so this is 45px at any size */
+.doc summary{min-height:44px;padding-block:.55rem;box-sizing:border-box}
+@media (min-width:901px){.start>.ways{position:sticky;top:1.5rem;align-self:start}}@media (min-width:821px){.check>.verify{position:sticky;top:1.5rem;align-self:start}}
+.count-in{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;column-gap:1rem;align-items:last baseline;margin:0}
+.count-in label{font-size:1rem;line-height:1.3;padding-bottom:.55rem}
+.count-in input{width:100%;min-height:48px;box-sizing:border-box;font:400 1.6rem/1.2 var(--display);font-variant-numeric:tabular-nums;padding:.35rem 0;text-align:right;border:0;border-bottom:1.5px solid currentColor;background:transparent;color:inherit;border-radius:0}
+.count-in input:focus-visible{outline:0;border-bottom-color:var(--mint);box-shadow:0 1.5px 0 var(--mint)}
+.count-in input[aria-invalid=true]{border-bottom-color:#e9a066}
+.q-note{grid-column:1/-1;margin:.45rem 0 0;font-size:.95rem;line-height:1.4;color:#e9a066;text-align:right;text-wrap:pretty}.q-note:empty{display:none}
+.wrapany{overflow-wrap:anywhere}
+.gap-a{margin:1.6rem 0 .5rem}
+.gap-b{margin:1.6rem 0 2rem}
+.ch.flush{padding-top:0}
+.gap-t{margin-top:1rem}
+/* the moment (owner brief 2026-12-19): a lived hour, the work in real output, the proof. Inks keep their jobs:
+   red = at risk, green = checked, sepia = specimen. It prints one step at a time; with reduced motion, all at once. */
+.moment{margin:clamp(1.4rem,3vh,2.2rem) 0 clamp(1.6rem,3vh,2.4rem);max-width:34rem;padding:1.1rem 0 1rem;border-block:1px solid var(--rule)}
+/* D-0121 top layer: the figure from the signed record, the first thing to fix, where it came from; the story follows */
+.m-top{margin:0 0 .7rem;max-width:32em;font-size:.95rem;line-height:1.5;color:var(--graphite)}
+.m-top b{font-weight:600;color:var(--ink)}
+.m-top a{white-space:nowrap}
+.m-when{font-size:clamp(1.15rem,1.05rem + .4vw,1.4rem);line-height:1.35;text-wrap:balance}
+.m-when time{font:italic 500 1.08em/1 var(--display)}
+.m-run{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:1.2rem;row-gap:.45rem;margin:1rem 0 .9rem;line-height:1.35}
+.m-run li{display:contents}
+.m-run code{color:var(--graphite);font-size:.78rem;padding-top:.28em;white-space:nowrap}
+.m-run span{font-size:1rem}
+.m-run .bad span{color:var(--red)}
+.m-run .ok span{color:var(--green)}
+.m-proof{font-size:1rem;max-width:31em}
+.m-spec{margin-top:.55rem;max-width:30em;font:italic .86rem/1.45 var(--text);color:var(--sepia)}
+.m-mark{display:inline-block;width:1.45em;height:1.2em;margin-left:.45em;vertical-align:-.22em}
+.m-mark .b{fill:var(--ink)}
+.m-mark .c{fill:none;stroke:var(--green);stroke-width:15;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260;stroke-dashoffset:0}
+@media (max-width:520px){.m-run{grid-template-columns:1fr;row-gap:0}.m-run span{margin-bottom:.5rem}}
+/* the engine's parts: the role the visitor picks, a line that opens its signed record, and what the browser checked */
+.m-roles{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.1rem;margin:clamp(1.4rem,3vh,2.2rem) 0 0;font:.78rem/1.6 var(--mono);color:var(--sepia)}
+.m-roles button{font:inherit;color:var(--graphite);background:none;border:0;padding:.35rem 0;min-height:44px;min-width:44px;cursor:pointer;border-bottom:1px solid transparent}
+.m-roles button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--copper)}
+.m-roles button:hover{color:var(--ink)}
+.m-roles:not([hidden]) ~ .moment{margin-top:.4rem}
+.m-line{display:block;width:100%;min-height:44px;font:inherit;color:inherit;background:none;border:0;padding:.55rem 0;text-align:left;cursor:pointer;text-decoration:underline dotted 1px;text-underline-offset:.22em}
+.m-line:hover,.m-line[aria-expanded=true]{text-decoration-style:solid}
+/* rows that open are a full tap target (44px), so the grid drops its gap and each cell carries the padding */
+.m-run:has(.m-line){row-gap:0}.m-run:has(.m-line) code{padding-top:calc(.55rem + .28em)}.m-run:has(.m-line) .m-verify span{padding:.55rem 0}
+@media (max-width:520px){.m-run:has(.m-line) code{padding-top:.5rem}.m-run:has(.m-line) span{margin-bottom:0}.m-run:has(.m-line) .m-line{padding-top:.1rem}}
+.m-depth{margin:.2rem 0 1rem;padding:.2rem 0 .2rem 1rem;border-left:2px solid var(--copper);font-size:.92rem}
+.m-depth pre{max-height:13rem;overflow:auto;margin:.6rem 0;padding:.7rem .8rem;background:var(--card);font:.72rem/1.5 var(--mono);color:var(--graphite)}
+.m-depth code{font-family:var(--mono);font-size:.82em;overflow-wrap:anywhere}
+.m-checks{margin:.6rem 0;padding:0;list-style:none}
+.m-checks li{padding-left:1.3em;text-indent:-1.3em;margin:.2rem 0}
+.m-checks li::before{content:"·";display:inline-block;width:1.3em;text-indent:0;color:var(--sepia)}
+.m-checks li.ok::before{content:"✓";color:var(--green)}
+.m-checks li.bad{color:var(--red)}.m-checks li.bad::before{content:"✗";color:var(--red)}
+.m-cmd{color:var(--graphite)}
+.m-spec a{color:inherit}
+@media (prefers-reduced-motion:no-preference){
+  .m-when,.m-run code,.m-run span,.m-proof,.m-spec{animation:m-in .45s cubic-bezier(.2,.7,.2,1) both}
+  .m-run li:nth-child(1) code{animation-delay:.5s}.m-run li:nth-child(1) span{animation-delay:.75s}
+  .m-run li:nth-child(2) code{animation-delay:1.05s}.m-run li:nth-child(2) span{animation-delay:1.3s}
+  .m-run li:nth-child(3) code{animation-delay:1.6s}.m-run li:nth-child(3) span{animation-delay:1.85s}
+  .m-run li:nth-child(4) code{animation-delay:2.15s}.m-run li:nth-child(4) span{animation-delay:2.4s}
+  .m-mark .c{animation:m-cut .7s cubic-bezier(.3,1.4,.5,1) 2.9s both}
+  .m-proof{animation-delay:2.7s}.m-spec{animation-delay:2.9s}
+}
+@keyframes m-in{from{opacity:0;transform:translateY(.35rem)}}
+@keyframes m-cut{from{stroke-dashoffset:260}}

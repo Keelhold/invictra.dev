@@ -1,15 +1,85 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-18T05:52:05Z",
+  "built": "2026-12-19T17:11:27Z",
   "pages": {
-    "/": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
+    "/": "1a7f8d218757c7e49c2e14879f1a0d42d00bcc694f697de105244590658713f8",
+    "/404.html": "757bc0a4e4f1e468d80853f07bd661b47796277befe3fe6211a6c2a5e3f4ab28",
+    "/about/": "2668580b51f3ea763e72f43bafe0df895799ad96538c48b13ff4954a65eadcdf",
+    "/agent-evidence-bundle/": "8aa325a17445f058f63ccb1c50486b022fbe02811861c14f24797a90c8a922aa",
+    "/docs/flight-recorder/": "bd79ca0051cbbec0e3747836a64770b3da1ade80bcd8b6f91de724e1cc0ed610",
+    "/docs/": "39bc4331df68a1e988321fd728f162068d47ec3438b3acf926c9a3137ee28d50",
+    "/docs/mcp/": "97dc4390983412a59749c5bfe82b1bc33de6c59f2ee538b16f344fc460c52308",
+    "/guides/ai-agent-permissions/": "3a29b70ef3b9b302eee3568fb32580c2d0add7dc7fbd886a847e6d20c3f4122a",
+    "/guides/ai-security-review-questions/": "84284fd691109a2007327d1901d21e2893eba7666eb729c6ba72c9f9535f0fda",
+    "/guides/aiuc-1/": "0d881add8e20f15549a1907759b5c2af030620d2e473e7f978930cf6119f3470",
+    "/guides/cost-of-a-stalled-review/": "2566229c7da2f0579f411545161c1d6d84c641ab5a10129c5102870a9bbb9dd2",
+    "/guides/eu-ai-act-high-risk/": "ab8e714f10e56042132e91ff2e436076238a1086931b32c4642d55e3781c43c0",
+    "/guides/": "f8cfe47d36bfa99a43100d2a8f2f3a7e5ead2f82208c5e1b5690f6c62df76170",
+    "/guides/prove-what-your-ai-agent-did/": "2a242ee185dcc8ab23dfb628cac41f076a50e4d16497a3df8c56ca2b4fd3a4ca",
+    "/guides/soc2-2027/": "647b5b69393663a624eadb55f6b242c11d3813342b2727c1c0724b3afd0ef6e2",
+    "/privacy/": "0de0eadf753e9123957480191a0935f9e9d12f51456501885410c9aa9997684f",
+    "/schemas/": "df34b3896e1c48b7a767b3a808a62e554c8030ea01afcf0a92e7577db9b25089",
+    "/security/": "2ddac18662da90d82651738cba488e6c2138e1ca3d4940e4bd73b5240d043f1e",
+    "/security/report/": "619ef85e6174e4d63e3a9ab4045ac2a988f82ca562a0d779764080050b93a1ab",
+    "/tallyward/": "b6e829d83ad24debaff4b7ba5354297a9a6b0647dd87055e44f31f96161ee218",
+    "/tallyward-sample-report.html": "b83be9ae2f90dd82d531a3785e310b191a5de9062f86c5bd6feca825e80fdbb0"
+  },
+  "files": {
+    "/schemas/kel/kel-0.1.schema.json": "99197292c145bf199466b733c9a7c0dee839c287745df6e060e42ca9cf1398b9",
+    "/schemas/kel/kel-0.2.schema.json": "c0d85f2151744e0903d1fb829bb0df40f48a3b3d4cb54c85817e54e0875bae46",
+    "/schemas/openscan/export-0.1.schema.json": "eb47215da1df3945f27d1c48650104322241c61a8c83ed915b80814ef4186917"
   },
   "registry": null,
   "history": [
     {
+      "date": "2026-12-19",
+      "note": "The price list works out a year's license for your headcount, and names who the founding terms are for.",
+      "sha256": "1a7f8d218757c7e49c2e14879f1a0d42d00bcc694f697de105244590658713f8"
+    },
+    {
       "date": "2026-12-18",
-      "note": "First publication of this page.",
+      "note": "Published.",
       "sha256": "27cab66f7abebe754a01bbfecf5d51fe30315a3035cb9b3a37acb5fe6c1e4e41"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "63def5f1b532e64a5851dddabf3891fb8d05ef67f486e26edb43fe702ca424d5"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "8e4c233595df22b375dcadcef42822915db6742b28e9667fcf9989b67361f425"
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Published.",
+      "sha256": "d30f0caae2e43347fd54a2489f353d4833b26990b8ac852155b8146e8b9b71b7"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "3ef6c036a692b67a5fd517ac4902562cbcca61778ee4c3413dd6781a33994e45"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "494a6b76cfedd33a643a381af8ca8fe9b4b4870c68ea544012eb99d701676a21"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "d5198ac6ed1e9f4a6542a17daa2be15160f64c1a18a9767e9a96b021595a4258"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "Published.",
+      "sha256": "b511ed5d3caca02cea85a91157917b8c14ea6922443b22ac7072a87d4997e563"
+    },
+    {
+      "date": "2026-12-14",
+      "note": "First version with a published fingerprint. The site was first published on December 13, 2026, without one.",
+      "sha256": "c53cdc34547c9f293f6aabed2c70039e85d360816903396a29e06494cb18132a"
     }
   ]
 }

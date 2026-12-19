@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Evidence Bundle (.aeb) · Invictra</title>
+<meta name="description" content="An open file format for evidence of what AI agents did, under whose authority, who approved it and who has held the record since. Any reader can check it without contacting whoever made it. Public draft 3 of version 1.0.">
+<link rel="canonical" href="https://invictra.dev/agent-evidence-bundle/">
+<meta property="og:title" content="Agent Evidence Bundle (.aeb)"><meta property="og:description" content="An open file format for evidence of what AI agents did, under whose authority, who approved it and who has held the record since. Any reader can check it without contacting whoever made it. Public draft 3 of version 1.0."><meta property="og:url" content="https://invictra.dev/agent-evidence-bundle/">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1620">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-izsHBbJF92U4VSGD5E2ZDXXfYfhX0IFClgVMANtmTOMSVvVYrHjjatZrIsanw1Td">
+</head><body class="docpage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
+<nav aria-label="Main"><ul><li><a href="/#price">Price</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/about/">About</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
+
+<main id="main" class="doc"><div class="wrap"><article>
+<h1 id="one-file-that-shows-what-an-ai-agent-did-and-lets-anyone-check-it">One file that shows what an AI agent did, and lets anyone check it</h1>
+<section class="moment" aria-label="2:14 am. An agent issues a refund. By morning, someone wants the approval gone."><p class="m-top"><b data-layer="number">Take one approval out of 9 sealed records and the seal breaks.</b> <span data-layer="action">First, run the verifier on one bundle of your own.</span> <a data-layer="source" href="#the-draft-and-its-verifier">The source</a></p><p class="m-when" data-layer="stake" data-source="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/"><time class="m-clock" datetime="2025-12-09" data-short="OWASP Top 10 for Agentic Applications" data-after="published">OWASP Top 10 for Agentic Applications: 9 December 2025.</time> An agent issues a refund. By morning, someone wants the approval gone. <span data-layer="question">Can it go without a trace?</span></p><ol class="m-run" data-layer="proof" data-source="/agent-evidence-bundle/#two-questions-a-reviewer-can-answer"><li class="ok"><code>aeb_verify 03</code><span>VALID  integrity=I2 coverage=C3<svg class="m-mark" viewBox="0 0 312 256" aria-hidden="true" focusable="false"><path class="b" fill-rule="evenodd" d="M255.4 98.6 L284.6 48.0 L255.4 48.0Z M216.9 48.0 L128.0 202.0 L103.8 160.0 L119.9 160.0 L128.0 174.0 L200.7 48.0 L178.8 48.0 L128.0 136.0 L77.2 48.0 L17.1 48.0 L128.0 240.0 L238.9 48.0Z M295.4 57.4 L255.4 126.6 L255.4 232.0 L295.4 232.0Z"/><path class="c" d="M111.9 160 L128 188 L208.8 48"/></svg></span></li><li class="bad"><code>aeb_verify 38</code><span>E_SEAL: seals/0000.sigstore.json: sealed Merkle root does not match the first 9 records</span></li><li class="bad"><code>aeb_verify 41</code><span>E_PROTECTED: records/records.jsonl:7: approval records can never be erased</span></li></ol><p class="m-proof" data-layer="hook">Remove the approval and the seal breaks. Erase it and the verifier refuses. Each check ran offline. Next, <a href="#the-draft-and-its-verifier">get the draft and its verifier</a>.</p><p class="m-spec">Specimen: the draft’s own test bundles, signed with published test keys. Run <span class="nb">2026-12-19</span>. Source: <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">genai.owasp.org</a>, read <span class="nb">2026-12-19</span>.</p></section>
+<p>An Agent Evidence Bundle is a single file, <code class="nb">.aeb</code>, that holds the record of what one or more AI agents did, who
+allowed them to do it, who approved it, and who has held the record since. Whoever receives the file can check,
+without contacting the producer, that nothing was changed or removed after sealing, and that it was signed and
+timestamped by the parties named. It cannot show that every action was recorded in the first place.</p>
+<p>It is a format, not a service. Invictra wrote it, but any tool can write a bundle and any conforming verifier can
+check one.</p>
+<p>Status: <strong>draft 3 of version 1.0, dated December 14, 2026</strong>. It is a public draft for comment and will change before
+1.0.</p>
+<nav class="toc" aria-label="Contents"><p>Contents</p><ol role="list"><li><a href="#what-is-inside">What is inside</a></li><li><a href="#two-questions-a-reviewer-can-answer">Two questions a reviewer can answer</a></li><li><a href="#beside-the-ietf-drafts">Beside the IETF drafts</a></li><li><a href="#what-it-does-not-prove">What it does not prove</a></li><li><a href="#the-draft-and-its-verifier">The draft and its verifier</a></li></ol></nav><h2 id="what-is-inside">What is inside</h2>
+<p>A bundle is a ZIP file of JSON lines with SHA-256 digests, chosen so it stays readable for decades with common tools.
+It checks the same way zipped or unzipped. Seven kinds of record:</p>
+<ul>
+<li><strong>agent</strong>: an AI agent that acts, and who operates it</li>
+<li><strong>grant</strong>: the authority someone gave that agent, as a list of scopes such as <code class="nb">email.send</code></li>
+<li><strong>delegation</strong>: an agent passing part of its grant to another agent</li>
+<li><strong>action</strong>: something an agent did or tried, and whether it succeeded, failed or was denied</li>
+<li><strong>approval</strong>: a person or other party approving or rejecting an action</li>
+<li><strong>checkpoint</strong>: a commitment to every record before it, so cutting records off the end shows</li>
+<li><strong>custody</strong>: who created, sealed, moved, redacted or erased the bundle</li>
+</ul>
+<p>Fields can be withheld and whole records erased for privacy without breaking the signatures. Every removal is
+visible and logged, and records about authority and custody can never be removed.</p>
+<h2 id="two-questions-a-reviewer-can-answer">Two questions a reviewer can answer</h2>
+<p>The verifier reports two separate levels, so a reviewer can say which they require.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Two questions a reviewer can answer, table"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+  <th role="columnheader">Is the record intact?</th>
+  <th role="columnheader">Does it cover the actions?</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+  <td role="cell" data-label="Is the record intact?"><strong>I1</strong> hashed: every digest and the record tree check out</td>
+  <td role="cell" data-label="Does it cover the actions?"><strong>C1</strong> actions: every action names an agent on record</td>
+</tr>
+<tr role="row">
+  <td role="cell" data-label="Is the record intact?"><strong>I2</strong> signed and timestamped by a key the reviewer trusts</td>
+  <td role="cell" data-label="Does it cover the actions?"><strong>C2</strong> authority: every action falls inside a grant, and every action that needed approval has one</td>
+</tr>
+<tr role="row">
+  <td role="cell" data-label="Is the record intact?"><strong>I3</strong> also logged in a public transparency log</td>
+  <td role="cell" data-label="Does it cover the actions?"><strong>C3</strong> full: also inputs and outputs by digest, and checkpoints</td>
+</tr>
+</tbody>
+</table></div>
+<p>A bundle that claims a level it does not reach is reported invalid.</p>
+<h2 id="beside-the-ietf-drafts">Beside the IETF drafts</h2>
+<p>Three IETF drafts define records for AI agent activity: an audit record for authorization decisions
+(draft-gilda-audit-agent-audit-record) and two SCITT profiles that log each agent action on a transparency service
+(draft-emirdag-scitt-ai-agent-execution, draft-thaha-scitt-agent-execution-evidence). The bundle carries their
+records rather than replacing them. What it adds is the approver’s identity, erasure with a logged legal basis, one
+file that checks offline, and coverage levels that test each action against the authority on record.</p>
+<h2 id="what-it-does-not-prove">What it does not prove</h2>
+<p>The draft lists its own limits. The most important: <strong>it cannot prove completeness.</strong> An action nobody recorded
+leaves no trace. The coverage levels check that what was recorded is tied to recorded authority, not that nothing
+was left out. The regulation mappings shipped beside the draft are unreviewed. The reference verifier checks
+timestamps and keyless certificates only in part, and does not yet check I3 receipts.</p>
+<h2 id="the-draft-and-its-verifier">The draft and its verifier</h2>
+<p>The specification, its JSON Schemas, 14 valid and 29 invalid example bundles, and a reference verifier in Python
+are open drafts. Write to us and we send them by return. The specification is under the Community Specification License 1.0 and the verifier under
+Apache-2.0. The example bundles are signed with published test keys, and the verifier refuses them unless told they
+are test vectors.</p>
+<p>Comments on the draft are welcome at <a href="mailto:contact@invictra.dev">contact@invictra.dev</a>. Tallyward’s own signed
+records, which work today, are described in the <a href="/docs/flight-recorder/">flight recorder reference</a>.</p>
+</article></div></main>
+
+<footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">
+<ul><li><a href="/">Invictra</a></li><li><a href="/tallyward/">Tallyward</a></li><li><a href="/about/">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<span>© 2026 Invictra™</span>
+<p class="privacy"><b>What this page counts.</b> Nothing. No cookies, no counters and no scripts.</p>
+</div></footer>
+</body></html>
