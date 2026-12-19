@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-lul2PtFU5a+JlTMxcqiXsAVgJM6Vu57nzCiaNNO/50MU7MxIeyEiRz5qvobOYPFM">
+<link rel="stylesheet" href="/site.css" integrity="sha384-6XZovDpzXUg/u1ofEi9wIWgvZs50LXs/CpHo7+8sui8SMjTvsniYCDtNY/4XqroA">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
@@ -17,7 +17,7 @@
 <main id="main" class="doc"><div class="wrap"><article>
 <p class="kicker">Tallyward</p>
 <h1 id="a-record-of-what-your-agents-did-that-nobody-can-quietly-edit">A record of what your agents did, that nobody can quietly edit</h1>
-<p>Tallyward's flight recorder writes down each action an AI agent, bot, script or service account takes, and signs
+<p>Tallyward’s flight recorder writes down each action an AI agent, bot, script or service account takes, and signs
 each entry as it is written. Anyone with your public keys can check the record on their own machine, with no
 server and no account. Change one line, or take one out, and the check fails and says where.</p>
 <p>It runs on a laptop, in CI or on a server. Nothing it records is sent to us.</p>
@@ -53,7 +53,7 @@ Ed25519 and with ML-DSA-65, the post-quantum signature NIST standardized in FIPS
 <p>It does not prove the record is complete or true. Whoever holds the signing keys can write a different history
 from the start. So keep the keys away from the agent being recorded. In release 0.3.0 nothing outside your own
 machine dates the record unless you run the recorder as a service with a public time-stamp authority (the
-&quot;time-stamps 0&quot; above is a run without one). Tallyward's main line, not yet released, time-stamps every checkpoint by
+“time-stamps 0” above is a run without one). Tallyward’s main line, not yet released, time-stamps every checkpoint by
 default; the <a href="/docs/flight-recorder/">flight recorder documentation</a> says how.</p>
 <h2 id="what-it-records">What it records</h2>
 <ul>

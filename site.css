@@ -3,8 +3,8 @@
    pale = not checked yet; plate = the deep ground for the price. The iris (green to blue to violet) only prints on a verified seal.
    Solid = you can check it today. Outline = not yet. */
 @font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
 /* Georgia scaled to Newsreader 430 at opsz 20 (advance, ascent, descent), so the swap does not move lines */
 @font-face{font-family:"Newsreader fallback";src:local("Georgia");size-adjust:94.88%;ascent-override:77.47%;descent-override:27.93%;line-gap-override:0%}
 @font-face{font-family:"Atkinson Mono";src:url(fonts/atkinson-mono.woff2) format("woff2");font-weight:200 800;font-display:swap}
@@ -237,12 +237,14 @@ footer ul a{display:inline-block;padding:.55rem 0}
 /* the letter */
 .letter{font-size:clamp(1.2rem,1.55vw,1.4rem);line-height:1.55}
 .letter p+p{margin-top:1.2em}
+.letter>p{max-width:34em}   /* court C1: about 70 characters a line, not 134 */
 .sig{font-size:clamp(3.5rem,7vw,6rem);line-height:1;margin-top:2.2rem}
 .letter h2{margin-bottom:clamp(2.5rem,5vw,4.5rem)}
 .dates{list-style:none;margin:0 0 2rem;padding:0;border-top:1px solid var(--rule,#c9d1ca)}
 .dates li{display:grid;grid-template-columns:11rem 1fr;gap:1.2rem;padding:1.1rem 0;border-bottom:1px solid var(--rule,#c9d1ca);font-size:1.05rem;line-height:1.5}
 .dates .when{font-variant-numeric:tabular-nums;font-weight:600}
-.dates li>p+p{max-width:44em}.dates a{white-space:nowrap}.dates p+p{margin-top:0}
+.dates li>p+p{max-width:44em}.dates a{white-space:nowrap;padding-block:calc(22.5px - .5em)}   /* a 44px target that stays on the text line (court C2) */
+.dates p+p{margin-top:0}
 @media (max-width:640px){.dates li{grid-template-columns:1fr;gap:.3rem}}
 .letter .role{font:500 clamp(1.5rem,2.2vw,1.9rem)/1.2 var(--display);letter-spacing:-.01em;margin-top:2.2rem}
 
@@ -361,6 +363,7 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 /* documents: docs, security and guides (doc.src.html). One reading column; tables and code scroll inside it. */
 .doc{padding:clamp(2rem,6vh,4.5rem) 0 var(--gap)}
 .doc article{max-width:46rem}
+.doc article>:is(p,ul,ol){max-width:31em}   /* court C5: prose about 70 characters; tables and code keep the full column */
 .doc .toc{margin:2.4rem 0 1rem;padding:1.2rem 0 0;border-top:1px solid var(--rule);counter-reset:sec}
 .doc .toc p{color:var(--graphite);font-weight:600;margin-bottom:.4rem}
 .doc .toc ol{list-style:none;padding:0;margin:0;columns:2 15rem;column-gap:2.5rem}
@@ -369,7 +372,7 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 .doc .toc a::before{content:counter(sec);font:400 1.15rem/1 var(--display);color:var(--copper);min-width:1.4rem}
 .doc article:has(.toc){counter-reset:h2n}.doc article:has(.toc) h2{counter-increment:h2n}
 .doc article:has(.toc) h2::before{content:counter(h2n);display:block;font-size:.5em;color:var(--copper);margin-bottom:.3rem}
-.doc .kicker{font:600 .95rem/1.3 var(--text);color:var(--copper);letter-spacing:.02em;margin-bottom:1.1rem}
+.doc .kicker{font:600 .95rem/1.3 var(--text);color:var(--copper);margin-bottom:1.1rem}
 .doc h1{font-size:clamp(2.5rem,4.6vw,4.2rem);line-height:1;margin-bottom:2rem}
 .doc h2{font-size:clamp(1.75rem,2.8vw,2.5rem);max-width:none;margin:3.6rem 0 1.1rem;padding-top:1.4rem;border-top:1px solid var(--rule)}
 .doc h3{margin:2.2rem 0 .7rem}
@@ -383,10 +386,16 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
 .doc th,.doc td{text-align:left;vertical-align:top;padding:.6rem 1rem .6rem 0;border-bottom:1px solid var(--rule)}
 .doc th{color:var(--graphite);font-weight:600}
 .doc td code{overflow-wrap:normal;white-space:nowrap}
+.doc th{white-space:nowrap}
+/* court C3: on a phone each row becomes a card; every cell after the first is labelled with its column (data-label, set in build.py) */
+@media (max-width:640px){.doc .tbl{overflow:visible}.doc table,.doc tbody,.doc tr,.doc td{display:block}.doc thead{display:none}
+  .doc tr{padding:.8rem 0;border-bottom:1px solid var(--rule)}.doc td{padding:0;border:0}.doc td+td{margin-top:.35rem}
+  .doc td:first-child{font-weight:600}.doc td+td::before{content:attr(data-label);display:block;font-size:.85rem;color:var(--graphite)}
+  .doc td code{white-space:normal}}
 @media (max-width:700px){.docpage .top nav li:nth-child(4){display:list-item}.docpage .top nav ul{flex-wrap:wrap;padding-right:0;gap:0 .85rem;font-size:.94rem}}
 
 /* panel 2026-12-18. Standalone links and controls get a 44px target; links inside a sentence keep the inline exception (WCAG 2.5.8). */
-.acts .lnk,.strip a,.tiers .lnk,.console .lnk,.dates a,footer ul a,.top nav a,#receipt{display:inline-flex;align-items:center;min-height:44px}
+.acts .lnk,.strip a,.tiers .lnk,.console .lnk,footer ul a,.top nav a,#receipt{display:inline-flex;align-items:center;min-height:44px}
 .fig .cm{font-family:var(--text);font-weight:300;letter-spacing:0}   /* Bodoni's comma reads as a full stop at this size */
 .impact .ctl{display:flex;gap:1.4rem;margin-top:.2rem;font-size:.9rem}
 .impact .ctl button{min-height:44px;color:var(--graphite);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.2em}
