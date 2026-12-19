@@ -17,6 +17,8 @@
 html{-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:430 clamp(1.1875rem,1.1rem + .25vw,1.3125rem)/1.55 var(--text);font-optical-sizing:auto;font-variant-numeric:lining-nums proportional-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 table{font-variant-numeric:lining-nums tabular-nums}
+/* the font shorthand resets figures; Newsreader's default is tabular, so prose set with it asks again */
+h3,.write dd small,.doc .kicker,.doc .until{font-variant-numeric:lining-nums proportional-nums}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
 ul,ol{padding:0;list-style:none}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
@@ -277,7 +279,7 @@ details[open]>summary::after{content:"\2013"}
 .write div:last-child{border-bottom:1.5px solid var(--ink)}
 .write dd{font:500 clamp(1.5rem,3vw,2.6rem)/1.15 var(--display);overflow-wrap:anywhere}
 .write dd a{text-decoration:none}.write dd a:hover{text-decoration:underline;text-decoration-thickness:2px}
-.write dd small{display:block;font:400 .95rem/1.5 var(--text);margin-top:.4rem}
+.write dd small{display:block;font:430 .95rem/1.5 var(--text);margin-top:.4rem}
 .write dd small a{display:inline-flex;align-items:center;min-height:44px}
 .write dd small .src{margin-left:0;padding-left:0}
 @media (max-width:820px){.write div{grid-template-columns:1fr;row-gap:.3rem}}
