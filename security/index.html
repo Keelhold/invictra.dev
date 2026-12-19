@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-izsHBbJF92U4VSGD5E2ZDXXfYfhX0IFClgVMANtmTOMSVvVYrHjjatZrIsanw1Td">
+<link rel="stylesheet" href="/site.css" integrity="sha384-X4XKs2iQKowiKad8KARr4mBEokGkl3SBapUNZk2hfbvFyz0/Ts+lHBVjF6ojGQ9Z">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
@@ -58,7 +58,8 @@ the current verifier lists as supported (0.1 and 0.2) stay in scope. Their schem
 <a href="/schemas/kel/kel-0.1.schema.json">/schemas/kel/kel-0.1.schema.json</a> and
 <a href="/schemas/kel/kel-0.2.schema.json">/schemas/kel/kel-0.2.schema.json</a>.</p>
 <h2 id="signing-keys">Signing keys</h2>
-<p>Invictra has not yet published production KEL signing-key fingerprints. Until it does, treat any bundle that claims
+<p>Invictra publishes the fingerprint of its production KEL signing key on this page at its first customer, and has not
+yet. Until it does, treat any bundle that claims
 to come from Tallyward as unverified unless you got the public keys directly from whoever ran the scan. If a signing
 key is compromised, its producer adds the key id to the <code class="nb">revoked</code> list in its public key file, and verifiers then
 refuse every bundle signed with that key, whatever the bundle’s date.</p>

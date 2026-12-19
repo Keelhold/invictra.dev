@@ -79,7 +79,7 @@ function showSelf() {
 }
 // ---- the watch: once the fingerprint is taken, anything that alters the page in the browser (an injected script or
 // frame, a rewritten link, changed text) breaks the seal live. Only this page's own moving parts are ignored.
-const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #quiz, #worth, [data-copy], .bill .count, .bill .gauge, .tiers .n, .tiers .sub, .total, .found, #q-buy';
+const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #quiz, #worth, [data-copy], .bill .count, .bill .gauge, .tiers .n, .tiers .sub, .total, .found, #q-buy, .moments';
 let watching = false; const changed = {n: 0, what: ''};
 const ours = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest(OWN); };
 const kindOf = n => n.nodeType === 3 ? 'new text' : n.nodeType === 1 ? `a new ${n.tagName.toLowerCase()} element` : '';
@@ -411,8 +411,10 @@ if (qn) {
   buy.addEventListener('click', () => {
     const to = ($('#mail-contact').getAttribute('href') || '').replace(/^mailto:/, '').split('?')[0], n = +buy.dataset.n, y = +buy.dataset.y;
     if (!to || !n) return buy.setAttribute('href', '#write');
+    // the order carries every figure the cards show, so the purchase order and our invoice start from the same numbers
+    const cards = [...yrs.children].map(d => `${d.firstChild.textContent}: ${d.lastChild.textContent}`).join('\n');
     const what = n > 2000 ? 'founding place' : 'order', people = `${num(n)} ${n === 1 ? 'person' : 'people'}`;
-    buy.href = `mailto:${to}?subject=${encodeURIComponent(`Tallyward Console: ${what} at ${people}`)}&body=${encodeURIComponent(`Staff and contractors signed in, last 90 days: ${num(n)}\nA year at that count, from the price on invictra.dev: ${usd(y)}\n\nOrganization:\nEmail domains:\n`)}`;
+    buy.href = `mailto:${to}?subject=${encodeURIComponent(`Tallyward Console: ${what} at ${people}`)}&body=${encodeURIComponent(`Staff and contractors signed in, last 90 days: ${num(n)}\nA year at that count, from the price on invictra.dev: ${usd(y)}\n${n > 2000 ? 'Founding terms, while a place is open' : 'If founding terms apply'}:\n${cards}\n\nOrganization:\nEmail domains:\n`)}`;
   });
   qn.addEventListener('input', () => {
     const v = qn.value, {n, why} = read(v);

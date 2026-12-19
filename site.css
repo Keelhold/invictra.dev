@@ -375,10 +375,10 @@ footer ul{display:flex;flex-wrap:wrap;gap:.4rem 2rem}
 .quiz label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
 #quiz-out:not(:empty){border-top:1.5px solid var(--ink);padding-top:1.4rem;margin-top:.4rem}
 .score{font:500 clamp(1.6rem,2.6vw,2.2rem)/1.15 var(--display)}
-.keys kbd{font:600 .85em var(--mono,monospace);padding:.05em .4em;border:1px solid var(--graphite);border-radius:2px}
+.keys kbd{font:600 .85em var(--mono);padding:.05em .4em;border:1px solid var(--graphite);border-radius:2px}
 .emap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 1rem;position:sticky;top:0;z-index:2;background:var(--card);padding:.5rem 0}
 .emap button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:.45rem .55rem .5rem;border-top:4px solid var(--pale);background:var(--bond);font-size:.85rem;line-height:1.2;color:var(--ink);transition:border-color .25s,background-color .25s}
-.emap button .n{font:600 .75rem var(--mono,monospace);color:var(--graphite);margin-right:.35rem}
+.emap button .n{font:600 .75rem var(--mono);color:var(--graphite);margin-right:.35rem}
 .emap button em{display:block;font-style:normal;font-size:.75rem;color:var(--graphite);margin-top:.2rem}
 .emap button.y{border-color:var(--green)}.emap button.n{border-color:var(--red)}.emap button.u{border-color:var(--sepia)}
 .emap button.n em,.emap button.u em{color:var(--ink)}
@@ -437,7 +437,7 @@ footer .privacy{grid-column:1/-1;max-width:44rem;font-size:.85rem;color:var(--gr
   .doc tr{padding:.8rem 0;border-bottom:1px solid var(--rule)}.doc td{padding:0;border:0}.doc td+td{margin-top:.35rem}
   .doc td:first-child{font-weight:600}.doc td+td::before{content:attr(data-label);display:block;font-family:var(--text);font-size:.88em;color:var(--graphite)}
   .doc td code{white-space:normal}}
-@media (max-width:700px){.top nav li:nth-child(4),.top nav li:nth-child(5){display:list-item}.top nav ul{flex-wrap:wrap;padding-right:0;gap:0 .85rem;font-size:.94rem}}
+@media (max-width:700px){.top nav li:nth-child(4),.top nav li:nth-child(5){display:list-item}.top nav ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;padding-right:0;gap:0 .85rem;font-size:.94rem}}
 
 /* panel 2026-12-18. Standalone links and controls get a 44px target; links inside a sentence keep the inline exception (WCAG 2.5.8). */
 .acts .lnk,.strip a,.tiers .lnk,.console .lnk,footer ul a,.top nav a,#receipt{display:inline-flex;align-items:center;min-height:44px}
@@ -525,7 +525,7 @@ a[href^="mailto:"]{padding-block:.25rem}
   .m-run li:nth-child(2) code{animation-delay:1.05s}.m-run li:nth-child(2) span{animation-delay:1.3s}
   .m-run li:nth-child(3) code{animation-delay:1.6s}.m-run li:nth-child(3) span{animation-delay:1.85s}
   .m-run li:nth-child(4) code{animation-delay:2.15s}.m-run li:nth-child(4) span{animation-delay:2.4s}
-  .m-mark .c{animation:m-cut .7s cubic-bezier(.3,1.4,.5,1) 2.9s both}
+  .m-mark .c{animation:m-cut .7s cubic-bezier(.2,.7,.2,1) 2.9s both}
   .m-proof{animation-delay:2.7s}.m-spec{animation-delay:2.9s}
 }
 @keyframes m-in{from{opacity:0;transform:translateY(.35rem)}}
