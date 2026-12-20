@@ -353,8 +353,12 @@ if (track) {
 // r(t) = R + A sin(k t + phase); each ring is n phase-shifted lines. The lines draw in, and the rose turns, with the reader's scroll.
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
-const rose = (R, A, k, ph, n = 360) => { let d = ''; for (let i = 0; i <= n; i++) { const t = i / n * 2 * Math.PI, r = R + A * Math.sin(k * t + ph);
-  d += (i ? 'L' : 'M') + (r * Math.cos(t)).toFixed(1) + ' ' + (r * Math.sin(t)).toFixed(1); } return d + 'Z'; };
+const rose = (R, A, k, ph, n = 360, f = (x, y) => [x, y]) => { let d = ''; for (let i = 0; i <= n; i++) { const t = i / n * 2 * Math.PI, r = R + A * Math.sin(k * t + ph),
+  [x, y] = f(r * Math.cos(t), r * Math.sin(t)); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d + 'Z'; };
+// depth: the pseudo-3d engine's rot() (motion-library) cut down to a flat ring turned by th about an axis at phi in its own plane, seen
+// straight on. The geometry is baked into the path, never a CSS transform, so reduced motion carries depth with nothing moving.
+const tiltAt = (phi, th) => { const c = Math.cos(phi), s = Math.sin(phi), k = Math.cos(th);
+  return (x, y) => { const u = x * c + y * s, v = (-x * s + y * c) * k; return [u * c - v * s, u * s + v * c]; }; };
 const RINGS = {hero: [[94, 3, 30, 3], [84, 4, 22, 3], [70, 3, 36, 2]], dial: [[190, 5, 54, 3], [174, 6, 40, 3], [100, 6, 30, 3], [84, 4, 42, 2], [66, 3, 24, 2]]};
 for (const svg of $$('svg[data-engrave]')) {
   const kind = svg.dataset.engrave;
@@ -365,8 +369,14 @@ for (const svg of $$('svg[data-engrave]')) {
     svg.append(g); continue;
   }
   const rings = el('g', {class: 'rings'});
-  for (const [R, A, k, n] of RINGS[kind]) { const g = el('g', {class: 'ring'}); for (let j = 0; j < n; j++) g.append(el('path', {d: rose(R, A, k, j * 2 * Math.PI / n), pathLength: 1})); rings.append(g); }
+  for (const [R, A, k, n] of RINGS[kind]) { const g = el('g', {class: 'ring'}); for (let j = 0; j < n; j++) { const e = el('path', {d: rose(R, A, k, j * 2 * Math.PI / n), pathLength: 1}); e.rose = [R, A, k, j * 2 * Math.PI / n]; g.append(e); } rings.append(g); }
   svg.prepend(rings);
+  if (kind === 'dial') {   // light: each ring's far side engraved paler than its near side, along the line it tilts on
+    const defs = el('defs', {});
+    rings.querySelectorAll('.ring').forEach((g, i) => { const lg = el('linearGradient', {id: 'dg' + i, gradientUnits: 'userSpaceOnUse'});
+      lg.append(el('stop', {offset: 0}), el('stop', {offset: 1})); defs.append(lg); g.querySelectorAll('path').forEach(e => e.style.stroke = `url(#dg${i})`); });
+    svg.prepend(defs);
+  }
   if (kind === 'dial') {   // 64 places for the fingerprint, set round the dial between the rings
     const g = el('g', {class: 'digits mono'});   // a fingerprint: D-0082 keeps the slashed zero here
     for (let i = 0; i < 64; i++) { const a = i / 64 * 360 - 90, r = 137, x = r * Math.cos(a * Math.PI / 180), y = r * Math.sin(a * Math.PI / 180);
@@ -385,10 +395,10 @@ function tick() {
   if (live.has(story)) {
     const r = story.getBoundingClientRect(), p = still.matches ? 1 : Math.min(1, Math.max(0, (vh * .9 - r.top) / (r.height * .75)));
     if (!timeline) story.style.setProperty('--p', p.toFixed(3));
-    dialAt(p);
+    dialAt(p, still.matches ? +($('.dial').getBoundingClientRect().bottom <= vh) : p);   // reduced: lit once the whole dial is in view
   }
 }
-function dialAt(p) {   // a digit resolves once the reader has scrolled to it, and only to what this browser computed
+function dialAt(p, q) {   // q: how far into the story; under reduced motion only 0 (arriving) or 1 (read)   // a digit resolves once the reader has scrolled to it, and only to what this browser computed
   const {hash, want, status} = self; let all = !!hash;
   digits.forEach((t, i) => {
     const due = p >= .12 + .7 * i / 63;
@@ -399,7 +409,23 @@ function dialAt(p) {   // a digit resolves once the reader has scrolled to it, a
     all = all && due;
   });
   const dial = $('.dial'); if (!dial) return;
-  dial.classList.toggle('on', all && status === 'match'); dial.classList.toggle('bad', all && status === 'mismatch');
+  const lit = all && status === 'match' && (!still.matches || q === 1);
+  dial.classList.toggle('on', lit); dial.classList.toggle('bad', all && status === 'mismatch');
+  // the armillary: the rings lean open as the reader arrives and settle flat only when the fingerprint matches; a broken seal never settles.
+  // Reduced motion: two composed states, leaning then flat, swapped at once with no frame in between.
+  const ease = x => (x = Math.min(1, Math.max(0, x))) * x * (3 - 2 * x);
+  tilt(dial, still.matches ? +!lit : ease(q / .4) * (1 - (lit ? ease((q - .82) / .15) : 0)));
+}
+let leant = -1;
+function tilt(dial, t) {
+  if (Math.abs(t - leant) < .002) return; leant = t;
+  dial.querySelectorAll('.ring').forEach((g, i) => {
+    const phi = (20 + 47 * i) * Math.PI / 180, th = t * (52 + 5 * i) * (i % 2 ? -1 : 1) * Math.PI / 180, f = tiltAt(phi, th);
+    g.querySelectorAll('path').forEach(e => e.setAttribute('d', rose(...e.rose, 360, f)));
+    const lg = dial.querySelector('#dg' + i), far = 200 * Math.cos(th), nx = -Math.sin(phi) * far, ny = Math.cos(phi) * far, z = Math.sin(th) < 0 ? -1 : 1;
+    lg.setAttribute('x1', (z * nx).toFixed(1)); lg.setAttribute('y1', (z * ny).toFixed(1)); lg.setAttribute('x2', (-z * nx).toFixed(1)); lg.setAttribute('y2', (-z * ny).toFixed(1));
+    lg.firstChild.setAttribute('stop-opacity', (1 - .78 * Math.abs(Math.sin(th))).toFixed(2));
+  });
 }
 const ask = () => { if (!frame) frame = requestAnimationFrame(tick); };
 if (story || seal) {
