@@ -8,13 +8,13 @@ const short = h => h.slice(0, 4) + '…' + h.slice(-4);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 const getJSON = url => fetch(url, {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
-const here = location.pathname.replace(/index\.html$/, ''), dir = new URL('.', location.href).href;
+const here = location.pathname.replace(/index\.html$/, ''), dir = new URL('..', import.meta.url).href;   // the site root: page.js lives in js/, and the subpages read the root's claims and fingerprint
 
 // ---- the mark: its cut stays pale until the check has run, light when all 64 characters agree,
 // and turn red when any differ. The words follow the light.
 const seal = $('#seal'), crest = $('.crest'), verdict = $('#verdict');
 let seen = false, pending = null; let inkDone = null;
-new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { seen = true; io.disconnect(); pending && pending(); } }, {threshold: .25}).observe(crest);
+new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { seen = true; io.disconnect(); pending && pending(); } }, {threshold: .25}).observe(crest || document.body);
 function ink(bad, all) {        // bad: Set of differing character positions; all=false leaves the cut pale
   const run = () => {
     crest.classList.toggle('on', all && !bad.size); crest.classList.toggle('bad', bad.size > 0);
@@ -63,7 +63,7 @@ function showSelf() {
   seal.dataset.state = status; strip.dataset.state = status;
   const text = {
     match: ['<b>Seal intact.</b> The page you received matches, byte for byte, the fingerprint this server publishes for it.', 'The two fingerprints agree in all 64 characters. Watching for changes while the page is open.'],
-    mismatch: [`<b>Seal broken.</b> ${bad.size} of 64 characters differ from the published record. Reload once. If it still differs, do not rely on this copy: run the command under Check this page, or write to security at invictra dot dev.`, `<b>The two fingerprints differ</b> in ${bad.size} of 64 characters, marked in red.`],
+    mismatch: [`<b>Seal broken.</b> ${bad.size} of 64 characters differ from the published record. Reload once. If it still differs, do not rely on this copy: run the command at invictra.dev/check/, or write to security at invictra dot dev.`, `<b>The two fingerprints differ</b> in ${bad.size} of 64 characters, marked in red.`],
     changed: [`<b>Arrived intact, then changed in this browser.</b> What we sent matched its record. Since then: ${esc(changed.what)}. Extensions and page translators do this, so the cut is pale again.`, `The page arrived intact. <b>It then changed in this browser</b>: ${esc(changed.what)}. Extensions and page translators do this.`],
     none: ['<b>Not checked.</b> This copy has no published record to compare with, so the cut stays pale.', 'There is no published record to compare with.'],
     error: ['<b>Not checked.</b> The fingerprint could not be computed here, so the cut stays pale.', 'This page’s fingerprint could not be computed here.'],
@@ -75,11 +75,12 @@ function showSelf() {
   $('#fp-pub').innerHTML = want ? groups(want, null, 8) : 'No record published for this copy.';
   ink(bad, status === 'match' || status === 'mismatch');
   if (status === 'match') listVersions();
+  ask();   // the dial resolves to what was just computed
   if (!watching && hash) { watching = true; watch.observe(document.documentElement, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['src', 'href', 'action', 'formaction', 'srcdoc']}); }
 }
 // ---- the watch: once the fingerprint is taken, anything that alters the page in the browser (an injected script or
 // frame, a rewritten link, changed text) breaks the seal live. Only this page's own moving parts are ignored.
-const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #quiz, #worth, [data-copy], .bill .count, .bill .gauge, .tiers .n, .tiers .sub, .total, .found, #q-buy, .moments';
+const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #checks, #worth, [data-copy], [data-engrave], .bill .count, .bill .gauge, .tiers .n, .tiers .sub, .total, .found, #q-buy, .moments, .term, .monday';
 let watching = false; const changed = {n: 0, what: ''};
 const ours = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest(OWN); };
 const kindOf = n => n.nodeType === 3 ? 'new text' : n.nodeType === 1 ? `a new ${n.tagName.toLowerCase()} element` : '';
@@ -104,15 +105,15 @@ const watch = new MutationObserver(list => {
 // ---- the record: every published version of this page, from the published record. Nothing is kept on this device.
 let listed = false;
 function listVersions() {
-  if (listed) return; listed = true;
+  if (listed || !$('#history')) return; listed = true;
   const hist = (self.record && self.record.history) || [];
   if (!hist.length) return;
   const day = t => new Date(t).toLocaleDateString('en-US', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
   $('#history').innerHTML = hist.map(v => `<li><b>${esc(day(v.date))}.</b> ${esc(v.note)}<code>${esc(v.sha256)}</code></li>`).join('');
-  $('#record').hidden = false;
+  if ($('#record')) $('#record').hidden = false;
 }
 // a command that computes the same value without this page's code
-$('#proof-cmd').textContent = `curl -s ${location.origin}${location.pathname} | perl -0pe 's#<script>\\(function\\(\\)\\{function c\\(\\).*?</script>(?=</body></html>\\n\\z)##s' | sha256sum`;
+if ($('#proof-cmd')) $('#proof-cmd').textContent = `curl -s ${location.origin}/ | perl -0pe 's#<script>\\(function\\(\\)\\{function c\\(\\).*?</script>(?=</body></html>\\n\\z)##s' | sha256sum`;
 
 // ---- 2. copy as command
 $$('[data-copy]').forEach(b => { const label = b.textContent; b.addEventListener('click', async () => {
@@ -150,12 +151,15 @@ async function verify(data, what) {
   out.scrollIntoView({block: 'nearest', behavior: still.matches ? 'auto' : 'smooth'});
 }
 const fromFile = f => f.arrayBuffer().then(b => verify(b, f.name || 'File'));
+if (out) {
 $('#verify-file').addEventListener('change', e => e.target.files[0] && fromFile(e.target.files[0]));
 $('#verify-form').addEventListener('submit', e => { e.preventDefault(); const t = $('#verify-text').value; t ? verify(t, 'Pasted text') : out.textContent = 'Paste some text or choose a file first.'; });
 document.addEventListener('paste', e => {      // paste anywhere outside a field
   const t = e.clipboardData && e.clipboardData.getData('text/plain');
   if (t && !e.target.closest('input, textarea')) verify(t, 'Pasted text');
 });
+}
+if (crest && out) {   // the verify form lives on /sample/; the home's mark takes no drop
 ['dragenter', 'dragover'].forEach(t => crest.addEventListener(t, e => { e.preventDefault(); crest.classList.add('drop'); }));
 ['dragleave', 'drop'].forEach(t => crest.addEventListener(t, () => crest.classList.remove('drop')));
 crest.addEventListener('drop', e => {
@@ -163,6 +167,7 @@ crest.addEventListener('drop', e => {
   const f = e.dataTransfer.files[0], t = e.dataTransfer.getData('text/plain');
   if (f) fromFile(f); else if (t) verify(t, 'Dropped text');
 });
+}
 
 // ---- 4. sourced claims: each Source button opens the exact source and its fingerprint as fetched at build time
 let claims;
@@ -202,7 +207,7 @@ $$('[data-claim]').forEach(b => b.addEventListener('click', () => b.getAttribute
 document.addEventListener('click', e => !panel.hidden && !panel.contains(e.target) && !e.target.closest('[data-claim]') && closeClaim());
 
 // ---- 5. receipt: an HTML copy of what this page promised, with its fingerprint. A record, not a signature.
-$('#receipt').addEventListener('click', async () => {
+$('#receipt')?.addEventListener('click', async () => {
   claims = claims || await getJSON(dir + 'claims.json') || {claims: {}};
   const now = new Date(), when = now.toISOString().replace(/\.\d+Z$/, 'Z');
   const promises = $$('[data-promise]').map(el => [el.dataset.promise, el.innerText.replace(/\s+/g, ' ').trim()]);
@@ -238,112 +243,169 @@ function showTrail(id, btn) {
 }
 figs.forEach(f => { f.setAttribute('aria-controls', 'trail'); f.addEventListener('click', () => f === figOpen ? showTrail('t-intro') : showTrail(f.dataset.trail, f)); });
 closer.addEventListener('click', () => { const b = figOpen; showTrail('t-intro'); b && b.focus(); });
-showTrail('t-intro');
+if (trail) showTrail('t-intro');
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; closeClaim(true); if (figOpen) closer.click(); });
 
-// ---- 8. the readiness instrument: eight answers fill an evidence map on this page. Nothing leaves it unless the person sends it.
-{
-  const quiz = $('#quiz'), qout = $('#quiz-out'), sets = $$('#quiz fieldset'), KEY = 'invictra-readiness', map = $('#emap');
-  const EV = JSON.parse($('#evidence').textContent), areas = EV.areas;
-  const answers = () => sets.map(f => (f.querySelector('input:checked') || {}).value || '');
-  const word = {y: 'Yes', n: 'No', u: 'Not sure', '': 'Not answered'};
-  const today = () => new Date().toISOString().slice(0, 10);
-  let savedNote = '', qfile = null, saved = null;
-  // the map: one cell per area, each a button that takes you to its question
-  map.innerHTML = areas.map((a, i) => `<button type="button" data-i="${i}"><span class="n">${i + 1}</span>${esc(a.area)}<em>Not answered</em></button>`).join('');
-  map.hidden = false;
-  const cells = $$('#emap button');
-  // under each question, what a No or Not sure opens: the check, what the reviewer asks for, and where it maps
-  sets.forEach((f, i) => {
-    const a = areas[i], d = document.createElement('div');
-    d.className = 'gap'; d.hidden = true;
-    const fw = [...a.aiuc.map(x => `AIUC-1 ${x.id}, ${x.title} (${x.coverage === 'partial' ? 'Tallyward covers part of it' : 'Tallyward output is evidence only'})`),
-                ...a.eu.map(x => `EU AI Act ${x}`), ...a.nist.map(x => `NIST AI RMF ${x}`)];
-    d.innerHTML = `<p><b>The check that proves it.</b> ${a.checks.map(c => `<code class="nb">${esc(c.id)}</code> ${esc(c.title)}.`).join(' ')}${a.limit ? ' ' + esc(a.limit) : ''}</p>
-      <p><b>What the reviewer asks to see.</b> ${esc(a.ask)}</p>
-      <p><b>Where it maps.</b></p><ul>${fw.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-      <p><b>First step.</b> ${esc(f.dataset.fix)}</p>`;
-    f.appendChild(d);
+// ---- 8. the eight checks: each plays its recorded run line by line while it is on screen (D-0160). The lines are in the HTML,
+// checked at build time against recordings/; this only reveals them. Without motion, or without this script, every line shows.
+const track = $('#track');
+if (track) {
+  const slides = $$('#track > .ck'), dots = $$('.ck-dots a');
+  const sealed = $$('#track .sealed');
+  if (!still.matches) $$('#track [data-at]').forEach(el => el.classList.add('wait'));
+  const play = s => { if (s.dataset.played) return; s.dataset.played = '1';
+    s.querySelectorAll('[data-at]').forEach(el => setTimeout(() => el.classList.remove('wait'), still.matches ? 0 : +el.dataset.at)); };
+  const mark = s => dots.forEach(d => d.getAttribute('href') === '#' + s.id ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'));
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { play(e.target); mark(e.target); } }), {threshold: .5});
+  slides.forEach(s => seen.observe(s));
+  // arrows and Home/End move between checks; Tab walks them in order on its own
+  const go = (s, i) => { const t = slides[Math.max(0, Math.min(slides.length - 1, i))]; if (!t || t === s) return;
+    t.focus({preventScroll: true}); t.scrollIntoView({block: 'nearest', inline: 'start', behavior: still.matches ? 'auto' : 'smooth'}); };
+  track.addEventListener('keydown', e => {
+    const s = e.target.closest('.ck'); if (!s || e.target.closest('input, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+    const i = slides.indexOf(s), to = {ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: slides.length - 1}[e.key];
+    if (to === undefined || (e.target !== s && /^Arrow(Up|Down)$/.test(e.key))) return;
+    e.preventDefault(); go(s, to);
   });
-  function render() {
-    const a = answers(), done = a.filter(Boolean).length;
-    saved = null;
-    a.forEach((v, i) => {
-      cells[i].className = v; cells[i].querySelector('em').textContent = v === 'y' ? 'You can show it' : v ? 'A reviewer will find it' : 'Not answered';
-      sets[i].querySelector('.gap').hidden = !(v === 'n' || v === 'u');
+  dots.forEach(d => d.addEventListener('click', e => { e.preventDefault(); go(null, slides.findIndex(s => '#' + s.id === d.getAttribute('href'))); }));
+  // the sealed line lights only once this browser has checked the bundle's signature (moment.js) and found the same record in it
+  const light = r => {
+    const recs = Object.fromEntries(JSON.parse($('#m-bundle').textContent).statement.records.map(x => [x.control_id, x]));
+    sealed.forEach(p => {
+      const rec = recs[p.dataset.ctl], same = rec && rec.summary === p.querySelector('[data-rec$=":summary"]').textContent;
+      if (r.sig === null) { p.querySelector('.sig-ck').textContent = 'This browser cannot check an Ed25519 signature yet.'; return; }
+      p.classList.add(r.ok && same ? 'ok' : 'bad');
+      p.querySelector('.sig-ck').textContent = r.ok && same ? 'Checked in your browser just now: the bundle’s Ed25519 signature is valid, and this line is its record.' : 'Checked in your browser just now: invalid. This line does not match the signed bundle.';
     });
-    if (!done) { qout.innerHTML = ''; return; }
-    const show = areas.filter((x, i) => a[i] === 'y'), gaps = areas.filter((x, i) => a[i] === 'n' || a[i] === 'u');
-    const unsure = a.filter(v => v === 'u').length;
-    qout.innerHTML = `<p class="score">${done < sets.length ? `${done} of ${sets.length} answered.` : gaps.length ? `${gaps.length} of ${sets.length} areas a reviewer will find open.` : 'Every area answered yes.'}</p>
-      ${show.length ? `<p><b>What you can show today</b>, if you bring the evidence:</p><ul>${show.map(x => `<li>${esc(x.area)}: ${esc(x.ask)}</li>`).join('')}</ul>` : ''}
-      ${gaps.length ? `<p><b>What you cannot show yet.</b>${unsure ? ' A reviewer reads “not sure” as no.' : ''}</p><ul>${gaps.map(x => `<li>${esc(x.area)}: run <code class="nb">${esc(x.checks[0].id)}</code>, then close what it finds.</li>`).join('')}</ul>` : ''}
-      ${done === sets.length ? `<p class="acts"><button type="button" class="btn" id="quiz-file">Keep my result</button><button type="button" class="lnk" id="quiz-send">Send my answers</button><button type="button" class="lnk" id="quiz-keep">${savedNote ? 'Forget my answers on this device' : 'Keep my answers on this device'}</button></p><div id="quiz-saved" aria-live="polite"></div><p class="small quiet" id="quiz-note">${esc(savedNote || 'Nothing is kept unless you ask. Sending opens your own email, with your answers written in.')}</p>` : ''}`;
-  }
-  const asText = a => 'Invictra readiness check, ' + today() + '\n\n' + sets.map((f, i) => `${i + 1}. ${f.querySelector('legend').textContent}\n   ${word[a[i]]}`).join('\n') + '\n' +
-    (qfile ? `\nQuestionnaire: ${qfile.name}, SHA-256 ${qfile.sha256}\n` : '');
-  const result = a => JSON.stringify({made: new Date().toISOString(), page: 'https://invictra.dev/#quiz', tallyward: EV.tallyward, questionnaire: qfile,
-    answers: areas.map((x, i) => ({area: x.area, question: sets[i].querySelector('legend').textContent, answer: word[a[i]], checks: x.checks.map(c => c.id), evidence: x.ask}))}, null, 1) + '\n';
-  // keyboard first: Y, N or ? answers the question you are on and moves to the next
-  quiz.addEventListener('keydown', e => {
-    const f = e.target.closest('fieldset'), v = {y: 'y', n: 'n', '?': 'u'}[e.key.toLowerCase()];
-    if (!f || !v || e.ctrlKey || e.metaKey || e.altKey) return;
-    e.preventDefault();
-    const r = f.querySelector(`input[value="${v}"]`); r.checked = true; render();
-    const next = sets[sets.indexOf(f) + 1];
-    (next ? next.querySelector('input:checked') || next.querySelector('input') : qout.querySelector('button') || r).focus();
-  });
-  map.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const f = sets[+b.dataset.i]; (f.querySelector('input:checked') || f.querySelector('input')).focus();
-    f.scrollIntoView({block: 'center', behavior: still.matches ? 'auto' : 'smooth'});
-  });
-  // the questionnaire: fingerprinted here, never uploaded
-  const qin = $('#qfile-in'), qbox = $('#qfile'), qres = $('#qfile-out');
-  async function takeFile(file) {
-    const h = hex(await sha(await file.arrayBuffer()));
-    qfile = {name: file.name, bytes: file.size, sha256: h};
-    qres.innerHTML = `<p class="mono">${esc(h.match(/.{8}/g).join(' '))}</p><p class="small">${esc(file.name)}, ${file.size.toLocaleString('en-US')} bytes, fingerprinted on this device at ${new Date().toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'})}. The file was read here and was not uploaded.</p>`;
-    render();
-  }
-  qin.addEventListener('change', () => qin.files[0] && takeFile(qin.files[0]));
-  ['dragenter', 'dragover'].forEach(t => qbox.addEventListener(t, e => { e.preventDefault(); e.stopPropagation(); qbox.classList.add('drop'); }));
-  ['dragleave', 'drop'].forEach(t => qbox.addEventListener(t, () => qbox.classList.remove('drop')));
-  qbox.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); const f = e.dataTransfer.files[0]; if (f) takeFile(f); });
-  quiz.addEventListener('change', e => e.target.name && e.target.name.startsWith('q') && render());
-  quiz.addEventListener('submit', e => e.preventDefault());
-  qout.addEventListener('click', async e => {
-    const id = e.target.id, a = answers();
-    if (id === 'quiz-send') {
-      const to = ($('#mail-contact').getAttribute('href') || '').replace(/^mailto:/, '').split('?')[0];
-      location.href = `mailto:${to}?subject=${encodeURIComponent('Readiness check')}&body=${encodeURIComponent(asText(a))}`;
-    } else if (id === 'quiz-file') {
-      const body = saved || result(a), name = `invictra-readiness-${today()}.json`, h = hex(await sha(body));
-      saved = body;
-      const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([body], {type: 'application/json'}));
-      l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4000);
-      $('#quiz-saved').innerHTML = `<p><b>Saved ${esc(name)}.</b> Its SHA-256, computed on this device:</p><p class="mono">${esc(h.match(/.{8}/g).join(' '))}</p>
-        <p class="small">To check later that the file is unchanged, run this where you saved it and compare:</p>
-        <div class="cmd"><code id="quiz-cmd">shasum -a 256 ${esc(name)}</code><button type="button" data-copy="#quiz-cmd">Copy</button></div>
-        <p class="small quiet">On Windows: <code>certutil -hashfile ${esc(name)} SHA256</code>. The fingerprint shows the file is unchanged, not who made it: your answers become signed evidence when Tallyward runs the checks on your own exports.</p>`;
-      const b = $('#quiz-saved [data-copy]');
-      b.addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#quiz-cmd').textContent); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Select it'; } setTimeout(() => b.textContent = 'Copy', 1800); });
-    } else if (id === 'quiz-keep') {
-      try {
-        if (savedNote) { localStorage.removeItem(KEY); savedNote = ''; }
-        else { localStorage.setItem(KEY, JSON.stringify({a, when: Date.now()})); savedNote = 'Kept on this device only. When you come back, your answers will be here.'; }
-      } catch (_) { savedNote = ''; }
-      render();
+  };
+  const box = $('.moments');
+  if (box && box.dataset.checked) light(JSON.parse(box.dataset.checked)); else document.addEventListener('kel-checked', e => light(e.detail), {once: true});
+
+  // ---- the config drop: an MCP or agent config is read here and answers what it can. Nothing is sent: this block has no fetch.
+  const cfg = $('#cfg'), cin = $('#cfg-in'), cout = $('#cfg-out');
+  // Tallyward's own rule for a pinned MCP server (tallyward/openscan/repo.py, mcp_servers), carried over line for line in meaning
+  const PIN = /@\d+(\.\d+)*|==\d/, RUNNERS = new Set(['tsx', 'ts-node', 'node', 'bun', 'deno', 'python', 'python3', 'esno', 'vite-node']);
+  const OPTV = new Set(['--prefix', '--from', '-p', '--package', '--spec', '--with', '--python', '--registry', '--cache', '--index-url', '--extra-index-url', '-c', '--call', '--userconfig', '--node-options']);
+  const launch = (args, cmd) => {
+    const from = new Set(['--from', '--package', '--spec', ...(['npx', 'pnpx', 'bunx'].includes(cmd) ? ['-p'] : [])]);
+    const pkgs = []; let source = null, skip = false;
+    for (const a of args) {
+      if (skip) { skip = false; continue; }
+      if (a.startsWith('-')) { const [name, ...v] = a.split('='); if (OPTV.has(name)) { if (from.has(name)) source = v.length ? v.join('=') : ''; else skip = !v.length; } continue; }
+      if (source === '') { source = a; continue; }
+      if (!['run', 'dlx', 'exec'].includes(a)) pkgs.push(a);
     }
-  });
-  try {   // only present if the person asked for it with "Keep my answers on this device"
-    const kept = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (kept && Array.isArray(kept.a)) {
-      kept.a.forEach((v, i) => { const r = sets[i] && sets[i].querySelector(`input[value="${v}"]`); if (r) r.checked = true; });
-      savedNote = `Your answers from ${new Date(kept.when).toLocaleDateString('en-US', {day: 'numeric', month: 'long', year: 'numeric'})}, kept on this device because you asked.`;
+    return [pkgs[0] || '', source];
+  };
+  const pinOf = c => {
+    const cmd = typeof c.command === 'string' ? c.command : '', args = Array.isArray(c.args) ? c.args.filter(a => typeof a === 'string') : [];
+    if (typeof c.url === 'string' || ['http', 'sse', 'streamable-http'].includes(c.type)) return 'remote';
+    if (cmd === 'docker' && args.includes('run')) {
+      const ps = args.filter(a => !a.startsWith('-') && a !== 'run'), pkg = [...ps].reverse().find(a => a.includes('/') || a.includes(':')) || ps[0] || '';
+      return pkg.includes('@sha256:') || /:[\w.]*\d[\w.-]*$/.test(pkg) ? 'pinned' : 'unpinned';
     }
-  } catch (_) {}
-  render();
+    if (['npx', 'uvx', 'pipx', 'bunx', 'pnpx'].includes(cmd)) {
+      const [pkg, source] = launch(args, cmd), t = source || pkg;
+      if (!t || /^[$.\/~]/.test(t) || /\.(whl|tgz|tar\.gz)$/.test(t) || (!source && RUNNERS.has(pkg))) return 'local';
+      const s = t.replace(/^@+/, ''), tail = s.includes('/') ? s.slice(s.indexOf('/') + 1) : s;
+      return PIN.test(tail) && !t.includes('@latest') ? 'pinned' : 'unpinned';
+    }
+    return 'local';
+  };
+  const SECRET = /key|token|secret|password|passwd|credential|auth/i;
+  const literal = v => typeof v === 'string' && v.trim() !== '' && !/^\$\{?[\w:-]+\}?$/.test(v.trim()) && !/^<.*>$/.test(v.trim());
+  const list = a => a.map(esc).join(', ');
+  function readCfg(text, name) {
+    let doc;
+    try { doc = JSON.parse(text); } catch (_) {   // JSON with comments and trailing commas, as VS Code writes it
+      try { doc = JSON.parse(text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1')); } catch (_) { doc = null; }
+    }
+    const raw = doc && (doc.mcpServers || doc.servers || (doc.mcp && doc.mcp.servers));
+    const servers = raw && typeof raw === 'object' && !Array.isArray(raw) ? Object.entries(raw).filter(([, c]) => c && typeof c === 'object') : [];
+    if (!servers.length) { cout.innerHTML = `<p class="x"><b>${esc(name)}</b> holds no MCP servers this page can read: it looks for <code>mcpServers</code> or <code>servers</code>. Nothing was sent anywhere.</p>`; return; }
+    const names = servers.map(([n]) => n), pins = servers.map(([n, c]) => [n, pinOf(c)]);
+    const unpinned = pins.filter(([, p]) => p === 'unpinned').map(([n]) => n), remote = pins.filter(([, p]) => p === 'remote').map(([n]) => n);
+    const secrets = servers.filter(([, c]) => [c.env, c.headers].some(o => o && typeof o === 'object' && Object.entries(o).some(([k, v]) => SECRET.test(k) && literal(v)))).map(([n]) => n);
+    const auto = servers.flatMap(([n, c]) => [...(Array.isArray(c.autoApprove) ? c.autoApprove : []), ...(Array.isArray(c.alwaysAllow) ? c.alwaysAllow : [])].map(t => `${n}: ${t}`));
+    const allow = doc.permissions && Array.isArray(doc.permissions.allow) ? doc.permissions.allow.filter(x => typeof x === 'string' && x.startsWith('mcp__')) : [];
+    const need = 'Not in an agent config. Tallyward reads it from your platform exports.';
+    const rows = [
+      ['Inventory', true, `${names.length} MCP server${names.length > 1 ? 's' : ''}: ${list(names)}. Only what this file starts; your platforms run more.`],
+      ['Owners', false, need],
+      ['Data reach', false, need],
+      ['Approval', true, auto.length || allow.length ? `${auto.length + allow.length} tool${auto.length + allow.length > 1 ? 's run' : ' runs'} without asking: ${list([...auto, ...allow].slice(0, 6))}${auto.length + allow.length > 6 ? ', and more' : ''}.` : 'No tool in this file is set to run without asking.'],
+      ['MCP supply', true, `${names.length - unpinned.length - remote.length} of ${names.length} pinned to a version or local.${unpinned.length ? ` Not pinned: ${list(unpinned)}.` : ''}${remote.length ? ` Remote, with no version to pin: ${list(remote)}.` : ''}`],
+      ['Credentials', true, secrets.length ? `A secret is written into the file for ${list(secrets)}. Its value is not shown here.` : 'No secret is written into this file.'],
+      ['Agent identity', false, need],
+      ['Action log', false, need]];
+    const bad = r => (r[0] === 'MCP supply' && (unpinned.length || remote.length)) || (r[0] === 'Credentials' && secrets.length) || (r[0] === 'Approval' && (auto.length || allow.length));
+    cout.innerHTML = `<p><b>${esc(name)}</b>, read in this browser and kept here. Four of the eight answered from it; the other four need your exports.</p>
+      <ol class="cfg-res">${rows.map(r => `<li class="${r[1] ? (bad(r) ? 'open' : 'ans') : 'need'}"><b>${r[0]}</b><span>${r[2]}</span></li>`).join('')}</ol>`;
+  }
+  const take = f => { if (f.size > 1e6) { cout.innerHTML = '<p class="x">That file is over a megabyte: an agent config is a few kilobytes.</p>'; return; } f.text().then(t => readCfg(t, f.name || 'Config')); };
+  cin.addEventListener('change', () => cin.files[0] && take(cin.files[0]));
+  ['dragenter', 'dragover'].forEach(t => cfg.addEventListener(t, e => { e.preventDefault(); e.stopPropagation(); cfg.classList.add('drop'); }));
+  ['dragleave', 'drop'].forEach(t => cfg.addEventListener(t, () => cfg.classList.remove('drop')));
+  cfg.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); const f = e.dataTransfer.files[0]; if (f) take(f); });
+}
+
+// ---- 9. the engraving: guilloche drawn from sines, as the sample report's band is (build_samples.py), so no image is loaded.
+// r(t) = R + A sin(k t + phase); each ring is n phase-shifted lines. The lines draw in, and the rose turns, with the reader's scroll.
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+const rose = (R, A, k, ph, n = 360) => { let d = ''; for (let i = 0; i <= n; i++) { const t = i / n * 2 * Math.PI, r = R + A * Math.sin(k * t + ph);
+  d += (i ? 'L' : 'M') + (r * Math.cos(t)).toFixed(1) + ' ' + (r * Math.sin(t)).toFixed(1); } return d + 'Z'; };
+const RINGS = {hero: [[94, 3, 30, 3], [84, 4, 22, 3], [70, 3, 36, 2]], dial: [[190, 5, 54, 3], [174, 6, 40, 3], [100, 6, 30, 3], [84, 4, 42, 2], [66, 3, 24, 2]]};
+for (const svg of $$('svg[data-engrave]')) {
+  const kind = svg.dataset.engrave;
+  if (kind === 'band') {   // build_samples.py guilloche(): n waves inside a slow envelope
+    const g = el('g', {class: 'ring'});
+    for (let j = 0; j < 7; j++) { let d = ''; for (let x = 0; x <= 1200; x += 4) { const env = .62 + .38 * Math.cos(2 * Math.PI * x / 480);
+      d += (x ? 'L' : 'M') + x + ' ' + (13 + 11.5 * env * Math.sin(2 * Math.PI * x / 96 + j * 2 * Math.PI / 7)).toFixed(1); } g.append(el('path', {d, pathLength: 1})); }
+    svg.append(g); continue;
+  }
+  const rings = el('g', {class: 'rings'});
+  for (const [R, A, k, n] of RINGS[kind]) { const g = el('g', {class: 'ring'}); for (let j = 0; j < n; j++) g.append(el('path', {d: rose(R, A, k, j * 2 * Math.PI / n), pathLength: 1})); rings.append(g); }
+  svg.prepend(rings);
+  if (kind === 'dial') {   // 64 places for the fingerprint, set round the dial between the rings
+    const g = el('g', {class: 'digits mono'});   // a fingerprint: D-0082 keeps the slashed zero here
+    for (let i = 0; i < 64; i++) { const a = i / 64 * 360 - 90, r = 137, x = r * Math.cos(a * Math.PI / 180), y = r * Math.sin(a * Math.PI / 180);
+      const t = el('text', {x: x.toFixed(1), y: y.toFixed(1), transform: `rotate(${(a + 90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`}); t.textContent = '·'; g.append(t); }
+    svg.append(g);
+  }
+}
+// scroll position, read once a frame and only while the part is on screen. CSS scroll timelines draw the rings where the browser has
+// them; elsewhere this sets the same --p. The dial's digits always come from here, because a glyph cannot be animated in CSS.
+const story = $('#check'), digits = $$('.digits text'), timeline = CSS.supports('animation-timeline: view()');
+let frame = 0, live = new Set();
+const HEX = '0123456789abcdef';
+function tick() {
+  frame = 0; const vh = innerHeight;
+  if (live.has(seal) && !timeline) seal.style.setProperty('--s', Math.min(1, scrollY / vh).toFixed(3));
+  if (live.has(story)) {
+    const r = story.getBoundingClientRect(), p = still.matches ? 1 : Math.min(1, Math.max(0, (vh * .9 - r.top) / (r.height * .75)));
+    if (!timeline) story.style.setProperty('--p', p.toFixed(3));
+    dialAt(p);
+  }
+}
+function dialAt(p) {   // a digit resolves once the reader has scrolled to it, and only to what this browser computed
+  const {hash, want, status} = self; let all = !!hash;
+  digits.forEach((t, i) => {
+    const due = p >= .12 + .7 * i / 63;
+    const c = !hash ? (due && !still.matches && status === 'pending' ? HEX[(Math.random() * 16) | 0] : '·') : due ? hash[i] : HEX[(Math.random() * 16) | 0];
+    if (t.textContent !== c) t.textContent = c;
+    const cls = hash && due ? (want && want[i] !== hash[i] ? 'x' : 'k') : '';
+    if (t.getAttribute('class') !== cls) cls ? t.setAttribute('class', cls) : t.removeAttribute('class');
+    all = all && due;
+  });
+  const dial = $('.dial'); if (!dial) return;
+  dial.classList.toggle('on', all && status === 'match'); dial.classList.toggle('bad', all && status === 'mismatch');
+}
+const ask = () => { if (!frame) frame = requestAnimationFrame(tick); };
+if (story || seal) {
+  const watchOn = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? live.add(e.target) : live.delete(e.target)); ask(); });
+  [seal, story].forEach(x => x && watchOn.observe(x));
+  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask, {passive: true});
 }
 // the license for your count, worked as a bill: the rates are read from the table above, so the page holds one copy of each price
 const qn = document.getElementById('q-n');
@@ -426,4 +488,5 @@ if (qn) {
   show(read(qn.value).n || 1000);   // the default count, or one the browser kept on going back; the live line stays quiet until someone types
   clearTimeout(hush);
 }
-selfProof();
+if (seal) selfProof();
+else if ($('#history')) getJSON(dir + 'page-fingerprint.json').then(r => { self.record = r; listVersions(); });   // /check/: the home page's published versions

@@ -59,10 +59,29 @@ PRICE_WORD = re.compile(r"report|licen[cs]e|month|\bmo\b|year|\byr\b|annual|seat
 # A bare data-fact stays checked, so an author cannot exempt a figure without pointing at where it comes from.
 FACT = re.compile(r'<span\b(?=[^>]*\bdata-fact\b)[^>]*\bdata-source="(https://[^"\s]+|#[\w-]+)"[^>]*>[^<]*</span>')
 
+_SRC = os.path.join(os.path.dirname(__file__), "sources.toml")   # ship.py copies drafts rivals.toml here
+SOURCES = {x["url"]: x["text"] for x in tomllib.load(open(_SRC, "rb")).get("rival", [])} if os.path.exists(_SRC) else {}
+
+
+def _url_holds(url, fig):
+    """A URL is a source only when registered with this figure in the words recorded from it; our own pages never are."""
+    d = re.search(r"\$[\d,.]+", fig)
+    return bool(d) and url in SOURCES and d.group(0) in SOURCES[url]
+
+
+def _id_holds(text, ident, fig):
+    """The element with this id exists and its own text carries the figure's digits (hub5 2026-12-19: a #id that only exists is no source)."""
+    m = re.search(rf'<(\w+)\b[^>]*\bid="{re.escape(ident)}"[^>]*>(.*?)</\1>', text, flags=re.S)
+    d = re.search(r"\d[\d,.]*\d|\d", fig)
+    return bool(m and d and d.group(0) in re.sub(r"<[^>]+>", "", m.group(2)))
+
 
 def sourced(live):
     """Blank each sourced figure whose source holds: a URL, or an id that exists on this page."""
-    return FACT.sub(lambda m: " " if m.group(1).startswith("https://") or f'id="{m.group(1)[1:]}"' in live else m.group(0), live)
+    def held(m):
+        fig, src = m.group(0)[m.group(0).index(">") + 1:-len("</span>")], m.group(1)
+        return _url_holds(src, fig) if src.startswith("https://") else _id_holds(live, src[1:], fig)
+    return FACT.sub(lambda m: " " if held(m) else m.group(0), live)
 
 
 def wrong_prices(live):

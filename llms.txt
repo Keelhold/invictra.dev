@@ -3,6 +3,10 @@
 > Invictra is a security evidence company. It prepares AI companies for their customers' security reviews and builds Tallyward, which lists the AI a company runs and checks what each system can reach.
 
 Prices and how to start a report: https://invictra.dev/#price
+The sample report and how to check it: https://invictra.dev/sample/
+Tallyward Console, its price and a recorded run: https://invictra.dev/console/
+How the home page's fingerprint check works, and the command to run it yourself: https://invictra.dev/check/
+The sample's signed record, read as a CISO, CFO, readiness partner, board or engineer would: https://invictra.dev/roles/
 
 ## About Invictra
 

@@ -17,8 +17,8 @@
 
   // 1. the role picker: shown only with this script, and only the visitor's pick changes the moment
   const pick = box.querySelector(".m-roles");
-  pick.hidden = false;
-  pick.addEventListener("click", e => {
+  if (pick) pick.hidden = false;
+  pick?.addEventListener("click", e => {
     const b = e.target.closest("button[data-pick]");
     if (!b) return;
     for (const x of pick.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
@@ -50,6 +50,8 @@
     return out;
   })();
   check.then(r => {
+    box.dataset.checked = JSON.stringify({ ok: r.ok, sig: r.sig });   // the eight checks on the home page light their sealed lines from this
+    document.dispatchEvent(new CustomEvent("kel-checked", { detail: { ok: r.ok, sig: r.sig } }));
     for (const s of box.querySelectorAll(".m-verify span")) {
       if (r.sig === null) continue;   // keep the report's own result; the offline command still works
       if (r.ok) s.firstChild.textContent = "Signature checked in your browser just now: valid.";

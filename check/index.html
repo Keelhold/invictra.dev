@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the check works · Invictra</title>
+<meta name="description" content="How your browser checks the Invictra home page against its published SHA-256 fingerprint, what that covers, and how to run the same check in a terminal.">
+<link rel="canonical" href="https://invictra.dev/check/">
+<meta property="og:title" content="How the check works"><meta property="og:description" content="How your browser checks the Invictra home page against its published SHA-256 fingerprint, what that covers, and how to run the same check in a terminal."><meta property="og:url" content="https://invictra.dev/check/">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1620">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-wMs6j/uyLmapJ2wDcNFLggrLJGf8gnDMz3/N/KjxzxbVd3dWvKAw/5TC0hHZazWc">
+<script src="/js/first.js" integrity="sha384-VmY3X0e/hbT8VQjm8U1gRWMgM0VZsqHjq8vxUJyrhAxbftooOpBjCBHrt/xFSHAx"></script>
+</head><body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
+<nav aria-label="Main"><ul><li><a href="/#checks">Checks</a></li><li><a href="/#price">Price</a></li><li><a href="/sample/">Sample</a></li><li><a href="/console/">Console</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/about/">About</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
+
+<main id="main">
+<div class="subhead"><div class="wrap"><p class="kicker">How the check works</p><h1>How your browser checks the home page<span class="ap">’</span>s fingerprint.</h1>
+<p class="lede">We ask your customer’s reviewer to check our work, so you can check our home page. A fingerprint is a short code computed from a file: change one character and the code changes. As you scroll the home page, your browser computes its fingerprint and sets it against the one we published, character by character. Here is what that covers, what it does not, and how to run it without our code.</p></div></div>
+<section class="ch readc" id="lines"><div class="wrap">
+<div class="ch-head stack"><h2>Where the eight checks come from</h2></div>
+<p>Every line above is quoted from a recorded run: Tallyward’s own example exports for a fictional company, scanned on 2026-12-20 (Tallyward 0.3.0 at 039e807). The sealed lines are the same checks in the signed bundle of our sample report, issued 2026-12-10: your browser checks that bundle’s Ed25519 signature against the sample’s public key, which this page carries, and finds each line’s record in it.</p>
+<h3>The checks and clauses</h3>
+<ul><li>Tallyward 0.3.0 check catalogue and mappings: the link from each check to each clause is the maintainers’ judgment.</li><li>AIUC-1: requirement ids and titles read on standard.aiuc-1.com on <span class="nb">2026-12-10</span>. <a class="lnk" href="https://standard.aiuc-1.com/">Source</a></li><li>EU AI Act, Regulation (EU) 2024/1689: Official Journal, July 12, 2024; the articles named apply to high-risk systems. <a class="lnk" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Source</a></li><li>NIST AI RMF 1.0, NIST AI 100-1: January 2023; clause names shortened. <a class="lnk" href="https://doi.org/10.6028/NIST.AI.100-1">Source</a></li></ul>
+</div></section>
+<section class="ch readc" id="cmd"><div class="wrap">
+<div class="ch-head stack"><h2>Compute it without our code</h2><p>One line in a terminal fetches the home page, removes the one script our host adds, and prints the same SHA-256 your browser printed.</p></div>
+<div class="cmd long"><code id="proof-cmd">curl -s https://invictra.dev/ | perl -0pe 's#&lt;script&gt;\(function\(\)\{function c\(\).*?&lt;/script&gt;(?=&lt;/body&gt;&lt;/html&gt;\n\z)##s' | sha256sum</code><button type="button" id="proof-copy" data-copy="#proof-cmd">Copy</button></div>
+</div></section>
+<section class="ch readc" id="hashed"><div class="wrap">
+<div class="ch-head stack"><h2>What is hashed</h2></div>
+<p>Your browser downloads the home page’s address again, without cache, and computes the SHA-256 of the exact bytes of the HTML it receives. Its stylesheet and scripts are covered through the HTML: it carries their own SHA-384 values, and the browser refuses them if they differ. Images, fonts and the two records are not covered.</p><p>Cloudflare, which delivers this site, adds one bot-check script with a fresh ID just before the page ends. The check removes exactly that script, character for character apart from its IDs, before hashing. Anything else added still breaks the seal, and the page’s security policy stops that script from running.</p><p>The record, <a href="/page-fingerprint.json">page-fingerprint.json</a>, is written after the HTML is final, so it is not part of what is hashed.</p><p>Its history lists each version our host actually served, taken from the host’s own deployment record. A version that was built but never served is left out, because no reader ever received it.</p><p>The parts are not new. Browsers already check a script against its published hash (<a href="https://www.w3.org/TR/SRI/">Subresource Integrity</a>, a W3C standard), and other sites check their own files the same way. What the home page adds is the whole page, checked in your browser, against a public, dated history of every version served.</p>
+</div></section>
+<section class="ch readc" id="limits"><div class="wrap">
+<div class="ch-head stack"><h2>What a match does not prove</h2></div>
+<p>A match means the HTML you received is byte for byte the HTML this server’s fingerprint describes. It is a consistency check, not a guarantee: whoever controls this server could change both the page and the record.</p>
+<h3>How the mark shows it</h3>
+<p>The cut through the mark stays pale until the check has run. It lights green when all 64 characters of the fingerprint agree, and red if any differ. If the page changes in your browser after it arrives, it goes pale again.</p>
+</div></section>
+<section class="ch readc" id="versions"><div class="wrap">
+<div class="ch-head stack"><h2>Every published version of the home page</h2><p>From the published record, <a class="lnk" href="/page-fingerprint.json">page-fingerprint.json</a>, read by your browser just now.</p></div>
+<ol id="history"><li>Turn on JavaScript to list them here, or read the record itself.</li></ol>
+</div></section>
+</main>
+
+<footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">
+<ul><li><a href="/">Invictra</a></li><li><a href="/sample/">Readiness report</a></li><li><a href="/console/">Console</a></li><li><a href="/tallyward/">Tallyward</a></li><li><a href="/about/">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<span>© 2026 Invictra™</span>
+<p class="privacy"><b>What this page counts.</b> Nothing. No cookies and no counters. Its one script works the page on your device and sends nothing.</p>
+</div></footer>
+<div id="claim-panel" class="cpanel" role="dialog" aria-modal="true" aria-label="Source for this claim" tabindex="-1" hidden></div>
+<script src="/js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
+<script type="module" src="/js/page.js" integrity="sha384-E7YXqifl2V2KmmbG1CkgkIP0PplxwXQAE0mEwECsxYUUMPhBK94eVaO6jOFqRyws"></script>
+</body></html>
