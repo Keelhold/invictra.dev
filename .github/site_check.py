@@ -55,9 +55,19 @@ SCALE_NAMED = re.compile(r"(?:console|licen[cs]e|subscription|plan|pric(?:e|ed|i
 PRICE_WORD = re.compile(r"report|licen[cs]e|month|\bmo\b|year|\byr\b|annual|seat|price|tier|console|person|people", re.I)
 
 
+# a sourced statistic, not our price: <span data-fact data-source="https://..."> or data-source="#id" naming a part of the same page.
+# A bare data-fact stays checked, so an author cannot exempt a figure without pointing at where it comes from.
+FACT = re.compile(r'<span\b(?=[^>]*\bdata-fact\b)[^>]*\bdata-source="(https://[^"\s]+|#[\w-]+)"[^>]*>[^<]*</span>')
+
+
+def sourced(live):
+    """Blank each sourced figure whose source holds: a URL, or an id that exists on this page."""
+    return FACT.sub(lambda m: " " if m.group(1).startswith("https://") or f'id="{m.group(1)[1:]}"' in live else m.group(0), live)
+
+
 def wrong_prices(live):
     """Every $ amount near a price word that is not on the list, as written on the page."""
-    text = TOTAL.sub(" ", re.sub(r"<(script|style)\b.*?</\1>", " ", live, flags=re.S | re.I))   # worked totals: wrong_keyed checks them
+    text = TOTAL.sub(" ", re.sub(r"<(script|style)\b.*?</\1>", " ", sourced(live), flags=re.S | re.I))   # worked totals: wrong_keyed checks them
     attrs = " . ".join(re.findall(r'(?<![\w-])(?:content|aria-label|title|alt)="([^"]*)"', text))   # search and share snippets
     text = htmllib.unescape(re.sub(r"<[^>]+>", "", text) + " . " + attrs)   # "" not " ": the figure is split by a <span> for the comma
     out = []

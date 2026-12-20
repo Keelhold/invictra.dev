@@ -22,7 +22,7 @@ if ($("c-deal")) {
     const v = Object.fromEntries(Object.keys(LIMIT).map(id => [id, read(id)])), bad = Object.entries(v).find(([, r]) => r.why);
     for (const id in v) $(id).setAttribute("aria-invalid", String(!!v[id].why));
     $("c-note").textContent = bad ? bad[1].why : "";
-    if (bad) { $("c-delay").textContent = $("c-loss").textContent = "—"; return; }   // the opening figure keeps its last good value
+    if (bad) { $("c-delay").textContent = $("c-loss").textContent = $("c-top").textContent = "—"; return; }   // the opening figure never shows a number the inputs no longer make
     const deal = v["c-deal"].n, deals = v["c-deals"].n, weeks = v["c-weeks"].n, lost = v["c-lost"].n / 100;
     $("c-delay").textContent = $("c-top").textContent = usd(deal * deals * (1 - lost) * weeks / 52);
     $("c-loss").textContent = usd(deal * deals * lost);
@@ -31,12 +31,19 @@ if ($("c-deal")) {
   run();
 }
 // command blocks: a Copy button on each (senses court on 2a8c09f). The clipboard is written only when you press it.
-for (const [i, pre] of [...document.querySelectorAll(".doc pre")].entries()) {
+const said = document.createElement("p"), pres = [...document.querySelectorAll(".doc pre")].filter(p => p.querySelector("code[class^='language-']:not(.language-text)"));   // commands and config, not printed output
+said.className = "sr"; said.setAttribute("aria-live", "polite");   // the label stays put; this line is what a screen reader hears
+if (pres.length) document.body.append(said);
+for (const [i, pre] of pres.entries()) {
   const b = document.createElement("button"), line = pre.textContent.trim().split("\n")[0];
   b.type = "button"; b.className = "copy"; b.textContent = "Copy";
   b.setAttribute("aria-label", `Copy block ${i + 1}: ${line.length > 40 ? line.slice(0, 40) + "…" : line}`);
-  b.addEventListener("click", () => navigator.clipboard.writeText(pre.textContent.trim()).then(
-    () => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1600); },
-    () => { b.textContent = "Select and copy"; }));
+  const show = (t) => { b.textContent = said.textContent = t; setTimeout(() => { b.textContent = "Copy"; said.textContent = ""; }, 2400); };
+  const select = () => {   // no clipboard (plain http, or refused): select the block so one keystroke copies it
+    const r = document.createRange(); r.selectNodeContents(pre);
+    getSelection().removeAllRanges(); getSelection().addRange(r); show("Selected, press Ctrl+C");
+  };
+  b.addEventListener("click", () => navigator.clipboard
+    ? navigator.clipboard.writeText(pre.textContent.trim()).then(() => show("Copied"), select) : select());
   pre.before(b);
 }

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0e1620">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css" integrity="sha384-7tz6sXMhgOX2HO0tWmBjXMfxgDPbMKnJcN9Js0jXa10dvi80P50e2q4eDMXW1Lms">
+<link rel="stylesheet" href="/site.css" integrity="sha384-JV2qKvf/MBJoYWe40PMimOrT1dgXiftoZJ+yWfR1bDrMWjOuoqJM+nDpj9KXZ2pg">
 </head><body class="docpage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a>
@@ -27,7 +27,7 @@ server and no account. Change one line, or take one out, and the check fails and
 <nav class="toc" aria-label="Contents"><p>Contents</p><ol role="list"><li><a href="#five-commands-from-install-to-a-checked-record">Five commands, from install to a checked record</a></li><li><a href="#what-the-record-proves-and-what-it-does-not">What the record proves, and what it does not</a></li><li><a href="#what-it-records">What it records</a></li><li><a href="#the-terms">The terms</a></li></ol></nav><h2 id="five-commands-from-install-to-a-checked-record">Five commands, from install to a checked record</h2>
 <p>These are run against release 0.3.0, the latest one published, on December 18, 2026. <code class="nb">my_agent.py</code> stands for
 whatever you run.</p>
-<pre tabindex="0"><code>pip install &quot;tallyward[kel]&quot;
+<pre tabindex="0"><code class="language-sh">pip install &quot;tallyward[kel]&quot;
 
 # signing keys, once
 tallyward-recorder keygen --keys keys --producer me
@@ -43,7 +43,7 @@ tallyward-recorder export --store runs/demo --keys keys \
 tallyward-recorder verify --trust keys/kel-public-keys.json proof
 </code></pre>
 <p>The last command printed, on our run:</p>
-<pre tabindex="0"><code>OK   proof: run fr-a86f9fed68fc1e38212317f7c8bab0cb from me: 4 entries, 4 under 2 hybrid-signed checkpoint(s), sealed=True, KEL bundles 1, time-stamps 0
+<pre tabindex="0"><code class="language-text">OK   proof: run fr-a86f9fed68fc1e38212317f7c8bab0cb from me: 4 entries, 4 under 2 hybrid-signed checkpoint(s), sealed=True, KEL bundles 1, time-stamps 0
 </code></pre>
 <p data-layer="proof">We then changed one entry and checked again. It refused the record (<a href="/docs/flight-recorder/">every step</a>):</p>
 
@@ -81,4 +81,4 @@ The <a href="/#console">Tallyward Console</a> is a separate, paid product.</p>
 <span>© 2026 Invictra™</span>
 <p class="privacy"><b>What this page counts.</b> Nothing. No cookies and no visitor counts. One script adds the copy buttons on your device, and the page’s own rules forbid it to send anything.</p>
 </div></footer>
-<script src="/js/guide.js" integrity="sha384-24/9u5PSoHZOYYlQFbBdp76duDgPf4vKwZLtkRdKqkPEHVTWeVl1aK/eGH4s6hhN" defer></script></body></html>
+<script src="/js/guide.js" integrity="sha384-qW4CXS4UYEMnLYX51y4/Vb+eCuEzqW25/QxlM/L6U9REIpv291Ko1JIsr6mlr2wq" defer></script></body></html>

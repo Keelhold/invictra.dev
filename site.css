@@ -521,7 +521,7 @@ a[href^="mailto:"]{padding-block:.25rem}
 .m-checks{margin:.6rem 0;padding:0;list-style:none}
 .m-checks li{padding-left:1.3em;text-indent:-1.3em;margin:.2rem 0}
 .m-checks li::before{content:"·";display:inline-block;width:1.3em;text-indent:0;color:var(--sepia)}
-.m-checks li.ok::before{content:"✓";color:var(--green)}
+.m-checks li.ok::before{content:"";width:.32em;height:.62em;margin:0 .64em .12em .34em;border:solid var(--green);border-width:0 .13em .13em 0;transform:rotate(45deg)}
 .m-checks li.bad{color:var(--red)}.m-checks li.bad::before{content:"✗";color:var(--red)}
 .m-cmd{color:var(--graphite)}
 .m-spec a{color:inherit}

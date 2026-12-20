@@ -20,6 +20,11 @@ w = g["wrong_prices"]
 assert w('<meta name="description" content="A $2,500 readiness report">'), "a price in the search snippet"
 assert not w('<meta name="description" content="A $4,000 readiness report">')
 assert w('<p>$54,500 a year</p>') and not w('<p>a year costs <span data-total="1000">$54,500</span></p>'), "a worked total is checked by wrong_keyed, not here"
+assert not w('<p><span data-fact data-source="https://example.com/list">$14,000 a year</span></p>'), "a figure sourced to a URL is a statistic"
+assert not w('<p id="c-delay"></p><p><span data-fact data-source="#c-delay">$94,154 a year</span></p>'), "a figure sourced to a part of this page"
+assert w('<p><span data-fact>$14,000 a year</span></p>'), "a bare data-fact is still checked"
+assert w('<p><span data-fact data-source="#nowhere">$94,154 a year</span></p>'), "a source id that is not on the page"
+assert w('<p><span data-fact data-source="http://x.test">$14,000 a year</span></p>'), "only https counts as a source"
 t = g["wrong_terms"]
 assert t("<p>For every customer, the whole $4,000 counts toward year one.</p>") and t("<p>The report is credited against the license.</p>")
 assert not t("<p>For up to ten founding customers, the whole $4,000 counts toward the first year.</p>")
