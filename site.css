@@ -561,3 +561,7 @@ summary:hover,.m-roles button:hover{text-decoration:underline;text-decoration-th
 /* source links sit inline in one sentence: vertical padding on an inline box widens the hit area without moving a line */
 .g-fig a,.g-date a{padding-block:.8em}.m-top a{padding-block:1.1em}
 .figb{border-bottom:0;text-decoration:underline 2px;text-underline-offset:.22em;padding-block:.36em}.ev .figb{padding-block:1.1em}
+/* an opened record keeps the hero at the screen's width: its JSON scrolls in place (senses court on 2a8c09f: at 390px it pushed the hero to 544px) */
+.moments,.moment,.m-depth{min-width:0}.m-depth pre{max-width:100%;overflow-x:auto}
+/* docs: the copy button sits on the right, just above its block */
+.doc .copy{display:block;margin:0 0 .3rem auto;min-height:44px;padding:0 1rem;font:600 .875rem var(--text);color:var(--ink);background:none;border:1px solid var(--rule);cursor:pointer}.doc .copy:hover{border-color:var(--ink)}.doc .copy:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
