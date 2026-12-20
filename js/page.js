@@ -556,7 +556,7 @@ if (seal) {
 }
 // the command boxes lean toward the pointer and, by touch, give a little sideways and spring back; vertical swipes still scroll the page.
 // shortcut: no mouse drag, so a reader can still select the command with the mouse; add one on a handle if it is ever asked for.
-for (const box of $$('.cmd, [data-lean]')) {
+for (const box of $$('.cmd, .crest, [data-lean]')) {   // the struck mark leans with its side, in real perspective
   box.classList.add('lean'); let from = null;
   const put = (k, v) => box.style.setProperty(k, v.toFixed(3));
   const settle = () => { from = null; box.classList.add('back'); ['--lx', '--ly', '--dx'].forEach(k => put(k, 0)); };

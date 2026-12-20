@@ -1,12 +1,12 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-20T07:34:38Z",
+  "built": "2026-12-20T08:04:30Z",
   "pages": {
-    "/": "a5705536c057c8e2002e58e59f3c217670d654776114f33b70be93366ad01a94",
-    "/sample/": "fa5dc4b847d9a87e2e0f959370709035e88ca2a1cfd2286251e3e56c9bb27ae9",
-    "/console/": "1f307a5f9735e70528285e15c970b7146763cac8a2812fc87b65d3c695130ed1",
-    "/check/": "5048b3791c8cae40fcbc28a807acf6852217001492d6294142047c1b907ba353",
-    "/roles/": "0e3c4ca6b3b27ae6294b3ee78b13fef7afdbce902cf5296953e089a1b9d6a99f",
+    "/": "fb1dfc9399c511f14157ad94d33cd8429fd16fc83eadb860ae2cad36e8c98185",
+    "/sample/": "bd3883eb7fbaf01998bd658013160e3ded5f48b662e764bbc6200156db64fca0",
+    "/console/": "de886382481bbdc29a4792ef399dd5f16a830c56c5c75061bd5ad943985f212f",
+    "/check/": "81690b6d640542735ee1c64904cfe3d72302aefe4d7e906b48aeaf7d8ac48572",
+    "/roles/": "ccda211db37c517d104891d37e5f765c29719e44abee96f4e52bbf13489ef221",
     "/404.html": "0bb23c98fbe6a9d9ee01be71529e2d7a3643354d5f0ff2028431a64ffe0ebb00",
     "/about/": "37989b14611e58b2fdef6b544731eeaa3300f4d82e2d1e2ecfe88ea31ef8d55a",
     "/agent-evidence-bundle/": "7737086fe339b9c7e5cbe9bc82fa28719cff65d50f2c8ea1d510d565b53e2e61",
@@ -38,7 +38,7 @@
     {
       "date": "2026-12-20",
       "note": "Candidate until the host serves it: a new opening, the role views quote what each rule asks, and the price list works out a year's license for your headcount.",
-      "sha256": "a5705536c057c8e2002e58e59f3c217670d654776114f33b70be93366ad01a94"
+      "sha256": "fb1dfc9399c511f14157ad94d33cd8429fd16fc83eadb860ae2cad36e8c98185"
     },
     {
       "date": "2026-12-18",
