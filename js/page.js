@@ -516,3 +516,55 @@ if (qn) {
 }
 if (seal) selfProof();
 else if ($('#history')) getJSON(dir + 'page-fingerprint.json').then(r => { self.record = r; listVersions(); });   // /check/: the home page's published versions
+
+// ---- 10. the hand (D-0180): the strands, the mark and the command boxes answer the pointer, drawn by the dial's own engine
+// (rose, tiltAt). Each has a composed still state under reduced motion: depth from a fixed light, and nothing moves.
+if (seal) {
+  const strands = [...seal.querySelectorAll('.rose .ring')], n = strands.length, rest = [-.34, -.26];   // still: lit from the upper left
+  let aim = [0, 0], at = [0, 0], tap = -1e9, run = 0;
+  const art = crest && crest.querySelector('path:not(.tr)'), cuts = crest ? [...crest.querySelectorAll('.tr')] : [];
+  const cast = [];
+  if (art) {   // the mark struck in depth: its side is the letters set back five times along the light, behind the face
+    const defs = el('defs', {}), clip = el('clipPath', {id: 'cut'}), side = el('g', {class: 'cast'});
+    cuts.forEach(c => clip.append(el('path', {d: c.getAttribute('d')}))); defs.append(clip);
+    for (let i = 1; i <= 5; i++) cast.push(side.appendChild(el('path', {d: art.getAttribute('d'), 'fill-rule': 'evenodd'})));
+    let d = ''; for (let y = 0; y <= 320; y += 5) d += `M80 ${y}L320 ${y - 64}`;   // hairlines in the cut, drifting while the check runs
+    const hatch = el('g', {class: 'hatch', 'clip-path': 'url(#cut)'}); hatch.append(el('path', {d}));
+    crest.prepend(defs, side);
+    crest.append(hatch, el('path', {class: 'engr', d: 'M111.9 160L128 188L208.8 48', pathLength: 1}));   // the line engraved through the check, drawn once the seal holds
+  }
+  const draw = () => {
+    run = 0; const age = (performance.now() - tap) / 1000;
+    at = at.map((v, i) => v + (aim[i] - v) * .16);
+    if (Math.abs(aim[0] - at[0]) + Math.abs(aim[1] - at[1]) < .003) at = [...aim];   // land exactly, so the rest state is the same drawing every time
+    const v = still.matches ? rest : at, m = Math.min(1, Math.hypot(...v)), phi = Math.atan2(v[1], v[0]) + Math.PI / 2;
+    strands.forEach((g, i) => {
+      const j = n - 1 - i, th = m * (10 + 8 * i) * Math.PI / 180, f = tiltAt(phi, th), sx = v[0] * (2 + 3 * i), sy = v[1] * (2 + 3 * i);   // each strand leans and travels its own amount: layers
+      const wave = still.matches ? 0 : Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (age - .08 * j) / .45))));   // a tap rings out from the inner strand
+      g.querySelectorAll('path').forEach(e => { const [R, A, k, ph] = e.rose; e.setAttribute('d', rose(R, A * (1 + 1.1 * wave), k, ph, 360, (x, y) => { const [a, b] = f(x, y); return [a + sx, b + sy]; })); });
+    });
+    const lx = m > .02 ? v[0] : rest[0], ly = m > .02 ? v[1] : rest[1];   // the side falls away from the light; at rest the light is the still one
+    cast.forEach((e, i) => e.setAttribute('transform', `translate(${(-lx * 7 * (i + 1) / 5).toFixed(2)} ${(-ly * 7 * (i + 1) / 5).toFixed(2)})`));
+    if (!still.matches && (Math.abs(aim[0] - at[0]) + Math.abs(aim[1] - at[1]) > .003 || age < 1)) run = requestAnimationFrame(draw);
+  };
+  const go = () => run || (run = requestAnimationFrame(draw));
+  const face = seal.querySelector('.rose');
+  seal.addEventListener('pointermove', e => { const r = face.getBoundingClientRect(); aim = [e.clientX - r.left, e.clientY - r.top].map((p, i) => Math.max(-1, Math.min(1, p / [r.width, r.height][i] * 2 - 1))); go(); });
+  seal.addEventListener('pointerleave', () => { aim = [0, 0]; go(); });
+  seal.addEventListener('pointerdown', () => { tap = performance.now(); go(); });
+  still.addEventListener('change', go); draw();
+}
+// the command boxes lean toward the pointer and, by touch, give a little sideways and spring back; vertical swipes still scroll the page.
+// shortcut: no mouse drag, so a reader can still select the command with the mouse; add one on a handle if it is ever asked for.
+for (const box of $$('.cmd, [data-lean]')) {
+  box.classList.add('lean'); let from = null;
+  const put = (k, v) => box.style.setProperty(k, v.toFixed(3));
+  const settle = () => { from = null; box.classList.add('back'); ['--lx', '--ly', '--dx'].forEach(k => put(k, 0)); };
+  box.addEventListener('pointermove', e => {
+    if (still.matches) return; const r = box.getBoundingClientRect(); box.classList.remove('back');
+    put('--lx', (e.clientX - r.left) / r.width * 2 - 1); put('--ly', (e.clientY - r.top) / r.height * 2 - 1);
+    if (from !== null) put('--dx', Math.max(-1, Math.min(1, (e.clientX - from) / 60)) * 8);
+  });
+  box.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') from = e.clientX; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => box.addEventListener(t, settle));
+}

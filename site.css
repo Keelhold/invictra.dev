@@ -752,3 +752,23 @@ svg.band path{stroke-width:.7}
 @media (max-width:700px){.ch-head h2{font-size:2rem;max-width:none}.ch-head{row-gap:.9rem}.hero .acts{margin-top:1.2rem}}
 @media (max-width:560px){.hero{padding-bottom:.5rem}.pair dd{grid-template-columns:repeat(4,auto);font-size:.8rem;gap:.1rem 1ch}}
 .m-checks li,.m-depth{overflow-wrap:anywhere}
+
+/* 10. the hand: strands, the struck mark and the command boxes (page.js part 10). Still states: fixed light, nothing moves. */
+.seal .rose{transition:opacity .5s}
+.seal:hover .rose{opacity:.85}
+.crest .cast path{fill:var(--graphite);opacity:.55}
+.crest .hatch path{fill:none;stroke:var(--ink);stroke-width:.7;opacity:.32}
+.crest .engr{fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.crest.on .engr{stroke-dashoffset:0}
+.crest.on .hatch,.crest.bad .hatch{opacity:0}
+.lean{--lx:0;--ly:0;--dx:0;transform:perspective(900px) rotateX(calc(var(--ly) * -3deg)) rotateY(calc(var(--lx) * 3deg)) translateX(calc(var(--dx) * 1px));transition:transform .2s ease-out,box-shadow .3s;touch-action:pan-y}
+.lean.back{transition:transform .8s cubic-bezier(.3,1.7,.5,1),box-shadow .3s}
+.cmd:hover,.cmd:focus-within{box-shadow:5px 6px 0 var(--rule)}
+@media (prefers-reduced-motion:no-preference){
+  .crest .hatch path{animation:drift 2.6s linear infinite}
+  .crest .hatch{transition:opacity .8s}
+  .crest .engr{transition:stroke-dashoffset 1.3s .5s cubic-bezier(.4,0,.2,1)}
+}
+@keyframes drift{to{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.lean,.lean.back{transform:none;transition:none}}
+@media print{.crest .cast,.crest .hatch,.crest .engr{display:none}}
