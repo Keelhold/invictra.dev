@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>(()=>{const d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');let c;try{c=localStorage.getItem('theme')}catch(e){}const k=()=>c==='light'||c==='dark'?c:'auto',set=()=>{d.dataset.theme=k()==='auto'?(m.matches?'dark':'light'):c};set();m.addEventListener('change',set);document.addEventListener('change',e=>{if(e.target.name!=='theme')return;c=e.target.value;try{c==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',c)}catch(e){}set()});document.addEventListener('DOMContentLoaded',()=>{const r=document.querySelector('.theme input[value='+k()+']');if(r)r.checked=true})})()</script><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jEQfrAkQpHWBtQHNMxzoYg1DKPFRjcVc4a0nvu1Fc+Y='; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tallyward Console · Invictra</title>
+<meta name="description" content="The Tallyward Console runs the readiness checks on your own machines all year, priced by the people who signed in during the last 90 days.">
+<link rel="canonical" href="https://invictra.dev/console/">
+<meta property="og:title" content="Tallyward Console"><meta property="og:description" content="The Tallyward Console runs the readiness checks on your own machines all year, priced by the people who signed in during the last 90 days."><meta property="og:url" content="https://invictra.dev/console/">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D6DBD7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#10241E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-HDwSeePJIEd6VEO6y3NeW+NwrJ8nhcvmMOBB6Tz9Wblx3LamU6PxkITdu6pzbvDD">
+<script src="/js/first.js" integrity="sha384-VmY3X0e/hbT8VQjm8U1gRWMgM0VZsqHjq8vxUJyrhAxbftooOpBjCBHrt/xFSHAx"></script>
+</head><body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark ml" src="/invictra-lockup.svg" width="961" height="256" alt=""><img class="mark md" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a><fieldset class="theme"><legend>Colours</legend><label><input type="radio" name="theme" value="light">Light</label><label><input type="radio" name="theme" value="dark">Dark</label><label><input type="radio" name="theme" value="auto" checked>Auto</label></fieldset>
+<nav aria-label="Main"><ul><li><a href="/#checks">Checks</a></li><li><a href="/#price">Price</a></li><li><a href="/sample/">Sample</a></li><li><a href="/console/" aria-current="page">Console</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/about/">About</a></li><li><a href="#write">Write to us</a></li></ul></nav></div></header>
+
+<main id="main">
+<div class="subhead"><div class="wrap"><p class="kicker">Tallyward Console</p><h1>The week of our work, in your team<span class="ap">’</span>s hands, all year.</h1>
+<p class="lede">The Console runs the same checks as our report on your own machines, every Monday if you like, and tells your GRC lead what is proven, what is open and who must act. Below, a real run on sample data.</p></div></div>
+<section class="ch" id="screen"><div class="wrap">
+<figure class="term" aria-labelledby="term-h"><figcaption id="term-h"><b>tallyward-console</b> on sample data, recorded <samp>2026-12-20</samp></figcaption><ol class="fr-out mono"><li data-at="0" class="cmd"><code data-rec="console.txt:2">$ tallyward-console missing scan</code></li><li data-at="180" class=""><code data-rec="console.txt:3">Licensed to acme-demo (license 0123456789abcdef, until 2099-12-31) by The Evidence Office, Invictra</code></li><li data-at="360" class=""><code data-rec="console.txt:4">6 inputs read, 0 to fix, 0 to confirm</code></li><li data-at="540" class=""><code data-rec="console.txt:5">exit 0</code></li><li data-at="720" class="cmd"><code data-rec="console.txt:6">$ tallyward-console people scan --exports exports/azure_ai.export.json exports/bedrock.export.json exports/entra.export.json exports/github.export.json exports/okta.export.json exports/vertex.export.json</code></li><li data-at="900" class=""><code data-rec="console.txt:7">Licensed to acme-demo (license 0123456789abcdef, until 2099-12-31) by The Evidence Office, Invictra</code></li><li data-at="1080" class=""><code data-rec="console.txt:8">HIGH     LEFT_STILL_OWNS dave@acme.example: the platform marks this owner departed (entra) (1 agents)</code></li><li data-at="1260" class=""><code data-rec="console.txt:9">HIGH     LEFT_STILL_OWNS erik@acme.example: the platform marks this owner departed (github) (1 agents)</code></li><li data-at="1440" class=""><code data-rec="console.txt:10">HIGH     LEFT_STILL_OWNS pat@acme.example: the platform marks this owner departed (okta) (1 agents)</code></li><li data-at="1620" class=""><code data-rec="console.txt:11">HIGH     NOBODY (nobody): 3 agent(s) have no owner on their platform (3 agents)</code></li><li data-at="1800" class=""><code data-rec="console.txt:12">MEDIUM   NOT_A_PERSON henry: the owner is a name with no email address: a team, a group or a bare username (1 agents)</code></li><li data-at="1980" class=""><code data-rec="console.txt:13">MEDIUM   NOT_A_PERSON ivan: the owner is a name with no email address: a team, a group or a bare username (1 agents)</code></li><li data-at="2160" class=""><code data-rec="console.txt:14">MEDIUM   NOT_A_PERSON team-support: the owner is a name with no email address: a team, a group or a bare username (1 agents)</code></li><li data-at="2340" class=""><code data-rec="console.txt:15">16 people and principals, 7 findings; wrote scan/people.json</code></li><li data-at="2520" class=""><code data-rec="console.txt:16">exit 1</code></li></ol><p class="small quiet">Quoted line for line from a recorded run (Tallyward Console at 420c403, on Tallyward 0.3.0 at 039e807) on Tallyward’s example exports for a fictional company, under a test license. Nothing on this screen is typed by hand; the build checks every line against the recording.</p></figure>
+<section class="monday" aria-labelledby="monday-h"><h2 id="monday-h">Monday morning, on one page</h2><p>What the GRC lead reads first: the week in one line, the six areas under it, and at the base, the people who must act. From <code data-rec="console.txt:17">$ tallyward-console coverage scan</code>, the same run.</p><ol class="pyr mono"><li class="apex"><span data-rec="console.txt:25">1 of 6 areas proven; 5 still to do</span></li><li class="mid"><ol><li class="proven"><span data-rec="console.txt:19">PROVEN   inputs              6 inputs read, 0 to fix, 0 to confirm</span></li><li class="not"><span data-rec="console.txt:20">NOT RUN  platform sign-offs  not checked: no --trust given  -&gt;  tallyward-console coverage &lt;scan&gt; --trust &lt;public keys&gt;</span></li><li class="not"><span data-rec="console.txt:21">NOT RUN  owners              not checked: no --trust given  -&gt;  tallyward-console coverage &lt;scan&gt; --trust &lt;public keys&gt;</span></li><li class="open"><span data-rec="console.txt:22">OPEN     people              7 findings, 3 that must be fixed  -&gt;  transfer or revoke what the people sheet lists</span></li><li class="not"><span data-rec="console.txt:23">NOT RUN  infrastructure      no Terraform state or plan given  -&gt;  tallyward-console intake &lt;exports and Terraform state&gt; --out &lt;scan&gt;</span></li><li class="not"><span data-rec="console.txt:24">NOT RUN  software            no SBOM given  -&gt;  tallyward-console intake &lt;exports and SBOMs&gt; --out &lt;scan&gt;</span></li></ol></li><li class="base"><ol><li><span data-rec="console.txt:8">HIGH     LEFT_STILL_OWNS dave@acme.example: the platform marks this owner departed (entra) (1 agents)</span></li><li><span data-rec="console.txt:9">HIGH     LEFT_STILL_OWNS erik@acme.example: the platform marks this owner departed (github) (1 agents)</span></li><li><span data-rec="console.txt:10">HIGH     LEFT_STILL_OWNS pat@acme.example: the platform marks this owner departed (okta) (1 agents)</span></li><li><span data-rec="console.txt:11">HIGH     NOBODY (nobody): 3 agent(s) have no owner on their platform (3 agents)</span></li><li><span data-rec="console.txt:12">MEDIUM   NOT_A_PERSON henry: the owner is a name with no email address: a team, a group or a bare username (1 agents)</span></li><li><span data-rec="console.txt:13">MEDIUM   NOT_A_PERSON ivan: the owner is a name with no email address: a team, a group or a bare username (1 agents)</span></li><li><span data-rec="console.txt:14">MEDIUM   NOT_A_PERSON team-support: the owner is a name with no email address: a team, a group or a bare username (1 agents)</span></li></ol></li></ol></section>
+</div></section>
+
+<section class="ch black" id="price"><div class="wrap">
+<h2 class="sr">Price</h2>
+<div class="price console" id="console">
+<div><h3>Or do the week yourselves, all year</h3>
+<p class="terms">The Tallyward Console puts the work of our week in your team’s hands, licensed to your organization. <span data-promise="Console scope">Your team runs the intake, checks agent owners against your leavers list, reads your Terraform and SBOM files, and sees which areas have signed evidence and which are still open.</span> <span data-promise="Console data">It runs on your machines, checks its license offline, and sends nothing to us.</span></p>
+<details><summary>How we set these prices</summary>
+<p>A report is one week of our work. The console gives your team the same tools to run as often as it needs, for a year. Our review, the walkthrough and the note to your customer’s reviewer are not included.</p>
+<p>The price follows headcount, because the work grows with the number of people who own an agent and must sign for it. Each rate applies only to the people inside its band, as tax brackets do, so one more person never adds more than $90.</p></details>
+<details open><summary>Who counts, and what renewal costs</summary>
+<p data-promise="Console unit">We count the staff and contractors in your identity provider who signed in at least once in the last 90 days. Guests, service accounts, disabled accounts and AI agents do not count. You run the count yourselves, on your own export, with the free open scanner, before you buy.</p>
+<p data-promise="Console renewal">The license renews each year at the same rates. We count again at renewal, never during the year, so growth mid-term costs nothing, and if your count falls, so does the price. Rates rise by at most 5% a year, and we announce any rise 60 days before your renewal. Pay three years ahead and the rates are fixed for all three.</p>
+<p data-promise="Console exit">We write acceptance tests with you when you sign. If one fails in the first year, we refund the unused months. We invoice against your purchase order.</p></details>
+<details open><summary>Pilots and founding terms</summary>
+<p data-promise="Pilot">Start with a 90-day pilot: the report and 90 days of the console at your size. It costs <span data-promise="Readiness report price">$4,000</span> for up to 2,000 people. Above that it rises by a quarter of what each extra person adds to the year’s license, so there is no jump at 2,001. Start it within 45 days of buying a report and all $4,000 of the report counts toward the pilot: up to 2,000 people, you pay nothing more. We write the acceptance tests down first, and one of them is always that your customer’s reviewer accepts the evidence pack. Unless founding terms apply, the license then runs at the rates above from its first year.</p>
+<p data-promise="Founding terms">Founding terms go to up to ten customers: those who prepay three years, organizations of 2,001 people or more, and a few we invite. For them, the pilot’s price counts toward year one, and the license is half price in year one, three quarters in year two and the full rate in year three, all set out in the order form.</p>
+<p data-promise="Partner share">If a readiness or advisory firm sells or runs the console for you, we pay that firm 20% of the first year’s license payments and 10% of the next two renewals, and we tell you so in writing. The auditor who attests your evidence is paid nothing by us.</p></details>
+<details><summary>Who it is wrong for</summary>
+<p>Organizations under 100 people and under $1M revenue: open Tallyward is free for you and runs the same scan, without the leaver check.</p>
+<p>Teams who want live monitoring: the console reads exports and Terraform files. It holds no sign-in to your cloud.</p>
+<p>Anyone who needs a certificate: it prepares evidence for the people who certify. It certifies nothing itself.</p></details>
+</div>
+<div class="bill"><p class="tiers-h">A year’s license, priced by the people who signed in</p><div class="count count-in"><label for="q-n" hidden>Staff and contractors signed in, last 90 days</label><input id="q-n" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="13" value="1,000" aria-describedby="q-note" hidden><p id="q-note" class="q-note"></p></div><div class="gauge" aria-hidden="true" hidden></div><dl class="tiers">
+<div><dt>The first 100 people</dt><dd data-promise="Console floor">$12,000</dd></div>
+<div><dt>Each person from 101 to 300</dt><dd data-promise="Console, 101 to 300">$90</dd></div>
+<div><dt>Each person from 301 to 2,000</dt><dd data-promise="Console, 301 to 2,000">$35</dd></div>
+<div><dt>Each person from 2,001 to 10,000</dt><dd data-promise="Console, 2,001 to 10,000">$8</dd></div>
+<div><dt>Each person above 10,000</dt><dd data-promise="Console, above 10,000">$6</dd></div>
+<div><dt>Never more than, at any size</dt><dd data-promise="Console ceiling">$400,000</dd></div></dl>
+<div class="total" hidden><p id="q-y"></p></div>
+<div class="found"><p id="q-f" class="q-f"></p><p id="q-yh" class="q-yh" hidden>With a three-year prepaid term or an invitation, as one of up to ten founding places</p><dl id="q-yrs" hidden></dl><p id="q-live" class="sr" aria-live="polite"></p></div>
+<p class="acts buy"><a id="q-buy" href="#write">Write with your count to buy</a><small>One business day reply from the Evidence Office</small></p>
+<p class="scope quiet" data-promise="Console license">The license names your organization and its email domains, and that name is printed on everything the console writes. A group with several domains gets one license naming them all: write to us.</p>
+<p class="scope quiet rival">Most teams already pay for a compliance platform: budget the Console beside it. For reference, Vanta’s AWS Marketplace listing gives its Essentials package as <span data-fact data-source="https://aws.amazon.com/marketplace/pp/prodview-5ophamrbfxt44">$14,000.00</span> for 12 months: <q data-rival="https://aws.amazon.com/marketplace/pp/prodview-5ophamrbfxt44">Starting cost for 1-20 employees</q> (read <time datetime="2026-12-19">December 19, 2026</time>). Their price above 20 employees is not public. <a href="https://aws.amazon.com/marketplace/pp/prodview-5ophamrbfxt44">Source</a></p>
+<p class="printed">The price list of December 19, 2026, as published on invictra.dev</p></div>
+</div>
+</div></section>
+
+<section class="ch" id="build"><div class="wrap">
+<div class="ch-head"><h2>The tools behind the report</h2>
+<p>Tallyward runs the checks in every report. Install it and run them yourself before you write to us.</p></div>
+<div class="build">
+<div><h3>Tallyward</h3>
+<p>Finds the AI agents, models and tools in a company’s exported configuration, runs eleven checks on what they can reach, and signs the results as evidence an auditor can verify.</p>
+<div class="cmd"><code id="pip-cmd">pip install "tallyward[kel]"</code><button type="button" data-copy="#pip-cmd">Copy</button></div>
+<p><span data-promise="Tallyward">Available, version 0.3.0</span> <button type="button" class="src" data-claim="tallyward-version" aria-expanded="false" aria-controls="claim-panel">Source</button></p>
+<p><span data-promise="Tallyward license">Free for organizations under 100 people and under $1M revenue.</span> <button type="button" class="src" data-claim="licence" aria-expanded="false" aria-controls="claim-panel">Source</button></p>
+<p class="links"><a class="lnk" href="https://polyformproject.org/licenses/small-business/1.0.0">License</a> <a class="lnk" href="https://pypi.org/project/tallyward/">PyPI</a></p></div>
+<div class="touch"><h3>What we touch</h3>
+<ul>
+<li><b>Exports only.</b> We work from configuration your team exports. We hold no production sign-ins and install nothing on your systems.</li>
+<li><b>Paper first.</b> A mutual non-disclosure agreement is signed before the first file moves.</li>
+<li><b>Gone in 30 days.</b> Your files are deleted 30 days after delivery, or the day you ask, and we confirm it in writing, as our <a href="/privacy/#your-files-for-a-report">privacy notice</a> commits us to.</li>
+</ul></div>
+</div>
+</div></section>
+<section class="ch flush" id="write"><div class="wrap">
+<div class="ch-head stack"><h2>Where to write</h2><p>Every address reaches the Evidence Office. We reply within one business day.</p></div>
+<dl class="write">
+<div><dt>To work with us, to assess us as a vendor, or to invest</dt><dd><a id="mail-contact" data-mail="contact" data-show>contact at invictra dot dev</a><small><button type="button" class="src" data-copy="#mail-contact">Copy the address</button></small></dd></div>
+<div><dt>To report a security issue</dt><dd><a data-mail="security" data-show>security at invictra dot dev</a><small><a href="/.well-known/security.txt">security.txt</a> <button type="button" class="src" data-claim="security-txt" aria-expanded="false" aria-controls="claim-panel">Source</button></small></dd></div>
+<div><dt>For the press</dt><dd><a data-mail="press" data-show>press at invictra dot dev</a></dd></div>
+</dl>
+</div></section>
+</main>
+
+<footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">
+<ul><li><a href="/">Invictra</a></li><li><a href="/sample/">Readiness report</a></li><li><a href="/console/">Console</a></li><li><a href="/tallyward/">Tallyward</a></li><li><a href="/about/">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<span>© 2026 Invictra™</span>
+<p class="privacy"><b>What this page counts.</b> Nothing. No cookies and no counters. Its scripts work the page on your device and send nothing.</p>
+</div></footer>
+<div id="claim-panel" class="cpanel" role="dialog" aria-modal="true" aria-label="Source for this claim" tabindex="-1" hidden></div>
+<script src="/js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
+<script type="module" src="/js/page.js" integrity="sha384-RLHVwlhEc+OTRcsePVX8ckfiibMfwrX8twAOPYBmkhkDRy3R+1Io3xuWQvma8HYV"></script>
+</body></html>

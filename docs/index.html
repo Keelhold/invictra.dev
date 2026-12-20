@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>(()=>{const d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');let c;try{c=localStorage.getItem('theme')}catch(e){}const k=()=>c==='light'||c==='dark'?c:'auto',set=()=>{d.dataset.theme=k()==='auto'?(m.matches?'dark':'light'):c};set();m.addEventListener('change',set);document.addEventListener('change',e=>{if(e.target.name!=='theme')return;c=e.target.value;try{c==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',c)}catch(e){}set()});document.addEventListener('DOMContentLoaded',()=>{const r=document.querySelector('.theme input[value='+k()+']');if(r)r.checked=true})})()</script><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-jEQfrAkQpHWBtQHNMxzoYg1DKPFRjcVc4a0nvu1Fc+Y='"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tallyward documentation · Invictra</title>
+<meta name="description" content="Tallyward&#x27;s flight recorder and MCP server, and the JSON schemas its evidence files follow.">
+<link rel="canonical" href="https://invictra.dev/docs/">
+<meta property="og:title" content="Tallyward documentation"><meta property="og:description" content="Tallyward&#x27;s flight recorder and MCP server, and the JSON schemas its evidence files follow."><meta property="og:url" content="https://invictra.dev/docs/">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D6DBD7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#10241E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-HDwSeePJIEd6VEO6y3NeW+NwrJ8nhcvmMOBB6Tz9Wblx3LamU6PxkITdu6pzbvDD">
+</head><body class="docpage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark ml" src="/invictra-lockup.svg" width="961" height="256" alt=""><img class="mark md" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a><fieldset class="theme"><legend>Colours</legend><label><input type="radio" name="theme" value="light">Light</label><label><input type="radio" name="theme" value="dark">Dark</label><label><input type="radio" name="theme" value="auto" checked>Auto</label></fieldset>
+<nav aria-label="Main"><ul><li><a href="/#price">Price</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/" aria-current="page">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/about/">About</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
+
+<main id="main" class="doc"><div class="wrap"><article>
+<h1 id="tallyward-documentation">Tallyward documentation</h1>
+<p>Install with <code>pip install &quot;tallyward[kel]&quot;</code>. These pages follow Tallyward’s main line; where the latest release differs,
+the page says so.</p>
+<h2 id="pages">Pages</h2>
+<ul>
+<li><a href="/tallyward/">Tallyward, start here</a>: what it is, five commands from install to a checked record, and
+what the record proves.</li>
+<li><a href="/docs/flight-recorder/">Flight recorder reference</a>: signed, tamper-evident receipts for what any AI agent, bot, script or
+service account did, checkable offline with public keys only.</li>
+<li><a href="/docs/mcp/">MCP server</a>: a local, read-only Model Context Protocol server with four tools, no network calls, and
+file access confined to the folders you name.</li>
+</ul>
+<h2 id="schemas">Schemas</h2>
+<p>Each schema is served at the address in its own <code class="nb">$id</code>. Apart from that <code class="nb">$id</code> line, each is the same as in
+Tallyward’s main line, which still gives a github.com address; release 0.3.0 carries older copies.</p>
+<ul>
+<li><a href="/schemas/kel/kel-0.1.schema.json">KEL bundle 0.1</a></li>
+<li><a href="/schemas/kel/kel-0.2.schema.json">KEL bundle 0.2</a></li>
+<li><a href="/schemas/openscan/export-0.1.schema.json">Scan export 0.1</a></li>
+</ul>
+<p>Problems with any of them go to the <a href="/security/">security policy</a> or to
+<a href="mailto:security@invictra.dev">security@invictra.dev</a>.</p>
+</article></div></main>
+
+<footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">
+<ul><li><a href="/">Invictra</a></li><li><a href="/tallyward/">Tallyward</a></li><li><a href="/about/">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<span>© 2026 Invictra™</span>
+<p class="privacy"><b>What this page counts.</b> Nothing. No cookies, no counters and no scripts.</p>
+</div></footer>
+</body></html>

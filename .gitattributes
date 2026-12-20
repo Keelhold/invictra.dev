@@ -1,0 +1,2 @@
+# Byte-exact: the pages carry SRI hashes and a published fingerprint; no checkout may rewrite line endings.
+* -text

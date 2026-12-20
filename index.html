@@ -1,38 +1,29 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>(()=>{const d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');let c;try{c=localStorage.getItem('theme')}catch(e){}const k=()=>c==='light'||c==='dark'?c:'auto',set=()=>{d.dataset.theme=k()==='auto'?(m.matches?'dark':'light'):c};set();m.addEventListener('change',set);document.addEventListener('change',e=>{if(e.target.name!=='theme')return;c=e.target.value;try{c==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',c)}catch(e){}set()});document.addEventListener('DOMContentLoaded',()=>{const r=document.querySelector('.theme input[value='+k()+']');if(r)r.checked=true})})()</script><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jEQfrAkQpHWBtQHNMxzoYg1DKPFRjcVc4a0nvu1Fc+Y='; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Invictra: security evidence for companies that build with AI</title>
-<meta name="description" content="Invictra prepares AI companies for their customers’ security reviews and builds Tallyward, which lists the AI a company runs and checks what each system can reach.">
+<meta name="description" content="Invictra is a security evidence company. It prepares AI companies for their customers’ security reviews and builds Tallyward, which lists the AI a company runs and checks what each system can reach.">
+<link rel="canonical" href="https://invictra.dev/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://invictra.dev/#org","name":"Invictra","url":"https://invictra.dev/","logo":"https://invictra.dev/apple-touch-icon.png","description":"Invictra is a security evidence company. It prepares AI companies for their customers’ security reviews and builds Tallyward, which lists the AI a company runs and checks what each system can reach.","disambiguatingDescription":"Invictra, of invictra.dev, prepares AI companies for security reviews. Not affiliated with Invicti, the web application scanner company.","email":"contact@invictra.dev","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"contact@invictra.dev","url":"https://invictra.dev/#write"},"makesOffer":[{"@type":"Offer","name":"Readiness report","price":"4000","priceCurrency":"USD","url":"https://invictra.dev/#price"},{"@type":"Offer","name":"Tallyward Console license, one year, priced by the people who signed in during the last 90 days","url":"https://invictra.dev/console/","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":12000,"maxPrice":400000,"priceCurrency":"USD","unitText":"year"}}]},{"@type":"WebSite","@id":"https://invictra.dev/#site","url":"https://invictra.dev/","name":"Invictra","publisher":{"@id":"https://invictra.dev/#org"},"inLanguage":"en"}]}</script>
 <meta property="og:title" content="Invictra"><meta property="og:description" content="Security evidence for companies that build with AI.">
 <meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:url" content="https://invictra.dev/"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Invictra mark: a V and an I, with one cut that draws a check">
-<meta name="theme-color" content="#0e1620">
+<meta name="theme-color" content="#D6DBD7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#10241E" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css" integrity="sha384-AWkvLrao0wx1nXE7Ii77PEwHlgqwyvbBdY6nseJnd6jymc8nQpeY8rDWblSQL1ae">
+<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css" integrity="sha384-HDwSeePJIEd6VEO6y3NeW+NwrJ8nhcvmMOBB6Tz9Wblx3LamU6PxkITdu6pzbvDD">
 <script src="js/first.js" integrity="sha384-VmY3X0e/hbT8VQjm8U1gRWMgM0VZsqHjq8vxUJyrhAxbftooOpBjCBHrt/xFSHAx"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra, top of page"><img class="mark" src="invictra-lockup-white.svg" width="961" height="256" alt=""></a>
-<nav aria-label="Main"><ul><li><a href="#start">Start here</a></li><li><a href="#report">The report</a></li><li><a href="#price">Price</a></li><li><a href="#build">What we build</a></li><li><a href="#check">Check this page</a></li><li><a href="#write">Write to us</a></li></ul></nav></div></header>
-
+<header class="top"><div class="wrap"><a class="brand" href="#top" aria-label="Invictra, top of page"><img class="mark ml" src="invictra-lockup.svg" width="961" height="256" alt=""><img class="mark md" src="invictra-lockup-white.svg" width="961" height="256" alt=""></a><fieldset class="theme"><legend>Colours</legend><label><input type="radio" name="theme" value="light">Light</label><label><input type="radio" name="theme" value="dark">Dark</label><label><input type="radio" name="theme" value="auto" checked>Auto</label></fieldset>
+<nav aria-label="Main"><ul><li><a href="#checks">Checks</a></li><li><a href="#price">Price</a></li><li><a href="/sample/">Sample</a></li><li><a href="/console/">Console</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/about/">About</a></li><li><a href="#write">Write to us</a></li></ul></nav></div></header>
 <main id="main">
 <div class="hero" id="top"><div class="wrap">
 <div class="hero-copy">
-<div class="impact" id="impact"><div class="lines">
-<figure class="line"><p class="say">Only one security chief in three is even somewhat confident they can secure AI agents.</p><figcaption>TELUS Digital and CISO Executive Network, survey of 102 CISOs, published December 15, 2026. <a href="https://www.prnewswire.com/news-releases/cisos-say-ai-deployments-are-outpacing-safety-and-security-testing-capabilities-telus-digital-and-ciso-executive-network-research-finds-822364912.html">Source</a></figcaption></figure>
-<figure class="line"><p class="say">68% of security chiefs are very or extremely worried about AI that can reach customer data.</p><figcaption>TELUS Digital and CISO Executive Network, survey of 102 CISOs, published December 15, 2026. <a href="https://www.prnewswire.com/news-releases/cisos-say-ai-deployments-are-outpacing-safety-and-security-testing-capabilities-telus-digital-and-ciso-executive-network-research-finds-822364912.html">Source</a></figcaption></figure>
-<figure class="line"><p class="say">One company in four has no scheduled testing for its AI once it launches.</p><figcaption>TELUS Digital and CISO Executive Network, survey of 102 CISOs, published December 15, 2026. <a href="https://www.prnewswire.com/news-releases/cisos-say-ai-deployments-are-outpacing-safety-and-security-testing-capabilities-telus-digital-and-ciso-executive-network-research-finds-822364912.html">Source</a></figcaption></figure>
-<figure class="line"><p class="say">74% of security chiefs expect their AI security budget to grow in the next 12 months.</p><figcaption>TELUS Digital and CISO Executive Network, survey of 102 CISOs, published December 15, 2026. <a href="https://www.prnewswire.com/news-releases/cisos-say-ai-deployments-are-outpacing-safety-and-security-testing-capabilities-telus-digital-and-ciso-executive-network-research-finds-822364912.html">Source</a></figcaption></figure>
-<figure class="line"><p class="say">One in four malicious breaches now runs on AI.</p><figcaption>IBM and Ponemon Institute, Cost of a Data Breach Report 2026, 602 organizations breached March 2025 to February 2026, published July 29, 2026. <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">Source</a></figcaption></figure>
-<figure class="line"><p class="say">When AI is behind a breach, the bill averages $6 million.</p><figcaption>IBM and Ponemon Institute, Cost of a Data Breach Report 2026, 602 organizations breached March 2025 to February 2026, published July 29, 2026. <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">Source</a></figcaption></figure>
-<figure class="line"><p class="say">More than one company in five has already seen attackers go after its AI.</p><figcaption>IBM and Ponemon Institute, Cost of a Data Breach Report 2026, 602 organizations breached March 2025 to February 2026, published July 29, 2026. <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">Source</a></figcaption></figure>
-<figure class="line"><p class="say">Breaches that used AI rose 56% in a single year.</p><figcaption>IBM and Ponemon Institute, Cost of a Data Breach Report 2026, 602 organizations breached March 2025 to February 2026, published July 29, 2026. <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">Source</a></figcaption></figure>
-<figure class="line"><p class="say">A breach has never cost more: $4.99 million on average.</p><figcaption>IBM and Ponemon Institute, Cost of a Data Breach Report 2026, 602 organizations breached March 2025 to February 2026, published July 29, 2026. <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average">Source</a></figcaption></figure>
-</div><span class="tick" aria-hidden="true"></span></div>
-<h1>Get your AI through your customer<span class="ap">’</span>s security review.</h1>
-<p class="lede">Their security team has read the same figures. When you sell AI to a bank, an insurer or a health provider, they ask what your AI can reach and how you know. We prepare an answer the reviewer can check without taking your word for it.</p>
-<p class="acts"><a class="btn" href="#start">Take the two-minute check</a> <a class="lnk" href="#report">Read the free sample report</a></p>
+<h1>A record of your AI that your customer<span class="ap">’</span>s reviewer can check without trusting us.</h1>
+<p class="lede">We scan the configuration you export, seal every finding with a signature, and hand the reviewer the record, our public key and a verifier they can read. This page is sealed the same way: the cut in the mark lights when your browser has checked it.</p>
+<p class="acts"><a class="btn" href="#checks">Watch the eight checks run</a> <a class="lnk" href="/roles/">See it as your CISO, CFO or board</a></p>
 </div>
 <figure class="seal" id="seal" data-state="pending">
+<svg class="rose" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false" data-engrave="hero"></svg>
 <svg class="crest" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 256" role="img" aria-label="Invictra"><path fill="currentColor" fill-rule="evenodd" d="M255.4 98.6 L284.6 48.0 L255.4 48.0Z M216.9 48.0 L128.0 202.0 L103.8 160.0 L119.9 160.0 L128.0 174.0 L200.7 48.0 L178.8 48.0 L128.0 136.0 L77.2 48.0 L17.1 48.0 L128.0 240.0 L238.9 48.0Z M295.4 57.4 L255.4 126.6 L255.4 232.0 L295.4 232.0Z"/><path class="tr" fill="transparent" d="M200.7 48.0 L128.0 174.0 L119.9 160.0 L103.8 160.0 L128.0 202.0 L216.9 48.0Z"/><path class="tr" fill="transparent" d="M295.4 48.0 L284.6 48.0 L255.4 98.6 L255.4 126.6 L295.4 57.4Z"/></svg>
 <figcaption class="verdict" id="verdict" aria-live="polite">The cut in this mark lights green only when your browser has checked that this page is the page we published.</figcaption>
 </figure>
@@ -40,227 +31,779 @@
 
 <div class="strip" id="strip" hidden><div class="wrap">
 <p><b>This page’s fingerprint</b>, as your browser received it. <a href="#check">Check it yourself</a></p>
-<p class="fp" id="fp" aria-label="SHA-256 fingerprint of this page"></p>
+<p class="fp mono" id="fp" aria-label="SHA-256 fingerprint of this page"></p>
 </div></div>
 
-<section class="ch" id="start"><div class="wrap">
-<div class="ch-head"><h2>Begin where you are</h2>
-<p>Five ways to start, from two minutes on this page to a week with us. What you answer and what you send stays with you until you choose to send it.</p></div>
-<div class="start">
-<form class="quiz" id="quiz">
-<h3>Eight questions a reviewer will ask about your AI</h3>
-<p class="small quiet">Each one comes from a check Tallyward runs. This is a self-assessment, not a scan: nothing you answer leaves this page unless you send it.</p>
-<fieldset data-fix="Build the inventory first. Reviewers start there, and every other answer depends on it."><legend>Do you have a current list of every AI agent, model and tool your company runs?</legend><span><label><input type="radio" name="q1" value="y">Yes</label><label><input type="radio" name="q1" value="n">No</label><label><input type="radio" name="q1" value="u">Not sure</label></span></fieldset>
-<fieldset data-fix="Give each agent an active owner, and switch off the agents nobody claims."><legend>Does every AI agent have a named person who owns it today?</legend><span><label><input type="radio" name="q2" value="y">Yes</label><label><input type="radio" name="q2" value="n">No</label><label><input type="radio" name="q2" value="u">Not sure</label></span></fieldset>
-<fieldset data-fix="Map each agent to the data it can reach. Reviewers press hardest on this one."><legend>Can you say which data each agent can read?</legend><span><label><input type="radio" name="q3" value="y">Yes</label><label><input type="radio" name="q3" value="n">No</label><label><input type="radio" name="q3" value="u">Not sure</label></span></fieldset>
-<fieldset data-fix="Put a human approval in front of code execution and changes to live systems."><legend>Does a person approve before an agent runs code or changes a live system?</legend><span><label><input type="radio" name="q4" value="y">Yes</label><label><input type="radio" name="q4" value="n">No</label><label><input type="radio" name="q4" value="u">Not sure</label></span></fieldset>
-<fieldset data-fix="Review each MCP server and plug-in, and remove the ones you cannot vouch for."><legend>Are the MCP servers and plug-ins your agents use reviewed before they are connected?</legend><span><label><input type="radio" name="q5" value="y">Yes</label><label><input type="radio" name="q5" value="n">No</label><label><input type="radio" name="q5" value="u">Not sure</label></span></fieldset>
-<fieldset data-fix="Replace long-lived agent keys with scoped credentials that expire."><legend>Are the credentials your agents use scoped and short-lived?</legend><span><label><input type="radio" name="q6" value="y">Yes</label><label><input type="radio" name="q6" value="n">No</label><label><input type="radio" name="q6" value="u">Not sure</label></span></fieldset>
-<fieldset data-fix="Require authentication between agents, as you would between services."><legend>When one agent calls another, does it have to prove who it is?</legend><span><label><input type="radio" name="q7" value="y">Yes</label><label><input type="radio" name="q7" value="n">No</label><label><input type="radio" name="q7" value="u">Not sure</label></span></fieldset>
-<fieldset data-fix="Keep a log of agent actions where an auditor can read it."><legend>Are agent actions logged where an auditor could review them?</legend><span><label><input type="radio" name="q8" value="y">Yes</label><label><input type="radio" name="q8" value="n">No</label><label><input type="radio" name="q8" value="u">Not sure</label></span></fieldset>
-<div id="quiz-out" aria-live="polite"></div>
-</form>
-<ul class="ways">
-<li><h3>Run Tallyward yourself</h3><p>Install it, scan your exported configuration on your own machine, and send us only the signed result. Your configuration stays with you.</p>
-<div class="cmd"><code id="pip-cmd2">pip install tallyward</code><button type="button" data-copy="#pip-cmd2">Copy</button></div></li>
-<li><h3>Send the questionnaire you were given</h3><p>A spreadsheet, a Word file, a PDF or an export from your customer’s portal: send it as it came. We tell you which questions can be answered with evidence and which cannot yet. <a class="lnk" href="#verify-form">Fingerprint it first</a> and you can check that what we received is what you sent.</p></li>
-<li><h3>Share a folder you control</h3><p>Give us read-only access to a folder in your own SharePoint, Google Drive or Box. You decide what is in it, and you can take our access away at any time.</p></li>
-<li><h3>Write, or ask for twenty minutes</h3><p>Tell us about the review in front of you. <a class="lnk" href="#write">Write to the Evidence Office</a> and we will offer three times.</p></li>
-</ul>
+<svg class="band" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-engrave="band"></svg>
+<section class="ch checks" id="checks" aria-labelledby="checks-h"><div class="wrap">
+<div class="ch-head"><h2 id="checks-h">Eight questions you will not have to answer</h2>
+<p>Tallyward checks eight things a security review of an AI product will ask about. Scroll or swipe: each one plays, line by line, the recorded Tallyward run that answers it. <a class="lnk" href="/ready/">See the eight answered from a sealed sample</a></p></div>
+<div class="ck-wrap">
+<nav class="ck-dots" aria-label="The eight checks"><ol><li><a href="#ck-1"><b>1</b><span>Inventory</span></a></li><li><a href="#ck-2"><b>2</b><span>Owners</span></a></li><li><a href="#ck-3"><b>3</b><span>Data reach</span></a></li><li><a href="#ck-4"><b>4</b><span>Approval</span></a></li><li><a href="#ck-5"><b>5</b><span>MCP supply</span></a></li><li><a href="#ck-6"><b>6</b><span>Credentials</span></a></li><li><a href="#ck-7"><b>7</b><span>Agent identity</span></a></li><li><a href="#ck-8"><b>8</b><span>Action log</span></a></li><li><a href="#ck-9"><b>9</b><span>Your turn</span></a></li></ol></nav>
+<ol class="track" id="track"><li class="ck" id="ck-1" tabindex="0" aria-labelledby="ck-1-q"><p class="ck-n"><b>1</b> of 8, Inventory</p><h3 id="ck-1-q">Which AI agents, models and tools do you run?</h3><div class="fr mono"><p class="fr-h">Tallyward reads</p><ol class="fr-read"><li data-at="0"><span class="at">entra.export.json:4</span><code data-rec="exports/entra.export.json:4">"platform": "entra",</code></li><li data-at="180"><span class="at">okta.export.json:4</span><code data-rec="exports/okta.export.json:4">"platform": "okta",</code></li><li data-at="360"><span class="at">azure_ai.export.json:4</span><code data-rec="exports/azure_ai.export.json:4">"platform": "azure_ai",</code></li><li data-at="540"><span class="at">bedrock.export.json:4</span><code data-rec="exports/bedrock.export.json:4">"platform": "bedrock",</code></li><li data-at="720"><span class="at">github.export.json:4</span><code data-rec="exports/github.export.json:4">"platform": "github",</code></li><li data-at="900"><span class="at">vertex.export.json:4</span><code data-rec="exports/vertex.export.json:4">"platform": "vertex",</code></li></ol><p class="fr-h">and prints</p><ol class="fr-out"><li data-at="1080"><code data-rec="scan.txt:2">$ tallyward scan exports/ --out scan --keys keys</code></li><li data-at="1260"><code data-rec="scan.txt:3">40 AI assets (agent 15, model 8, tool 8, mcp_server 5, vendor 4) in 0.08s</code></li><li data-at="1440"><code data-rec="scan.txt:21">TW-INV-01    pass  none     40 AI assets across 6 platform(s)</code></li></ol><p class="fr-h">The sealed line</p><p class="sealed pass" data-at="1800" data-ctl="TW-INV-01"><svg class="cut" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6"/></svg><code data-rec="bundle:TW-INV-01:control_id">TW-INV-01</code> <b data-rec="bundle:TW-INV-01:result">pass</b> <span data-rec="bundle:TW-INV-01:summary">40 AI assets across 6 platform(s)</span><small>Record <span data-rec="bundle:TW-INV-01:record_id">TW-INV-01-20261210T190404Z</span>, signed 2026-12-10. <span class="sig-ck">Your browser checks its signature when the page loads.</span></small></p></div><p class="ck-fix"><b>If it fails:</b> Build the inventory first. Reviewers start there, and every other answer depends on it.</p></li><li class="ck" id="ck-2" tabindex="0" aria-labelledby="ck-2-q"><p class="ck-n"><b>2</b> of 8, Owners</p><h3 id="ck-2-q">Who owns each agent today?</h3><div class="fr mono"><p class="fr-h">Tallyward reads</p><ol class="fr-read"><li data-at="0"><span class="at">entra.export.json:55</span><code data-rec="exports/entra.export.json:55">"id": "finance-recon",</code></li><li data-at="180"><span class="at">entra.export.json:59</span><code data-rec="exports/entra.export.json:59">"userPrincipalName": "dave@acme.example",</code></li><li data-at="360"><span class="at">entra.export.json:60</span><code data-rec="exports/entra.export.json:60">"accountEnabled": false</code></li><li data-at="540"><span class="at">github.export.json:69</span><code data-rec="exports/github.export.json:69">"name": "release-notes",</code></li><li data-at="720"><span class="at">github.export.json:72</span><code data-rec="exports/github.export.json:72">"owner_active": false,</code></li></ol><p class="fr-h">and prints</p><ol class="fr-out"><li data-at="900"><code data-rec="scan.txt:2">$ tallyward scan exports/ --out scan --keys keys</code></li><li data-at="1080"><code data-rec="scan.txt:5">[critical] GHOST_AGENT_CANDIDATE entra:agent:finance-recon [ASI03,ASI10]</code></li><li data-at="1260"><code data-rec="scan.txt:6">[critical] GHOST_AGENT_CANDIDATE github:agent:acme/release-tools/release-notes [ASI03,ASI10]</code></li><li data-at="1440"><code data-rec="scan.txt:22">TW-OWN-01    fail  high     9 of 15 agents have an active owner</code></li></ol><p class="fr-h">The sealed line</p><p class="sealed fail" data-at="1800" data-ctl="TW-OWN-01"><svg class="cut" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6"/></svg><code data-rec="bundle:TW-OWN-01:control_id">TW-OWN-01</code> <b data-rec="bundle:TW-OWN-01:result">fail</b> <span data-rec="bundle:TW-OWN-01:summary">9 of 15 agents have an active owner</span><small>Record <span data-rec="bundle:TW-OWN-01:record_id">TW-OWN-01-20261210T190404Z</span>, signed 2026-12-10. <span class="sig-ck">Your browser checks its signature when the page loads.</span></small></p></div><p class="ck-fix"><b>If it fails:</b> Give each agent an active owner, and switch off the agents nobody claims.</p></li><li class="ck" id="ck-3" tabindex="0" aria-labelledby="ck-3-q"><p class="ck-n"><b>3</b> of 8, Data reach</p><h3 id="ck-3-q">Which data can each agent reach?</h3><div class="fr mono"><p class="fr-h">Tallyward reads</p><ol class="fr-read"><li data-at="0"><span class="at">entra.export.json:19</span><code data-rec="exports/entra.export.json:19">"id": "fx-rates-api",</code></li><li data-at="180"><span class="at">entra.export.json:21</span><code data-rec="exports/entra.export.json:21">"endpoint": "https://api.fxrates.example.net/v2",</code></li><li data-at="360"><span class="at">entra.export.json:22</span><code data-rec="exports/entra.export.json:22">"verifiedPublisher": false,</code></li><li data-at="540"><span class="at">entra.export.json:55</span><code data-rec="exports/entra.export.json:55">"id": "finance-recon",</code></li><li data-at="720"><span class="at">entra.export.json:74</span><code data-rec="exports/entra.export.json:74">"fx-rates-api"</code></li><li data-at="900"><span class="at">entra.export.json:77</span><code data-rec="exports/entra.export.json:77">"financial"</code></li></ol><p class="fr-h">and prints</p><ol class="fr-out"><li data-at="1080"><code data-rec="scan.txt:2">$ tallyward scan exports/ --out scan --keys keys</code></li><li data-at="1260"><code data-rec="scan.txt:8">[high] SENSITIVE_DATA_TO_EXTERNAL_TOOL entra:agent:finance-recon [ASI02]</code></li><li data-at="1440"><code data-rec="scan.txt:30">TW-DATA-01   fail  high     3 agent(s) fail: SENSITIVE_DATA_TO_EXTERNAL_TOOL</code></li></ol><p class="fr-h">The sealed line</p><p class="sealed fail" data-at="1800" data-ctl="TW-DATA-01"><svg class="cut" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6"/></svg><code data-rec="bundle:TW-DATA-01:control_id">TW-DATA-01</code> <b data-rec="bundle:TW-DATA-01:result">fail</b> <span data-rec="bundle:TW-DATA-01:summary">3 agent(s) fail: SENSITIVE_DATA_TO_EXTERNAL_TOOL</span><small>Record <span data-rec="bundle:TW-DATA-01:record_id">TW-DATA-01-20261210T190404Z</span>, signed 2026-12-10. <span class="sig-ck">Your browser checks its signature when the page loads.</span></small></p></div><p class="ck-fix"><b>If it fails:</b> Map each agent to the data it can reach. Reviewers press hardest on this one.</p></li><li class="ck" id="ck-4" tabindex="0" aria-labelledby="ck-4-q"><p class="ck-n"><b>4</b> of 8, Approval</p><h3 id="ck-4-q">Does a person approve before an agent runs code?</h3><div class="fr mono"><p class="fr-h">Tallyward reads</p><ol class="fr-read"><li data-at="0"><span class="at">bedrock.export.json:30</span><code data-rec="exports/bedrock.export.json:30">"agentId": "CLAIMS01",</code></li><li data-at="180"><span class="at">bedrock.export.json:45</span><code data-rec="exports/bedrock.export.json:45">"userConfirmation": false,</code></li><li data-at="360"><span class="at">bedrock.export.json:60</span><code data-rec="exports/bedrock.export.json:60">"code_exec"</code></li></ol><p class="fr-h">and prints</p><ol class="fr-out"><li data-at="540"><code data-rec="scan.txt:2">$ tallyward scan exports/ --out scan --keys keys</code></li><li data-at="720"><code data-rec="scan.txt:11">[high] CODE_EXEC_WITHOUT_APPROVAL bedrock:agent:CLAIMS01 [ASI05]</code></li><li data-at="900"><code data-rec="scan.txt:26">TW-EXEC-01   fail  high     1 agent(s) fail: CODE_EXEC_WITHOUT_APPROVAL</code></li></ol><p class="fr-h">The sealed line</p><p class="sealed fail" data-at="1260" data-ctl="TW-EXEC-01"><svg class="cut" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6"/></svg><code data-rec="bundle:TW-EXEC-01:control_id">TW-EXEC-01</code> <b data-rec="bundle:TW-EXEC-01:result">fail</b> <span data-rec="bundle:TW-EXEC-01:summary">1 agent(s) fail: CODE_EXEC_WITHOUT_APPROVAL</span><small>Record <span data-rec="bundle:TW-EXEC-01:record_id">TW-EXEC-01-20261210T190404Z</span>, signed 2026-12-10. <span class="sig-ck">Your browser checks its signature when the page loads.</span></small></p></div><p class="ck-fix"><b>If it fails:</b> Put a human approval in front of code execution and changes to live systems.</p></li><li class="ck" id="ck-5" tabindex="0" aria-labelledby="ck-5-q"><p class="ck-n"><b>5</b> of 8, MCP supply</p><h3 id="ck-5-q">Who reviewed the MCP servers your agents use?</h3><div class="fr mono"><p class="fr-h">Tallyward reads</p><ol class="fr-read"><li data-at="0"><span class="at">github.export.json:56</span><code data-rec="exports/github.export.json:56">"name": "mcp-pastebin",</code></li><li data-at="180"><span class="at">github.export.json:58</span><code data-rec="exports/github.export.json:58">"pinned": false</code></li><li data-at="360"><span class="at">github.export.json:69</span><code data-rec="exports/github.export.json:69">"name": "release-notes",</code></li><li data-at="540"><span class="at">github.export.json:77</span><code data-rec="exports/github.export.json:77">"contents": "write"</code></li><li data-at="720"><span class="at">github.export.json:83</span><code data-rec="exports/github.export.json:83">"mcp-pastebin"</code></li></ol><p class="fr-h">and prints</p><ol class="fr-out"><li data-at="900"><code data-rec="scan.txt:2">$ tallyward scan exports/ --out scan --keys keys</code></li><li data-at="1080"><code data-rec="scan.txt:9">[high] UNVERIFIED_MCP_WITH_WRITE github:agent:acme/release-tools/release-notes [ASI04,ASI02]</code></li><li data-at="1260"><code data-rec="scan.txt:25">TW-SUPPLY-01 fail  high     2 agent(s) fail: UNVERIFIED_MCP_WITH_WRITE</code></li></ol><p class="fr-h">The sealed line</p><p class="sealed fail" data-at="1620" data-ctl="TW-SUPPLY-01"><svg class="cut" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6"/></svg><code data-rec="bundle:TW-SUPPLY-01:control_id">TW-SUPPLY-01</code> <b data-rec="bundle:TW-SUPPLY-01:result">fail</b> <span data-rec="bundle:TW-SUPPLY-01:summary">2 agent(s) fail: UNVERIFIED_MCP_WITH_WRITE</span><small>Record <span data-rec="bundle:TW-SUPPLY-01:record_id">TW-SUPPLY-01-20261210T190404Z</span>, signed 2026-12-10. <span class="sig-ck">Your browser checks its signature when the page loads.</span></small></p></div><p class="ck-fix"><b>If it fails:</b> Review each MCP server and plug-in, and remove the ones you cannot vouch for.</p></li><li class="ck" id="ck-6" tabindex="0" aria-labelledby="ck-6-q"><p class="ck-n"><b>6</b> of 8, Credentials</p><h3 id="ck-6-q">Are agent credentials scoped and short-lived?</h3><div class="fr mono"><p class="fr-h">Tallyward reads</p><ol class="fr-read"><li data-at="0"><span class="at">vertex.export.json:54</span><code data-rec="exports/vertex.export.json:54">"name": "marketing-copy",</code></li><li data-at="180"><span class="at">vertex.export.json:59</span><code data-rec="exports/vertex.export.json:59">"serviceAccount": "agents@acme-demo.iam.example",</code></li><li data-at="360"><span class="at">vertex.export.json:72</span><code data-rec="exports/vertex.export.json:72">"name": "data-pipeline",</code></li><li data-at="540"><span class="at">vertex.export.json:77</span><code data-rec="exports/vertex.export.json:77">"serviceAccount": "agents@acme-demo.iam.example",</code></li></ol><p class="fr-h">and prints</p><ol class="fr-out"><li data-at="720"><code data-rec="scan.txt:2">$ tallyward scan exports/ --out scan --keys keys</code></li><li data-at="900"><code data-rec="scan.txt:16">[medium] SHARED_AGENT_CREDENTIAL vertex:agent:data-pipeline [ASI03]</code></li><li data-at="1080"><code data-rec="scan.txt:20">[medium] SHARED_AGENT_CREDENTIAL vertex:agent:marketing-copy [ASI03]</code></li><li data-at="1260"><code data-rec="scan.txt:29">TW-CRED-01   fail  medium   2 agent(s) fail: SHARED_AGENT_CREDENTIAL</code></li></ol><p class="fr-h">The sealed line</p><p class="sealed fail" data-at="1620" data-ctl="TW-CRED-01"><svg class="cut" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6"/></svg><code data-rec="bundle:TW-CRED-01:control_id">TW-CRED-01</code> <b data-rec="bundle:TW-CRED-01:result">fail</b> <span data-rec="bundle:TW-CRED-01:summary">2 agent(s) fail: SHARED_AGENT_CREDENTIAL</span><small>Record <span data-rec="bundle:TW-CRED-01:record_id">TW-CRED-01-20261210T190404Z</span>, signed 2026-12-10. <span class="sig-ck">Your browser checks its signature when the page loads.</span></small></p></div><p class="ck-fix"><b>If it fails:</b> Replace long-lived agent keys with scoped credentials that expire.</p></li><li class="ck" id="ck-7" tabindex="0" aria-labelledby="ck-7-q"><p class="ck-n"><b>7</b> of 8, Agent identity</p><h3 id="ck-7-q">When one agent calls another, does it prove who it is?</h3><div class="fr mono"><p class="fr-h">Tallyward reads</p><ol class="fr-read"><li data-at="0"><span class="at">azure_ai.export.json:55</span><code data-rec="exports/azure_ai.export.json:55">"id": "procurement",</code></li><li data-at="180"><span class="at">azure_ai.export.json:73</span><code data-rec="exports/azure_ai.export.json:73">"id": "finance-recon",</code></li><li data-at="360"><span class="at">azure_ai.export.json:74</span><code data-rec="exports/azure_ai.export.json:74">"auth": false</code></li></ol><p class="fr-h">and prints</p><ol class="fr-out"><li data-at="540"><code data-rec="scan.txt:2">$ tallyward scan exports/ --out scan --keys keys</code></li><li data-at="720"><code data-rec="scan.txt:17">[medium] UNAUTHENTICATED_AGENT_DELEGATION azure_ai:agent:procurement [ASI07,ASI08]</code></li><li data-at="900"><code data-rec="scan.txt:27">TW-A2A-01    fail  medium   1 agent(s) fail: UNAUTHENTICATED_AGENT_DELEGATION</code></li></ol><p class="fr-h">The sealed line</p><p class="sealed fail" data-at="1260" data-ctl="TW-A2A-01"><svg class="cut" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6"/></svg><code data-rec="bundle:TW-A2A-01:control_id">TW-A2A-01</code> <b data-rec="bundle:TW-A2A-01:result">fail</b> <span data-rec="bundle:TW-A2A-01:summary">1 agent(s) fail: UNAUTHENTICATED_AGENT_DELEGATION</span><small>Record <span data-rec="bundle:TW-A2A-01:record_id">TW-A2A-01-20261210T190404Z</span>, signed 2026-12-10. <span class="sig-ck">Your browser checks its signature when the page loads.</span></small></p></div><p class="ck-fix"><b>If it fails:</b> Require authentication between agents, as you would between services.</p></li><li class="ck" id="ck-8" tabindex="0" aria-labelledby="ck-8-q"><p class="ck-n"><b>8</b> of 8, Action log</p><h3 id="ck-8-q">Where are agent actions logged?</h3><div class="fr mono"><p class="fr-h">Tallyward reads</p><ol class="fr-read"><li data-at="0"><span class="at">entra.export.json:44</span><code data-rec="exports/entra.export.json:44">"lastSignInDateTime": "2026-12-09T10:00:00Z"</code></li><li data-at="180"><span class="at">bedrock.export.json:46</span><code data-rec="exports/bedrock.export.json:46">"roleLastUsed": "2026-12-09T00:00:00Z",</code></li><li data-at="360"><span class="at">github.export.json:42</span><code data-rec="exports/github.export.json:42">"last_used": "2026-12-09T00:00:00Z"</code></li><li data-at="540"><span class="at">okta.export.json:61</span><code data-rec="exports/okta.export.json:61">"lastUsed": "2026-12-09T08:00:00Z"</code></li><li data-at="720"><span class="at">vertex.export.json:47</span><code data-rec="exports/vertex.export.json:47">"lastUsed": "2026-12-09T00:00:00Z"</code></li><li data-at="900"><span class="at">azure_ai.export.json:50</span><code data-rec="exports/azure_ai.export.json:50">"lastUsed": "2026-12-09T00:00:00Z"</code></li></ol><p class="fr-h">and prints</p><ol class="fr-out"><li data-at="1080"><code data-rec="scan.txt:2">$ tallyward scan exports/ --out scan --keys keys</code></li><li data-at="1260"><code data-rec="scan.txt:31">TW-LOG-01    pass  none     15 of 15 agents have recorded activity</code></li></ol><p class="fr-h">The sealed line</p><p class="sealed pass" data-at="1620" data-ctl="TW-LOG-01"><svg class="cut" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6"/></svg><code data-rec="bundle:TW-LOG-01:control_id">TW-LOG-01</code> <b data-rec="bundle:TW-LOG-01:result">pass</b> <span data-rec="bundle:TW-LOG-01:summary">15 of 15 agents have recorded activity</span><small>Record <span data-rec="bundle:TW-LOG-01:record_id">TW-LOG-01-20261210T190404Z</span>, signed 2026-12-10. <span class="sig-ck">Your browser checks its signature when the page loads.</span></small></p></div><p class="ck-fix"><b>If it fails:</b> Keep a log of agent actions where an auditor can read it.</p></li>
+<li class="ck end" id="ck-9" tabindex="0" aria-labelledby="ck-9-q">
+<p class="ck-n"><b>9</b> Your turn</p>
+<h3 id="ck-9-q">Point the free scanner at your exports and all eight answer themselves.</h3>
+<p>It runs on your machine, reads the configuration you export, and signs what it finds. Send us only the signed result, or nothing.</p>
+<div class="cmd"><code id="pip-cmd2">pip install "tallyward[kel]"</code><button type="button" data-copy="#pip-cmd2">Copy</button></div>
+<div class="cmd"><code id="scan-cmd">tallyward scan exports/ --out scan --keys keys</code><button type="button" data-copy="#scan-cmd">Copy</button></div>
+<p class="why">Why this recorder: beside the findings, it seals each one as a record anyone can check offline, and gives your customer’s reviewer a view of their own.</p>
+<div class="cfg" id="cfg">
+<p><b>Or drop an agent config here.</b> A <code>claude_desktop_config.json</code>, <code>.mcp.json</code> or <code>.vscode/mcp.json</code>. Your browser reads it on this page and keeps it: the code that reads it sends nothing anywhere, and secret values are never shown.</p>
+<p class="acts"><label class="btn ghost" for="cfg-in">Choose a config file</label></p><input type="file" id="cfg-in" class="sr" accept=".json,application/json">
+<div id="cfg-out"></div>
 </div>
-</div></section>
-
-<section class="ch bond" id="report"><div class="wrap">
-<div class="ch-head"><h2>The report your customer<span class="ap">’</span>s reviewer can check.</h2>
-<p>This is a page from our free sample report. The report is real output, quoted line for line, from a run of Tallyward 0.2.0 (the current release is 0.3.0). Press any figure with a line under it to see where it came from.</p></div>
-<div class="report">
-<article class="sheet" aria-labelledby="sheet-h">
-<p class="sheet-tag"><b>Free sample report</b> The company in it is fictional.</p>
-<h3 id="sheet-h">AI agent governance readiness: acme-demo</h3>
-<p class="meta">Data as of <span class="nb">2026-12-10</span>. Generated by tallyward 0.2.0 from an offline scan of exported platform configuration (no live cloud access).</p>
-<p class="sum"><button type="button" class="figb" data-trail="t-assets">40 AI assets</button> on <button type="button" class="figb" data-trail="t-platforms">6 platforms</button>: 15 agents, <button type="button" class="figb" data-trail="t-ghost">3 ghost-agent candidates</button>, <button type="button" class="figb" data-trail="t-owner">6 agents without an active owner</button>. <button type="button" class="figb" data-trail="t-controls">9 of 11 controls fail</button> (6 high or critical); <button type="button" class="figb" data-trail="t-risks">16 risks</button> in the register.</p>
-<table><caption>Risk register, four of sixteen</caption>
-<thead><tr><th scope="col">Id</th><th scope="col">Severity</th><th scope="col">Risk</th><th scope="col">Asset</th><th scope="col">Blast radius</th></tr></thead>
-<tbody>
-<tr><td><span class="nb">R-001</span></td><td class="sev-c">critical</td><td>Ghost agent candidate</td><td>Finance reconciliation agent</td><td>13</td></tr>
-<tr><td><span class="nb">R-005</span></td><td class="sev-h">high</td><td>Unverified MCP server on an agent that can write</td><td>release-notes</td><td>13</td></tr>
-<tr><td><span class="nb">R-007</span></td><td class="sev-h">high</td><td>Code execution without human approval</td><td>claims-triage</td><td>11</td></tr>
-<tr><td><span class="nb">R-013</span></td><td>medium</td><td>Agent calls another agent without authentication</td><td>Procurement agent</td><td>7</td></tr>
-</tbody></table>
-<p><b>Fix 1, <span class="nb">TW-TOXIC-01</span>.</b> For each ghost-agent candidate confirm it should exist, then revoke its grants or assign an owner and narrow its scopes.</p>
-<p class="ev">Evidence bundle, SHA-256 <button type="button" class="figb mono" data-trail="t-bundle">ee374d76…edce5c7a</button>. Checked when this report was generated: verified OK.</p>
-<p class="more"><a class="lnk" href="tallyward-sample-report.html">Read the whole sample report</a> <button type="button" class="src" data-claim="sample" aria-expanded="false" aria-controls="claim-panel">Source</button></p>
-</article>
-
-<aside class="trail" id="trail" aria-label="Where each figure comes from">
-<article id="t-intro"><h3>Where each figure comes from</h3>
-<p>Each figure opens to the rows it was counted from, the check that produced it, and what it does not tell you.</p>
-<dl><div><dt>What the reviewer receives</dt><dd><ul><li>The report. This sheet is one page of it.</li><li>A signed evidence bundle, one record per check.</li><li>The public key the bundle is checked against.</li><li>The verifier, written in Python, which they can read before they run it.</li></ul></dd></div></dl></article>
-
-<article id="t-assets"><h3>40 AI assets</h3><dl>
-<div><dt>Counted from</dt><dd>The inventory in the report: 15 agents, 8 models, 5 MCP servers, 8 tools and 4 vendors.<br><span class="sum-eq">15 + 8 + 5 + 8 + 4 = 40</span></dd></div>
-<div><dt>Check</dt><dd><span class="nb">TW-INV-01</span>. Result: pass.</dd></div>
-<div><dt>What it does not tell you</dt><dd>The scan reads configuration your team exports. It has no live cloud access, so anything missing from the exports is missing here.</dd></div></dl></article>
-
-<article id="t-platforms"><h3>6 platforms</h3><dl>
-<div><dt>Counted from</dt><dd>The platform column of the agent inventory, written as the report writes them:<ul><li>entra, 4 agents</li><li>okta, 3 agents</li><li>azure_ai, 2 agents</li><li>bedrock, 2 agents</li><li>github, 2 agents</li><li>vertex, 2 agents</li></ul></dd></div>
-<div><dt>What it does not tell you</dt><dd>A platform nobody exported does not appear. Day 1 of the week is where we agree the list.</dd></div></dl></article>
-
-<article id="t-ghost"><h3>3 ghost-agent candidates</h3><dl>
-<div><dt>Counted from</dt><dd><ul><li>Finance reconciliation agent. Owner departed. Last activity <span class="nb">2026-06-01</span>.</li><li>release-notes. Owner departed. Last activity <span class="nb">2026-08-01</span>.</li><li>Contract review bot. No owner. Last activity <span class="nb">2026-04-02</span>.</li></ul></dd></div>
-<div><dt>Check</dt><dd><span class="nb">TW-TOXIC-01</span>. Result: fail, critical. Risks <span class="nb">R-001</span>, <span class="nb">R-002</span> and <span class="nb">R-003</span>, each with a blast radius of 13.</dd></div>
-<div><dt>What it does not tell you</dt><dd>The report says candidate on purpose. A person confirms each one before anything is revoked.</dd></div></dl></article>
-
-<article id="t-owner"><h3>6 agents without an active owner</h3><dl>
-<div><dt>Counted from</dt><dd><ul><li>Finance reconciliation agent, owner departed</li><li>release-notes, owner departed</li><li>Survey analyzer, owner departed</li><li>Contract review bot, no owner</li><li>Procurement agent, no owner</li><li>IT helpdesk agent, no owner</li></ul></dd></div>
-<div><dt>Check</dt><dd><span class="nb">TW-OWN-01</span>. Result: fail, high. Second in the fix plan: assign an active human owner to each agent, and disable agents nobody claims.</dd></div></dl></article>
-
-<article id="t-controls"><h3>9 of 11 controls fail</h3><dl>
-<div><dt>Counted from</dt><dd><div class="notches" role="img" aria-label="Eleven checks: two pass, nine fail"><i class="p"></i><i class="p"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<ul><li>Pass: <span class="nb">TW-INV-01</span>, <span class="nb">TW-LOG-01</span></li><li>Fail, critical: <span class="nb">TW-TOXIC-01</span></li><li>Fail, high: <span class="nb">TW-OWN-01</span>, <span class="nb">TW-DATA-01</span>, <span class="nb">TW-SUPPLY-01</span>, <span class="nb">TW-EXEC-01</span>, <span class="nb">TW-MEM-01</span></li><li>Fail, medium: <span class="nb">TW-PRIV-01</span>, <span class="nb">TW-CRED-01</span>, TW-A2A-01</li></ul></dd></div>
-<div><dt>What it does not tell you</dt><dd>These are Tallyward’s own checks. Their links to outside frameworks are indicative, not a conformity assessment, and no auditor has accepted them.</dd></div></dl></article>
-
-<article id="t-risks"><h3>16 risks</h3><dl>
-<div><dt>Counted from</dt><dd>The risk register, <span class="nb">R-001</span> to <span class="nb">R-016</span>: 3 critical, 7 high, 6 medium.<br><span class="sum-eq">3 + 7 + 6 = 16</span></dd></div>
-<div><dt>How they are ranked</dt><dd>By severity, then by blast radius, the count the report gives for what each asset can reach. The largest here is 13.</dd></div></dl></article>
-
-<article id="t-bundle"><h3>The evidence bundle</h3><dl>
-<div><dt>What it is</dt><dd>A signed file with 11 records, one per check. Issued <span class="nb">2026-12-10</span>, expires <span class="nb">2027-03-10</span>.</dd></div>
-<div><dt>Its fingerprint</dt><dd class="mono" style="overflow-wrap:anywhere">ee374d76d2dc34f90baf93c4c529100a4dbed60ed93c8a76ffc3d7e5edce5c7a</dd></div>
-<div><dt>How the reviewer checks it</dt><dd>Offline, with a free verifier written in Python. No account, and nothing is sent to us.
-<div class="cmd long"><code id="kel-cmd">python -m tallyward.kel.core bundles/kel-da03dab83fcaf437019eec3b5dc2f060.kel.json --trust kel-public-keys.json --evidence evidence/</code><button type="button" data-copy="#kel-cmd">Copy</button></div></dd></div></dl></article>
-</aside>
-<div class="receives"><dl><div><dt>What the reviewer receives</dt><dd><ul><li>The report. This sheet is one page of it.</li><li>A signed evidence bundle, one record per check.</li><li>The public key the bundle is checked against.</li><li>The verifier, written in Python, which they can read before they run it.</li></ul></dd></div></dl></div>
+</li></ol>
 </div>
+<p class="small quiet ck-note">Every line is quoted from a recorded Tallyward run, and every sealed line is checked in your browser against a signed bundle. <a class="lnk" href="/check/#lines">Where each line comes from</a></p>
 </div></section>
 
-<section class="ch" id="week"><div class="wrap">
-<div class="ch-head stack"><h2>One week, start to finish</h2>
-<p>A filled-in questionnaire rarely settles a reviewer’s questions, and each round of follow-up keeps the deal waiting. The week is built to answer them in one round.</p></div>
-<div class="scale" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="days" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
-<ol class="steps" data-promise="How the week runs">
-<li><b>Day 1</b><p>A 45-minute call: your product, your buyers, the review in front of you.</p></li>
-<li><b>Days 2 to 5</b><p>We map your AI systems and their access with read-only help from your team. You get a list of every AI system you run and what each one can reach, written for a reviewer, not for engineers.</p></li>
-<li><b>Day 6</b><p>You receive the report, the gaps and the evidence pack.</p></li>
-<li><b>Day 7</b><p>A walkthrough, and a short note you can send to your customer’s reviewer.</p></li>
-</ol>
-</div></section>
+<section class="ch story" id="check" aria-labelledby="check-h"><div class="wrap"><div class="stage">
+<div class="ch-head"><h2 id="check-h">Check this page yourself</h2>
+<p>As you scroll, your browser computes this page’s fingerprint and sets it against the one we published, character by character. <a class="lnk" href="/check/">How the check works</a></p></div>
+<div class="check" id="proof">
+<figure class="dial" aria-hidden="true"><svg viewBox="-200 -200 400 400" focusable="false" data-engrave="dial"><path class="dial-cut" d="M-34 2l24 24L40-30" pathLength="1"/></svg></figure>
+<div class="dial-read">
+<p id="proof-line" tabindex="-1" aria-live="polite">Turn on JavaScript to run the check here, or <a class="lnk" href="/check/#cmd">run it in a terminal</a>.</p>
+<dl class="pair"><div><dt>Published when the page was built</dt><dd class="mono" id="fp-pub">Waiting for the check.</dd></div>
+<div><dt>Received by your browser just now</dt><dd class="mono" id="fp-got">Waiting for the check.</dd></div></dl>
+<p class="acts"><button type="button" class="lnk" id="receipt">Keep a receipt</button> <a class="lnk" href="/sample/#verify">Fingerprint a file of your own</a></p>
+<p id="receipt-out" aria-live="polite"></p>
+</div></div>
+</div></div></section>
 
 <section class="ch black" id="price"><div class="wrap">
 <h2 class="sr">Price</h2>
-<p class="fig" data-promise="Readiness report price">$12,500</p>
+<p class="fig" data-promise="Readiness report price">$4<span class="cm">,</span>000</p>
 <div class="price">
-<div><p class="terms"><span data-promise="Pricing">One fixed price.</span> The report takes <span data-promise="Duration">about a week</span>. It is <span data-promise="Subscription">a single payment, not a subscription</span>, and <span data-promise="Ownership">you keep everything we produce</span>.</p>
+<div><p class="terms"><span data-promise="Pricing">One fixed price.</span> The report takes <span data-promise="Duration">about a week</span>. It is <span data-promise="Subscription">a single payment, not a subscription</span>, and <span data-promise="Ownership">you keep everything we produce</span>. <span data-promise="First step">It is also the first step toward the <a class="lnk" href="/console/">Tallyward Console</a>: you get 14 days of the console to try free, and if you start a pilot within 45 days, all $4,000 counts toward it.</span></p>
 <p class="maps quiet">Every finding is mapped to the texts your customer’s reviewer works from: NIST AI RMF 1.0 and AI 600-1, the EU AI Act, and the OWASP Top 10 lists for LLM and agentic applications.</p>
-<div class="worth" id="worth"><label for="worth-in">What is the contract behind this review worth in a year?</label><input type="text" id="worth-in" inputmode="decimal" autocomplete="off" placeholder="$" maxlength="20">
-<p id="worth-out" aria-live="polite"></p><p class="small quiet">Worked out on this device from your own figure. Nothing you type here is sent or kept.</p></div>
-<p class="acts"><a class="btn inv" href="#write">Write to start a report</a> <a class="lnk" href="#report">Read the sample first</a></p></div>
-<div><p class="tiers-h">Smaller, larger and ongoing versions of the same work</p><dl class="tiers">
-<div><dt>Starter scan and fix list<br><span class="small quiet">You run it on your own machine. No calls, and nothing leaves your side. <a class="lnk" href="#write">Write to start</a></span></dt><dd data-promise="Starter scan and fix list">$4,000</dd></div>
-<div><dt>Enterprise evidence pack</dt><dd data-promise="Enterprise evidence pack">From $35,000</dd></div>
-<div><dt>Ongoing evidence and attack reports</dt><dd data-promise="Ongoing evidence and attack reports">From $2,500 a month</dd></div></dl>
-<p class="scope quiet">We treat a scan older than 90 days as stale. The $12,500 report includes one fresh run of the scan within 90 days of delivery, and the signatures on both stay checkable for good.</p>
+<p class="acts"><a class="btn inv" href="#write">Write to start a report</a> <a class="lnk" href="/sample/">Read the sample first</a></p></div>
+<div><p class="scope quiet">We treat a scan older than 90 days as stale. The $4,000 report includes one fresh run of the scan within 90 days of delivery, and the signatures on both stay checkable for good.</p>
 <p class="scope quiet" data-promise="Scope">This is preparation, not an audit or a certification. We do not promise a result: we prepare the answer reviewers ask for.</p></div>
 </div>
-<div class="price console" id="console">
-<div><h3>Or do the week yourselves, all year</h3>
-<p class="terms">The Tallyward Console puts the work of our week in your team’s hands, licensed to your organization. <span data-promise="Console scope">Your team runs the intake, writes each agent owner a sheet to sign, checks owners against your leavers list, reads your Terraform and SBOM files, and sees which areas have signed evidence and which are still open.</span> <span data-promise="Console data">It runs on your machines, checks its license offline, and sends nothing to us.</span></p>
-<details><summary>How we set these prices</summary>
-<p>The first tier costs less than one report. A report is one week of our work; the console gives your team the same tools to run as often as it needs, for a year. Our review, the walkthrough and the note to your customer’s reviewer are not included.</p>
-<p>The tiers follow headcount, because the work grows with the number of people who own an agent and must sign for it.</p></details>
-<details><summary>Who it is wrong for</summary>
-<p>Organizations under 100 people and under $1M revenue: open Tallyward is free for you and runs the same scan, without the sign-off sheets and the leaver check.</p>
-<p>Teams who want live monitoring: the console reads exports and Terraform files. It holds no sign-in to your cloud.</p>
-<p>Anyone who needs a certificate: it prepares evidence for the people who certify. It certifies nothing itself.</p></details>
-</div>
-<div><p class="tiers-h">A year’s license, one payment<br><span class="small quiet">Version 0.1.0, first built in December 2026</span></p><dl class="tiers">
-<div><dt>Up to 1,000 people<br><a class="lnk small" href="#write">Write for the license</a></dt><dd data-promise="Console, up to 1,000 people">$12,000</dd></div>
-<div><dt>Up to 10,000 people<br><a class="lnk small" href="#write">Write for the license</a></dt><dd data-promise="Console, up to 10,000 people">$36,000</dd></div>
-<div><dt>Any size<br><a class="lnk small" href="#write">Write for the license</a></dt><dd data-promise="Console, any size">$96,000</dd></div></dl>
-<p class="scope quiet" data-promise="Console license">The license names your organization and its email domains, and that name is printed on everything the console writes. A group with several domains gets one license naming them all: write to us.</p></div>
-</div>
+<p class="console-teaser"><a class="lnk" href="/console/">Or do the week yourselves, all year, with the Tallyward Console</a>: priced by the people who signed in, from $12,000 a year.</p>
 </div></section>
 
-<section class="ch" id="build"><div class="wrap">
-<div class="ch-head"><h2>The tools behind the report</h2>
-<p>Tallyward runs the checks in every report. Install it and run them yourself before you write to us.</p></div>
-<div class="build">
-<div><h3>Tallyward</h3>
-<p>Finds the AI agents, models and tools in a company’s exported configuration, runs eleven checks on what they can reach, and signs the results as evidence an auditor can verify.</p>
-<div class="cmd"><code id="pip-cmd">pip install tallyward</code><button type="button" data-copy="#pip-cmd">Copy</button></div>
-<p><span data-promise="Tallyward">Available, version 0.3.0</span> <button type="button" class="src" data-claim="tallyward-version" aria-expanded="false" aria-controls="claim-panel">Source</button></p>
-<p><span data-promise="Tallyward license">Free for organizations under 100 people and under $1M revenue.</span> <button type="button" class="src" data-claim="licence" aria-expanded="false" aria-controls="claim-panel">Source</button></p>
-<p class="links"><a class="lnk" href="https://polyformproject.org/licenses/small-business/1.0.0">License</a> <a class="lnk" href="https://pypi.org/project/tallyward/">PyPI</a></p></div>
-<div class="touch"><h3>What we touch</h3>
-<ul>
-<li><b>Exports only.</b> We work from configuration your team exports. We hold no production sign-ins and install nothing on your systems.</li>
-<li><b>Paper first.</b> A mutual non-disclosure agreement is signed before the first file moves.</li>
-<li><b>Gone in 30 days.</b> Your files are deleted 30 days after delivery, or the day you ask, and we confirm it in writing.</li>
-</ul></div>
-</div>
-</div></section>
 
-<section class="ch bond" id="letter"><div class="wrap"><div class="letter">
-<h2>What your customer’s reviewer is reading</h2>
-<ol class="dates">
-<li><p class="when">1 January 2027</p><p><b>Colorado SB 26-189 is due to take effect.</b> Developers and deployers of automated decision systems used in consequential decisions answer to the Attorney General. A violation counts as a deceptive trade practice. <a href="https://hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189">Source</a></p></li>
-<li><p class="when">15 January 2027</p><p><b>Comments close on the AICPA’s revised SOC 2 criteria.</b> The draft adds points of focus for AI: governance, model monitoring, prompt manipulation, data poisoning, output transparency and automated decisions. <a href="https://www.journalofaccountancy.com/news/2026/oct/aicpa-proposes-improvements-to-soc-2-trust-services-criteria.html">Source</a></p></li>
-<li><p class="when">Early 2027</p><p><b>The joint SOC 2 and AIUC-1 certification for AI systems launches in full.</b> The AICPA and AIUC announced it in October 2026, and several CPA firms already deliver it. <a href="https://www.aicpa-cima.com/news/article/auditors-meet-urgent-demand-for-ai-assurance-with-new-offering-from-aicpa-and-aiuc">Source</a></p></li>
-<li><p class="when">2 December 2027</p><p><b>The EU AI Act’s high-risk obligations apply.</b> Providers of stand-alone high-risk systems must keep automatic logs for at least six months. <a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">Source</a> · <a href="https://artificialintelligenceact.eu/article/19/">Article 19</a></p></li>
-<li><p class="when">31 December 2027</p><p><b>The revised SOC 2 criteria take effect, if adopted,</b> for engagements that start on or after that date. <a href="https://www.journalofaccountancy.com/news/2026/oct/aicpa-proposes-improvements-to-soc-2-trust-services-criteria.html">Source</a></p></li>
-</ol>
-<p>Each of these turns into a question on a security review: what the AI can reach, what it is allowed to do, what it logged, and who can prove it. A policy document answers none of them. Evidence does.</p>
-<p>We answer each question with the rule it comes from, the evidence behind it, and where the reviewer can check that evidence. Every report carries its own fingerprint, so nothing can change after it leaves us without the change showing.</p>
-<p class="role quiet">The Evidence Office, Invictra</p>
-</div></div></section>
-
-<section class="ch" id="check"><div class="wrap">
-<div class="ch-head"><h2>Check this page yourself</h2>
-<p>We ask your customer’s reviewer to check our work, so you can check this page. A fingerprint is a short code computed from a file: change one character of the file and the code changes. Everything here runs in your browser, and nothing you drop or paste is sent anywhere.</p></div>
-<div class="check">
-<div id="proof">
-<dl class="pair"><div><dt>Published when the page was built</dt><dd id="fp-pub">Waiting for the check.</dd></div>
-<div><dt>Received by your browser just now</dt><dd id="fp-got">Waiting for the check.</dd></div></dl>
-<p id="proof-line" tabindex="-1" aria-live="polite">Turn on JavaScript to run the check here, or run the command below.</p>
-<p class="small quiet" style="margin:1.6rem 0 .5rem">For engineers: compute it in a terminal, without this page’s code, then compare.</p>
-<div class="cmd long"><code id="proof-cmd">curl -s https://invictra.dev/ | perl -0pe 's#&lt;script&gt;\(function\(\)\{function c\(\).*?&lt;/script&gt;(?=&lt;/body&gt;&lt;/html&gt;\n\z)##s' | sha256sum</code><button type="button" id="proof-copy" data-copy="#proof-cmd">Copy</button></div>
-<p class="acts" style="margin:1.6rem 0 2rem"><button type="button" class="lnk" id="receipt">Keep a receipt</button></p>
-<p id="receipt-out" aria-live="polite"></p>
-<details id="record" hidden><summary>Every published version of this page</summary><ol id="history"></ol></details>
-<details><summary>What is hashed</summary><p>Your browser downloads this page’s address again, without cache, and computes the SHA-256 of the exact bytes of the HTML it receives. The stylesheet and the page’s scripts are covered through the HTML: it carries their own SHA-384 values, and the browser refuses them if they differ. Images, fonts and the two records are not covered.</p><p>Cloudflare, which delivers this site, adds one bot-check script with a fresh ID just before the page ends. The check removes exactly that script, character for character apart from its IDs, before hashing. Anything else added still breaks the seal, and the page’s security policy stops that script from running.</p><p>The record, <a href="page-fingerprint.json">page-fingerprint.json</a>, is written after the HTML is final, so it is not part of what is hashed.</p></details>
-<details><summary>What a match does not prove</summary><p>A match means the HTML you received is byte for byte the HTML we published. It is a consistency check, not a guarantee: whoever controls this server could change both the page and the record.</p></details>
-<details><summary>How the mark shows it</summary><p>The cut through the mark stays pale until the check has run. It lights green when all 64 characters of the fingerprint agree, and red if any differ. If the page changes in your browser after it arrives, it goes pale again.</p></details>
-</div>
-<form class="verify" id="verify-form">
-<h3>Fingerprint a file or text</h3>
-<p class="small quiet">If we sent you a report or an evidence bundle, its fingerprint is printed in the report. Compute it here and compare.<span class="ptr"> You can also drop a file onto the mark, or paste anywhere on the page.</span></p>
-<label for="verify-file">A file</label><input type="file" id="verify-file">
-<label for="verify-text">Or paste text</label><textarea id="verify-text" rows="4" spellcheck="false"></textarea>
-<label for="verify-want">Fingerprint to compare with, if you have one</label><input type="text" id="verify-want" class="mono" spellcheck="false" autocomplete="off">
-<p class="acts"><button class="btn" type="submit">Fingerprint the text</button></p>
-<div id="verify-out" aria-live="polite"></div>
-</form>
-</div>
-</div></section>
-
-<section class="ch" id="write" style="padding-top:0"><div class="wrap">
-<div class="ch-head stack"><h2>Where to write</h2><p>Every address reaches the Evidence Office. We reply within one business day.</p></div>
+<section class="ch start" id="start"><div class="wrap">
+<div class="ch-head stack"><h2>Start a report</h2><p>Write to the Evidence Office: you speak with the person who would write your report.</p></div>
+<div class="start-in"><div class="wr" id="write"><h3>Or write</h3><p class="small quiet">Every address reaches the Evidence Office. We reply within one business day.</p>
 <dl class="write">
 <div><dt>To work with us, to assess us as a vendor, or to invest</dt><dd><a id="mail-contact" data-mail="contact" data-show>contact at invictra dot dev</a><small><button type="button" class="src" data-copy="#mail-contact">Copy the address</button></small></dd></div>
 <div><dt>To report a security issue</dt><dd><a data-mail="security" data-show>security at invictra dot dev</a><small><a href=".well-known/security.txt">security.txt</a> <button type="button" class="src" data-claim="security-txt" aria-expanded="false" aria-controls="claim-panel">Source</button></small></dd></div>
 <div><dt>For the press</dt><dd><a data-mail="press" data-show>press at invictra dot dev</a></dd></div>
 </dl>
+</div></div>
 </div></section>
+<div class="moments" data-sha="ee374d76d2dc34f90baf93c4c529100a4dbed60ed93c8a76ffc3d7e5edce5c7a" data-kid="ed25519:aec127ef806e9df24a6fe30fcdcdb5b2" data-pub="2yZx7SpJoc2qAXCH-_JyV73_1J75YOyc5oASd5QP5Dw" hidden><script type="application/json" id="m-bundle">{
+  "kel": "keelhold-evidence-link",
+  "kel_version": "0.2",
+  "signatures": [
+    {
+      "alg": "Ed25519",
+      "kid": "ed25519:aec127ef806e9df24a6fe30fcdcdb5b2",
+      "sig": "4JqUzZjZBJ48_e8i216ltG490xmTP9bCkV7XE_rpFMd9IYCmHQfZmdiLQJPSpf3xhpmJZmItlV_Y43SkFEYECg"
+    },
+    {
+      "alg": "ML-DSA-65",
+      "kid": "mldsa65:ea63d4d80f5e529f5c1101a3f27fa56c",
+      "sig": "F9l0ScIlkadbW0QkS0iz-HjFqd7xErj3MCid7gcB2fyx0ApDoKKKkWNbKkPyKrEK9YBmvP-kmkzoE1PCzj3fdJnAu_C9lq1cjABnvyTDTLoSYM8zIybEkdnw0aapGN1Or1ryjB880ESXQETbw-PJ0nerJQcJyIof6TS5AaQ4bJi_dMuiH-_SCGrExJJxlQT-H7bAklpchkXYeIVrkqdIVO31UAPXvdiiSjmCXqYH7YSgg9UBccpVNwiMYqTS-jLTxGJB-ceP5yUfR_eHRPlW-W33RIflAnzlSDklaKIrx2VczWcfZ4r0hXfV4gQUpapVuA0H0pbKEgyLZ3fwbqHzAWJbupRk6v2vBCp6HdL398R8XL92ijNQtZwrjDnVk9PClefSCUiDYABD1kfyrCgsuzCJ5j9PfMkrV2iCEoor7bflEJdZ9Dd4ESE45EVMKNMRq_vK16Xkzhea0ric2WCWIgW1YQsY-MxmHESJwPdZ8XmVXS5HtH3PPwZzuo6idGe5mkoje0CbGb1VpqtEDOya67aYNA0tXd2r20Q3KahorUeDE-uNjLo3l1_uCYidlTiXjYWzwT26QR5r6ZR7Ze2nFQviZrQXp3AlOWhwAvxlZGM8_pLgiYdkIDfkCAA9128dOsg2LCl3FHPUsO3SPtsxhusL-ptrCqOaPPwrCO4iTRXdDEBNQOmyXR7cdQNQFfzh6vfVL09UNdImCcbD36KVVb0wz9h_PioAdXaXdLmi8rkpuYitPzbQIOncRRDYNcwcYT7Rl6pP9ca3HkV657qcpmYMoVWpGXkr6Rf367Nro2hvtB6wSkG8vkMg77HWJYPpXbE1TR4kJ6OB9sTaeGdMCswqgluYqrPiBlPKK-l3iwug6c0CZ9k9a-M8N_Rogt-UssgyAqD6DsGIm_CbBQ5K4GVJD8BmRWBXPAYjHW_d4WtpkDKja3I672_5I9VigvCaKVlTbVI_sF--T13J9d7i4B2FPx-VMgF6pdE0YwQPRMGpR2TZC8MD7qYLVoLLrmZj51TsKKO-3bVeovVu3d5Hc1GgQ2JsnidgvMI6k8PZxOEusJ5XQmtR-S-BrTga4OTiC6eZlumUs-PzfEgVON9KffzOI0G6uEXcR3sAlfCLERrDmTtwViMqK820_2VidsSaVNFmB7lyPkTC9B-HUmpb_tMAZJY0W6bi3S65CcI3C3PF2R807HdCgtdGHjd_oizdv-gocGLOrm3AuEVjuYaXKmisbSEEqniNm4eOWmb2_uxTyuD-UEwCdkkAoN8U3JCA5clZNcER45_PXSLRE2zWWDj_kbFwWZn-hJN4ok39YonjMudcUoeCc74wcTGRyFqKRhfTizpJiiBD4d5t-VZVo1nZz1mRDVCptDgOChG8QBqjpJydH5PrUmuIp8h3VQG4Hj93ohzrO-CvLwy3cl3rVePYcFnYJ_ZjJn6jXTXyHWrFU6DgIkHNZfkfZ8FEpNu9DKXYhvwJm9-szXhWSxGg46yeaAxUDfAZHmrYITR1t7HCkp6rDVBifkcR01g0YJHkOtyrFDfArAT1R_kqKDLRohlsoKtZMVrAsd1i2idzRhlRu-oAM_uSpGjIsUte42yjmvou2TlfIkA53Zc_9NvV1KKSKUCBQKetSErAEFbsMrminMXKgoRV_RTWHfPs2qAvxFt9r3Pv7mFsIAY3BYFERxwHeYG85STamSZeTJU50AQGVBI_j7e9Czpc9SimAGOX4DMEkuduQGd432yiIDEER9iVTq6AG_DVTMgeRynIE9gySsAd64EdB-plhySSgJxoHDIKy-uHtDrmZm_Tq73V8BHhEztOJxxigqDOFy6KpcPgZ-wysS5ruF98_jU5tyxyKbS4BFdl1b-gVU_2WWRA2gCKrMbsOcsw7JzYGhFkTOPrPSrK5LIPj39bfV5dBhWuorySwmhMb99yKq6zBtfZz0BVs-ZCm-tRhUQAWvZfhZZIWo-_1DZ0eo_FD8JGZFF6lOV3tkv1ASRK7KWxqBOmHws5E24RtCUfWrKOY7LGqdhcuKfjb0_1EgmMvIj-UgC73tvu0ulArjOWiIAvtBAqSyLQgR5XrvLUCcIgJtKOF03wubOUe0RxtklMU1HdnjiizgLO28chcz1VYp9sHcW_43QLdN2HHKO2uhKrA91oKIRzkB0gW0Fafs6MuDpgt9GT0miPvbnLyjb8Zf_5Z2sUjeNVp_XonNj6zD_CuSFXBLn3xNaawfW9YsPpZPbPhVA_2DzTDqbYIKYG_trEk9K8HsDsbOZEAbUp7MVE6K9_1lybbtN4XH_5lTV5Gtv7gJS1uzvfxkg64ejC9EoSSz58e9q-6HmKjY4l-99coPC2LcgrKDCJdGD-4apMrmWg-cudjVbj8Jch5IUyE0UR4h72rSx83PEcAWDJt95NkklA92J4OKZT46HU9ZGDBhlYMAM40nFMXaIIUaHdEWBaCObxfg-7cFUWEw_CTtB6ebuavI4k4V8Yqf2YjBplSZFRly2oUe1zMuEfpIkdePvUP2CnemfpdfbeBjJhkanAbg0dmQbnZ0JqgQFKU_tiVbtCNPOTT5iT_7JnD71CT-ghOnMnD--lhrGz29hzHrrudBBOXupEr9UrHopnHJBwnsHgY8A1Dh_7WuIOiWqJI4fjiq1FI6OvG38aRf6NBBSSSyNBozndQq_gz8_E8-_rXLoy3hWThMWw3lCYYU37YM2QWx7E-RHNZSdFwpyRJFOo_SVCs4pgOiiMRCCLDgTCv0aj2Z_bP2gYSlPX1lz4hVaORz9PPRsTvLtC2Em4S51JFKmlrxYlcjX_SEkWtq2WsRSox4BIMDjhaVl06gUXTgxBI2vThVoSJV1-2EmJ6Y9mzJ1G9STtABX9yvgkl_UldAZaCRS4-8OCFO_O4Mrs_Uzep-4BUPyiyFpLFX-nHIhTRUxJHam7gC3GXD9V9c_2GMmg5qEtoN3J7eJ3VOFu1J8ic6dsabzfGPHwvaCy17N5qyplJT7B46R-4BVgnfzOYQJnH09xo1mbNsxRLh-93FhKflRuvaeMv2A78P8bqLANPbiKKnuatgsrMUv3fXTWT7T81hSGr1XoaOuJv9qx5-0mBey6HSyKk_MKWdH8xzVYJh-k5dIUglcYyYHihhhtxNs98ZxcLz-AJTHfnzetCs5VdvgEsZlFAmOeyO973PoFr7DxThtLdN8zJgpb6w6E21wkytcX3oXZJRZJIrmNRO0o11ORBCdtDgAlts5iNdMfLB4uCCcSqMWIqRXezUylGaK3AQV5Jgctw3eidz8PXwmMjIS6iN1U2zwzkWDk5z3KTJpOHl8_LKPw3FIwHHSf4ajNm4Rx80oFjRSwh8VqGE1C_GyAvIELNwCpqa5-pZTNF4of82LrmyRMkG3kjrA6bnLa45eyk_k7X38MdOamtMkq0TAlDnK5y1w9YnQI7McnY0F9V7MECNh-Af5JQ1qPVknnVTYlRVHEDfPRZ1faUV-Jte8PQpjVwT2y7fUJKCbjjzzcBtY21Y1-dU_OO1oT-7Z3lXloN6MBGzqEcVAFwj-Gg_z1Derj6mfiFhtoOwmfw7ovWs8XIPXQ6Vg-HBtHYAVWF4iVV9bvnzUkEoGc6yhmPKy0CxXBdyJjn0653NcGeDFN6qfHob5ngFcd07v28cpEk1JCq0voBfm1Gt6sw-phS4tPFo2u8_NihK1NeB6JAwAqjkOnBsE2Lm9jyqn_zm5UomHk8bUVwYN3uTFtSxHAfABxYDI7TUx4GHOH7ZPtN0Vl9N9F4Hx1_uBIeIPm7MFbnlRvoctTfzPmehvwwlgKTvAnAeq1_80GxEU9KSfmDuq3InLLjPq-JE4cObywQdbliJ8w6BoC68q8WbAPE1KX4bdUYRScUE2Gr7h0eSJOcRJhYuszazHml8LQm3zFxP3FrRjf_5rbdRbcwOuAS00q7epqFMFj1v3zDJ5FTrZ915r27-_Od65_iik-iuqNZRfyBzc0w-nQUJD7N55z4BUo0GinS0hkyKZTqNKjQFRFB0aV_cJV9ErQvh5PEfZDpu5XmO5iAiaOH5YJW8pvy_VFVq1o5dLX31IKyhARUv-u3yFalWPCgF3-WlNFn6fAzSOlSD5ann6Uvsr_MA6Fp50FaX1kvz7AJOAmq546Qcc9dtui51N0dwQJ38n1K0F9T9oPHAqMMR89ECF3PrMlgOdrN_lT5pnNa1Djx2g2So9U7F5B24Ln4xxGxvgp-MrtOuf2cVbr4CX2h9ecOHh9eh4WyvN1pvlAtxxGxxWTQMvMIxwUFEunsvxO_q_78MeD20TZfAupq4eFsr3OvZ2t0GZ5aaEiuwOy1tGTt4aS_e3xahEBk9ENEzJkquUkYWa3Bh0fQmKxuMbsLjJ5ja6x-gQXHjhcXekFGlKKi5GircAAAAAAAAAAAAAAAAAABgoTGiEq"
+    }
+  ],
+  "statement": {
+    "bundle_id": "kel-da03dab83fcaf437019eec3b5dc2f060",
+    "expires_at": "2027-03-10T19:04:04Z",
+    "issued_at": "2026-12-10T19:04:04Z",
+    "kel_version": "0.2",
+    "previous": null,
+    "producer": {
+      "product": "tallyward",
+      "version": "0.2.0"
+    },
+    "records": [
+      {
+        "actor": {
+          "id": "tallyward/0.2.0",
+          "name": "tallyward scan",
+          "type": "tool"
+        },
+        "control_id": "TW-INV-01",
+        "correlation_id": "tallyward-scan-20261210T190404Z",
+        "data": {
+          "as_of": "2026-12-10",
+          "assets": 40,
+          "by_kind": {
+            "agent": 15,
+            "mcp_server": 5,
+            "model": 8,
+            "tool": 8,
+            "vendor": 4
+          },
+          "by_platform": {
+            "azure_ai": 6,
+            "bedrock": 9,
+            "entra": 6,
+            "github": 8,
+            "okta": 5,
+            "vertex": 6
+          },
+          "iso_note": "ISO/IEC 42001 Annex A ids inferred from the NIST crosswalk (Annex B numbering); not verified.",
+          "kind": "aibom_summary",
+          "mapping_basis": "judgment"
+        },
+        "evidence": [
+          {
+            "media_type": "application/json",
+            "name": "aibom.json",
+            "sha256": "3a062ae76d71b07b7963c132df6d6edd3ee3ad20ea5db3eea23458fd3ff693a3",
+            "size": 30837
+          },
+          {
+            "media_type": "application/json",
+            "name": "graph.json",
+            "sha256": "2e1b999864c87e363ce3c861e371d8856c213c8c4dd0511bb38def2c3a46a422",
+            "size": 31367
+          }
+        ],
+        "frameworks": {
+          "eu_ai_act": [
+            "Art. 11",
+            "Art. 26"
+          ],
+          "iso_42001": [
+            "A.4.2"
+          ],
+          "nist_ai_rmf": [
+            "GOVERN 1.6",
+            "MAP 4.1"
+          ]
+        },
+        "kind": "control_check",
+        "ran_at": "2026-12-10T19:04:04Z",
+        "record_id": "TW-INV-01-20261210T190404Z",
+        "result": "pass",
+        "rule_version": "tallyward-controls@sha256:ea67ce37dfde4c20",
+        "severity": "none",
+        "summary": "40 AI assets across 6 platform(s)",
+        "target": {
+          "id": "acme-demo",
+          "kind": "organization"
+        },
+        "title": "AI inventory exists and covers every connected platform"
+      },
+      {
+        "actor": {
+          "id": "tallyward/0.2.0",
+          "name": "tallyward scan",
+          "type": "tool"
+        },
+        "control_id": "TW-OWN-01",
+        "correlation_id": "tallyward-scan-20261210T190404Z",
+        "data": {
+          "failing": [
+            "azure_ai:agent:procurement",
+            "entra:agent:finance-recon",
+            "entra:agent:it-helpdesk",
+            "github:agent:acme/release-tools/release-notes",
+            "okta:agent:contract-review-bot",
+            "okta:agent:survey-analyzer"
+          ],
+          "failing_count": 6,
+          "iso_note": "ISO/IEC 42001 Annex A ids inferred from the NIST crosswalk (Annex B numbering); not verified.",
+          "kind": "control_check",
+          "mapping_basis": "judgment"
+        },
+        "evidence": [
+          {
+            "media_type": "application/json",
+            "name": "aibom.json",
+            "sha256": "3a062ae76d71b07b7963c132df6d6edd3ee3ad20ea5db3eea23458fd3ff693a3",
+            "size": 30837
+          },
+          {
+            "media_type": "application/json",
+            "name": "graph.json",
+            "sha256": "2e1b999864c87e363ce3c861e371d8856c213c8c4dd0511bb38def2c3a46a422",
+            "size": 31367
+          }
+        ],
+        "frameworks": {
+          "eu_ai_act": [
+            "Art. 14",
+            "Art. 26"
+          ],
+          "iso_42001": [
+            "A.3.2"
+          ],
+          "nist_ai_rmf": [
+            "GOVERN 2.1"
+          ],
+          "owasp_asi": [
+            "ASI03",
+            "ASI10"
+          ]
+        },
+        "kind": "control_check",
+        "ran_at": "2026-12-10T19:04:04Z",
+        "record_id": "TW-OWN-01-20261210T190404Z",
+        "result": "fail",
+        "rule_version": "tallyward-controls@sha256:ea67ce37dfde4c20",
+        "severity": "high",
+        "summary": "9 of 15 agents have an active owner",
+        "target": {
+          "id": "acme-demo",
+          "kind": "organization"
+        },
+        "title": "Every agent has an active human owner"
+      },
+      {
+        "actor": {
+          "id": "tallyward/0.2.0",
+          "name": "tallyward scan",
+          "type": "tool"
+        },
+        "control_id": "TW-PRIV-01",
+        "correlation_id": "tallyward-scan-20261210T190404Z",
+        "data": {
+          "failing": [
+            "entra:agent:finance-recon",
+            "github:agent:acme/release-tools/release-notes",
+            "okta:agent:contract-review-bot"
+          ],
+          "failing_count": 3,
+          "iso_note": "ISO/IEC 42001 Annex A ids inferred from the NIST crosswalk (Annex B numbering); not verified.",
+          "kind": "control_check",
+          "mapping_basis": "judgment"
+        },
+        "evidence": [
+          {
+            "media_type": "application/json",
+            "name": "aibom.json",
+            "sha256": "3a062ae76d71b07b7963c132df6d6edd3ee3ad20ea5db3eea23458fd3ff693a3",
+            "size": 30837
+          },
+          {
+            "media_type": "application/json",
+            "name": "graph.json",
+            "sha256": "2e1b999864c87e363ce3c861e371d8856c213c8c4dd0511bb38def2c3a46a422",
+            "size": 31367
+          }
+        ],
+        "frameworks": {
+          "eu_ai_act": [
+            "Art. 15"
+          ],
+          "iso_42001": [
+            "A.6.2.6"
+          ],
+          "nist_ai_rmf": [
+            "MEASURE 2.7"
+          ],
+          "owasp_asi": [
+            "ASI03"
+          ]
+        },
+        "kind": "control_check",
+        "ran_at": "2026-12-10T19:04:04Z",
+        "record_id": "TW-PRIV-01-20261210T190404Z",
+        "result": "fail",
+        "rule_version": "tallyward-controls@sha256:ea67ce37dfde4c20",
+        "severity": "medium",
+        "summary": "3 agent(s) hold OAuth grants unused for 90+ days",
+        "target": {
+          "id": "acme-demo",
+          "kind": "organization"
+        },
+        "title": "No agent holds an OAuth grant unused for 90+ days"
+      },
+      {
+        "actor": {
+          "id": "tallyward/0.2.0",
+          "name": "tallyward scan",
+          "type": "tool"
+        },
+        "control_id": "TW-TOXIC-01",
+        "correlation_id": "tallyward-scan-20261210T190404Z",
+        "data": {
+          "failing": [
+            "entra:agent:finance-recon",
+            "github:agent:acme/release-tools/release-notes",
+            "okta:agent:contract-review-bot"
+          ],
+          "failing_count": 3,
+          "ghost_agent_candidates": [
+            "entra:agent:finance-recon",
+            "github:agent:acme/release-tools/release-notes",
+            "okta:agent:contract-review-bot"
+          ],
+          "iso_note": "ISO/IEC 42001 Annex A ids inferred from the NIST crosswalk (Annex B numbering); not verified.",
+          "kind": "toxic_combination",
+          "mapping_basis": "judgment"
+        },
+        "evidence": [
+          {
+            "media_type": "application/json",
+            "name": "aibom.json",
+            "sha256": "3a062ae76d71b07b7963c132df6d6edd3ee3ad20ea5db3eea23458fd3ff693a3",
+            "size": 30837
+          },
+          {
+            "media_type": "application/json",
+            "name": "graph.json",
+            "sha256": "2e1b999864c87e363ce3c861e371d8856c213c8c4dd0511bb38def2c3a46a422",
+            "size": 31367
+          }
+        ],
+        "frameworks": {
+          "eu_ai_act": [
+            "Art. 9",
+            "Art. 15"
+          ],
+          "iso_42001": [
+            "A.6.2.6"
+          ],
+          "nist_ai_rmf": [
+            "MEASURE 2.7",
+            "MANAGE 4.1"
+          ],
+          "owasp_asi": [
+            "ASI03",
+            "ASI10"
+          ]
+        },
+        "kind": "control_check",
+        "ran_at": "2026-12-10T19:04:04Z",
+        "record_id": "TW-TOXIC-01-20261210T190404Z",
+        "result": "fail",
+        "rule_version": "tallyward-controls@sha256:ea67ce37dfde4c20",
+        "severity": "critical",
+        "summary": "3 agent(s) fail: GHOST_AGENT_CANDIDATE",
+        "target": {
+          "id": "acme-demo",
+          "kind": "organization"
+        },
+        "title": "No ghost-agent candidates (no owner + stale OAuth/sign-in + broad grant)"
+      },
+      {
+        "actor": {
+          "id": "tallyward/0.2.0",
+          "name": "tallyward scan",
+          "type": "tool"
+        },
+        "control_id": "TW-SUPPLY-01",
+        "correlation_id": "tallyward-scan-20261210T190404Z",
+        "data": {
+          "failing": [
+            "github:agent:acme/release-tools/release-notes",
+            "github:agent:acme/support-bot/support-bot"
+          ],
+          "failing_count": 2,
+          "iso_note": "ISO/IEC 42001 Annex A ids inferred from the NIST crosswalk (Annex B numbering); not verified.",
+          "kind": "control_check",
+          "mapping_basis": "judgment"
+        },
+        "evidence": [
+          {
+            "media_type": "application/json",
+            "name": "aibom.json",
+            "sha256": "3a062ae76d71b07b7963c132df6d6edd3ee3ad20ea5db3eea23458fd3ff693a3",
+            "size": 30837
+          },
+          {
+            "media_type": "application/json",
+            "name": "graph.json",
+            "sha256": "2e1b999864c87e363ce3c861e371d8856c213c8c4dd0511bb38def2c3a46a422",
+            "size": 31367
+          }
+        ],
+        "frameworks": {
+          "eu_ai_act": [
+            "Art. 15"
+          ],
+          "iso_42001": [
+            "A.10.3"
+          ],
+          "nist_ai_rmf": [
+            "GOVERN 6.1",
+            "MANAGE 3.1"
+          ],
+          "owasp_asi": [
+            "ASI04"
+          ]
+        },
+        "kind": "control_check",
+        "ran_at": "2026-12-10T19:04:04Z",
+        "record_id": "TW-SUPPLY-01-20261210T190404Z",
+        "result": "fail",
+        "rule_version": "tallyward-controls@sha256:ea67ce37dfde4c20",
+        "severity": "high",
+        "summary": "2 agent(s) fail: UNVERIFIED_MCP_WITH_WRITE",
+        "target": {
+          "id": "acme-demo",
+          "kind": "organization"
+        },
+        "title": "MCP servers used by agents that can write are pinned or verified"
+      },
+      {
+        "actor": {
+          "id": "tallyward/0.2.0",
+          "name": "tallyward scan",
+          "type": "tool"
+        },
+        "control_id": "TW-EXEC-01",
+        "correlation_id": "tallyward-scan-20261210T190404Z",
+        "data": {
+          "failing": [
+            "bedrock:agent:CLAIMS01"
+          ],
+          "failing_count": 1,
+          "iso_note": "ISO/IEC 42001 Annex A ids inferred from the NIST crosswalk (Annex B numbering); not verified.",
+          "kind": "control_check",
+          "mapping_basis": "judgment"
+        },
+        "evidence": [
+          {
+            "media_type": "application/json",
+            "name": "aibom.json",
+            "sha256": "3a062ae76d71b07b7963c132df6d6edd3ee3ad20ea5db3eea23458fd3ff693a3",
+            "size": 30837
+          },
+          {
+            "media_type": "application/json",
+            "name": "graph.json",
+            "sha256": "2e1b999864c87e363ce3c861e371d8856c213c8c4dd0511bb38def2c3a46a422",
+            "size": 31367
+          }
+        ],
+        "frameworks": {
+          "eu_ai_act": [
+            "Art. 14"
+          ],
+          "iso_42001": [
+            "A.9.2"
+          ],
+          "nist_ai_rmf": [
+            "MEASURE 2.7"
+          ],
+          "owasp_asi": [
+            "ASI05"
+          ]
+        },
+        "kind": "control_check",
+        "ran_at": "2026-12-10T19:04:04Z",
+        "record_id": "TW-EXEC-01-20261210T190404Z",
+        "result": "fail",
+        "rule_version": "tallyward-controls@sha256:ea67ce37dfde4c20",
+        "severity": "high",
+        "summary": "1 agent(s) fail: CODE_EXEC_WITHOUT_APPROVAL",
+        "target": {
+          "id": "acme-demo",
+          "kind": "organization"
+        },
+        "title": "Agents that can run code require human approval"
+      },
+      {
+        "actor": {
+          "id": "tallyward/0.2.0",
+          "name": "tallyward scan",
+          "type": "tool"
+        },
+        "control_id": "TW-A2A-01",
+        "correlation_id": "tallyward-scan-20261210T190404Z",
+        "data": {
+          "failing": [
+            "azure_ai:agent:procurement"
+          ],
+          "failing_count": 1,
+          "iso_note": "ISO/IEC 42001 Annex A ids inferred from the NIST crosswalk (Annex B numbering); not verified.",
+          "kind": "control_check",
+          "mapping_basis": "judgment"
+        },
+        "evidence": [
+          {
+            "media_type": "application/json",
+            "name": "aibom.json",
+            "sha256": "3a062ae76d71b07b7963c132df6d6edd3ee3ad20ea5db3eea23458fd3ff693a3",
+            "size": 30837
+          },
+          {
+            "media_type": "application/json",
+            "name": "graph.json",
+            "sha256": "2e1b999864c87e363ce3c861e371d8856c213c8c4dd0511bb38def2c3a46a422",
+            "size": 31367
+          }
+        ],
+        "frameworks": {
+          "eu_ai_act": [
+            "Art. 15"
+          ],
+          "iso_42001": [
+            "A.6.2.6"
+          ],
+          "nist_ai_rmf": [
+            "MEASURE 2.7"
+          ],
+          "owasp_asi": [
+            "ASI07",
+            "ASI08"
+          ]
+        },
+        "kind": "control_check",
+        "ran_at": "2026-12-10T19:04:04Z",
+        "record_id": "TW-A2A-01-20261210T190404Z",
+        "result": "fail",
+        "rule_version": "tallyward-controls@sha256:ea67ce37dfde4c20",
+        "severity": "medium",
+        "summary": "1 agent(s) fail: UNAUTHENTICATED_AGENT_DELEGATION",
+        "target": {
+          "id": "acme-demo",
+          "kind": "organization"
+        },
+        "title": "Agent-to-agent calls are authenticated"
+      },
+      {
+        "actor": {
+          "id": "tallyward/0.2.0",
+          "name": "tallyward scan",
+          "type": "tool"
+        },
+        "control_id": "TW-MEM-01",
+        "correlation_id": "tallyward-scan-20261210T190404Z",
+        "data": {
+          "failing": [
+            "vertex:agent:data-pipeline"
+          ],
+          "failing_count": 1,
+          "iso_note": "ISO/IEC 42001 Annex A ids inferred from the NIST crosswalk (Annex B numbering); not verified.",
+          "kind": "control_check",
+          "mapping_basis": "judgment"
+        },
+        "evidence": [
+          {
+            "media_type": "application/json",
+            "name": "aibom.json",
+            "sha256": "3a062ae76d71b07b7963c132df6d6edd3ee3ad20ea5db3eea23458fd3ff693a3",
+            "size": 30837
+          },
+          {
+            "media_type": "application/json",
+            "name": "graph.json",
+            "sha256": "2e1b999864c87e363ce3c861e371d8856c213c8c4dd0511bb38def2c3a46a422",
+            "size": 31367
+          }
+        ],
+        "frameworks": {
+          "eu_ai_act": [
+            "Art. 15"
+          ],
+          "iso_42001": [
+            "A.6.2.6"
+          ],
+          "nist_ai_rmf": [
+            "MEASURE 2.7"
+          ],
+          "owasp_asi": [
+            "ASI06"
+          ]
+        },
+        "kind": "control_check",
+        "ran_at": "2026-12-10T19:04:04Z",
+        "record_id": "TW-MEM-01-20261210T190404Z",
+        "result": "fail",
+        "rule_version": "tallyward-controls@sha256:ea67ce37dfde4c20",
+        "severity": "high",
+        "summary": "1 agent(s) fail: MEMORY_WRITTEN_FROM_EXTERNAL",
+        "target": {
+          "id": "acme-demo",
+          "kind": "organization"
+        },
+        "title": "Agent memory is not written from external sources"
+      },
+      {
+        "actor": {
+          "id": "tallyward/0.2.0",
+          "name": "tallyward scan",
+          "type": "tool"
+        },
+        "control_id": "TW-CRED-01",
+        "correlation_id": "tallyward-scan-20261210T190404Z",
+        "data": {
+          "failing": [
+            "vertex:agent:data-pipeline",
+            "vertex:agent:marketing-copy"
+          ],
+          "failing_count": 2,
+          "iso_note": "ISO/IEC 42001 Annex A ids inferred from the NIST crosswalk (Annex B numbering); not verified.",
+          "kind": "control_check",
+          "mapping_basis": "judgment"
+        },
+        "evidence": [
+          {
+            "media_type": "application/json",
+            "name": "aibom.json",
+            "sha256": "3a062ae76d71b07b7963c132df6d6edd3ee3ad20ea5db3eea23458fd3ff693a3",
+            "size": 30837
+          },
+          {
+            "media_type": "application/json",
+            "name": "graph.json",
+            "sha256": "2e1b999864c87e363ce3c861e371d8856c213c8c4dd0511bb38def2c3a46a422",
+            "size": 31367
+          }
+        ],
+        "frameworks": {
+          "eu_ai_act": [
+            "Art. 15"
+          ],
+          "iso_42001": [
+            "A.6.2.6"
+          ],
+          "nist_ai_rmf": [
+            "MEASURE 2.7"
+          ],
+          "owasp_asi": [
+            "ASI03"
+          ]
+        },
+        "kind": "control_check",
+        "ran_at": "2026-12-10T19:04:04Z",
+        "record_id": "TW-CRED-01-20261210T190404Z",
+        "result": "fail",
+        "rule_version": "tallyward-controls@sha256:ea67ce37dfde4c20",
+        "severity": "medium",
+        "summary": "2 agent(s) fail: SHARED_AGENT_CREDENTIAL",
+        "target": {
+          "id": "acme-demo",
+          "kind": "organization"
+        },
+        "title": "No credential is shared between agents"
+      },
+      {
+        "actor": {
+          "id": "tallyward/0.2.0",
+          "name": "tallyward scan",
+          "type": "tool"
+        },
+        "control_id": "TW-DATA-01",
+        "correlation_id": "tallyward-scan-20261210T190404Z",
+        "data": {
+          "failing": [
+            "entra:agent:finance-recon",
+            "okta:agent:contract-review-bot",
+            "okta:agent:travel-booking"
+          ],
+          "failing_count": 3,
+          "iso_note": "ISO/IEC 42001 Annex A ids inferred from the NIST crosswalk (Annex B numbering); not verified.",
+          "kind": "control_check",
+          "mapping_basis": "judgment"
+        },
+        "evidence": [
+          {
+            "media_type": "application/json",
+            "name": "aibom.json",
+            "sha256": "3a062ae76d71b07b7963c132df6d6edd3ee3ad20ea5db3eea23458fd3ff693a3",
+            "size": 30837
+          },
+          {
+            "media_type": "application/json",
+            "name": "graph.json",
+            "sha256": "2e1b999864c87e363ce3c861e371d8856c213c8c4dd0511bb38def2c3a46a422",
+            "size": 31367
+          }
+        ],
+        "frameworks": {
+          "eu_ai_act": [
+            "Art. 15"
+          ],
+          "nist_ai_rmf": [
+            "MEASURE 2.10"
+          ],
+          "owasp_asi": [
+            "ASI02"
+          ]
+        },
+        "kind": "control_check",
+        "ran_at": "2026-12-10T19:04:04Z",
+        "record_id": "TW-DATA-01-20261210T190404Z",
+        "result": "fail",
+        "rule_version": "tallyward-controls@sha256:ea67ce37dfde4c20",
+        "severity": "high",
+        "summary": "3 agent(s) fail: SENSITIVE_DATA_TO_EXTERNAL_TOOL",
+        "target": {
+          "id": "acme-demo",
+          "kind": "organization"
+        },
+        "title": "Agents that handle sensitive data cannot call tools outside the organisation"
+      },
+      {
+        "actor": {
+          "id": "tallyward/0.2.0",
+          "name": "tallyward scan",
+          "type": "tool"
+        },
+        "control_id": "TW-LOG-01",
+        "correlation_id": "tallyward-scan-20261210T190404Z",
+        "data": {
+          "failing": [],
+          "failing_count": 0,
+          "iso_note": "ISO/IEC 42001 Annex A ids inferred from the NIST crosswalk (Annex B numbering); not verified.",
+          "kind": "control_check",
+          "mapping_basis": "judgment",
+          "scope_note": "TW-LOG-01 only checks that activity was seen for each agent in the export. It does not check that the platform keeps automatic logs, so it is not mapped to EU AI Act Art. 12."
+        },
+        "evidence": [
+          {
+            "media_type": "application/json",
+            "name": "aibom.json",
+            "sha256": "3a062ae76d71b07b7963c132df6d6edd3ee3ad20ea5db3eea23458fd3ff693a3",
+            "size": 30837
+          },
+          {
+            "media_type": "application/json",
+            "name": "graph.json",
+            "sha256": "2e1b999864c87e363ce3c861e371d8856c213c8c4dd0511bb38def2c3a46a422",
+            "size": 31367
+          }
+        ],
+        "frameworks": {
+          "nist_ai_rmf": [
+            "MEASURE 2.4"
+          ],
+          "owasp_asi": [
+            "ASI10"
+          ]
+        },
+        "kind": "control_check",
+        "ran_at": "2026-12-10T19:04:04Z",
+        "record_id": "TW-LOG-01-20261210T190404Z",
+        "result": "pass",
+        "rule_version": "tallyward-controls@sha256:ea67ce37dfde4c20",
+        "severity": "none",
+        "summary": "15 of 15 agents have recorded activity",
+        "target": {
+          "id": "acme-demo",
+          "kind": "organization"
+        },
+        "title": "Agent activity is recorded in the export (not a logging-capability check)"
+      }
+    ],
+    "subject": {
+      "org": "acme-demo"
+    }
+  }
+}
+</script></div>
 </main>
 
 <footer><div class="wrap"><img src="invictra-icon.svg" width="60" height="60" alt="">
-<ul><li><a href="#report">Readiness report</a></li><li><a href="#build">Products</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul>
+<ul><li><a href="/sample/">Readiness report</a></li><li><a href="/console/">Console</a></li><li><a href="tallyward/">Tallyward</a></li><li><a href="about/">About</a></li><li><a href="guides/">Guides</a></li><li><a href="docs/">Docs</a></li><li><a href="security/">Security</a></li><li><a href="privacy/">Privacy</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul>
 <span>© 2026 Invictra™</span>
 <p class="privacy" id="privacy"><b>What this page counts.</b> Nothing. No cookies and no counters.</p>
 <p class="key"><span><i class="p"></i>Solid ink: you can check it today.</span></p>
 </div></footer>
-<div id="claim-panel" class="cpanel" role="dialog" aria-label="Source for this claim" tabindex="-1" hidden></div>
+<div id="claim-panel" class="cpanel" role="dialog" aria-modal="true" aria-label="Source for this claim" tabindex="-1" hidden></div>
 <script src="js/mail.js" integrity="sha384-z3Q9df0QKi2xTVVEe9Mm2pV89lFCGj0U9s1u+THhNryCW5uPBs5PXapCA0Y4uLNZ" defer></script>
-<script type="module" src="js/page.js" integrity="sha384-T2jyjmA6zhzgNNqtfjblLFUU9aZsTCcYYnnNIzuK4geqkAj9DaKcjZdobXGMlz/D"></script>
+<script src="js/moment.js" integrity="sha384-jw7qzYC5aehUvtVaqKVO/ReccIZdX9Q5DcyXCt9ZQnhSpFrysdyi01au/4NTWe1L" defer></script>
+<script type="module" src="js/page.js" integrity="sha384-RLHVwlhEc+OTRcsePVX8ckfiibMfwrX8twAOPYBmkhkDRy3R+1Io3xuWQvma8HYV"></script>
 </body></html>

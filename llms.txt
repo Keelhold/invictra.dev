@@ -1,0 +1,52 @@
+# Invictra
+
+> Invictra is a security evidence company. It prepares AI companies for their customers' security reviews and builds Tallyward, which lists the AI a company runs and checks what each system can reach.
+
+Prices and how to start a report: https://invictra.dev/#price
+The sample report and how to check it: https://invictra.dev/sample/
+Tallyward Console, its price and a recorded run: https://invictra.dev/console/
+How the home page's fingerprint check works, and the command to run it yourself: https://invictra.dev/check/
+The sample's signed record, read as a CISO, CFO, readiness partner, board or engineer would: https://invictra.dev/roles/
+The eight review questions, each answered from a sealed record and its recorded run, with two dates and one rule reviewers work to, each with its source: https://invictra.dev/ready/
+
+## About Invictra
+
+- [About Invictra](https://invictra.dev/about/): Invictra is a security evidence company. It prepares AI companies for their customers' security reviews and builds Tallyward. How to check who we are without taking our word for it.
+
+## Tallyward
+
+- [Tallyward flight recorder](https://invictra.dev/tallyward/): A signed record of what each AI agent, bot or script did, which anyone holding the public keys can check offline. Install, make keys, record, export and verify in five commands.
+
+## Agent Evidence Bundle
+
+- [Agent Evidence Bundle (.aeb)](https://invictra.dev/agent-evidence-bundle/): An open file format for evidence of what AI agents did, under whose authority, who approved it and who has held the record since. Any reader can check it without contacting whoever made it. Public draft 3 of version 1.0.
+
+## Guides
+
+- [Guides](https://invictra.dev/guides/): Short guides to the rules and reviews AI vendors meet: SOC 2 in 2027, the EU AI Act's high-risk dates, AIUC-1, the questions customers ask, how to prove what an AI agent did, and what a stalled review costs.
+- [AI agent permissions: what a security reviewer will ask, and good answers](https://invictra.dev/guides/ai-agent-permissions/): Eight questions reviewers ask about what your AI agent may do, and the controls and evidence that answer each one.
+- [AI security review questions: what customers ask, and what a strong answer shows](https://invictra.dev/guides/ai-security-review-questions/): The questions AI vendors meet in customer security reviews, and what a strong answer shows for each one.
+- [What is AIUC-1? The AI agent certification, its audits and how to prepare](https://invictra.dev/guides/aiuc-1/): What AIUC-1 is, who audits it, how its testing works, and how to get ready before an auditor looks.
+- [What a stalled security review costs you](https://invictra.dev/guides/cost-of-a-stalled-review/): Work out what slow or failed customer security reviews cost your company each year, beside sourced breach-cost figures.
+- [EU AI Act high-risk deadlines: December 2, 2027 and August 2, 2028](https://invictra.dev/guides/eu-ai-act-high-risk/): The EU AI Act's high-risk rules now apply from December 2, 2027 for stand-alone systems and August 2, 2028 for AI in regulated products. Who they reach and what to do before then.
+- [How to prove what your AI agent did](https://invictra.dev/guides/prove-what-your-ai-agent-did/): What a reviewer accepts as a record of an AI agent's actions, why ordinary logs fall short, what the EU AI Act asks for, and how to make a record anyone can check.
+- [SOC 2 for AI in 2027: the proposed AICPA changes and how to prepare](https://invictra.dev/guides/soc2-2027/): The AICPA has proposed SOC 2 updates that add points of focus on AI. What is proposed, the dates, and how to prepare.
+
+## Documentation
+
+- [Tallyward documentation](https://invictra.dev/docs/): Tallyward's flight recorder and MCP server, and the JSON schemas its evidence files follow.
+- [Flight recorder](https://invictra.dev/docs/flight-recorder/): Signed, tamper-evident receipts for what any AI agent, bot, script or service account did, checkable offline with public keys only.
+- [MCP server](https://invictra.dev/docs/mcp/): Tallyward's local, read-only Model Context Protocol server: four tools, no network calls, file access confined to the folders you name.
+
+## Schemas
+
+- [Evidence file schemas](https://invictra.dev/schemas/): The JSON schemas Tallyward's evidence bundles and scan exports follow, each served at the address in its own $id.
+
+## Security
+
+- [Security policy](https://invictra.dev/security/): How to report a security problem in Tallyward or on invictra.dev, what we promise in return, and what counts as a vulnerability.
+- [How to write a security report](https://invictra.dev/security/report/): What to put in a security report to Invictra, where to send it, and what happens after you send it.
+
+## Privacy
+
+- [Privacy notice](https://invictra.dev/privacy/): What Invictra keeps about you, from this website, your mail and the files you send for a report, and when it is deleted.

@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>(()=>{const d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');let c;try{c=localStorage.getItem('theme')}catch(e){}const k=()=>c==='light'||c==='dark'?c:'auto',set=()=>{d.dataset.theme=k()==='auto'?(m.matches?'dark':'light'):c};set();m.addEventListener('change',set);document.addEventListener('change',e=>{if(e.target.name!=='theme')return;c=e.target.value;try{c==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',c)}catch(e){}set()});document.addEventListener('DOMContentLoaded',()=>{const r=document.querySelector('.theme input[value='+k()+']');if(r)r.checked=true})})()</script><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-jEQfrAkQpHWBtQHNMxzoYg1DKPFRjcVc4a0nvu1Fc+Y='"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP server · Invictra</title>
+<meta name="description" content="Tallyward&#x27;s local, read-only Model Context Protocol server: four tools, no network calls, file access confined to the folders you name.">
+<link rel="canonical" href="https://invictra.dev/docs/mcp/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MCP server","description":"Tallyward's local, read-only Model Context Protocol server: four tools, no network calls, file access confined to the folders you name.","url":"https://invictra.dev/docs/mcp/","dateModified":"2026-12-20","author":{"@type":"Organization","name":"The Evidence Office, Invictra","parentOrganization":{"@id":"https://invictra.dev/#org"}},"publisher":{"@id":"https://invictra.dev/#org"},"inLanguage":"en"}]}</script>
+<meta property="og:title" content="MCP server"><meta property="og:description" content="Tallyward&#x27;s local, read-only Model Context Protocol server: four tools, no network calls, file access confined to the folders you name."><meta property="og:url" content="https://invictra.dev/docs/mcp/">
+<meta property="og:image" content="https://invictra.dev/og.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D6DBD7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#10241E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css" integrity="sha384-HDwSeePJIEd6VEO6y3NeW+NwrJ8nhcvmMOBB6Tz9Wblx3LamU6PxkITdu6pzbvDD">
+</head><body class="docpage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Invictra, home"><img class="mark ml" src="/invictra-lockup.svg" width="961" height="256" alt=""><img class="mark md" src="/invictra-lockup-white.svg" width="961" height="256" alt=""></a><fieldset class="theme"><legend>Colours</legend><label><input type="radio" name="theme" value="light">Light</label><label><input type="radio" name="theme" value="dark">Dark</label><label><input type="radio" name="theme" value="auto" checked>Auto</label></fieldset>
+<nav aria-label="Main"><ul><li><a href="/#price">Price</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/about/">About</a></li><li><a href="/#write">Write to us</a></li></ul></nav></div></header>
+
+<main id="main" class="doc"><div class="wrap"><article>
+<h1 id="mcp-server-local-read-only">MCP server (local, read-only)</h1>
+<p>Install with <code>pip install &quot;tallyward[kel]&quot;</code>, then add the server to your MCP client with the settings shown below.</p>
+<p><code class="nb">tallyward-mcp</code> (also <code>tallyward mcp</code> and <code>python -m tallyward.openmcp</code>) is a local Model Context Protocol
+server over stdio. It is part of Tallyward’s open code (<code class="nb">tallyward/openmcp/</code>, Apache-2.0) and imports only the open
+scan and the KEL library.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="MCP server (local, read-only), table"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+  <th role="columnheader">Tool</th>
+  <th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+  <td role="cell" data-label="Tool"><code class="nb">scan_exports</code></td>
+  <td role="cell" data-label="What it does">runs the open offline scan on tallyward-export files; returns the inventory summary and base control results. Output goes to a temporary folder that is deleted; your files are only read</td>
+</tr>
+<tr role="row">
+  <td role="cell" data-label="Tool"><code class="nb">kel_verify</code></td>
+  <td role="cell" data-label="What it does">verifies KEL bundles offline against a trust file: hybrid signatures, expiry, optional evidence hashes and the previous-bundle chain</td>
+</tr>
+<tr role="row">
+  <td role="cell" data-label="Tool"><code class="nb">tlog_verify_inclusion</code></td>
+  <td role="cell" data-label="What it does">verifies a KEL transparency-log inclusion proof (<code class="nb">TLOG.md</code>)</td>
+</tr>
+<tr role="row">
+  <td role="cell" data-label="Tool"><code class="nb">explain_control</code></td>
+  <td role="cell" data-label="What it does">explains a base control, its framework ids (maintainers’ judgment) and how to fix a failing asset</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every tool is annotated <code>readOnlyHint: true</code>, <code>destructiveHint: false</code>, <code>idempotentHint: true</code>,
+<code>openWorldHint: false</code>, has a title, and refuses unknown arguments. No tool calls the network.</p>
+<p>File access is confined to the folders given with <code class="nb">--root</code> (repeatable; default: the folder the server starts
+in). Paths are resolved, links included, before the check, so <code class="nb">..</code> and symbolic links cannot escape.</p>
+<pre tabindex="0"><code class="language-json">{&quot;mcpServers&quot;: {&quot;tallyward&quot;: {&quot;command&quot;: &quot;tallyward-mcp&quot;, &quot;args&quot;: [&quot;--root&quot;, &quot;/path/to/exports&quot;]}}}
+</code></pre>
+<p>Protocol: JSON-RPC 2.0, one message per line; protocol versions <span class="nb">2025-11-25</span>, <span class="nb">2025-06-18</span>, <span class="nb">2025-03-26</span> and
+<span class="nb">2024-11-05</span> (the server answers with the client’s version when it supports it). Tools only; no resources or
+prompts.</p>
+</article></div></main>
+
+<footer><div class="wrap"><img src="/invictra-icon.svg" width="60" height="60" alt="">
+<ul><li><a href="/">Invictra</a></li><li><a href="/tallyward/">Tallyward</a></li><li><a href="/about/">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/docs/">Docs</a></li><li><a href="/security/">Security</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/.well-known/security.txt">security.txt</a></li></ul>
+<span>© 2026 Invictra™</span>
+<p class="privacy"><b>What this page counts.</b> Nothing. No cookies and no visitor counts. One script adds the copy buttons on your device, and the page’s own rules forbid it to send anything.</p>
+</div></footer>
+<script src="/js/guide.js" integrity="sha384-76Ae2Rfvn0yigL7nbGGxi9ElodYiYUvgTRq2KY2HaFVq0oatLbOZ69emF+/iV33b" defer></script></body></html>
