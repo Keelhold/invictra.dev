@@ -1,10 +1,10 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-20T05:20:10Z",
+  "built": "2026-12-20T06:10:56Z",
   "pages": {
     "/": "5666501f504cd53a241458774641f597f89f0bb81da2bfe36c28a056bea4444e",
     "/sample/": "95a843f12520279ffc4a278d088f306487f3277e1fd72cb091d54a9fd76fd01a",
-    "/console/": "5246d0eab324ff8c07826899b638d8ebe643e44f42e40a9a5c9b0f952792fd30",
+    "/console/": "e6f0c53079e886fd4333d35e6cfff80391d42302540ddf3bb09bb257c1ba920d",
     "/check/": "e5c429f07f7f6567f9dd4f1c84ce7faf8ffb496bed41b925ac7ac731562b6415",
     "/roles/": "8ecb98d4e6f58070a9e9c7cfe66ea81869a69abce537bf2f210252b8069a3e8b",
     "/404.html": "0db0bb4f59ba949a9e22b5c1501e732f872dad20fd26d07d81395f272ccc88db",
@@ -36,7 +36,7 @@
   "registry": null,
   "history": [
     {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "note": "Candidate until the host serves it: a new opening, the role views quote what each rule asks, and the price list works out a year's license for your headcount.",
       "sha256": "5666501f504cd53a241458774641f597f89f0bb81da2bfe36c28a056bea4444e"
     },

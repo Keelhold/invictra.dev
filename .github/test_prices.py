@@ -30,6 +30,12 @@ assert w('<p id="c-sum">Needs JavaScript</p><p><span data-fact data-source="#c-s
 assert w('<p><span data-fact>$14,000 a year</span></p>'), "a bare data-fact is still checked"
 assert w('<p><span data-fact data-source="#nowhere">$94,154 a year</span></p>'), "a source id that is not on the page"
 assert w('<p><span data-fact data-source="http://x.test">$14,000 a year</span></p>'), "only https counts as a source"
+# review of 02ed075: one number per sourced span, matched whole, and never sourced to itself
+assert w('<p><span id="me" data-fact data-source="#me">$9,000 a year</span></p>'), "a span that is its own source"
+assert w('<p id="box"><span data-fact data-source="#box">$9,000 a year</span></p>'), "a source that only holds the figure because it wraps the span"
+assert w('<p><span data-fact data-source="https://example.com/list">$14,000.00 or our $9,000 a year license</span></p>'), "a second figure inside a sourced span"
+assert w('<p><span data-fact data-source="https://example.com/list">$14 a month</span></p>') and w('<p><span data-fact data-source="https://example.com/list">$1 per seat</span></p>'), "a prefix of a registered figure"
+assert w('<p id="d">Filed 19 May</p><p><span data-fact data-source="#d">$9 a seat</span></p>') and w('<p id="d">19,000 rows</p><p><span data-fact data-source="#d">$9,000 a year</span></p>'), "digits inside a longer number"
 t = g["wrong_terms"]
 assert t("<p>For every customer, the whole $4,000 counts toward year one.</p>") and t("<p>The report is credited against the license.</p>")
 assert not t("<p>For up to ten founding customers, the whole $4,000 counts toward the first year.</p>")

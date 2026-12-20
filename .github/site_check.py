@@ -63,24 +63,33 @@ _SRC = os.path.join(os.path.dirname(__file__), "sources.toml")   # ship.py copie
 SOURCES = {x["url"]: x["text"] for x in tomllib.load(open(_SRC, "rb")).get("rival", [])} if os.path.exists(_SRC) else {}
 
 
+NUM = re.compile(r"\d[\d,.]*\d|\d")
+
+
+def _whole(num, words):
+    """The number stands alone in the words: "$14" is not found in "$14,000.00", nor "9" in "19"."""
+    return re.search(rf"(?<![\d,.]){re.escape(num)}(?![\d,]|\.\d)", words) is not None
+
+
 def _url_holds(url, fig):
     """A URL is a source only when registered with this figure in the words recorded from it; our own pages never are."""
-    d = re.search(r"\$[\d,.]+", fig)
-    return bool(d) and url in SOURCES and d.group(0) in SOURCES[url]
+    d = re.findall(r"\$[\d,.]*\d", fig)
+    return len(NUM.findall(fig)) == 1 and len(d) == 1 and url in SOURCES and _whole(d[0], SOURCES[url])
 
 
-def _id_holds(text, ident, fig):
-    """The element with this id exists and its own text carries the figure's digits (hub5 2026-12-19: a #id that only exists is no source)."""
+def _id_holds(text, ident, span, fig):
+    """The element with this id exists, is not the span itself nor wraps it, and its own text carries the figure's number whole
+    (hub5 2026-12-19: a #id that only exists is no source)."""
     m = re.search(rf'<(\w+)\b[^>]*\bid="{re.escape(ident)}"[^>]*>(.*?)</\1>', text, flags=re.S)
-    d = re.search(r"\d[\d,.]*\d|\d", fig)
-    return bool(m and d and d.group(0) in re.sub(r"<[^>]+>", "", m.group(2)))
+    d = NUM.findall(fig)
+    return bool(m and len(d) == 1 and span not in m.group(0) and _whole(d[0], re.sub(r"<[^>]+>", "", m.group(2))))
 
 
 def sourced(live):
-    """Blank each sourced figure whose source holds: a URL, or an id that exists on this page."""
+    """Blank each sourced figure whose source holds: a URL, or an id that exists on this page. One number per sourced span."""
     def held(m):
-        fig, src = m.group(0)[m.group(0).index(">") + 1:-len("</span>")], m.group(1)
-        return _url_holds(src, fig) if src.startswith("https://") else _id_holds(live, src[1:], fig)
+        span = m.group(0); fig, src = span[span.index(">") + 1:-len("</span>")], m.group(1)
+        return _url_holds(src, fig) if src.startswith("https://") else _id_holds(live, src[1:], span, fig)
     return FACT.sub(lambda m: " " if held(m) else m.group(0), live)
 
 
