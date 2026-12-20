@@ -1,6 +1,6 @@
 {
   "about": "SHA-256 of each page's HTML exactly as published (this file is not included). See 'What is hashed' on the page.",
-  "built": "2026-12-20T00:26:43Z",
+  "built": "2026-12-20T00:33:24Z",
   "pages": {
     "/": "e70dfa2f5788c3552dde33d90c9b86f15c1c33eb5c45cb1f43908f3177a146d5",
     "/404.html": "0c7ed460dab58a6630926d7d843678217ef5db13103e8ed80a270ce3ebf32ed0",
@@ -12,7 +12,7 @@
     "/guides/ai-agent-permissions/": "e7674835e3df7e40b4f4905a298cfd558f69e1a8e1f3d5839fc2c53106183065",
     "/guides/ai-security-review-questions/": "c870ea9a974ab3db3f4dacccab8db9fa26b47d7ff67bcb66b9adc7a4891c0cdd",
     "/guides/aiuc-1/": "ac1b415398b2d46fa482edddd14cbcaaf4a02f2bcccd72d8121bac476fa887d8",
-    "/guides/cost-of-a-stalled-review/": "147ded29a1b8d765b5ca4d4c5f81cd81dedb97464caee21f706aadaff4bcde81",
+    "/guides/cost-of-a-stalled-review/": "cb9e210c64a895e8eed0e9706d8329f268b2b758b1a9c60ed4f1855b12ffa416",
     "/guides/eu-ai-act-high-risk/": "731ec98c5fda481a90d821232bb51e464232103de287b5abb59c94a608d8d1f4",
     "/guides/": "3fd0ec10bd83466cdc14e6248a13ac5c2bbb905466947ad7a08a7cf83d9995e4",
     "/guides/prove-what-your-ai-agent-did/": "cfce23b804d9ea28c9d1e8b08c89d3a2c9131714971642a38a1563f98a71af1a",
