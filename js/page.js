@@ -1,5 +1,3 @@
-// The page is evidence. Page check, verify, sourced claims, receipt, figure trails, copy.
-// Everything runs in this browser. Nothing you drop, paste or verify is sent anywhere.
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const enc = new TextEncoder();
 const sha = async data => new Uint8Array(await crypto.subtle.digest('SHA-256', typeof data === 'string' ? enc.encode(data) : data));
@@ -10,8 +8,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;',
 const getJSON = url => fetch(url, {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
 const here = location.pathname.replace(/index\.html$/, ''), dir = new URL('..', import.meta.url).href;   // the site root: page.js lives in js/, and the subpages read the root's claims and fingerprint
 
-// ---- the mark: its cut stays pale until the check has run, light when all 64 characters agree,
-// and turn red when any differ. The words follow the light.
 const seal = $('#seal'), crest = $('.crest'), verdict = $('#verdict');
 let seen = false, pending = null; let inkDone = null;
 new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { seen = true; io.disconnect(); pending && pending(); } }, {threshold: .25}).observe(crest || document.body);
@@ -23,10 +19,6 @@ function ink(bad, all) {        // bad: Set of differing character positions; al
   seen ? run() : pending = run;
 }
 
-// ---- 1. page check: SHA-256 of the exact HTML this address serves, against the record published at build time
-// Cloudflare, which serves this site, adds its bot-check script before </body> with a fresh ID each time.
-// Only that exact script is removed before hashing: every character must match except the three IDs, and
-// those must look like IDs. Anything else added still changes the fingerprint. The CSP stops it running.
 const CF = ["<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML=\"window.__CF$cv$params={r:'", "',t:'", "'};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=", "',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);\";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>"];
 const CF_ID = [/^[0-9a-f]{16}$/, /^[A-Za-z0-9+/]{1,64}={0,2}$/, /^[0-9a-f]{16}$/];
 function unwrapCDN(buf) {
@@ -78,8 +70,6 @@ function showSelf() {
   ask();   // the dial resolves to what was just computed
   if (!watching && hash) { watching = true; watch.observe(document.documentElement, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['src', 'href', 'action', 'formaction', 'srcdoc']}); }
 }
-// ---- the watch: once the fingerprint is taken, anything that alters the page in the browser (an injected script or
-// frame, a rewritten link, changed text) breaks the seal live. Only this page's own moving parts are ignored.
 const OWN = '#seal, #strip, #proof, #trail, #verify-form, #claim-panel, #receipt-out, #checks, #worth, [data-copy], [data-engrave], .bill .count, .bill .gauge, .tiers .n, .tiers .sub, .total, .found, #q-buy, .moments, .term, .monday';
 let watching = false; const changed = {n: 0, what: ''};
 const ours = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest(OWN); };
@@ -102,7 +92,6 @@ const watch = new MutationObserver(list => {
   changed.what = changed.n > 1 ? `${first} and ${changed.n - 1} more change${changed.n > 2 ? 's' : ''}` : first;
   self.status = 'changed'; showSelf();
 });
-// ---- the record: every published version of this page, from the published record. Nothing is kept on this device.
 let listed = false;
 function listVersions() {
   if (listed || !$('#history')) return; listed = true;
@@ -112,17 +101,14 @@ function listVersions() {
   $('#history').innerHTML = hist.map(v => `<li><b>${esc(day(v.date))}.</b> ${esc(v.note)}<code>${esc(v.sha256)}</code></li>`).join('');
   if ($('#record')) $('#record').hidden = false;
 }
-// a command that computes the same value without this page's code
 if ($('#proof-cmd')) $('#proof-cmd').textContent = `curl -s ${location.origin}/ | perl -0pe 's#<script>\\(function\\(\\)\\{function c\\(\\).*?</script>(?=</body></html>\\n\\z)##s' | sha256sum`;
 
-// ---- 2. copy as command
 $$('[data-copy]').forEach(b => { const label = b.textContent; b.addEventListener('click', async () => {
   const t = $(b.dataset.copy).textContent;
   try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Select it'; }
   setTimeout(() => b.textContent = label, 1800);
 }); });
 
-// ---- 3. verify a file or text: hash locally, look it up in the registry if one is published
 const out = $('#verify-out');
 let registry;
 const canonical = t => t.replace(/\r\n?/g, '\n').normalize('NFC').split('\n').map(l => l.replace(/[ \t ]+$/, '')).join('\n').replace(/^\n+|\n+$/g, '');
@@ -169,7 +155,6 @@ crest.addEventListener('drop', e => {
 });
 }
 
-// ---- 4. sourced claims: each Source button opens the exact source and its fingerprint as fetched at build time
 let claims;
 const panel = $('#claim-panel');
 let opener = null;
@@ -194,7 +179,6 @@ async function openClaim(btn) {
   panel.querySelector('.x').addEventListener('click', () => closeClaim(true));
   panel.focus();
 }
-// the source dialog is modal: Tab stays inside it until it closes
 panel.addEventListener('keydown', e => { if (e.key !== 'Tab') return; const f = [...panel.querySelectorAll('a, button')], a = f[0], z = f[f.length - 1];
   if (e.shiftKey && (document.activeElement === a || document.activeElement === panel)) { e.preventDefault(); z.focus(); }
   else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } });
@@ -206,7 +190,6 @@ function closeClaim(back) {
 $$('[data-claim]').forEach(b => b.addEventListener('click', () => b.getAttribute('aria-expanded') === 'true' ? closeClaim(true) : openClaim(b)));
 document.addEventListener('click', e => !panel.hidden && !panel.contains(e.target) && !e.target.closest('[data-claim]') && closeClaim());
 
-// ---- 5. receipt: an HTML copy of what this page promised, with its fingerprint. A record, not a signature.
 $('#receipt')?.addEventListener('click', async () => {
   claims = claims || await getJSON(dir + 'claims.json') || {claims: {}};
   const now = new Date(), when = now.toISOString().replace(/\.\d+Z$/, 'Z');
@@ -228,7 +211,6 @@ Page fingerprint (SHA-256 of the page’s HTML): <span class="m">${esc(self.hash
   $('#receipt-out').textContent = `Receipt saved. Its own fingerprint: ${short(hex(await sha(html)))}`;
 });
 
-// ---- 6. figure trails: press a figure on the sample page, see what it was counted from
 const trail = $('#trail'), arts = $$('#trail article'), figs = $$('[data-trail]');
 const closer = Object.assign(document.createElement('button'), {type: 'button', className: 'lnk x', textContent: 'Close'});
 let figOpen = null;
@@ -246,8 +228,6 @@ closer.addEventListener('click', () => { const b = figOpen; showTrail('t-intro')
 if (trail) showTrail('t-intro');
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; closeClaim(true); if (figOpen) closer.click(); });
 
-// ---- 8. the eight checks: each plays its recorded run line by line while it is on screen (D-0160). The lines are in the HTML,
-// checked at build time against recordings/; this only reveals them. Without motion, or without this script, every line shows.
 const track = $('#track');
 if (track) {
   const slides = $$('#track > .ck'), dots = $$('.ck-dots a');
@@ -258,7 +238,6 @@ if (track) {
   const mark = s => dots.forEach(d => d.getAttribute('href') === '#' + s.id ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'));
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { play(e.target); mark(e.target); } }), {threshold: .5});
   slides.forEach(s => seen.observe(s));
-  // arrows and Home/End move between checks; Tab walks them in order on its own
   const go = (s, i) => { const t = slides[Math.max(0, Math.min(slides.length - 1, i))]; if (!t || t === s) return;
     t.focus({preventScroll: true}); t.scrollIntoView({block: 'nearest', inline: 'start', behavior: still.matches ? 'auto' : 'smooth'}); };
   track.addEventListener('keydown', e => {
@@ -268,7 +247,6 @@ if (track) {
     e.preventDefault(); go(s, to);
   });
   dots.forEach(d => d.addEventListener('click', e => { e.preventDefault(); go(null, slides.findIndex(s => '#' + s.id === d.getAttribute('href'))); }));
-  // the sealed line lights only once this browser has checked the bundle's signature (moment.js) and found the same record in it
   const light = r => {
     const recs = Object.fromEntries(JSON.parse($('#m-bundle').textContent).statement.records.map(x => [x.control_id, x]));
     sealed.forEach(p => {
@@ -281,9 +259,7 @@ if (track) {
   const box = $('.moments');
   if (box && box.dataset.checked) light(JSON.parse(box.dataset.checked)); else document.addEventListener('kel-checked', e => light(e.detail), {once: true});
 
-  // ---- the config drop: an MCP or agent config is read here and answers what it can. Nothing is sent: this block has no fetch.
   const cfg = $('#cfg'), cin = $('#cfg-in'), cout = $('#cfg-out');
-  // Tallyward's own rule for a pinned MCP server (tallyward/openscan/repo.py, mcp_servers), carried over line for line in meaning
   const PIN = /@\d+(\.\d+)*|==\d/, RUNNERS = new Set(['tsx', 'ts-node', 'node', 'bun', 'deno', 'python', 'python3', 'esno', 'vite-node']);
   const OPTV = new Set(['--prefix', '--from', '-p', '--package', '--spec', '--with', '--python', '--registry', '--cache', '--index-url', '--extra-index-url', '-c', '--call', '--userconfig', '--node-options']);
   const launch = (args, cmd) => {
@@ -349,14 +325,10 @@ if (track) {
   cfg.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); const f = e.dataTransfer.files[0]; if (f) take(f); });
 }
 
-// ---- 9. the engraving: guilloche drawn from sines, as the sample report's band is (build_samples.py), so no image is loaded.
-// r(t) = R + A sin(k t + phase); each ring is n phase-shifted lines. The lines draw in, and the rose turns, with the reader's scroll.
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
 const rose = (R, A, k, ph, n = 360, f = (x, y) => [x, y]) => { let d = ''; for (let i = 0; i <= n; i++) { const t = i / n * 2 * Math.PI, r = R + A * Math.sin(k * t + ph),
   [x, y] = f(r * Math.cos(t), r * Math.sin(t)); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d + 'Z'; };
-// depth: the pseudo-3d engine's rot() (motion-library) cut down to a flat ring turned by th about an axis at phi in its own plane, seen
-// straight on. The geometry is baked into the path, never a CSS transform, so reduced motion carries depth with nothing moving.
 const tiltAt = (phi, th) => { const c = Math.cos(phi), s = Math.sin(phi), k = Math.cos(th);
   return (x, y) => { const u = x * c + y * s, v = (-x * s + y * c) * k; return [u * c - v * s, u * s + v * c]; }; };
 const RINGS = {hero: [[94, 3, 30, 3], [84, 4, 22, 3], [70, 3, 36, 2]], dial: [[190, 5, 54, 3], [174, 6, 40, 3], [100, 6, 30, 3], [84, 4, 42, 2], [66, 3, 24, 2]]};
@@ -378,14 +350,12 @@ for (const svg of $$('svg[data-engrave]')) {
     svg.prepend(defs);
   }
   if (kind === 'dial') {   // 64 places for the fingerprint, set round the dial between the rings
-    const g = el('g', {class: 'digits mono'});   // a fingerprint: D-0082 keeps the slashed zero here
+    const g = el('g', {class: 'digits mono'});   // a fingerprint: the slashed zero stays here
     for (let i = 0; i < 64; i++) { const a = i / 64 * 360 - 90, r = 137, x = r * Math.cos(a * Math.PI / 180), y = r * Math.sin(a * Math.PI / 180);
       const t = el('text', {x: x.toFixed(1), y: y.toFixed(1), transform: `rotate(${(a + 90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`}); t.textContent = '·'; g.append(t); }
     svg.append(g);
   }
 }
-// scroll position, read once a frame and only while the part is on screen. CSS scroll timelines draw the rings where the browser has
-// them; elsewhere this sets the same --p. The dial's digits always come from here, because a glyph cannot be animated in CSS.
 const story = $('#check'), digits = $$('.digits text'), timeline = CSS.supports('animation-timeline: view()');
 let frame = 0, live = new Set();
 const HEX = '0123456789abcdef';
@@ -411,8 +381,6 @@ function dialAt(p, q) {   // q: how far into the story; under reduced motion onl
   const dial = $('.dial'); if (!dial) return;
   const lit = all && status === 'match' && (!still.matches || q === 1);
   dial.classList.toggle('on', lit); dial.classList.toggle('bad', all && status === 'mismatch');
-  // the armillary: the rings lean open as the reader arrives and settle flat only when the fingerprint matches; a broken seal never settles.
-  // Reduced motion: two composed states, leaning then flat, swapped at once with no frame in between.
   const ease = x => (x = Math.min(1, Math.max(0, x))) * x * (3 - 2 * x);
   tilt(dial, still.matches ? +!lit : ease(q / .4) * (1 - (lit ? ease((q - .82) / .15) : 0)));
 }
@@ -433,7 +401,6 @@ if (story || seal) {
   [seal, story].forEach(x => x && watchOn.observe(x));
   addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask, {passive: true});
 }
-// the license for your count, worked as a bill: the rates are read from the table above, so the page holds one copy of each price
 const qn = document.getElementById('q-n');
 if (qn) {
   const at = k => +document.querySelector(`[data-promise="${k}"]`).textContent.replace(/\D/g, '');
@@ -449,8 +416,7 @@ if (qn) {
   gauge.innerHTML = segs.map(([, hi], i) => `<span>${i ? '' : '<b class="lo">1</b>'}<i></i><b${hi === capN ? ` title="${num(capN)} people: where the ${usd(top)} ceiling takes over"` : ''}>${hi === capN ? 'ceiling' : num(hi)}</b></span>`).join('');
   gauge.querySelectorAll('span').forEach((s, i) => s.style.setProperty('--i', i));   // each band fills after the one below it
   const fill = [...gauge.querySelectorAll('i')];
-  qn.hidden = qn.labels[0].hidden = gauge.hidden = false;
-  // strict whole counts: digits and commas only; 2.7 and 1e4 are refused with a reason, never rounded or expanded
+  qn.hidden = qn.labels[0].hidden = gauge.hidden = out.parentElement.hidden = false;
   const read = v => {
     const s = v.trim();
     if (!s) return {why: ''};
@@ -475,31 +441,26 @@ if (qn) {
       const [lo, hi, rate] = i === 0 ? [0, 100, 0] : bands[i - 1] || [], k = Math.max(0, Math.min(n, hi) - lo), cap = i > bands.length;
       const lit = cap ? raw > top : i === 0 || k > 0;
       r.row.classList.toggle('off', !lit);
-      // a band the count never reaches shows its rate only: no count, no $0
       r.n.textContent = !lit ? '' : cap ? `the bands make ${usd(raw)}` : i === 0 ? 'flat' : num(k);
       r.row.classList.toggle('x', !cap && i > 0 && k > 0); r.row.classList.toggle('eq', i === 0);   // people × rate = subtotal; the floor is flat
       r.sub.textContent = !lit ? '' : cap ? '−' + usd(raw - top) : usd(i === 0 ? floor : k * rate);
     });
     fill.forEach((f, i) => { const [lo, hi] = segs[i]; f.style.setProperty('--f', Math.min(1, Math.max(0, (n - lo) / (hi - lo)))); });
     out.innerHTML = `<span class="k">A year at ${people}${y === top ? ', the ceiling' : ''}</span> <span class="tot">${usd(y).replace(/,/g, '<span class="cm">,</span>')}</span>`;   // Bodoni's comma reads as a full stop at this size
-    // D-0101: the founding ramp and the $4,000 credit go to 2,001 people or more, a three-year prepay, or an invitation; up to ten customers
     const big = n > 2000;
-    fo.textContent = big ? 'While one of the ten founding places is open, year one is half and the pilot counts toward it. After that, list price from year one.' : n < 100 ? 'Under 100 people, open Tallyward may be free for you: see who its license covers below. The Console runs at list price unless founding terms apply.' : 'At this size, list price runs from year one unless founding terms apply.';
+    const small = n < 100, rep = at('Readiness report price'), pilot = Math.max(rep, Math.round(rep + (y - Math.min(top, bill(2000))) / 4));
+    fo.textContent = small ? `Under 100 people and under $1M revenue, the open Tallyward license is free. If you want us to set it up and measure the result, the pilot is ${usd(pilot)}.` : `A 90-day pilot at this size is ${usd(pilot)}. ` + (big ? 'While one of the ten founding places is open, year one is half and the pilot counts toward it. After that, list price from year one.' : 'At this size, list price runs from year one unless founding terms apply.');
     yh.hidden = big;   // at 2,000 or fewer the whole grid sits under its condition
-    // each year to the whole dollar, so the cards add up as printed; the lead figure is everything paid over three years, the pilot included
-    // D-0124: the report's price, plus a quarter of what the year costs above its price at 2,000 people: no jump at 2,001
-    const rep = at('Readiness report price'), pilot = Math.max(rep, Math.round(rep + (y - Math.min(top, bill(2000))) / 4)), ramp = [Math.round(y / 2) - pilot, Math.round(y * 3 / 4), y];
+    const ramp = [Math.round(y / 2) - pilot, Math.round(y * 3 / 4), y];
     yrs.innerHTML = [['Three years with the pilot', pilot + ramp[0] + ramp[1] + ramp[2]], [`Year one, after the ${usd(pilot)} pilot`, ramp[0]], ['Year two', ramp[1]], ['Year three', ramp[2]]]
       .map(([t, v]) => `<div><dt>${t}</dt><dd>${usd(v)}</dd></div>`).join('');
     yrs.hidden = false;
     buy.innerHTML = `${big ? 'Hold a founding place' : 'Write with your count to buy'} <span>at ${people}</span>`; buy.dataset.n = n; buy.dataset.y = y;
     say(`A year at ${people} costs ${usd(y)}${y === top ? ', the ceiling' : ''}. ${fo.textContent}`);
   };
-  // the buy step opens the visitor's own mail with the count and the year written in, as the readiness check does; with no address on the page it goes to #write
   buy.addEventListener('click', () => {
     const to = ($('#mail-contact').getAttribute('href') || '').replace(/^mailto:/, '').split('?')[0], n = +buy.dataset.n, y = +buy.dataset.y;
     if (!to || !n) return buy.setAttribute('href', '#write');
-    // the order carries every figure the cards show, so the purchase order and our invoice start from the same numbers
     const cards = [...yrs.children].map(d => `${d.firstChild.textContent}: ${d.lastChild.textContent}`).join('\n');
     const what = n > 2000 ? 'founding place' : 'order', people = `${num(n)} ${n === 1 ? 'person' : 'people'}`;
     buy.href = `mailto:${to}?subject=${encodeURIComponent(`Tallyward Console: ${what} at ${people}`)}&body=${encodeURIComponent(`Staff and contractors signed in, last 90 days: ${num(n)}\nA year at that count, from the price on invictra.dev: ${usd(y)}\n${n > 2000 ? 'Founding terms, while a place is open' : 'If founding terms apply'}:\n${cards}\n\nOrganization:\nEmail domains:\n`)}`;
@@ -517,8 +478,6 @@ if (qn) {
 if (seal) selfProof();
 else if ($('#history')) getJSON(dir + 'page-fingerprint.json').then(r => { self.record = r; listVersions(); });   // /check/: the home page's published versions
 
-// ---- 10. the hand (D-0180): the strands, the mark and the command boxes answer the pointer, drawn by the dial's own engine
-// (rose, tiltAt). Each has a composed still state under reduced motion: depth from a fixed light, and nothing moves.
 if (seal) {
   const strands = [...seal.querySelectorAll('.rose .ring')], n = strands.length, rest = [-.34, -.26];   // still: lit from the upper left
   let aim = [0, 0], at = [0, 0], tap = -1e9, run = 0;
@@ -554,8 +513,6 @@ if (seal) {
   seal.addEventListener('pointerdown', () => { tap = performance.now(); go(); });
   still.addEventListener('change', go); draw();
 }
-// the command boxes lean toward the pointer and, by touch, give a little sideways and spring back; vertical swipes still scroll the page.
-// shortcut: no mouse drag, so a reader can still select the command with the mouse; add one on a handle if it is ever asked for.
 for (const box of $$('.cmd, .crest, [data-lean]')) {   // the struck mark leans with its side, in real perspective
   box.classList.add('lean'); let from = null;
   const put = (k, v) => box.style.setProperty(k, v.toFixed(3));
@@ -567,4 +524,59 @@ for (const box of $$('.cmd, .crest, [data-lean]')) {   // the struck mark leans 
   });
   box.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') from = e.clientX; });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => box.addEventListener(t, settle));
+}
+
+const orb = document.getElementById('orb');
+if (orb) {
+  const day = s => Date.parse(s + 'T00:00:00Z'), t0 = day(orb.dataset.from), t1 = day(orb.dataset.to), R = 100, SPAN = 300;
+  const ang = t => (-SPAN / 2 + SPAN * Math.max(0, Math.min(1, (t - t0) / (t1 - t0)))) * Math.PI / 180;
+  const at = (a, r) => [(r * Math.sin(a)).toFixed(2), (-r * Math.cos(a)).toFixed(2)];
+  const arc = (a, b, r) => `M${at(a, r)}A${r} ${r} 0 ${b - a > Math.PI ? 1 : 0} 1 ${at(b, r)}`;
+  const now = Date.now(), lo = ang(t0), hi = ang(t1);
+  orb.append(el('path', {class: 'orb-track', d: arc(lo, hi, R)}), el('path', {class: 'orb-gone', d: arc(lo, ang(now), R)}));
+  const cards = $$('.ins .in[data-when]'), fmt = t => new Date(t).toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'});
+  cards.forEach(c => {
+    const a = ang(day(c.dataset.when)), [x, y] = at(a, R + 17), g = el('g', {class: 'orb-mark', 'data-for': c.id});
+    g.append(el('path', {d: `M${at(a, R - 9)}L${at(a, R + 9)}`}), Object.assign(el('text', {x, y, dy: '.35em'}), {textContent: c.id.slice(3)}));
+    orb.append(g);
+    const hot = on => () => g.classList.toggle('hot', on);
+    ['pointerenter', 'focusin'].forEach(t => c.addEventListener(t, hot(true))); ['pointerleave', 'focusout'].forEach(t => c.addEventListener(t, hot(false)));
+  });
+  const [tx, ty] = at(ang(now), R);
+  orb.append(el('circle', {class: 'orb-now', cx: tx, cy: ty, r: 5}));
+  [orb.dataset.from, orb.dataset.to].map(d => d.slice(0, 4)).forEach((y, i) => { const [x, yy] = at(i ? hi : lo, R + 20); orb.append(Object.assign(el('text', {class: 'orb-end', x, y: yy, dy: '.35em'}), {textContent: y})); });
+  const ahead = cards.map(c => day(c.dataset.when)).filter(t => t > now).sort((a, b) => a - b)[0];
+  const n = ahead && Math.ceil((ahead - now) / 864e5);
+  orb.append(Object.assign(el('text', {class: 'orb-n', y: -2}), {textContent: ahead ? n : '—'}),
+             Object.assign(el('text', {class: 'orb-k', y: 22}), {textContent: ahead ? `days to ${fmt(ahead)}` : 'every date has passed'}));
+  const box = orb.parentElement; let last = scrollY, rest;
+  addEventListener('scroll', () => {
+    if (still.matches) return; const v = scrollY - last; last = scrollY;
+    box.style.setProperty('--tip', Math.max(-1, Math.min(1, v / 40)).toFixed(3)); box.classList.remove('flat');
+    clearTimeout(rest); rest = setTimeout(() => { box.classList.add('flat'); box.style.setProperty('--tip', 0); }, 140);
+  }, {passive: true});
+}
+
+const ans = $$('.ans');
+if (ans.length) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .35});
+  ans.forEach(a => io.observe(a));
+}
+
+const casesEl = $('#cases');
+if (casesEl) {
+  const arts = $$('#cases .case'), picks = $$('#cases .picks a');
+  const show = id => {
+    const a = arts.find(x => x.id === id) || arts[0];
+    arts.forEach(x => x.classList.toggle('on', x === a));
+    picks.forEach(p => p.setAttribute('aria-current', String(p.hash === '#' + a.id)));
+    return a;
+  };
+  show(location.hash.slice(1));
+  picks.forEach(p => p.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', p.hash); show(p.hash.slice(1)).focus({preventScroll: true}); }));
+  $$('#cases .chip').forEach(c => c.addEventListener('click', () => {
+    const on = c.getAttribute('aria-pressed') !== 'true';
+    $$('#cases .chip').forEach(x => x.setAttribute('aria-pressed', String(x === c && on)));
+    $$('#cases .picks li').forEach(li => { li.hidden = on && li.dataset.role !== c.dataset.role; });
+  }));
 }

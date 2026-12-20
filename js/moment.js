@@ -1,6 +1,3 @@
-// The moments: the role the visitor picks, each law's clock from the visitor's own date, and every output line opening
-// onto its signed record, checked here. The check repeats tallyward/kel/core.py (canonical JSON, the statement digest,
-// the Ed25519 signing message); a test pins it to the Python verifier's digest. Sends nothing anywhere.
 (() => {
   const box = document.querySelector(".moments");
   if (!box) return;
@@ -15,7 +12,6 @@
   const doc = JSON.parse(document.getElementById("m-bundle").textContent), st = doc.statement;
   const short = h => h.slice(0, 8) + "…" + h.slice(-8);
 
-  // 1. the role picker: shown only with this script, and only the visitor's pick changes the moment
   const pick = box.querySelector(".m-roles");
   if (pick) pick.hidden = false;
   pick?.addEventListener("click", e => {
@@ -25,7 +21,6 @@
     for (const s of box.querySelectorAll(".moment")) s.hidden = s.dataset.role !== b.dataset.pick;
   });
 
-  // 2. the clock: days from the visitor's today to the law's date
   const today = new Date(); today.setHours(0, 0, 0, 0);
   for (const t of box.querySelectorAll(".m-clock")) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t.getAttribute("datetime"));
@@ -35,7 +30,6 @@
     t.textContent = `${t.dataset.short}: ` + (days > 1 ? `${days} days.` : days === 1 ? "tomorrow." : days === 0 ? "today." : `${t.dataset.after} ${on}.`);
   }
 
-  // 3. the check, once: the file's hash against the report's, the statement digest, the Ed25519 signature
   const check = (async () => {
     const out = { file: hex(await subtle.digest("SHA-256", raw)) };
     const payload = enc.encode(canon(st));
@@ -59,7 +53,6 @@
     }
   });
 
-  // 4. depth: each output line opens its signed record and what was checked
   const recs = Object.fromEntries(st.records.map(r => [r.control_id, r]));
   const exp = st.expires_at.slice(0, 10), expired = new Date(st.expires_at) < new Date();
   let n = 0;

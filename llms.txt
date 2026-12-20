@@ -7,6 +7,7 @@ The sample report and how to check it: https://invictra.dev/sample/
 Tallyward Console, its price and a recorded run: https://invictra.dev/console/
 How the home page's fingerprint check works, and the command to run it yourself: https://invictra.dev/check/
 The sample's signed record, read as a CISO, CFO, readiness partner, board or engineer would: https://invictra.dev/roles/
+The eight review questions, each answered from a sealed record and its recorded run, with two dates and one rule reviewers work to, each with its source: https://invictra.dev/ready/
 
 ## About Invictra
 
